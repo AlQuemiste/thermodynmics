@@ -23,6 +23,8 @@
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\Tr}{\operatorname{Tr}}
+
+\newcommand{\hmag}{\mathcal{H}_M}
 %% capital kappa (one-mode grand partition function); LaTeX has no \Kappa
 \providecommand{\Kappa}{\mathrm{K}}
 
@@ -51,12 +53,13 @@ geometry of the potentials: a first-order transition is a flat segment of
 $U(S,V,N)$ and a kink of $G(T,P,N)$, a continuous transition a loss of
 analyticity in the second derivatives. The statistical ensembles compute the
 potentials as logarithms of partition functions, and their equivalence is
-stated precisely. The last two sections descend to the microscopic level: every
+stated precisely. The last section descends to the microscopic level: every
 partition function is a Laplace transform of the many-body density of states,
 so that thermodynamics is a filter on the spectrum, and the low-energy shape of
-that density of states fixes the observed power laws; and the entropy and the
-second law are traced to the part of the Hamiltonian that no description
-contains. Peripheral derivations, worked mean-field examples and numerical
+that density of states fixes the observed power laws. The microscopic
+foundations, in which the entropy and the second law are traced to the part of
+the Hamiltonian that no description contains, are the subject of separate
+notes on thermalisation~\cite{ThermalNotes}. Peripheral derivations, worked mean-field examples and numerical
 practice are collected in the appendices.
 \end{abstract}
 
@@ -97,7 +100,7 @@ stop changing: an \emph{equilibrium state}.\footnote{\label{fn:equilibrium}%
 constant in time and in which no macroscopic currents of energy, matter or
 momentum flow. The definition is relative to an observation time: a variable
 that relaxes much more slowly than the measurement is treated as a fixed
-parameter rather than as a state variable (Section~\ref{sec:found_protocol}).}
+parameter rather than as a state variable.}
 The \emph{state postulate} asserts that the equilibrium state of a simple,
 one-component system is fixed by its internal energy $U$, its volume $V$ and
 its particle number $N$, and by nothing else: every other equilibrium property
@@ -108,7 +111,7 @@ additional chemical species adds one particle number.
 A variable is \emph{extensive} if it doubles when two identical copies of the
 body are put together ($U$, $V$, $N$, the entropy $S$, the magnetisation $M$)
 and \emph{intensive} if it stays the same ($T$, $P$, the chemical potential
-$\mu$, the applied magnetic field $\mathcal{H}_M$). Extensive variables can be prescribed by
+$\mu$, the applied magnetic field $\hmag{}$). Extensive variables can be prescribed by
 independent physical operations, by walling off a volume, admitting particles
 or supplying energy, and are therefore the natural independent variables of the
 theory. Intensive variables will appear as derivatives, i.e.\ as the rates at which
@@ -122,7 +125,7 @@ measurement (an order parameter near a transition, the extent of a slow
 chemical reaction) must be added to the list; one that relaxes much more
 slowly is frozen and acts as a constraint. Where neither holds the postulate
 fails: a ferromagnet driven around a hysteresis loop returns to the same
-$(T,\mathcal{H}_M)$ with a different magnetisation.
+$(T,\hmag{})$ with a different magnetisation.
 
 \subsection{Thermodynamic work}
 \label{sec:work}
@@ -131,9 +134,9 @@ $(T,\mathcal{H}_M)$ with a different magnetisation.
 system} by changing a macroscopic parameter that the experimenter controls: the
 position of a piston, the strength of an applied field, the strain imposed by a
 clamp. It is expressed through macroscopic variables alone ($P$, $V$,
-$\mathcal{H}_M$, $M$, \dots), without reference to the microscopic state; the
-microscopic definition, through the Hamiltonian, is given in
-Section~\ref{sec:found_heat} and agrees with it in equilibrium. For a fluid
+$\hmag{}$, $M$, \dots), without reference to the microscopic state; the
+microscopic definition, through the Hamiltonian, agrees with it in
+equilibrium~\cite{ThermalNotes}. For a fluid
 compressed quasi-statically by a piston the work done on the system is
 \[
   \dbar W = -P\,dV ,
@@ -141,11 +144,11 @@ compressed quasi-statically by a piston the work done on the system is
 positive when the volume decreases. Each further control parameter adds a term
 of the form (intensive variable)$\times d$(extensive variable):
 \[
-  \dbar W = -P\,dV + \mathcal{H}_M\,dM + \sum_{ij}V\sigma_{ij}\,d\epsilon_{ij}
+  \dbar W = -P\,dV + \hmag{}\,dM + \sum_{ij}V\sigma_{ij}\,d\epsilon_{ij}
   + \mathbf{E}\cdot d\mathbf{P} + \mu\,dN + \dots ,
 \]
-with $\mathcal{H}_M\,dM$ for magnetic work against the applied field
-$\mathcal{H}_M$ (sign conventions in Appendix~\ref{app:bookkeeping}), $V\sigma_{ij}\,d\epsilon_{ij}$ for
+with $\hmag{}\,dM$ for magnetic work against the applied field
+$\hmag{}$ (sign conventions in Appendix~\ref{app:bookkeeping}), $V\sigma_{ij}\,d\epsilon_{ij}$ for
 elastic work against the stress $\sigma_{ij}$, $\mathbf{E}\cdot d\mathbf{P}$
 for dielectric work, and $\mu\,dN$ the energy brought in with $dN$ particles
 admitted from a reservoir at chemical potential $\mu$. The terms add because
@@ -222,15 +225,30 @@ the Legendre transform, homogeneous functions and constrained extrema. This
 section collects these tools in the form in which they are used later, so that
 the physical arguments can refer to them without interruption. The reader who
 knows them may skip to Section~\ref{sec:potentials} and return as needed.
-The smoothness required of a function is stated throughout by its
-differentiability class $C^{n}$.\footnote{\label{fn:Cn}%
-\textbf{Differentiability classes.} $f$ is of class $C^{n}$ if all its partial
-derivatives up to order $n$ exist and are continuous; $C^{0}$ is continuity
-alone. The classes are nested: $|x|$ is $C^{0}$ but not $C^{1}$, and $x|x|$ is
-$C^{1}$ but not $C^{2}$. Two facts are used: $f\in C^{1}$ guarantees that the
-differential $df$ exists, and $f\in C^{2}$ guarantees that mixed second
-derivatives are equal, which is what makes the Maxwell relations available
-(Appendix~\ref{app:exact}).}
+
+\paragraph{Differentiability classes.} The smoothness required of a function
+is stated throughout by its differentiability class: $f$ is of class $C^{n}$
+if all its partial derivatives up to order $n$ exist and are continuous;
+$C^{0}$ is continuity alone, and $C^{\infty}$ (\emph{smooth}) means that
+derivatives of every order exist. The classes are nested: $|x|$ is $C^{0}$ but
+not $C^{1}$, and $x|x|$ is $C^{1}$ but not $C^{2}$. Two facts are used:
+$f\in C^{1}$ guarantees that the differential $df$ exists, and $f\in C^{2}$
+guarantees that mixed second derivatives are equal, which is what makes the
+Maxwell relations available (Appendix~\ref{app:exact}).
+
+\paragraph{Analytic versus differentiable.} $f$ is \emph{analytic} at $x_0$ if
+its Taylor series about $x_0$ converges to $f$ in a neighbourhood of $x_0$.
+This is strictly stronger than $C^{\infty}$: $e^{-1/t^{2}}$ (with $f(0)=0$)
+has all derivatives zero at the origin, so its Taylor series is identically
+zero and represents the function nowhere but at $t=0$. \emph{Non-analytic} at
+$x_0$ covers three situations: $f$ may fail to be differentiable (a kink, as
+the Gibbs free energy $G$ at a first-order transition); it may have only
+finitely many continuous derivatives, $C^{k}$ but not $C^{k+1}$ (as
+$|t|^{2-\alpha}$ at a continuous transition, $C^{1}$ but not $C^{2}$ for
+$0<\alpha<1$); or it may be $C^{\infty}$ with a Taylor series that
+misrepresents it. Phase transitions realise the first two
+(Section~\ref{sec:critical}). Appendix~\ref{app:analytic} collects what is
+needed about analytic functions and analytic continuation.
 
 \subsection{Convex and concave functions}
 \label{sec:convex}
@@ -309,6 +327,17 @@ $\det\mathsf{H}\geq0$; Section~\ref{sec:stability} uses this case.}
 \subsection{The Legendre transform}
 \label{sec:legendre}
 
+A function $U(S)$ encodes a relation between an independent variable $S$ and a
+value $U$. The Legendre transform encodes the same information with the
+\emph{slope} $T=U'(S)$ as the independent variable. It is the appropriate tool
+when two conditions are met~\cite{Zia}: the function is strictly convex (or
+strictly concave) and smooth, so that the slope can stand in for the point;
+and the slope is easier to control or to measure than the variable itself.
+Thermodynamics meets both. The temperature of a sample is set by a bath and
+read from a thermometer, whereas its entropy can be neither set nor read
+directly. The variable held fixed is the \emph{control} and its conjugate the
+\emph{response}; the transform exchanges the two roles.
+
 \paragraph{Definition.} Let $U(S)$ be strictly convex and $C^{1}$ on an
 interval, and let $T:= U'(S)$ be its slope. Because $U'$ is strictly
 increasing, each value of $T$ in the range of $U'$ is attained at exactly one
@@ -344,16 +373,71 @@ differentiation, just as $T$ is obtained from $U$. The transform is therefore
 invertible by the same operation, $U(S)=F(T(S))+T(S)\,S$ with $T(S)$ the
 solution of $F'(T)=-S$, and \emph{no information is lost}.
 
+\paragraph{The symmetric form.} The sign convention of thermodynamics hides how
+symmetric the construction is. In terms of $\Phi(T):=-F(T)$,
+Eqs.~\eqref{eq:legendre_def} and \eqref{eq:legendre_deriv} read~\cite{Zia}
+\begin{equation}\label{eq:legendre_sym}
+  U(S)+\Phi(T)=T\,S ,\qquad \frac{dU}{dS}=T ,\qquad \frac{d\Phi}{dT}=S .
+\end{equation}
+There is only one independent variable here: either $S$, with $T=T(S)$, or $T$,
+with $S=S(T)$. Four properties can be read off.
+\begin{itemize}
+\item \emph{Duality.} Eq.~\eqref{eq:legendre_sym} is unchanged when the pairs
+$(U,S)$ and $(\Phi,T)$ are exchanged, so the transform of $\Phi$ is $U$: the
+Legendre transform is \emph{its own inverse}, unlike a Fourier or a Laplace
+transform. The minus signs in $F=U-TS$ and $dF/dT=-S$ are the price of
+working with $F=-\Phi$.
+\item \emph{Inverse slopes.} The slope functions $T(S)=U'(S)$ and
+$S(T)=\Phi'(T)$ are inverse functions of each other. This is the shortest
+characterisation of the transform: two functions are Legendre transforms of
+each other when their derivatives are inverse functions, the additive constant
+being fixed by $U+\Phi=TS$. The transform thus stores the map $S(T)$ as its own
+derivative, which is exactly what the substitution $U(S(T))$ fails to do
+(next paragraph).
+\item \emph{Geometry.} In Figure~\ref{fig:convex}b the tangent of slope $T$
+rises by $T\,S$ between the axis $S=0$ and the point of tangency, from the
+intercept $F=-\Phi$ to the value $U$: this is $TS=U+\Phi$. The subtraction in
+the definition is what makes the intercept, and not some other combination,
+the transform.
+\item \emph{Extrema.} Where $U$ has its minimum the tangent is horizontal,
+$T=0$, and its intercept is the minimum itself: $F(0)=U_{\min}$. Dually, $F$
+is stationary where $S=-F'(T)=0$, and its value there is $U(0)$. In
+thermodynamics the first relation says that the free energy at zero
+temperature is the lowest energy the system can have.
+\end{itemize}
+\emph{Example.} For $U(S)=S^{p}/p$ with $S>0$ and $p>1$, the slope is
+$T=S^{p-1}$, hence $S(T)=T^{1/(p-1)}$ and
+\[
+  \Phi(T)=TS-U=\Big(1-\frac1p\Big)S^{p}=\frac{T^{q}}{q} ,\qquad
+  \frac1p+\frac1q=1 .
+\]
+A power is transformed into the conjugate power. The parabola $p=q=2$ is
+self-dual (Figure~\ref{fig:convex}c), and a function that is nearly straight,
+$p\to1$, has a steep transform, $q\to\infty$. Black-body radiation at fixed
+volume is the case $p=4/3$: $U\propto S^{4/3}$ corresponds to $F\propto-T^{4}$.
+
 \paragraph{What naive substitution loses.} The transform is not the same as
-expressing $U$ in terms of $T$. Inverting $T=U'(S)$ to $S(T)$ and substituting,
-$\tilde U(T):= U(S(T))$, keeps only the slopes and discards the intercepts.
-That the loss is real is seen by trying to go back: from $F$ one recovers $U$
-by differentiation, $S=-F'(T)$ and $U=F+TS$; from $\tilde U$ one must solve the
-linear differential equation $F-TF'=\tilde U$, whose general solution is a
-particular solution plus $CT$ with $C$ an arbitrary constant. In thermodynamics
-$C$ becomes an arbitrary function of the remaining variables and the ambiguity
-is physical: the classical ideal gas has $\tilde U(T,V,N)=\tfrac32Nk_BT$, which
-does not depend on $V$ and cannot yield the equation of state, whereas
+expressing $U$ in terms of $T$. Because the map $S\mapsto T$ is one-to-one,
+the substitution $\tilde U(T):= U(S(T))$ loses nothing \emph{as long as the
+function $S(T)$ is kept along with it}. The function $\tilde U(T)$ alone,
+however, does not determine $S(T)$ completely. By the chain rule,
+\[
+  \frac{d\tilde U}{dT}=U'\big(S(T)\big)\,\frac{dS}{dT}=T\,\frac{dS}{dT}
+\]
+(in thermodynamics this is the heat capacity $C_V$), so that
+\begin{equation}\label{eq:S_from_Utilde}
+  S(T)=S(T_0)+\int_{T_0}^{T}\frac{dT'}{T'}\,\frac{d\tilde U}{dT'} .
+\end{equation}
+The function $\tilde U$ fixes $S(T)$ only up to the integration constant
+$S(T_0)$, hence $F=\tilde U-TS$ only up to a term $C\,T$ with $C=-S(T_0)$
+arbitrary, and the curve $U(S)$ only up to a rigid shift along the $S$ axis.
+From $F$, by contrast, $S=-F'(T)$ and $U=F+TS$ follow by differentiation, with
+no constant to supply. For a function of one variable the loss is a single
+number. In thermodynamics $S(T_0)$ is an arbitrary function of the remaining
+variables, and the loss is physical: the classical ideal gas has
+$\tilde U(T,V,N)=\tfrac32Nk_BT$, from which Eq.~\eqref{eq:S_from_Utilde} gives
+$S=\tfrac32Nk_B\ln(T/T_0)+S(T_0,V,N)$. The whole dependence on $V$ sits in the
+undetermined function, so $\tilde U$ cannot yield the equation of state, whereas
 $F(T,V,N)=-Nk_BT[\ln(V/N\lambda_T^{3})+1]$ gives $P=-\partial F/\partial V=Nk_BT/V$
 at once.
 
@@ -361,13 +445,13 @@ at once.
 \[
   g_T(S):= U(S)-T\,S .
 \]
-It is strictly convex, since $U$ is and $-TS$ is affine.\footnote{Adding an
-affine function $\ell$ to a convex function $f$ gives a convex function. An
+It is strictly convex, since $U$ is and $-TS$ is affine: adding an affine
+function $\ell$ to a convex function $f$ gives a convex function. Indeed, an
 affine function satisfies Eq.~\eqref{eq:chord} with equality,
-$\ell(xa+(1-x)b)=x\,\ell(a)+(1-x)\,\ell(b)$; adding this to the chord
+$\ell(xa+(1-x)b)=x\,\ell(a)+(1-x)\,\ell(b)$, and adding this to the chord
 inequality of $f$ gives the chord inequality of $f+\ell$ with the same sign,
 $\leq$ or $<$. Strictness is therefore preserved, and the same holds for
-concave $f$ with the inequality reversed.}
+concave $f$ with the inequality reversed.
 Its derivative $g_T'(S)=U'(S)-T$ vanishes only at $S=S(T)$, and a stationary
 point of a strictly convex function is its \emph{unique global minimum}
 (tangent form, Eq.~\eqref{eq:tangent}, with $f'(a)=0$). The minimum of $g_T$
@@ -395,17 +479,27 @@ bracket
 is a \emph{straight line} in $T$, with slope $-S$ and value $U(S)$ at $T=0$
 (Figure~\ref{fig:convex}c); the transform $F(T)=\min_S\ell_S(T)$ is the lowest of these lines at each $T$,
 their lower envelope. A lower envelope of straight lines is concave, and the
-proof is three lines. Take $T(x)=x\,T_1+(1-x)\,T_2$ with $0\leq x\leq1$, and let
-$S^{\ast}=S(T)$ be the value of $S$ that attains the minimum at this $T$. Then
+proof is three lines. Take $T=x\,T_1+(1-x)\,T_2$ with $0\leq x\leq1$, and let
+\[
+  S^{\ast}:=\arg\min_{S}\big[\,U(S)-T\,S\,\big]
+\]
+be the value of $S$ that attains the minimum at this intermediate $T$ (any one
+of them, if there are several), so that $F(T)=\ell_{S^{\ast}}(T)$. Then
 \[
   F(T)=\ell_{S^{\ast}}(T)
   =x\,\ell_{S^{\ast}}(T_1)+(1-x)\,\ell_{S^{\ast}}(T_2)
-  \;\geq\;x\,F(T_1)+(1-x)\,F(T_2) ,
+  \;\geq\;x\,F(T_1)+(1-x)\,F(T_2) .
 \]
-the equality in the middle because $\ell_{S^{\ast}}$ is affine in $T$. The
-inequality holds because $F(T_i)=\min_S\ell_S(T_i)$ is the smallest value taken
-at $T_i$ by any of the lines, so the particular line $S=S^{\ast}$ cannot lie
-below it there: $\ell_{S^{\ast}}(T_i)\geq F(T_i)$ for $i=1,2$. This is the chord inequality for a concave
+The second equality holds because $\ell_{S^{\ast}}$ is affine in $T$. For the
+inequality, note that $S^{\ast}$ was chosen to minimise at $T$, not at $T_1$ or
+$T_2$. At $T_i$ the line $\ell_{S^{\ast}}$ is only one of the candidates in the
+minimum that defines $F(T_i)$, and a minimum is not larger than any of its
+candidates:
+\[
+  F(T_i)=\min_S\ell_S(T_i)\;\leq\;\ell_{S^{\ast}}(T_i) ,\qquad i=1,2 .
+\]
+Multiplying these two inequalities by the non-negative weights $x$ and $1-x$
+and adding them gives the last step. This is the chord inequality for a concave
 function. The argument does not use the convexity of $U$; convexity is
 what makes the transform invertible, so that $U$ is recovered from $F$
 (Eq.~\eqref{eq:legendre_deriv}).
@@ -425,6 +519,16 @@ its slope, and not a graph of small slope. The picture is this: where $U(S)$ is
 nearly straight, the slope $T$ changes very little over a wide range of $S$, so
 the inverse function $S(T)$ swings through that wide range for a tiny change of
 $T$, and $F$, whose slope is $-S$, bends sharply.
+In the symmetric form~\eqref{eq:legendre_sym} the statement is
+$U''(S)\,\Phi''(T)=1$, and differentiating again gives a relation at every
+order, the next one being
+\[
+  \frac{d^{3}\Phi}{dT^{3}}
+  =-\left(\frac{d^{2}U}{dS^{2}}\right)^{-3}\frac{d^{3}U}{dS^{3}} .
+\]
+Only inverse powers of $U''$ appear. The transform is therefore as smooth as
+the function, $F\in C^{n}$ wherever $U\in C^{n}$ and $U''>0$, and it can become
+singular only where $U''$ vanishes or where $U$ is itself singular.
 
 The limiting case, $U$ exactly affine on an interval, shows that this is the
 correct reading and what it becomes when $U''$ vanishes. Let
@@ -492,7 +596,12 @@ straight segment touching the graph at two points with a common tangent, the
 barrier between two wells, and with it every metastable or unstable state.}
 of $U$ (Figure~\ref{fig:convex}c). The reason is that a transform built from
 tangent lines can only see the part of the graph that is touched by a
-supporting line from below, and that is precisely the hull. In thermodynamics
+supporting line from below, and that is precisely the hull. In terms of the
+definition by the slope, Eq.~\eqref{eq:legendre_def}, a non-convex $U$ has
+several points $S_i(T)$ with the same slope $T$ and its transform is
+multivalued, with branches $U(S_i)-T\,S_i$; the minimum in
+Eq.~\eqref{eq:legendre_inf} keeps the lowest branch, and $F$ has a kink where
+two branches cross~\cite{Zia}. In thermodynamics
 this is the Maxwell construction (Section~\ref{sec:transitions} and
 Appendix~\ref{app:maxwell}): transforming a non-convex computed potential to its
 conjugate variable and back replaces the non-convex stretch by a straight
@@ -501,7 +610,25 @@ segment, i.e.\ by a two-phase mixture.
 \paragraph{Several variables.} Everything above applies to a function of
 several variables transformed in one of them, the others being held fixed as
 parameters. Successive transforms in different variables commute, and each
-replaces one extensive variable by its conjugate slope. The mixed convexity
+replaces one extensive variable by its conjugate slope. A function of $M$
+variables therefore has $2^{M}$ transforms, one for each choice of the
+variables traded. They sit at the corners of an $M$-dimensional cube whose
+edges are the single transforms, and all of them carry the same
+information~\cite{Zia}; the potentials of Section~\ref{sec:family} are such a
+family. For the transform in all the variables,
+$\Phi(\mathbf{s})=\sum_i s_i x_i-U(\mathbf{x})$ with $s_i=\partial U/\partial
+x_i$, the symmetric form gives $\partial\Phi/\partial s_i=x_i$, and
+Eq.~\eqref{eq:reciprocal} becomes a matrix statement:
+\[
+  \sum_{m}\frac{\partial^{2}\Phi}{\partial s_l\,\partial s_m}\,
+  \frac{\partial^{2}U}{\partial x_m\,\partial x_n}
+  =\sum_m\frac{\partial x_l}{\partial s_m}\,\frac{\partial s_m}{\partial x_n}
+  =\delta_{ln} ,
+\]
+the two Hessians are inverse matrices. This requires the Hessian of $U$ to be
+invertible. For an extensive $U(S,V,N)$ it is not, and the transform in all
+three variables vanishes identically (Section~\ref{sec:euler}); at least one
+extensive variable must be kept. The mixed convexity
 of the result is the point that needs care. Let $U(S,V)$ be jointly convex and
 transform it in $S$ only,
 \[
@@ -576,7 +703,8 @@ and $\Omega$, whereas for $U(S,V,N)$ they are a single matrix statement.
 \end{tikzpicture}
 \caption{\textbf{(a)} A convex function: every chord lies on or above the
 graph. \textbf{(b)} The Legendre transform. The tangent of slope $T$ touches
-the graph at $S(T)$; its intercept with the vertical axis is $F(T)=U-TS$. The
+the graph at $S(T)$; its intercept with the vertical axis is $F(T)=U-TS$,
+since the tangent rises by $TS$ between $S=0$ and $S(T)$. The
 family of all tangents reconstructs the curve, so the transform loses nothing.
 \textbf{(c)} The straight lines $\ell_S(T)=U(S)-TS$ for several fixed $S$
 (thin) and their lower envelope $F(T)=\min_S\ell_S(T)$ (thick), which is
@@ -697,7 +825,7 @@ exchange; comparison with the first law identifies $T\,dS$ with the reversible
 heat and $-P\,dV+\mu\,dN$ with the reversible work (Section~\ref{sec:clausius}
 makes this identification precise). Each additional work mode of
 Section~\ref{sec:work} adds one natural variable and one term, $U=U(S,V,N,M,\dots)$
-with $+\mathcal{H}_M\,dM$, and so on. That $T$ defined in this way is the
+with $+\hmag{}\,dM$, and so on. That $T$ defined in this way is the
 temperature measured by a thermometer, and $P$ the pressure measured by a
 gauge, follows from the equilibrium conditions of Section~\ref{sec:secondlaw}.
 
@@ -911,7 +1039,7 @@ engines.
 
 The word \emph{macroscopic} in the statement is not decorative. The
 constraint is a wall, a valve, a clamp, a switch: something described by a few
-variables and operated \emph{without any knowledge of the microstate}.
+variables and operated \emph{without any knowledge of the microstate}.\footnote{%
 A constraint that acts on individual molecules is not of this kind.
 Maxwell's demon, a trap door opened for fast molecules travelling one way and for slow ones
 travelling the other, sorts a gas at uniform temperature into a hot half and a
@@ -924,15 +1052,15 @@ delivers to them at least $k_BT\ln2$ of heat, raising their entropy by at least
 $k_B\ln2$ (Landauer's bound), so that the entropy of gas, demon and surroundings
 together does not decrease. The second law bounds what can be achieved with
 \emph{macroscopic} manipulations; what a microscopic agent can do is accounted for
-only when the agent is included in the system (Section~\ref{sec:found_demon},
-where the bound is derived).
+only when the agent is included in the system (Maxwell's demon and Landauer's
+principle~\cite{ThermalNotes}).
+}
 Clausius' statement (heat does not flow spontaneously from cold to hot) and
 Kelvin's (no cyclic process in contact with a single reservoir converts heat
 into work) are consequences: Clausius' is derived at the end of this
 subsection and Kelvin's in Section~\ref{sec:clausius}, both from the
-macroscopic statement, and both are derived again in
-Section~\ref{sec:found_statements} from the reversibility of the microscopic
-dynamics alone. The three statements are equivalent (see Schwabl
+macroscopic statement; both can also be derived from the reversibility of the
+microscopic dynamics alone~\cite{ThermalNotes}. The three statements are equivalent (see Schwabl
 \cite{Schwabl}). The inequality~\eqref{eq:DeltaS} is deliberately written
 with $\Delta S$ rather than $dS$: the entropy is defined for equilibrium
 states, and during a violent process (a gas rushing into a vacuum) there is no
@@ -942,27 +1070,62 @@ $S$ exist at the two end points.
 \paragraph{Macroscopic reversibility.} \emph{Reversible} in the statement is a
 property of a macroscopic process, defined operationally in
 Section~\ref{sec:clausius}: quasi-static and without dissipation, so that the
-reversed protocol restores system and surroundings. For a thermally isolated
-system the postulate makes the two notions coincide. A reversible process has
-$\Delta S=0$, because the reversed process is also allowed and would have
-$-\Delta S\geq0$. Conversely, a process with $\Delta S=0$ is reversible,
-because any irreversibility consists of the relaxation of some internal
-variable from a value held by a released constraint to its equilibrium value,
-and the postulate says that such a relaxation strictly increases $S$. For a
+reversed protocol restores the \emph{macroscopic} state of system and surroundings.
+What matters here is the last property: a process is reversible if it can be
+undone with nothing changed, in the system or outside it. For a thermally
+isolated system this is the same as $\Delta S=0$, and both directions follow
+from the postulate.
+
+\emph{Reversible implies $\Delta S=0$.} The process and the process that undoes
+it are both allowed, so Eq.~\eqref{eq:DeltaS} applies to each: $\Delta S\geq0$
+and $-\Delta S\geq0$.
+
+\emph{$\Delta S=0$ implies reversible.} Let the process take the system from
+$A=(U_A,V_A)$ to $B=(U_B,V_B)$ at fixed $N$, with $S_B=S_A$. No heat is
+exchanged, so the only bodies affected outside the system are the work
+sources, which have supplied the work $U_B-U_A$. Now bring the volume slowly
+from $V_B$ back to $V_A$, again without heat. On this quasi-static path
+$dU=-P\,dV$, and comparison with Eq.~\eqref{eq:dU} gives $T\,dS=0$: the entropy
+stays at $S_A$. Because $S$ is strictly increasing in $U$, only one energy has
+the entropy $S_A$ at the volume $V_A$, and it is $U_A$. The system is back in
+$A$, and by the first law the work sources have received $U_B-U_A$ back.
+Everything is restored.
+
+The same argument shows why $\Delta S>0$ is irreversible. Any thermally
+isolated process leading back from $B$ to $A$ would have $\Delta S<0$, which
+Eq.~\eqref{eq:DeltaS} forbids; the system can be returned to $A$ only by
+giving up heat, and that leaves a change in the surroundings. Note what is
+\emph{not} claimed: $\Delta S=0$ says that the net effect of the process can
+be undone, not that every intermediate stage of it was slow. For a
 system that is \emph{not thermally isolated} the two notions must be kept apart,
 because $S$ then changes for two reasons. Entropy can be \emph{transferred}
-across the boundary with the heat, and it can be \emph{created} inside; the
-balance along any process is
+across the boundary with the heat exchanged with a reservoir,
+and it can be \emph{created} by irreversibility; the balance along any process is
 \[
   dS=\frac{\dbar Q}{T_{\rm res}}+\dbar S_{\rm created} ,\qquad
   \dbar S_{\rm created}\geq0 ,
 \]
 with $T_{\rm res}$ the temperature of the reservoir supplying the heat
 (Section~\ref{sec:clausius}, where this follows from the Clausius inequality).
+\emph{Created} does not mean that heat is produced inside the system. Entropy
+is created in three kinds of process. The first is friction or viscous flow.
+Any work raises the internal energy, by the first law; what distinguishes
+frictional work is the path. Reversible work, $-P\,dV$, raises $U$ at constant
+entropy and is returned when the volume is restored. Frictional work
+$\dbar W_{\rm fr}>0$ (stirring, rubbing) raises $U$ with no change of volume
+and no heat, so that Eq.~\eqref{eq:dU} gives
+$dS=\dbar W_{\rm fr}/T>0$, all of it created: the system ends in the state it
+would have reached by absorbing the heat $\dbar W_{\rm fr}$, and the work
+cannot be returned. This is the one case that can be described as internal
+production of heat. The second is heat flowing across a finite
+temperature difference, inside the system or between it and the reservoir. The
+third is free expansion or mixing, where there is neither heat nor work. In the free
+expansion of an ideal gas $Q=W=0$ and $\Delta U=0$, yet
+$\Delta S=Nk_B\ln(V_{\rm f}/V_{\rm i})>0$, all of it created.
 Reversibility is equivalent to the vanishing of the \emph{created} part, not
 of $\Delta S$: a reversible isothermal expansion has $\Delta S=Q/T>0$ and
-creates nothing, the loss of entropy of the reservoir, $-Q/T$, compensating
-exactly.\footnote{Along a reversible path $\dbar Q=T\,dS$
+creates no entropy, the loss of entropy of the reservoir, $-Q/T$,
+compensating exactly.\footnote{Along a reversible path $\dbar Q=T\,dS$
 (Eq.~\eqref{eq:TdS}); at constant $T$ this integrates to $Q=T\,\Delta S$. The
 sign follows from the Maxwell relation
 $(\partial S/\partial V)_{T,N}=(\partial P/\partial T)_{V,N}$, which is
@@ -971,35 +1134,6 @@ gas $Q=Nk_BT\ln(V_{\rm f}/V_{\rm i})>0$. The reservoir, at the same temperature
 $T$, gives up the heat $Q$ reversibly and its entropy changes by $-Q/T$. The
 total entropy of system and reservoir is unchanged.} The isolated system is the case $\dbar Q=0$, where transfer is
 absent and the two statements become one.
-
-\paragraph{Thermodynamic and microscopic reversibility.} The word
-\emph{reversible} is the point at which thermodynamics touches the
-microscopic dynamics, and the two usages must not be confused. The
-microscopic dynamics is reversible always, for every process: the equations of
-motion are invertible and, without magnetic fields, invariant under time
-reversal, so that every microscopic history has a time-reversed partner that is
-equally a solution (Section~\ref{sec:found_unitary}). Thermodynamic
-reversibility is a property of some processes only, and of the
-\emph{protocol} rather than of the equations of motion: running the macroscopic
-controls backwards (pistons, fields, the temperatures of the reservoirs)
-restores system and surroundings. The two are not in conflict, because
-reversing the controls is not reversing the microstate. A free expansion is
-undone microscopically by reversing every velocity, which no piston can do;
-pushing the gas back with a piston restores its volume but leaves its entropy,
-and that of the surroundings, higher than before. The link between the two
-notions is the content of Section~\ref{sec:foundations}, and it can be stated
-here in one line. The entropy created in a process is the information about the
-initial state that has been moved out of reach of the macroscopic controls,
-into correlations between the system and the unmonitored degrees of freedom of
-its surroundings and into the deviation of the surroundings from equilibrium;
-for a system in contact with a bath this is an exact identity,
-Eq.~\eqref{eq:sigma_info} of Section~\ref{sec:found_statements}. A process is
-thermodynamically reversible exactly when nothing of the kind happens, so that
-the time reversal of the microscopic dynamics, which always exists, can be
-carried out by the macroscopic controls alone. Quasi-static processes come
-close because a Gibbs state is fixed by a few macroscopic parameters: the
-reversed protocol leads the system back through the same sequence of Gibbs
-states without anyone having to know the microstate.
 
 \paragraph{The entropy representation.} Since $S$ is continuous and strictly
 increasing in $U$ at fixed $(V,N)$, the map $U\mapsto S$ is one-to-one and the
@@ -1028,7 +1162,7 @@ eigenstates of the Hamiltonian in a narrow window at energy $U$, so that
 \]
 is the logarithmic growth rate of the many-body density of states.
 Monotonicity of $S$ is therefore the statement that the number of states
-available to the system grows with its energy, and the sign of $T$ is the sign
+available to the isolated system grows with its energy, and the sign of $T$ is the sign
 of that growth. For a spectrum unbounded above it does grow. For the classical
 ideal gas the momenta fill a $3N$-dimensional sphere of radius $\sqrt{2mU}$,
 $W\propto V^{N}U^{3N/2}$ up to factors independent of $U$, and
@@ -1157,8 +1291,7 @@ idealised body with three properties, each of which is used.
   exchanges volume; a particle reservoir exchanges particles of one species
   and, together with them, the energy that they carry.
 \end{enumerate}
-A reservoir is the macroscopic form of the devices of
-Section~\ref{sec:found_info}: of the unknown body with which the system
+A reservoir is a device with very few parameters: of the unknown body with which the system
 exchanges energy or particles it retains only one intensive number, and the
 same expansion is the step from which the canonical and grand canonical
 weights are derived (Section~\ref{sec:reservoir}). By (ii) and (iii),
@@ -1321,7 +1454,7 @@ whose Fermi level, the electrochemical potential, is shifted by $-eV$ by a
 voltage source: a gate or bias voltage is the experimenter's knob on $\mu_0$,
 and a quantum dot, a two-dimensional electron gas or an STM tip is an open
 system at the $\mu_0$ the source imposes. For photons in a cavity there is no
-reservoir that conserves their number, and $\mu_0=0$ (Section~\ref{sec:found_info}).
+reservoir that conserves their number, and $\mu_0=0$.
 
 The reservoirs remain in equilibrium throughout, so that $T_0$, $P_0$ and
 $\mu_0$ are constants of the process and the changes of the reservoirs obey
@@ -1518,18 +1651,18 @@ escapes it (Appendix~\ref{app:maxwell}).
 
 \paragraph{Magnetic susceptibility.} Fix $T$, $V$, $N$ and the total moment
 $2M_0$, and let the halves exchange moment: $X=M$, the potential is
-$F(T,V,N,M)$ with $(\partial F/\partial M)_{T,V,N}=\mathcal{H}_M$, and
+$F(T,V,N,M)$ with $(\partial F/\partial M)_{T,V,N}=\hmag{}$, and
 \[
   \left(\frac{\partial^{2}F}{\partial M^{2}}\right)_{T,V,N}
-  =\left(\frac{\partial\mathcal{H}_M}{\partial M}\right)_{T,V,N}=\frac{1}{\chi_T}\geq0
+  =\left(\frac{\partial\hmag{}}{\partial M}\right)_{T,V,N}=\frac{1}{\chi_T}\geq0
   \qquad\Longrightarrow\qquad
-  \;\chi_T:=\left(\frac{\partial M}{\partial\mathcal{H}_M}\right)_{T,V,N}\geq0\
+  \;\chi_T:=\left(\frac{\partial M}{\partial\hmag{}}\right)_{T,V,N}\geq0\
 \]
 Diamagnets are not counterexamples: the inequality concerns the response of
-the variable that couples linearly to the field, $\hat H=\hat H_0-\mathcal{H}_M\hat M$,
+the variable that couples linearly to the field, $\hat H=\hat H_0-\hmag{}\hat M$,
 whereas orbital magnetism enters through $(\hat{\mathbf p}-q\mathbf{A})^{2}$,
 quadratically in the field, and contributes a negative term
-$-\langle\partial^{2}\hat H/\partial\mathcal{H}_M^{2}\rangle$ to the measured
+$-\langle\partial^{2}\hat H/\partial\hmag{}^{2}\rangle$ to the measured
 susceptibility. What stability of matter plus field bounds is the permeability
 $1+\chi_{\rm vol}\geq0$, which a superconductor saturates rather than
 violates.
@@ -1893,21 +2026,8 @@ uniform state is metastable and decays by nucleation.
 \emph{Euler homogeneity} is scaling in the extensive variables
 at fixed intensive ones; it needs only short-range interactions and a
 correlation length small compared with the sample, and it holds at and
-arbitrarily close to a critical point. \emph{Analyticity}\footnote{\label{fn:analytic}%
-\textbf{Analytic versus differentiable.} $f$ is \emph{analytic} at $x_0$ if
-its Taylor series about $x_0$ converges to $f$ in a neighbourhood of $x_0$.
-This is strictly stronger than $C^{\infty}$: $e^{-1/t^{2}}$ (with $f(0)=0$)
-has all derivatives zero at the origin, so its Taylor series is identically
-zero and represents the function nowhere but at $t=0$. \emph{Non-analytic} at
-$x_0$ covers three situations: $f$ may fail to be differentiable (a kink, as
-$G$ at a first-order transition);
-it may have only finitely many continuous derivatives, $C^{k}$ but not
-$C^{k+1}$, hence not smooth (as
-$|t|^{2-\alpha}$ at a continuous transition, $C^{1}$ but not $C^{2}$ for
-$0<\alpha<1$); or it may be $C^{\infty}$ with a Taylor series that
-misrepresents it. Phase transitions realise the first two.
-Appendix~\ref{app:analytic} collects what is needed about analytic functions
-and analytic continuation.} of the potential in its intensive variables is
+arbitrarily close to a critical point. \emph{Analyticity}
+(Section~\ref{sec:math}) of the potential in its intensive variables is
 what fails, and with it the smoothness of second derivatives.
 
 \paragraph{The two-dimensional Ising specific heat.} Onsager's exact solution
@@ -1942,7 +2062,7 @@ the singular part of $f$ takes the \emph{generalised homogeneous} form
 \begin{equation}\label{eq:scaling}
   f_{\rm sing}(t,h)=|t|^{2-\alpha}\,\Phi_\pm\left(\frac{h}{|t|^{\Delta}}\right)
 \end{equation}
-in which $t$ and $h$ are dimensionless ($h=\mu_0\mathcal{H}_M/k_BT_c$ for a
+in which $t$ and $h$ are dimensionless ($h=\mu_0\hmag{}/k_BT_c$ for a
 lattice magnet with moment $\mu_0$ per site), $\Delta$ is the \emph{gap
 exponent}, and $\Phi_+$, $\Phi_-$ are two \emph{scaling functions}, for $t>0$
 and $t<0$. Each is analytic in its argument $y=h/|t|^{\Delta}$ at every finite
@@ -2060,13 +2180,12 @@ $U=\langle E\rangle$. The \emph{fundamental postulate} is that in equilibrium
 the $W$ microstates are equally probable, $p_i=1/W$. The postulate is a
 statement about the state and not a consequence of the (quantum or classical) dynamics:
 under the unitary evolution of an exactly isolated system the
-populations of the energy eigenstates are constants of the motion
-(Section~\ref{sec:found_unitary}), so unequal initial populations stay
+populations of the energy eigenstates are constants of the motion, so unequal initial populations stay
 unequal. It has the following justifications. The uniform distribution is the one of
 largest Gibbs entropy when nothing but the window is known
 (Section~\ref{sec:lagrange}); and the uncontrolled residual couplings of any
 real body, which exceed the level spacing by a factor exponential in $N$, mix
-the levels within the window (Section~\ref{sec:found_second}). Boltzmann's
+the levels within the window. Boltzmann's
 definition of the entropy is\footnote{\label{fn:noninteger}\textbf{Non-integer
 `degeneracies'.} $W$ is an integer, but an entropy \emph{difference} need not
 be $k_B$ times the logarithm of one. The residual impurity entropy
@@ -2149,12 +2268,12 @@ variable of the reservoir and the sign that of the term $f\,dX$ in $dU$. The
 second-order term of the expansion is smaller by the ratio of the system's
 heat capacity to the reservoir's and vanishes for an ideal reservoir. A magnet
 in an applied field follows the same rule with $X=M$, the total magnetic
-moment: the weight $e^{-\beta(\hat H_0-\mathcal{H}_M\hat M)}$ is the canonical
-weight of the Hamiltonian $\hat H_0-\mathcal{H}_M\hat M$, in which $M$
-fluctuates and only $\langle\hat M\rangle$ is fixed, by $\mathcal{H}_M$. No
+moment: the weight $e^{-\beta(\hat H_0-\hmag{}\hat M)}$ is the canonical
+weight of the Hamiltonian $\hat H_0-\hmag{}\hat M$, in which $M$
+fluctuates and only $\langle\hat M\rangle$ is fixed, by $\hmag{}$. No
 moment is exchanged with a reservoir here ($M$ is in general not conserved);
 the source of the field takes the reservoir's part by doing the work
-$\mathcal{H}_M\,dM$.
+$\hmag{}\,dM$.
 
 The same weights follow without a reservoir from the maximum-entropy
 construction of Section~\ref{sec:lagrange}: maximising the Gibbs entropy
@@ -2165,8 +2284,8 @@ $\lambda=\mp\beta f$. In both readings the intensive variable is not a
 property of the system: it is the entropy cost, per unit, of moving $X$ from
 the reservoir to the system, and its value is whatever makes
 $\langle X\rangle$ come out right. A hard constraint on $X$ has been traded
-for one enforced on average. Section~\ref{sec:found_info} develops this
-reading, with $T$ and $\mu$ as the parameters that stand for the unknown
+for one enforced on average. In this
+reading $T$ and $\mu$ are the parameters that stand for the unknown
 exchange of energy and of particles.
 
 \paragraph{The size of the fluctuations.} The trade is harmless for a
@@ -2237,7 +2356,20 @@ $Z=\sum_EW(E)e^{-\beta E}$; likewise $\Xi=\sum_NZe^{\beta\mu N}$ and
 $\Delta=\int dV\,Ze^{-\beta PV}$. Evaluating each
 Laplace transform by steepest descent in the thermodynamic limit reproduces the
 Legendre transform, with the saddle point at the equilibrium value of the
-fluctuating variable (Section~\ref{sec:equivalence}).
+fluctuating variable (Section~\ref{sec:equivalence}). For the canonical row,
+$\ln Z=\max_E[\ln W(E)-\beta E]$ up to terms negligible in the thermodynamic
+limit, which in terms of the dimensionless functions $S/k_B=\ln W$ and
+$\beta F=-\ln Z$ reads
+\[
+  \beta F+\frac{S}{k_B}=\beta E ,\qquad
+  \frac{\partial(S/k_B)}{\partial E}=\beta ,\qquad
+  \frac{\partial(\beta F)}{\partial\beta}=E .
+\]
+This is the symmetric form of the Legendre transform,
+Eq.~\eqref{eq:legendre_sym}, with every sign positive: the variable conjugate
+to the energy is $\beta$, and $F=U-TS$ is the same statement written with $T$
+in its place, which is where the minus signs of the thermodynamic convention
+come from~\cite{Zia}.
 
 \paragraph{The identification with thermodynamics.} That $-k_BT\ln Z$ is the
 Helmholtz free energy, and not merely a function with its name, rests on two
@@ -2311,15 +2443,15 @@ $(\partial N/\partial\mu)_{T,V}=\beta\,\Var(N)$, i.e.\
 $\Var(N)=(\partial N/\partial(\mu/k_BT))_{T,V}$: the variance is the change of
 $N$ per shift of $\mu$ by the thermal energy $k_BT$.
 The isothermal--isobaric ensemble gives the same with $(V,-P)$ in place of $(N,\mu)$,
-and the magnet with weight $e^{-\beta(\hat H_0-\mathcal{H}_M\hat M)}$ and conserved $\hat M$
-with $(M,\mathcal{H}_M)$:
+and the magnet with weight $e^{-\beta(\hat H_0-\hmag{}\hat M)}$ and conserved $\hat M$
+with $(M,\hmag{})$:
 \begin{equation}\label{eq:fluctresp}
   \left(\frac{\partial N}{\partial\mu}\right)_{T,V}=\frac{\Var(N)}{k_BT},\qquad
   V\kappa_T=\frac{\Var(V)}{k_BT},\qquad
   \chi_T=\frac{\Var(M)}{k_BT},
 \end{equation}
 with $\kappa_T:=-V^{-1}(\partial V/\partial P)_{T,N}$ the isothermal
-compressibility and $\chi_T:=(\partial M/\partial\mathcal{H}_M)_{T}$ the
+compressibility and $\chi_T:=(\partial M/\partial\hmag{})_{T}$ the
 isothermal susceptibility (Section~\ref{sec:stability}); at fixed $\mu$,
 $C_{V,\mu}=\Var(E-\mu N)/k_BT^{2}$. In every case, for a potential $\Phi$ with
 an \emph{intensive} argument $f$ conjugate to the extensive quantity $X$,
@@ -2535,7 +2667,11 @@ spectrum. The starting point is one identity: every partition function is the
 \emph{Laplace transform} of the many-body density of states. Everything
 measured in equilibrium, the heat capacity, the entropy, the response
 functions, is therefore the many-body spectrum seen through the Boltzmann
-weight, and every response is a covariance. Two consequences are drawn. The
+weight, and every response is a covariance. A field or any other parameter
+of the Hamiltonian enters the thermodynamics only through the density of
+states, so that an order parameter and its susceptibility are fixed by the
+first and second derivatives of the density of states with respect to that
+parameter. Two consequences are drawn. The
 low-energy shape of the density of states fixes the low-temperature power laws
 of the observables, and this is the origin of the scaling forms of
 Section~\ref{sec:critical}; and a divergent response requires correlated
@@ -2659,38 +2795,287 @@ If $ \hat A $ is \emph{not} conserved, the field changes the eigenvectors as wel
 as the eigenvalues, and the covariance is replaced by the Lehmann
 representation, Eq.~\eqref{eq:filt_mb_kubo} of Appendix~\ref{app:lehmann}. The
 diagonal response then satisfies $ 0 \leq \chi_{AA} \leq \Var(\hat A)/k_BT $, with
-equality if and only if $ \hat A $ is conserved: a non-conserved quantity
-responds less than it fluctuates.
+equality if and only if $ \hat A $ is conserved:
+\emph{a non-conserved quantity responds less than it fluctuates.}
 
-\paragraph{Exact limits.} Three statements follow from Eq.~\eqref{eq:filt_mb} with no
-assumption on $ \hat H $.
+\paragraph{Parameters enter only through the density of states.} Let
+$ \hat{\mathcal{H}} $ depend on a parameter $ f $ (a field, a coupling
+constant), so that its eigenvalues are $ \xi_a(f) $ and its density of states
+is $ g(\xi;f) = \sum_a\delta(\xi - \xi_a(f)) $. In
+$ \Xi(T,f) = \int d\xi\,g(\xi;f)\,e^{-\beta\xi} $ the Boltzmann weight is a fixed
+kernel, independent of $ f $, so every derivative with respect to $ f $ acts on
+$ g $ alone:
+\[
+  \Xi_n := \frac{\partial^{n}\Xi}{\partial f^{n}}
+  = \int d\xi\;\frac{\partial^{n}g(\xi;f)}{\partial f^{n}}\,e^{-\beta\xi} .
+\]
+For a field coupled to $ \hat A $, $ \hat{\mathcal{H}} \to \hat{\mathcal{H}} - f\hat A $,
+the conjugate quantity is $ \langle\hat A\rangle = -\partial\Omega/\partial f $.
+This holds for every Hermitian $ \hat A $, whether or not it commutes with
+$ \hat{\mathcal{H}} $: by the cyclic property of the trace,
+\[
+  \frac{\partial\Xi}{\partial f}
+  = \frac{\partial}{\partial f}\Tr e^{-\beta(\hat{\mathcal{H}} - f\hat A)}
+  = \beta\,\Tr\big[\hat A\,e^{-\beta(\hat{\mathcal{H}} - f\hat A)}\big]
+  = \beta\,\Xi\,\langle\hat A\rangle
+\]
+(for non-commuting operators
+$ \partial_fe^{-\beta\hat{\mathcal{H}}(f)} = \int_0^{\beta}d\tau\,
+e^{-(\beta-\tau)\hat{\mathcal{H}}(f)}\hat A\,e^{-\tau\hat{\mathcal{H}}(f)} $, and
+under the trace the two exponentials combine). With $ \Omega = -k_BT\ln\Xi $,
+\begin{equation}\label{eq:filt_param}
+  \langle\hat A\rangle = k_BT\,\frac{\Xi_1}{\Xi} , \qquad
+  \chi_{AA} = \frac{\partial\langle\hat A\rangle}{\partial f}\bigg|_{T,\mu}
+  = k_BT\left[\frac{\Xi_2}{\Xi} - \left(\frac{\Xi_1}{\Xi}\right)^{2}\right] .
+\end{equation}
+The order parameter is the Laplace transform of the first field derivative of
+the density of states, and the susceptibility that of the second (less the
+square of the first), each normalised by $ \Xi $. Both statements are exact.
+What fails for a non-conserved $ \hat A $ is only the identification of
+$ k_BT\chi_{AA} $ with $ \Var(\hat A) $; Eq.~\eqref{eq:filt_param} is then
+Eq.~\eqref{eq:filt_mb_kubo} in another form.
+
+A level moves with the field at the rate
+$ \partial\xi_a/\partial f = -A_{aa} $, with
+$ A_{aa} = \langle a|\hat A|a\rangle $ (the Hellmann--Feynman
+theorem\footnote{For a normalised eigenvector
+$ |a(f)\rangle $ of $ \hat{\mathcal{H}}(f) $ with eigenvalue $ \xi_a(f) $,
+$ \partial\xi_a/\partial f = \langle a|\partial\hat{\mathcal{H}}/\partial f|a\rangle $:
+the terms containing the derivative of the eigenvector add up to
+$ \xi_a\,\partial\langle a|a\rangle/\partial f = 0 $. Within a degenerate level
+the basis is chosen to diagonalise $ \partial\hat{\mathcal{H}}/\partial f $.}).
+In the exact eigenbasis $ g $ is a sum of delta functions, and its derivatives
+are derivatives of distributions\footnote{The derivative $ \delta' $ of the
+delta function is defined by integration by parts against a smooth function
+$ \varphi $: $ \int d\xi\,\delta^{(n)}(\xi - \xi_a)\,\varphi(\xi) = (-1)^{n}\varphi^{(n)}(\xi_a) $.
+With $ \varphi = e^{-\beta\xi} $ this is $ \beta^{n}e^{-\beta\xi_a} $.}: by the
+chain rule,
+\[
+  \frac{\partial}{\partial f}\,\delta\big(\xi - \xi_a(f)\big)
+  = A_{aa}\,\delta'(\xi - \xi_a) , \qquad
+  \frac{\partial^{2}}{\partial f^{2}}\,\delta\big(\xi - \xi_a(f)\big)
+  = A_{aa}^{2}\,\delta''(\xi - \xi_a)
+  - \frac{\partial^{2}\xi_a}{\partial f^{2}}\,\delta'(\xi - \xi_a) .
+\]
+The Laplace transform turns each $ \delta^{(n)} $ into a factor $ \beta^{n} $, so
+$ \Xi_1 = \beta\sum_aA_{aa}\,e^{-\beta\xi_a} $ and
+$ \Xi_2 = \sum_a\big[\beta^{2}A_{aa}^{2} - \beta\,\partial^{2}\xi_a/\partial f^{2}\big]e^{-\beta\xi_a} $,
+and Eq.~\eqref{eq:filt_param} becomes
+\begin{equation}\label{eq:filt_vanvleck}
+  \langle\hat A\rangle = \sum_ap_a\,A_{aa} , \qquad
+  \chi_{AA} = \frac{1}{k_BT}\Big[\sum_ap_a\,A_{aa}^{2} - \Big(\sum_ap_a\,A_{aa}\Big)^{2}\Big]
+  - \sum_ap_a\,\frac{\partial^{2}\xi_a}{\partial f^{2}} .
+\end{equation}
+The first term of $ \chi_{AA} $ is the redistribution of the populations over
+levels of different slope (the Curie term), the second the bending of the
+levels themselves (the Van Vleck term), with
+$ -\partial^{2}\xi_a/\partial f^{2} = 2\sum_{b:\,\xi_b\neq\xi_a}|A_{ab}|^{2}/(\xi_b - \xi_a) $
+from second-order perturbation theory; it vanishes for conserved $ \hat A $,
+and Eq.~\eqref{eq:filt_mb_response} is recovered.
+
+\paragraph{The macroscopic limit: the logarithmic density of states.}
+Let $ V $ denote the size of the system: the number of its components
+(lattice sites), or its volume in the continuum. Extensive quantities are
+referred to unit size,
+\[
+  \varepsilon := \frac{\xi}{V} , \qquad \omega := \frac{\Omega}{V} , \qquad
+  c_\mu := \frac{C_\mu}{V} , \qquad a := \frac{\langle\hat A\rangle}{V} ,
+\]
+where $ \varepsilon $ without an index is the energy density of the many-body
+spectrum (single-particle energies carry an index, $ \varepsilon_\lambda $, or
+are written $ e $). The density of states is not extensive, but its logarithm
+is: the intensive description of the spectrum is the \emph{logarithmic
+density of states}
+\begin{equation}\label{eq:filt_sdef}
+  s(\varepsilon,f) := \lim_{V\to\infty}\frac{k_B}{V}\,\ln g(V\varepsilon;f) ,
+  \qquad\text{i.e.}\qquad
+  g(V\varepsilon;f) = \exp\left[\frac{V\,s(\varepsilon,f)}{k_B}\right]
+\end{equation}
+up to a factor that is not exponential in $ V $. The factor $ k_B $ and the
+letter $ s $ anticipate the result, derived below from the partition function,
+that this function is the entropy density; until then $ s $ is a property of
+the spectrum only. Here $ g $ is averaged over
+an interval of $ \xi $ that contains many levels; this is possible because the
+number of levels in an interval of width $ O(V) $ is $ e^{O(V)} $, so that the
+level spacing is exponentially small in $ V $~\cite[Ch.~2]{Schwabl}.
+
+The limit in Eq.~\eqref{eq:filt_sdef} exists for short-range interactions.
+Divide the system into two parts of sizes $ V_1 = xV $ and $ V_2 = (1-x)V $.
+Their coupling is a surface term, smaller than the bulk energies by a factor
+$ V^{-1/d} $. Neglecting it, the products of the eigenstates of the parts are
+eigenstates of the whole, with energies $ \xi^{(1)} + \xi^{(2)} $. Let
+$ \mathcal N_V(\xi) := \int^{\xi}d\xi'\,g(\xi') $ be the number of levels below
+$ \xi $. Every pair of levels below $ V_1\varepsilon_1 $ and $ V_2\varepsilon_2 $
+gives a level of the whole below $ V_1\varepsilon_1 + V_2\varepsilon_2 $, so
+\[
+  \mathcal N_V(V_1\varepsilon_1 + V_2\varepsilon_2)\;\geq\;
+  \mathcal N_{V_1}(V_1\varepsilon_1)\,\mathcal N_{V_2}(V_2\varepsilon_2) .
+\]
+Hence $ \ln\mathcal N_V $ is superadditive in $ V $, which implies that
+$ (k_B/V)\ln\mathcal N_V(V\varepsilon) $ converges\footnote{A sequence with
+$ a_{m+n} \geq a_m + a_n $ has a limit $ \lim a_n/n = \sup a_n/n $ (Fekete's
+lemma).} to a function $ s(\varepsilon) $, and the logarithm of the inequality,
+divided by $ V $, becomes
+\[
+  s\big(x\varepsilon_1 + (1-x)\varepsilon_2\big)\;\geq\;x\,s(\varepsilon_1) + (1-x)\,s(\varepsilon_2) :
+\]
+$ s $ is concave in $ \varepsilon $. Since $ g = d\mathcal N_V/d\xi $ and
+$ \mathcal N_V $ grows exponentially, $ g $ has the same exponent $ Vs/k_B $
+wherever $ s $ increases. For long-range interactions the coupling of the
+parts is not a surface term, and both conclusions can fail
+(Section~\ref{sec:equivalence}).
+
+With Eq.~\eqref{eq:filt_sdef} the Laplace transform of Eq.~\eqref{eq:filt_mb}
+is
+\[
+  \Xi = V\int d\varepsilon\;\exp\left\{-\frac{V}{k_BT}\big[\varepsilon - T\,s(\varepsilon,f)\big]\right\} .
+\]
+For $ V \to \infty $ the integral is dominated by the largest value of the
+integrand, i.e.\ by the \emph{smallest} value of the bracket (Laplace's
+method, footnote in Section~\ref{sec:equivalence}), and
+$ \omega = -(k_BT/V)\ln\Xi $ becomes
+\begin{equation}\label{eq:filt_legendre}
+  \omega(T,f) = \min_\varepsilon\big[\varepsilon - T\,s(\varepsilon,f)\big]
+  = \varepsilon_* - T\,s(\varepsilon_*,f) ,
+  \qquad
+  s_\varepsilon(\varepsilon_*,f) = \frac1T ,
+\end{equation}
+with corrections $ O(\ln V/V) $; subscripts on $ s $ denote partial
+derivatives. The minimisation is the statement that one term of the sum over
+levels dominates $ \Xi $, and it makes $ \omega $ the Legendre transform of
+$ s $. Since $ s $ is concave the stationary point
+$ \varepsilon_*(T,f) $ is the minimum. Three consequences follow.
 \begin{itemize}
-\item \emph{Low temperature.} Let $ \xi_0 $ be the lowest eigenvalue of $ \hat{\mathcal{H}} $, with
-  degeneracy $ d_0 $. As $ T \to 0 $, $ p_a \to 1/d_0 $ on the ground manifold, and
-  $ S \to k_B\ln d_0 $. If the next eigenvalue is $ \xi_0 + \Delta $, with degeneracy $ d_1 $,
-  then $ \Xi = e^{-\beta \xi_0}\big[d_0 + d_1e^{-\beta\Delta} + \dots\big] $ and, to leading
+\item \emph{Energy and entropy.} By the stationarity,
+  $ \partial(\beta\omega)/\partial\beta = \varepsilon_* $, so
+  $ \langle\hat{\mathcal{H}}\rangle/V = \varepsilon_* $, and from
+  Eq.~\eqref{eq:filt_mb}
+  \[
+    \frac{S}{V} = \frac{\varepsilon_* - \omega}{T} = s(\varepsilon_*,f) .
+  \]
+  The thermodynamic entropy density is the logarithmic density of states at
+  the energy density $ \varepsilon_* $. This is the microcanonical entropy of
+  Section~\ref{sec:microcanonical} in the form $ k_B\ln g $, obtained here from
+  the Laplace transform alone: $ s $ is defined by counting levels, and no
+  postulate of equal probabilities has been used.
+\item \emph{Responses.} Differentiating Eq.~\eqref{eq:filt_legendre}, with
+  $ \partial[\varepsilon - Ts]/\partial\varepsilon = 0 $ at $ \varepsilon_* $,
+  \[
+    a = -\frac{\partial\omega}{\partial f}\bigg|_{T} = T\,s_f(\varepsilon_*,f) .
+  \]
+  Differentiating the stationarity condition $ T\,s_\varepsilon(\varepsilon_*,f) = 1 $
+  with respect to $ T $ and to $ f $,
+  \[
+    s_\varepsilon + T\,s_{\varepsilon\varepsilon}\,\frac{\partial\varepsilon_*}{\partial T} = 0
+    \;\Longrightarrow\;
+    \frac{\partial\varepsilon_*}{\partial T} = -\frac{1}{T^{2}s_{\varepsilon\varepsilon}} ,
+    \qquad
+    s_{\varepsilon\varepsilon}\,\frac{\partial\varepsilon_*}{\partial f} + s_{\varepsilon f} = 0
+    \;\Longrightarrow\;
+    \frac{\partial\varepsilon_*}{\partial f} = -\frac{s_{\varepsilon f}}{s_{\varepsilon\varepsilon}} .
+  \]
+  Then $ c_\mu = \partial\varepsilon_*/\partial T $ and
+  $ \chi := (\partial a/\partial f)_T
+  = T\,[\,s_{ff} + s_{f\varepsilon}\,\partial\varepsilon_*/\partial f\,] $, i.e.
+  \begin{equation}\label{eq:filt_curv}
+    a = T\,s_f , \qquad
+    c_\mu = -\frac{1}{T^{2}\,s_{\varepsilon\varepsilon}} , \qquad
+    \chi = T\left(s_{ff} - \frac{s_{\varepsilon f}^{2}}{s_{\varepsilon\varepsilon}}\right) ,
+  \end{equation}
+  all derivatives of $ s $ being evaluated at $ (\varepsilon_*,f) $.
+\item \emph{The temperature selects one energy density.} Expanding the
+  bracket about its minimum, with
+  $ \partial^{2}[\varepsilon - Ts]/\partial\varepsilon^{2} = -Ts_{\varepsilon\varepsilon} = 1/Tc_\mu $,
+  the probability density of the energy density is
+  \[
+    V P_T(V\varepsilon)\;\propto\;
+    \exp\left[-\frac{(\varepsilon - \varepsilon_*)^{2}}{2\,k_BT^{2}c_\mu/V}\right] ,
+  \]
+  a Gaussian of width $ (k_BT^{2}c_\mu/V)^{1/2} \propto V^{-1/2} $ (this is
+  $ \Var(\hat{\mathcal{H}}) = k_BT^{2}C_\mu $). Only the levels in a vanishing
+  neighbourhood of $ \varepsilon_* $ carry weight. In Eq.~\eqref{eq:filt_curv}
+  the temperature therefore appears only as an explicit factor and through
+  $ \varepsilon_*(T,f) $: it selects the energy density at which the spectrum
+  is examined, and the observables are derivatives of $ \ln g $ there.
+\end{itemize}
+Stability, $ c_\mu > 0 $, is the concavity $ s_{\varepsilon\varepsilon} < 0 $, and
+the response $ \chi $ can diverge only where $ s_{ff} $ diverges or
+$ s_{\varepsilon\varepsilon} $ vanishes (or both). A critical point is therefore
+a property of the density of states at one energy density $ \varepsilon_c $
+and one value of the field, and the form of $ s $ near that point decides the
+form of the singularities, at least in the static case
+(Section~\ref{sec:filt_lowenergy}).
+
+\subsubsection{Exact limits}
+\label{sec:filt_limits}
+Four statements follow from Eq.~\eqref{eq:filt_mb} with no assumption on
+$ \hat H $.
+\begin{itemize}
+\item \emph{Low temperature.} Let $ \xi_0 $ be the lowest eigenvalue of
+  $ \hat{\mathcal{H}} $, with degeneracy $ d_0 $. The Boltzmann weights are
+  \[
+    p_a = \frac{e^{-\beta(\xi_a - \xi_0)}}{\sum_be^{-\beta(\xi_b - \xi_0)}} .
+  \]
+  As $ T \to 0 $ at fixed size every term with $ \xi_b > \xi_0 $ vanishes and
+  the denominator tends to $ d_0 $: $ p_a \to 1/d_0 $ on the ground manifold and
+  $ p_a \to 0 $ elsewhere, so $ S \to k_B\ln d_0 $. This is the limit of the
+  grand canonical weights; the microcanonical postulate is not involved.
+  If the next eigenvalue is $ \xi_0 + \Delta $, with degeneracy $ d_1 $,
+  then $ \Xi = d_0 \, e^{-\beta \xi_0}\big[1 + \frac{d_1}{d_0} \, e^{-\beta\Delta} + \dots\big] $ and, to leading
   order in $ q = (d_1/d_0)\,e^{-\beta\Delta} $, $ \Var(\hat{\mathcal{H}}) = \Delta^{2}q $:
   \[
     C_\mu \;\simeq\; k_B\left(\frac{\Delta}{k_BT}\right)^{2}\frac{d_1}{d_0}\,e^{-\Delta/k_BT} .
   \]
   The heat capacity of a gapped system has an ``activated exponential'' form, with the many-body gap of
   $ \hat{\mathcal{H}} $; at fixed $ \mu $ this includes the costs $ E_{N\pm1} - E_N \mp \mu $ of
-  adding or removing a particle. (In a macroscopic system $ d_1 $ grows with $ V $ and
-  the expansion holds while $ q \ll 1 $, i.e.\ while excitations are dilute.)
-\item \emph{High temperature.} If the Fock space has finite dimension $ D $ (fermions
-  on a lattice), write $ \langle\cdot\rangle_\infty = \Tr(\cdot)/D $ for the
-  infinite-temperature average. The cumulant expansion of
-  $ \ln\Xi = \ln D + \ln\langle e^{-\beta\hat{\mathcal{H}}}\rangle_\infty $ gives
-  \begin{equation}\label{eq:filt_mb_hiT}
-    \ln\Xi = \ln D - \beta\langle\hat{\mathcal{H}}\rangle_\infty + \tfrac12\beta^{2}\Var_\infty(\hat{\mathcal{H}}) + O(\beta^{3}) ,
-    \qquad
-    C_\mu = \frac{\Var_\infty(\hat{\mathcal{H}})}{k_BT^{2}} + O(T^{-3}) ,
+  adding or removing a quantum particle.
+\item \emph{Expansion about any temperature.} Let $ \beta_0 = 1/k_BT_0 $ be
+  arbitrary and $ \langle\cdot\rangle_0 $ the equilibrium average at $ T_0 $,
+  with weights $ p_a^{(0)} = e^{-\beta_0\xi_a}/\Xi(\beta_0) $. Writing
+  $ e^{-\beta\xi_a} = e^{-\beta_0\xi_a}\,e^{-(\beta-\beta_0)\xi_a} $ in the sum over
+  levels,
+  \begin{align*}
+    \frac{\Xi(\beta)}{\Xi(\beta_0)}
+    &= \sum_ap_a^{(0)}\,e^{-(\beta-\beta_0)\xi_a}
+    = \big\langle e^{-(\beta-\beta_0)\hat{\mathcal{H}}}\big\rangle_0
+    \\
+    &= 1 - (\beta-\beta_0)\,m_1 + \tfrac12(\beta-\beta_0)^{2}m_2 - \dots ,
+    \qquad m_n := \langle\hat{\mathcal{H}}^{n}\rangle_0 ,
+  \end{align*}
+  an exact identity. With $ \ln(1+x) = x - \tfrac12x^{2} + O(x^{3}) $ and
+  $ \Var_0(\hat{\mathcal{H}}) = m_2 - m_1^{2} $,
+  \begin{equation}\label{eq:filt_mb_cumul}
+    \ln\Xi(\beta) = \ln\Xi(\beta_0) - (\beta-\beta_0)\,\langle\hat{\mathcal{H}}\rangle_0
+    + \tfrac12(\beta-\beta_0)^{2}\,\Var_0(\hat{\mathcal{H}}) + O\big((\beta-\beta_0)^{3}\big) .
   \end{equation}
-  so $ S \to k_B\ln D $ and $ C_\mu $ decays as $ T^{-2} $ with a coefficient fixed by the
+  The coefficient of $ (-1)^{n}(\beta-\beta_0)^{n}/n! $ is the $ n $-th
+  cumulant of $ \hat{\mathcal{H}} $ at $ T_0 $: $ \ln\Xi $ is the cumulant
+  generating function of the spectrum. The second-order term is
+  $ C_\mu = k_B\beta^{2}\,\partial^{2}\ln\Xi/\partial\beta^{2}
+  = \Var(\hat{\mathcal{H}})/k_BT^{2} $ of Eq.~\eqref{eq:filt_mb}, at every
+  temperature. The series converges for $ |\beta-\beta_0| $ smaller than the
+  distance from $ \beta_0 $ to the nearest zero of $ \Xi $ in the complex
+  $ \beta $ plane. For a finite system this distance is non-zero at every
+  real $ \beta_0 $, since $ \Xi > 0 $ there; at a phase transition it shrinks
+  to zero in the thermodynamic limit (Section~\ref{sec:analyticity}).
+\item \emph{High temperature.} If the Fock space has \emph{finite} dimension
+  $ D $ (fermions on a lattice), the point $ \beta_0 = 0 $ is allowed:
+  $ \Xi(0) = D $, all $ p_a^{(0)} = 1/D $, and
+  $ \langle\hat X\rangle_{T\to\infty} := \Tr\hat X/D $ is the
+  \emph{infinite-temperature} average. Eq.~\eqref{eq:filt_mb_cumul} becomes
+  \begin{equation}\label{eq:filt_mb_hiT}
+  \begin{aligned}
+    \ln\Xi &= \ln D - \beta\langle\hat{\mathcal{H}}\rangle_{T\to\infty}
+    + \tfrac12\beta^{2}\Var_{T\to\infty}(\hat{\mathcal{H}}) + O(\beta^{3}) ,
+    \\
+    C_\mu &= \frac{\Var_{T\to\infty}(\hat{\mathcal{H}})}{k_BT^{2}} + O(T^{-3}) .
+  \end{aligned}
+  \end{equation}
+  So $ S \to k_B\ln D $ and $ C_\mu $ decays as $ T^{-2} $ with a coefficient fixed by the
   spread of the whole spectrum.
 \item \emph{Sum rule.} Since $ C_\mu = T(\partial S/\partial T)_\mu $,
   \begin{equation}\label{eq:filt_mb_sumrule}
-    \int_0^{\infty} C_\mu(T)\,\frac{dT}{T} = S(\infty) - S(0) = k_B\ln\frac{D}{d_0} :
+    \int_0^{\infty} C_\mu(T)\,\frac{dT}{T} = S(T \to \infty) - S(T = 0) = k_B\ln\frac{D}{d_0} :
   \end{equation}
   the area under $ C_\mu/T $ counts the eigenstates, logarithmically.
 \end{itemize}
@@ -2698,94 +3083,698 @@ assumption on $ \hat H $.
 \subsection{The low-energy density of states fixes the power laws}
 \label{sec:filt_lowenergy}
 
-\paragraph{Power laws in $T$ are power laws in the spectrum.} Suppose that,
-per unit volume, the heat capacity at fixed $\mu$ behaves as $c_\mu=aT^{r+1}$
-at low temperature, with $s(0)=0$. Then $s=aT^{r+1}/(r+1)$ by
-$c_\mu=T\,\partial s/\partial T$, and the excitation energy per unit volume is
-$k:=(\langle\hat{\mathcal H}\rangle-\xi_0)/V=\int_0^Tc_\mu\,dT'=aT^{r+2}/(r+2)$.
-Eliminating $T$,
-\[
-  s(k)=\frac{a}{r+1}\left(\frac{(r+2)\,k}{a}\right)^{(r+1)/(r+2)} ,
-\]
-The number of levels of $\hat{\mathcal H}$ in a window $\delta\xi$ at
-$\xi_0+Vk$ is $g\,\delta\xi$, so $k_B\ln g$ is the microcanonical entropy up
-to $O(\ln N)$ (Section~\ref{sec:microcanonical}), and by ensemble equivalence
-(Section~\ref{sec:equivalence}) it equals the entropy $Vs$ at the temperature
-for which the excitation energy is $Vk$. The many-body density of states
-therefore grows above the ground state as
+In this subsection $ \varepsilon := (\xi - \xi_0)/V $ is measured from the
+ground state, and $ \omega $ from $ \xi_0/V $.
+
+\paragraph{From the density of states to the power laws.} The path is:
+density of states, partition function, potential, entropy and heat capacity.
+
+\emph{Density of states.} Let the many-body density of states grow above the
+ground state as a stretched exponential,
 \begin{equation}\label{eq:filt_stretched}
-  \;\ln g(\xi_0+Vk)\;\simeq\;\frac{V}{k_B}\,s(k)\;\propto\;V\,k^{(r+1)/(r+2)}\
+  g(\xi_0 + V\varepsilon) = \exp\left[\frac{V A\,\varepsilon^{\sigma}}{k_B}\right] ,
+  \qquad 0<\sigma<1 ,
 \end{equation}
-A power-law heat capacity is equivalent to a stretched-exponential growth of
-the many-body level density, with an exponent between $0$ and $1$. The
-statement is exact for any Hamiltonian: it uses only the Laplace-transform
-identity and the steepest-descent evaluation of the previous subsection.
-Two instances. For a metal the Sommerfeld law $c=\gamma T$ is $r=0$,
-$a=\gamma$, so $s=\sqrt{2\gamma k}$ and, with $E=Vk$ the excitation energy,
-$g\propto e^{2\sqrt{\tilde aE}}$ with $\tilde a=\gamma V/2k_B^{2}$. This is
-Bethe's formula for the level density of a Fermi gas (derived for the heavy
-nucleus): it counts the ways of distributing the energy $E$ over
-particle--hole excitations, and it is the Sommerfeld law read in the many-body
-spectrum. For Debye phonons, $c\propto T^{3}$ is $r=2$ and
-$\ln g\propto V^{1/4}E^{3/4}$. In the additive (non-interacting) case the
-exponent $r$ is that of the single-particle density of states near $\mu$,
-$\rho(\varepsilon)\sim|\varepsilon-\mu|^{r}$ (Appendix~\ref{app:quadratic}),
-but Eq.~\eqref{eq:filt_stretched} does not need additivity.
+i.e.\ $ \ln g \propto V^{1-\sigma}E^{\sigma} $ in terms of the excitation
+energy $ E = V\varepsilon $. The range of $ \sigma $ is fixed by two
+conditions: $ \sigma>0 $, so that $ g $ increases; and $ \sigma<1 $, so that
+the Laplace transform below converges at every temperature.
+
+\emph{Partition function.} By Eq.~\eqref{eq:filt_mb},
+\[
+  \Xi = \int d\xi\;g(\xi)\,e^{-\beta\xi}
+  = e^{-\beta\xi_0}\,V\int_0^{\infty}d\varepsilon\;
+  \exp\left\{\frac{V}{k_B}\Big[A\,\varepsilon^{\sigma} - \frac{\varepsilon}{T}\Big]\right\} .
+\]
+The bracket is largest at $ \varepsilon_* $ given by
+$ \sigma A\,\varepsilon_*^{\sigma-1} = 1/T $, where its value is
+$ (1-\sigma)\,\varepsilon_*/\sigma T $. For $ V\to\infty $ (Laplace's method),
+\begin{equation}\label{eq:filt_lnXi}
+  \ln\Xi = -\beta\xi_0 + \frac{V}{k_B}\,\frac{1-\sigma}{\sigma}\,\frac{\varepsilon_*(T)}{T} + O(\ln V) ,
+  \qquad
+  \varepsilon_*(T) = (\sigma A\,T)^{1/(1-\sigma)} .
+\end{equation}
+
+\emph{Potential, energy, entropy, heat capacity.} With $ \omega $ measured
+from $ \xi_0/V $, and using $ \varepsilon_*/T \propto T^{\sigma/(1-\sigma)} $,
+\begin{align*}
+  \omega(T) &= -\frac{k_BT}{V}\ln\Xi = -\frac{1-\sigma}{\sigma}\,\varepsilon_* ,
+  &
+  \frac{\langle\hat{\mathcal{H}}\rangle - \xi_0}{V}
+  &= \frac{k_BT^{2}}{V}\,\frac{\partial(\ln\Xi + \beta\xi_0)}{\partial T} = \varepsilon_* ,
+  \\
+  \frac{S}{V} &= \frac{\langle\hat{\mathcal{H}}\rangle - \Omega}{VT}
+  = \frac{\varepsilon_*}{\sigma T} = A\,\varepsilon_*^{\sigma} ,
+  &
+  c_\mu &= \frac{1}{V}\frac{\partial\langle\hat{\mathcal{H}}\rangle}{\partial T}
+  = \frac{\varepsilon_*}{(1-\sigma)\,T} .
+\end{align*}
+The entropy is $ k_B\ln g $ at the energy $ \xi_0 + V\varepsilon_* $, as in the
+general case. All four are powers of $ T $:
+\begin{equation}\label{eq:filt_powerT}
+\begin{gathered}
+  c_\mu = \gamma\,T^{r+1} , \qquad
+  r+1 = \frac{\sigma}{1-\sigma}
+  \;\Longleftrightarrow\;
+  \sigma = \frac{r+1}{r+2} ,
+  \\
+  \gamma = \frac{(\sigma A)^{1/(1-\sigma)}}{1-\sigma} , \qquad
+  \frac{S}{C_\mu} = \frac{1}{r+1} .
+\end{gathered}
+\end{equation}
+A stretched-exponential density of states with exponent $ \sigma $ is
+equivalent to a power-law heat capacity with exponent $ \sigma/(1-\sigma) $.
+The statement holds for any Hamiltonian; it uses only the Laplace transform.
+
+\paragraph{The inverse reading.} Conversely, a measured $ c_\mu = \gamma T^{r+1} $
+with $ s(T=0)=0 $ gives
+\[
+  s(T) = \int_0^{T}\frac{c_\mu(T')}{T'}\,dT' = \frac{\gamma\,T^{r+1}}{r+1} ,
+  \qquad
+  \varepsilon_*(T) = \int_0^{T}c_\mu(T')\,dT' = \frac{\gamma\,T^{r+2}}{r+2} ,
+\]
+and eliminating $ T $ returns Eq.~\eqref{eq:filt_stretched}, with
+$ s(\varepsilon) = (k_B/V)\ln g(\xi_0+V\varepsilon) $,
+\[
+  s(\varepsilon) = \frac{\gamma}{r+1}\left(\frac{(r+2)\,\varepsilon}{\gamma}\right)^{(r+1)/(r+2)} .
+\]
+
+\paragraph{Examples: ideal gases.} For non-interacting particles both sides
+are known independently (Appendix~\ref{app:quadratic}).
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Degenerate Fermi gas.} The Sommerfeld law,
+  Eq.~\eqref{eq:filt_sommerfeld}, is $ r=0 $,
+  $ \gamma = \tfrac{\pi^{2}}{3}k_B^{2}\rho(\mu) $, with $ \rho(\mu) $ the
+  single-particle density of states per unit size at $ \mu $. Hence
+  $ \sigma=\tfrac12 $ and
+  \[
+    s(\varepsilon) = \sqrt{2\gamma\,\varepsilon}
+    = 2k_B\sqrt{\tfrac{\pi^{2}}{6}\,\rho(\mu)\,\varepsilon} ,
+  \]
+  which is Bethe's formula for the level density of a Fermi gas,
+  $ g \propto e^{2\sqrt{\tilde aE}} $ with $ E = V\varepsilon $ and
+  $ \tilde a = \pi^{2}\rho(\mu)V/6 $. A direct count of the levels confirms
+  it. For single-particle levels of equal spacing $ 1/\rho(\mu)V $ and a fixed
+  number of fermions, the excited states of energy $ E = n/\rho(\mu)V $ are
+  in one-to-one correspondence with the partitions of the integer $ n $ (the
+  particle--hole excitations of the Fermi sea), whose number grows as
+  $ \exp(\pi\sqrt{2n/3}) = \exp(2\sqrt{\tilde aE}) $ (Hardy and Ramanujan).
+\item \emph{Fermions at a zero of $ \rho $.} For
+  $ \rho(e) \propto |e-\mu|^{r} $ (a Dirac point, $ r=d-1 $),
+  $ c_\mu \sim T^{r+1} $.
+\item \emph{Ideal Bose gas below the condensation temperature.} With
+  $ \mu=0 $ and $ \rho(e) \propto e^{d/2-1} $, $ c_\mu \sim T^{d/2} $: in
+  $ d=3 $, $ r=\tfrac12 $ and $ s(\varepsilon) \propto \varepsilon^{3/5} $.
+\item \emph{Debye phonons.} $ c \propto T^{3} $ is $ r=2 $ and
+  $ s(\varepsilon) \propto \varepsilon^{3/4} $.
+\end{itemize}
+In these cases $ r $ is the exponent of the single-particle density of
+states, but Eq.~\eqref{eq:filt_powerT} does not need non-interacting
+particles.
 
 \paragraph{Scaling forms from a scale-free spectrum.} The scaling form
-Eq.~\eqref{eq:scaling} was postulated in Section~\ref{sec:critical}. Its
-mechanism is visible in the many-body spectrum of any Hamiltonian, interacting
-or not. Let $\delta$ be a parameter of the Hamiltonian (a detuning of $\mu$, a
-field), $k$ the energy density of $\hat{\mathcal H}$ measured from a fixed
-reference, and $s(k,\delta)=(k_B/V)\ln g$ the entropy density of the spectrum.
-Evaluating the Laplace transform of Eq.~\eqref{eq:filt_mb} by steepest descent
-(Section~\ref{sec:equivalence}), the grand potential density is the Legendre
-transform
+Eq.~\eqref{eq:scaling} was postulated in Section~\ref{sec:critical}. It
+follows, by the same path, from the density of states of any Hamiltonian,
+interacting or not, once a parameter $ h $ of the Hamiltonian (a field, a
+detuning of $ \mu $) is included.
+
+\emph{Density of states.} Suppose that $ g(\xi_0+V\varepsilon;h) $ has no
+intrinsic scale at small $ \varepsilon $ and $ h $: rescaling the energy density
+by $ \lambda $ and the field by $ \lambda^{b} $ raises $ g $ to the power
+$ \lambda^{\sigma} $, for all $ \lambda>0 $,
+\begin{equation}\label{eq:filt_shom0}
+  g(\xi_0+V\lambda\varepsilon;\lambda^{b}h)=\big[g(\xi_0+V\varepsilon;h)\big]^{\lambda^{\sigma}} ,
+  \qquad 0<\sigma<1 ,
+\end{equation}
+i.e.\ $ s(\lambda\varepsilon,\lambda^{b}h)=\lambda^{\sigma}s(\varepsilon,h) $ for
+the logarithmic density of states: $ \ln g $ is a generalised homogeneous
+function. At $ h=0 $ this is Eq.~\eqref{eq:filt_stretched} with
+$ A = s(1,0) $, and the range of $ \sigma $ is fixed by the same two
+conditions.
+
+\emph{Partition function.} With energies measured from $ \xi_0 $,
 \[
-  \omega(T,\delta)=\min_k\big[k-T\,s(k,\delta)\big] .
+  \Xi(T,h) = V\int_0^{\infty}d\varepsilon\;g(\xi_0+V\varepsilon;h)\,e^{-V\varepsilon/k_BT} .
 \]
-Suppose that the singular part of $s$ has no intrinsic scale, in the sense
-that it is a generalised homogeneous function: for all $\lambda>0$,
+At the rescaled arguments, substituting $ \varepsilon=\lambda\varepsilon' $ and
+using Eq.~\eqref{eq:filt_shom0},
+\begin{align*}
+  \Xi(\lambda^{1-\sigma}T,\lambda^{b}h)
+  &= V\int_0^{\infty}d\varepsilon\;g(\xi_0+V\varepsilon;\lambda^{b}h)\,
+  e^{-V\varepsilon/k_B\lambda^{1-\sigma}T}
+  \\
+  &= \lambda V\int_0^{\infty}d\varepsilon'\;
+  \Big[g(\xi_0+V\varepsilon';h)\,e^{-V\varepsilon'/k_BT}\Big]^{\lambda^{\sigma}} .
+\end{align*}
+The integrand is that of $ \Xi(T,h) $ raised to the power $ \lambda^{\sigma} $.
+For $ V\to\infty $ each integral is its largest integrand up to factors that
+are not exponential in $ V $, so
 \[
-  s(\lambda k,\lambda^{b}\delta)=\lambda^{\sigma}s(k,\delta) ,\qquad 0<\sigma<1 .
+  \ln\Xi(\lambda^{1-\sigma}T,\lambda^{b}h)=\lambda^{\sigma}\,\ln\Xi(T,h)+O(\ln V) .
 \]
-Substituting $k=\lambda k'$ in the minimisation,
+
+\emph{Potential.} With $ \omega=-(k_BT/V)\ln\Xi $, the prefactor
+$ \lambda^{1-\sigma}T $ on the left combines with $ \lambda^{\sigma} $ to
 \[
-  \omega(\lambda^{1-\sigma}T,\lambda^{b}\delta)
-  =\min_{k'}\big[\lambda k'-\lambda^{1-\sigma}T\,\lambda^{\sigma}s(k',\delta)\big]
-  =\lambda\,\omega(T,\delta) ,
+  \omega(\lambda^{1-\sigma}T,\lambda^{b}h)=\lambda\,\omega(T,h)
 \]
-and the choice $\lambda=T^{-1/(1-\sigma)}$ gives
+for every $ \lambda>0 $. For $ \lambda=T^{-1/(1-\sigma)} $ the first argument is
+$ \lambda^{1-\sigma}T=1 $, and the relation reads
+$ \omega(1,h\,T^{-b/(1-\sigma)})=T^{-1/(1-\sigma)}\,\omega(T,h) $, i.e.
 \begin{equation}\label{eq:filt_scalingform}
-  \omega_{\rm sing}(T,\delta)=T^{1/(1-\sigma)}\,\Phi\left(\frac{\delta}{T^{\,b/(1-\sigma)}}\right),
+  \omega_{\rm sing}(T,h)=T^{1/(1-\sigma)}\,\Phi\left(\frac{h}{T^{\,b/(1-\sigma)}}\right),
   \qquad \Phi(z):=\omega_{\rm sing}(1,z) .
 \end{equation}
 This is the generalised homogeneous form of Section~\ref{sec:critical}, with
-$T$ in the role of $t$, $\delta$ in the role of $h$,
-$2-\alpha\to1/(1-\sigma)$ and gap exponent $\Delta=b/(1-\sigma)$. With
-$\sigma=(r+1)/(r+2)$ from Eq.~\eqref{eq:filt_stretched} the prefactor is
-$T^{r+2}$, and $c\sim T^{r+1}$ is recovered. No property of the Hamiltonian
-was used: a Legendre transform maps a generalised homogeneous function to a
-generalised homogeneous function, so a scale-free many-body spectrum yields
-power laws and scaling functions in thermodynamics, with exponents fixed by
-those of the spectrum. The same holds for the singular parts about a critical
-point at finite temperature, with the energy density and the order parameter
-measured from their critical values in place of $(k,\delta)$, and $(t,h)$ in
-place of $(T,\delta)$.
+$ T $ in the role of $ t $, $ 2-\alpha\to1/(1-\sigma) $ and gap exponent
+$ \Delta=b/(1-\sigma) $.
+
+\emph{Entropy and heat capacity.} By differentiation, with
+$ z=h/T^{\,b/(1-\sigma)} $ and $ \sigma/(1-\sigma)=r+1 $,
+\[
+  \frac{S}{V}=-\frac{\partial\omega}{\partial T}=T^{r+1}\,\Phi_S(z) ,\qquad
+  c_\mu=-T\,\frac{\partial^{2}\omega}{\partial T^{2}}=T^{r+1}\,\Phi_c(z) ,
+\]
+where $ \Phi_S $ and $ \Phi_c $ are combinations of $ \Phi $ and its
+derivatives; $ c_\mu\sim T^{r+1} $ is recovered at $ h=0 $. No property of the
+Hamiltonian was used: a scale-free many-body density of states yields power
+laws and scaling functions in thermodynamics, with exponents fixed by those
+of the spectrum.
 
 Independent particles are the simplest instance. For a single-particle
-density of states $\rho=A|\varepsilon-\varepsilon_0|^{r}$ (a band edge, a
-Dirac point) and $\delta\mu=\mu-\varepsilon_0$, the substitution
-$\varepsilon-\varepsilon_0=k_BT\,y$ in the grand potential density of
-Appendix~\ref{app:quadratic}, Eq.~\eqref{eq:filt_Omega}, gives
-$\omega_{\rm sing}=A\,(k_BT)^{r+2}\,\Phi(\delta\mu/k_BT)$, i.e.\ $\Delta=1$.
-At $T=0$ the same form gives $\omega_{\rm sing}\propto|\delta\mu|^{r+2}$ on
-one side of $\varepsilon_0$: a thermodynamic singularity as $\mu$ crosses a
-band edge, the Lifshitz transition, of order $r+2$ in Ehrenfest's sense
-($5/2$ for a three-dimensional band edge, $r=\tfrac12$). At an interacting
-critical point the scale-free object is the many-body density of states of
-the collective fluctuations, and $\sigma$ and $b$ are no longer these simple
-numbers.
+density of states $ \rho(e)=B|e-e_0|^{r} $ (a band edge, a Dirac point) and
+$ h=\delta\mu:=\mu-e_0 $, the substitution $ e-e_0=k_BT\,y $ in the grand
+potential density of Appendix~\ref{app:quadratic}, Eq.~\eqref{eq:filt_Omega},
+gives $ \omega_{\rm sing}=B\,(k_BT)^{r+2}\,\Phi(\delta\mu/k_BT) $, i.e.\
+$ \Delta=1 $. At $ T=0 $ the same form gives
+$ \omega_{\rm sing}\propto|\delta\mu|^{r+2} $ on one side of $ e_0 $: a
+thermodynamic singularity as $ \mu $ crosses a band edge, the Lifshitz
+transition, of order $ r+2 $ in Ehrenfest's sense ($ 5/2 $ for a
+three-dimensional band edge, $ r=\tfrac12 $). At an interacting critical point
+the scale-free object is the many-body density of states of the collective
+fluctuations, and $ \sigma $ and $ b $ are no longer these simple numbers.
+
+\paragraph{Critical exponents from the spectrum.} The same path applies
+at a critical point at finite temperature $T_c$ and field $h=0$, and yields
+the static scaling laws of Section~\ref{sec:critical} from the shape of the
+density of states, with no reference to the free energy.
+
+\emph{Density of states.} Let $\varepsilon_c$ be an energy density in the
+interior of the spectrum and $\delta\varepsilon:=\varepsilon-\varepsilon_c$.
+About it,
+\begin{equation}\label{eq:filt_gcrit}
+  g(V\varepsilon;h)=g(V\varepsilon_c;0)\,
+  \exp\left\{\frac{V}{k_B}\Big[\frac{\delta\varepsilon}{T_c}
+  +s_{\rm sing}(\delta\varepsilon,h)\Big]\right\} ,
+  \qquad
+  \frac{1}{T_c}:=k_B\,\frac{\partial\ln g}{\partial\xi}\bigg|_{V\varepsilon_c} :
+\end{equation}
+the first term is the exponential growth of $g$ at $\varepsilon_c$, whose
+rate defines $T_c$, and $s_{\rm sing}$ is the remainder. Assume that the
+leading part of the remainder has no intrinsic scale,
+\begin{equation}\label{eq:filt_shom}
+  s_{\rm sing}(\lambda\,\delta\varepsilon,\lambda^{b}h)=\lambda^{\sigma}s_{\rm sing}(\delta\varepsilon,h) ,
+  \qquad \sigma>2 ,
+\end{equation}
+for instance $s_{\rm sing}(\delta\varepsilon,0)=-B_\pm|\delta\varepsilon|^{\sigma}$ with
+amplitudes $B_\pm>0$ for $\delta\varepsilon\gtrless0$. The range of $\sigma$ is fixed
+as follows. $\sigma>1$ is needed for $s_{\rm sing}$ to be subleading to the
+linear term, i.e.\ for $T_c$ to be finite. For $1<\sigma<2$ the curvature
+$s_{\varepsilon\varepsilon}\propto-|\delta\varepsilon|^{\sigma-2}$ would diverge at $\varepsilon_c$, and by
+Eq.~\eqref{eq:filt_curv} the whole heat capacity would vanish at $T_c$; this
+is excluded generically, because the degrees of freedom that are not critical
+contribute a positive regular part to $c_\mu$. Hence $\sigma>2$: the
+curvature of $\ln g$ vanishes at $\varepsilon_c$ and the heat capacity diverges
+($\sigma=2$ with a logarithm is the marginal case, below).
+
+\emph{Partition function.} Inserting Eq.~\eqref{eq:filt_gcrit} in the Laplace
+transform, the linear term combines with the Boltzmann factor to
+$\delta\varepsilon\,(1/T_c-1/T)=t\,\delta\varepsilon/T$ with $t=(T-T_c)/T_c$,
+so that to leading order in $t$
+\begin{align*}
+  \Xi(T,h)&=g(V\varepsilon_c;0)\,e^{-V\varepsilon_c/k_BT}\;\Xi_{\rm sing}(t,h) ,
+  \\
+  \Xi_{\rm sing}(t,h)&:=V\int d\delta\varepsilon\;
+  \exp\left\{\frac{V}{k_BT_c}\big[t\,\delta\varepsilon
+  +T_c\,s_{\rm sing}(\delta\varepsilon,h)\big]\right\} .
+\end{align*}
+The first two factors are analytic in $T$. The reduced temperature is the
+variable conjugate to the energy density. At the rescaled arguments, with
+$\delta\varepsilon=\lambda\,\delta\varepsilon'$ and Eq.~\eqref{eq:filt_shom}, the
+bracket becomes $\lambda^{\sigma}[t\,\delta\varepsilon'+T_c\,s_{\rm sing}(\delta\varepsilon',h)]$:
+the integrand is that of $\Xi_{\rm sing}(t,h)$ raised to the power
+$\lambda^{\sigma}$, and for $V\to\infty$
+\[
+  \ln\Xi_{\rm sing}(\lambda^{\sigma-1}t,\lambda^{b}h)
+  =\lambda^{\sigma}\,\ln\Xi_{\rm sing}(t,h)+O(\ln V) .
+\]
+
+\emph{Potential.} The singular part of the potential is
+\begin{align*}
+  \omega_{\rm sing}(t,h)&:=-\frac{k_BT_c}{V}\ln\Xi_{\rm sing}
+  =\min_{\delta\varepsilon}\big[-t\,\delta\varepsilon-T_c\,s_{\rm sing}(\delta\varepsilon,h)\big] ,
+  \\
+  \omega_{\rm sing}(\lambda^{\sigma-1}t,\lambda^{b}h)&=\lambda^{\sigma}\omega_{\rm sing}(t,h) ,
+\end{align*}
+and the choice $\lambda=|t|^{-1/(\sigma-1)}$, for which
+$\lambda^{\sigma-1}t=\pm1$, gives Eq.~\eqref{eq:scaling},
+\begin{equation}\label{eq:filt_crit}
+  \omega_{\rm sing}(t,h)=|t|^{\sigma/(\sigma-1)}\,
+  \Phi_\pm\left(\frac{h}{|t|^{\,b/(\sigma-1)}}\right),
+  \qquad
+  2-\alpha=\frac{\sigma}{\sigma-1} ,\quad \Delta=\frac{b}{\sigma-1} ,
+\end{equation}
+with $\Phi_\pm(y):=\omega_{\rm sing}(\pm1,y)$.
+
+\emph{Entropy, heat capacity, order parameter, susceptibility.} These are
+derivatives of $\omega_{\rm sing}$: the singular parts of the entropy and of
+the heat capacity are $-T_c^{-1}\partial\omega_{\rm sing}/\partial t\propto|t|^{1-\alpha}$
+and $-T_c^{-1}\partial^{2}\omega_{\rm sing}/\partial t^{2}\propto|t|^{-\alpha}$, and
+$m=-\partial\omega_{\rm sing}/\partial h$, $\chi=\partial m/\partial h$. The
+exponents of Eq.~\eqref{eq:exponents} follow as in
+Section~\ref{sec:critical},
+\[
+  \alpha=\frac{\sigma-2}{\sigma-1} ,\qquad
+  \beta=\frac{\sigma-b}{\sigma-1} ,\qquad
+  \gamma=\frac{2b-\sigma}{\sigma-1} ,\qquad
+  \delta=\frac{b}{\sigma-b} ,
+\]
+and satisfy Eq.~\eqref{eq:rushbrooke} identically. All static thermodynamic
+exponents are fixed by the two exponents $(\sigma,b)$ of the many-body
+density of states at $\varepsilon_c$; for the three-dimensional Ising class
+$\sigma\simeq2.12$ and $b\simeq1.76$. If instead the curvature
+$s_{\varepsilon\varepsilon}(\varepsilon_c)$ stays finite (a finite heat capacity with a cusp, $\alpha<0$),
+the regular quadratic term of $s$ dominates the minimisation,
+$\delta\varepsilon_*\propto t$, and the singular term passes to the potential
+unchanged, $\omega_{\rm sing}(t,h)\simeq-T_c\,s_{\rm sing}(\delta\varepsilon_*(t),h)$:
+then $2-\alpha=\sigma$ and $\Delta=b$, where $\sigma>2$ now expresses that
+the singular term is subleading to the quadratic one.
+
+\paragraph{Singularities that are not power laws.} Homogeneity is a special
+case. Eq.~\eqref{eq:filt_curv} holds for any shape of $s(\varepsilon,h)$, and the
+character of the transition is read from the way $\ln g$ loses its curvature
+at $\varepsilon_c$. For the two-dimensional Ising model
+$s_{\rm sing}\simeq-B\,(\delta\varepsilon)^{2}/\ln(1/|\delta\varepsilon|)$: the curvature vanishes
+only logarithmically, the minimisation gives
+$\delta\varepsilon_*\propto t\,\ln(1/|t|)$, and $c=\partial\delta\varepsilon_*/\partial t$
+diverges as $\ln(1/|t|)$, the result of Section~\ref{sec:critical}. At a
+Kosterlitz--Thouless transition the singular part of the potential is an
+essential singularity, $\omega_{\rm sing}\propto\exp(-{\rm const}/\sqrt{t})$
+for $t>0$, all of whose derivatives vanish at $t=0$; correspondingly $s$ has
+finite curvature and an essential singularity at $\varepsilon_c$, and no pair
+$(\sigma,b)$ describes it.
+
+\paragraph{Correlation functions from the spectrum.} The correlation
+function is obtained from the density of states in the same way as the
+susceptibility, with a field that depends on position. Let $\hat\sigma_i$ be
+the order-parameter operator of the component (site) $i$ at position
+$\mathbf r_i$, and add local fields,
+$\hat{\mathcal H}\to\hat{\mathcal H}-\sum_ih_i\hat\sigma_i$, so that
+$g=g(\xi;\{h_i\})$. Eq.~\eqref{eq:filt_param} holds for mixed derivatives,
+\[
+  \chi_{ij}:=\frac{\partial\langle\hat\sigma_i\rangle}{\partial h_j}
+  =k_BT\left[\frac{\Xi_{ij}}{\Xi}-\frac{\Xi_i\,\Xi_j}{\Xi^{2}}\right],
+  \qquad
+  \Xi_{ij}:=\int d\xi\;\frac{\partial^{2}g}{\partial h_i\,\partial h_j}\,e^{-\beta\xi} ,
+\]
+and the derivatives of the delta functions, with
+$\partial\xi_a/\partial h_i=-\sigma^{i}_{aa}$ and
+$\sigma^{i}_{aa}:=\langle a|\hat\sigma_i|a\rangle$, give as in
+Eq.~\eqref{eq:filt_vanvleck}
+\begin{equation}\label{eq:filt_corr}
+  \chi_{ij}=\frac{1}{k_BT}\Big[\sum_ap_a\,\sigma^{i}_{aa}\sigma^{j}_{aa}
+  -\langle\hat\sigma_i\rangle\langle\hat\sigma_j\rangle\Big]
+  -\sum_ap_a\,\frac{\partial^{2}\xi_a}{\partial h_i\,\partial h_j} .
+\end{equation}
+If all $\hat\sigma_i$ commute with $\hat{\mathcal H}$ (a classical model such
+as the Ising model) the eigenbasis diagonalises them, the last term vanishes,
+and $k_BT\chi_{ij}=G_{ij}:=\langle\hat\sigma_i\hat\sigma_j\rangle
+-\langle\hat\sigma_i\rangle\langle\hat\sigma_j\rangle$ exactly\footnote{In a
+quantum model $k_BT\chi_{ij}$ is the zero-frequency part of the correlation
+function and differs from the equal-time $G_{ij}$
+(Appendix~\ref{app:lehmann}). At a critical point at $T_c>0$ the two have the
+same singular behaviour at large distance, because the critical fluctuations
+are slow on the scale $\hbar/k_BT_c$.}. The correlation function is the mixed
+second derivative of the density of states with respect to the fields at the
+two sites: it is the covariance, over the Boltzmann-weighted levels, of the
+slopes of the levels with respect to these two fields. Two sites are
+correlated if the levels that are lowered by a field at $i$ are also lowered
+by a field at $j$.
+
+For a translation-invariant system $\chi_{ij}=\chi(\mathbf r_i-\mathbf r_j)$,
+with Fourier transform
+$\chi(\mathbf q)=\sum_{\mathbf r}e^{-i\mathbf q\cdot\mathbf r}\chi(\mathbf r)$.
+A modulated field $h_i=h_{\mathbf q}\cos(\mathbf q\cdot\mathbf r_i)$ of
+amplitude $h_{\mathbf q}$ is one parameter of the Hamiltonian, and
+$k_BT\,\partial^{2}\ln\Xi/\partial h_{\mathbf q}^{2}
+=\sum_{ij}\cos(\mathbf q\cdot\mathbf r_i)\cos(\mathbf q\cdot\mathbf r_j)\,\chi_{ij}
+=\tfrac12V\chi(\mathbf q)$ for $\mathbf q\neq0$, the factor $\tfrac12$ being
+the mean of $\cos^{2}$. In the macroscopic limit let
+$s(\varepsilon,h,h_{\mathbf q};\mathbf q)$ be the logarithmic density of
+states, Eq.~\eqref{eq:filt_sdef}, in the presence of the modulated field. A
+translation by half a wavelength maps $h_{\mathbf q}\to-h_{\mathbf q}$, so $s$
+is even in $h_{\mathbf q}$, the mixed derivatives in
+Eq.~\eqref{eq:filt_curv} vanish at $h_{\mathbf q}=0$, and
+\begin{equation}\label{eq:filt_chiq}
+  \chi(\mathbf q)=2T\,\frac{\partial^{2}s}{\partial h_{\mathbf q}^{2}}
+  \bigg|_{h_{\mathbf q}=0,\;\varepsilon=\varepsilon_*} :
+\end{equation}
+the static susceptibility at wave vector $\mathbf q$ is the curvature of
+$\ln g$ with respect to the amplitude of the modulated field, at the energy
+selected by $T$. The uniform
+susceptibility of Eq.~\eqref{eq:exponents} is the limit
+$\chi=\lim_{\mathbf q\to0}\chi(\mathbf q)$, taken after the thermodynamic
+limit; for short-range interactions it coincides with the derivative
+$\partial m/\partial h$ obtained from $g(\xi;h)$ in a uniform
+field\footnote{The two differ for long-range (Coulomb) forces, and in an
+ensemble in which the total $\hat M$ is held fixed: there the response at
+$\mathbf q=0$ vanishes identically, while the limit $\mathbf q\to0$ does
+not.}.
+
+\paragraph{Power-law correlations and the correlation length.} Let the
+scale-free form Eq.~\eqref{eq:filt_shom} of the spectrum include the
+modulated field,
+\begin{equation}\label{eq:filt_shomq}
+  s_{\rm sing}(\lambda\,\delta\varepsilon,\lambda^{b}h,\lambda^{b}h_{\mathbf q};\lambda^{b_q}\mathbf q)
+  =\lambda^{\sigma}s_{\rm sing}(\delta\varepsilon,h,h_{\mathbf q};\mathbf q) ,
+  \qquad b_q>0 .
+\end{equation}
+The amplitude $h_{\mathbf q}$ scales as the uniform field, to which it reduces
+for $\mathbf q\to0$; the wave vector, which labels the perturbation, has its
+own exponent $b_q$. Two derivatives with respect to $h_{\mathbf q}$ in
+Eq.~\eqref{eq:filt_chiq}, with $t$ scaling as $\lambda^{\sigma-1}$
+(Eq.~\eqref{eq:filt_crit}), give at $h=0$
+\[
+  \chi(\lambda^{b_q}\mathbf q,\lambda^{\sigma-1}t)=\lambda^{-(2b-\sigma)}\,\chi(\mathbf q,t) .
+\]
+The choices $\lambda=|t|^{-1/(\sigma-1)}$, and $\lambda=q^{-1/b_q}$ at $t=0$,
+give
+\begin{equation}\label{eq:filt_chiqscal}
+\begin{aligned}
+  \chi(\mathbf q,t)&=|t|^{-\gamma}\,X_\pm\big(q\,\ell_c\big) ,
+  &\ell_c&:=|t|^{-\nu} ,\quad \nu=\frac{b_q}{\sigma-1} ;
+  \\
+  \chi(\mathbf q,0)&\propto q^{-(2-\eta)} ,
+  &2-\eta&=\frac{2b-\sigma}{b_q} ,
+\end{aligned}
+\end{equation}
+with $\gamma=(2b-\sigma)/(\sigma-1)$ as before, so that the Fisher relation
+$\gamma=\nu(2-\eta)$ holds identically. In real space,
+$G(\mathbf r)=k_BT\int d^{d}q\,e^{i\mathbf q\cdot\mathbf r}\chi(\mathbf q)/(2\pi)^{d}$
+(lengths in units of the lattice spacing), and the Fourier transform of a
+power is a power: for $0<2-\eta<d$,
+\[
+  G(r)\propto\frac{1}{r^{\,d-2+\eta}}\quad(t=0) ,\qquad
+  G(r,t)=\frac{1}{r^{\,d-2+\eta}}\;\mathcal G_\pm\left(\frac{r}{\ell_c}\right)\quad(t\neq0) .
+\]
+The power-law decay of the correlations at the critical point, and the
+length $\ell_c$ beyond which they are cut off away from it, are thus
+consequences of Eq.~\eqref{eq:filt_shomq}. No correlation length has been
+assumed, and none appears in the input: $\ell_c$ is the inverse of the wave
+vector at which $\chi(\mathbf q,t)$ crosses over from its $q\to0$ limit to the
+power law, and its divergence $|t|^{-\nu}$ follows from the way the density
+of states changes with the amplitude and the wave vector of the field. The
+dimension $d$ enters only in the Fourier transform. For the
+three-dimensional Ising class $b_q\simeq0.71$.
+
+\paragraph{Size dependence and hyperscaling.} Microscopically the size $V$
+is the number of components of the system (lattice sites, particles); a
+length enters only through the geometry of the couplings in
+$\hat H$, as $L=V^{1/d}$ lattice spacings for couplings that form a
+$d$-dimensional lattice. What $\hat H$ contains beyond $V$ is this geometry
+together with a boundary condition or a confining potential, and the spectrum
+of a finite system depends on all of it. A geometric volume is a
+macroscopic notion: that the thermodynamics depends on these data only
+through the one number $V$,
+whatever the shape and the boundary condition, is a property of the
+thermodynamic limit with short-range interactions, and it fails for the
+finite-size scaling functions (assumption (S4) of Appendix~\ref{app:fss}).
+Let $s(\varepsilon,h,V^{-1})=(k_B/V)\ln g_V$ and let Eq.~\eqref{eq:filt_shom} extend to
+\[
+  s_{\rm sing}(\lambda\,\delta\varepsilon,\lambda^{b}h,\lambda^{b_V}V^{-1})
+  =\lambda^{\sigma}s_{\rm sing}(\delta\varepsilon,h,V^{-1}) .
+\]
+The scaling function in Eq.~\eqref{eq:filt_crit} then acquires the further
+argument $V^{-1}/|t|^{\,b_V/(\sigma-1)}=V_c/V$, where
+\[
+  V_c\sim|t|^{-\nu_*} ,\qquad \nu_*=\frac{b_V}{\sigma-1} ,
+\]
+is the number of components that fluctuate coherently. Under the rescaling
+the singular part of the logarithm of the \emph{total} density of states,
+$V s_{\rm sing}/k_B$, is multiplied by $\lambda^{\sigma-b_V}$. It is invariant
+if and only if $\sigma=b_V$, i.e.
+\[
+  2-\alpha=\nu_* :
+\]
+$\ln g_{V,\rm sing}$ of the whole system depends on $V$ only through the
+scaling combinations $\delta\varepsilon V^{1/\sigma}$ and $hV^{b/\sigma}$. No length
+has been used, and the statement holds also where none exists: for the
+infinite-range Ising model the scaling variable is $tV^{1/2}$, so $\nu_*=2$,
+in agreement with $\alpha=0$. The connection with the wave vector is the
+following. In a finite periodic system the smallest non-zero wave vector is
+$2\pi V^{-1/d}$. If the size enters the spectrum only through it, $V^{-1}$
+scales as $q^{d}$, so that
+\[
+  b_V=d\,b_q ,\qquad \nu_*=d\nu ,\qquad V_c=\ell_c^{\,d} ,
+\]
+and $\sigma=b_V$ becomes hyperscaling, $2-\alpha=d\nu$, i.e.\ the relation
+(FSS) of Appendix~\ref{app:fss} written for the spectrum. The susceptibility
+of the finite system at $t=h=0$ then grows as
+$V^{\gamma/\nu_*}=L^{\gamma/\nu}=L^{2-\eta}$. Above the upper critical
+dimension the premise fails, because the uniform mode is not controlled by
+the modes of small non-zero $\mathbf q$: the Ising model in $d>4$ with
+periodic boundary conditions has $\nu=\tfrac12$ but $\nu_*=2$, as for
+infinite range, so that $2-\alpha=\nu_*$ holds and $2-\alpha=d\nu$ does not.
+
+\paragraph{Relation to scale invariance and the renormalisation group.}
+Eq.~\eqref{eq:filt_shomq} is a statement of scale invariance. With
+$\ell:=\lambda^{b_q}$ it says that when all wave vectors are multiplied by
+$\ell$, the singular part of the spectrum keeps its form provided the energy
+density, the field and the reduced temperature are rescaled by powers
+of $\ell$. Comparing with a renormalisation-group rescaling of lengths by
+the factor $\ell$ (with the scaling eigenvalues $y_t$, $y_h$ of
+Appendix~\ref{app:fss}), $t\to\ell^{\,y_t}t$, $h\to\ell^{\,y_h}h$,
+$f_{\rm sing}(t,h)=\ell^{-d}f_{\rm sing}(\ell^{\,y_t}t,\ell^{\,y_h}h)$,
+\[
+  y_t=\frac{\sigma-1}{b_q}=\frac1\nu ,\qquad
+  y_h=\frac{b}{b_q} ,\qquad
+  d=\frac{\sigma}{b_q}\ \ \text{(hyperscaling)} ,\qquad
+  \delta\varepsilon\to\ell^{\,1/b_q}\delta\varepsilon=\ell^{\,d-y_t}\delta\varepsilon ,
+\]
+the last being the scaling dimension $d-y_t$ of the energy density. The
+renormalisation-group eigenvalues are ratios of the exponents of the
+many-body density of states, and a fixed point is a Hamiltonian whose
+spectrum has no intrinsic scale in energy, field amplitude and wave vector.
+The two formulations differ in what is taken as given. The renormalisation
+group constructs the rescaling as a map on Hamiltonians and obtains the
+homogeneity from the existence of a fixed point, which also explains why
+different Hamiltonians share exponents. The spectral formulation takes the
+homogeneity as a property of the spectrum of the given Hamiltonian; it does
+not require a fixed point shared with other Hamiltonians, and therefore
+applies unchanged to power laws that are not universal.
+
+\paragraph{Goldstone modes.} A phase with a broken continuous symmetry is
+the standard example of a spectrum that is scale-free at low energy without
+any tuning. The symmetry-broken ground states form a continuous family,
+related by the symmetry operations (the directions of the magnetisation of a
+Heisenberg magnet). A state in which the order parameter is twisted slowly,
+with wave vector $\mathbf q$, costs an energy that vanishes with $q$ (a
+\emph{soft mode}), since a uniform twist costs nothing: for short-range interactions there are
+excitations $\omega_{\mathbf q}\propto q^{z}$ with no gap, the
+\emph{Goldstone modes}\footnote{$z=1$ for antiferromagnets, superfluids and
+the acoustic phonons of a crystal; $z=2$ for ferromagnets.}. In the many-body
+spectrum this is a statement about $g$ just above the ground state: the modes
+are independent bosons with a single-mode density of states
+$\propto\omega^{d/z-1}$, so $c_{\mu}\sim T^{d/z}$ and, by
+Eq.~\eqref{eq:filt_powerT} with $r+1=d/z$,
+\[
+  s(\varepsilon)\;\propto\;\varepsilon^{\,d/(d+z)} ,
+\]
+i.e.\ $\varepsilon^{3/4}$ for $d=3$, $z=1$ (the Debye result above) and
+$\varepsilon^{3/5}$ for a three-dimensional ferromagnet.
+
+The family of ground states enters the thermodynamics through the field
+dependence of $g$, not through its magnitude at $h=0$. In a finite system
+the family appears as a set of levels that collapse onto the ground state as
+$1/V$ (for a quantum antiferromagnet, $E_S\simeq S(S+1)/2\chi_\perp V$ in
+terms of the total spin $S$), whose number grows as a power of $V$. At $h=0$
+they add $O(\ln V)$ to $\ln g$ and nothing to $s(\varepsilon)$ and $c_\mu$,
+whose power laws come from the slow twists. A field $h$ conjugate to the
+order parameter, however, couples these levels with matrix elements of order
+$hV$, large compared with their spacing $1/V$, so that a field that vanishes
+as $V\to\infty$ selects one member of the family:
+the spontaneous order parameter $m=-\lim_{h\to0^{+}}\partial\omega/\partial h$
+and the kink of $\omega$ at $h=0$ are their contribution.
+
+The response side is the same statement for a modulated field. For a field
+$h_{\mathbf q}$ transverse to the order parameter, Eq.~\eqref{eq:filt_chiq}
+gives $\chi_\perp(\mathbf q)\propto m^{2}/\rho_sq^{2}$, with $\rho_s$ the
+stiffness\footnote{The \emph{stiffness} $\rho_s$ measures the energy cost of
+a twist: rotating the order parameter by an angle
+$\theta(\mathbf r)=\mathbf q\cdot\mathbf r$ raises the energy density by
+$\tfrac12\rho_sq^{2}$. It is non-zero in the ordered phase and vanishes in the
+disordered one.}. Hence $G_\perp(r)\propto r^{-(d-2)}$ for $d>2$:
+the correlations decay as a power law throughout the ordered phase, with
+$2-\eta$ replaced by $2$ and no length $\ell_c$, and the uniform transverse
+susceptibility is infinite. For $d\leq2$ the fluctuation
+$\int d^{d}q\,k_BT\chi_\perp(\mathbf q)$ diverges at small $q$, and the weight
+of the gapless continuum destroys the order at any $T>0$ (the
+Mermin--Wagner theorem).
+
+In the spectral formulation the broken symmetry is not an ingredient. The
+observables depend on the form of $g$ and on its change with the fields, and
+any Hamiltonian with the same low-energy density of states has the same power
+laws, whatever their origin: the particle--hole continuum of a Fermi surface
+(Bethe's formula above), a critical point, a non-Fermi liquid. What the
+symmetry supplies is the reason for the absence of a gap and its robustness:
+it guarantees the form of $g$, and the exponent $z$, without solving the
+Hamiltonian, for every perturbation that respects it. Conversely, a gapless
+scale-free spectrum does not imply a broken symmetry, and $g(\xi)$ alone does
+not identify the modes (acoustic phonons and antiferromagnetic magnons both
+give $c\sim T^{3}$); that requires the dependence of $g$ on the field that
+couples to them.
+
+\paragraph{Frustration.} In a frustrated system\footnote{Couplings that
+cannot all be satisfied at once: antiferromagnetic bonds on a triangle, or
+first- and second-neighbour couplings that favour different ordering wave
+vectors.} several ordering tendencies compete and none wins clearly. In the
+spectrum this means that an unusually large number of many-body levels lie
+just above the ground state, and the thermodynamics is decided by the form
+of $\ln g$ in this bundle of levels. The cases differ by that form.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Extensive degeneracy.} If the number of ground states is
+  exponential in $V$, $d_0=e^{Vs_0/k_B}$, the entropy does not vanish at
+  $T\to0$, and the sum rule Eq.~\eqref{eq:filt_mb_sumrule} is reduced by
+  $Vs_0$: the heat capacity integrates to less than the full entropy. For
+  the triangular Ising antiferromagnet $s_0=0.323\,k_B$ per spin, for spin
+  ice $s_0\simeq\tfrac12k_B\ln\tfrac32$. Above the degenerate level there is
+  a gap, so $c$ is activated: no power law.
+\item \emph{A narrow bundle.} If a weak perturbation spreads these levels
+  over a width $W$ much smaller than the couplings $J$, $c(T)$ has a second
+  peak at $k_BT\sim W$ which releases the entropy $s_0$, and power laws, if
+  any, appear only below $W$. Exact spectra of small clusters of the
+  spin-$\tfrac12$ kagome antiferromagnet show such a bundle: a number of
+  singlet levels below the lowest triplet that grows exponentially with $V$.
+\item \emph{A soft manifold of wave vectors.} If the competing wave vectors
+  are degenerate, the gapless modes have $\omega=0$ not at one point but on a
+  manifold of dimension $d_m$ in $\mathbf q$ space, and disperse as
+  $\omega\propto|\delta\mathbf q_\perp|^{z}$ only in the $d-d_m$ directions
+  normal to it. For independent modes the single-mode density of states is
+  then $\propto\omega^{(d-d_m)/z-1}$, and
+  \[
+    c_\mu\sim T^{(d-d_m)/z} ,\qquad
+    s(\varepsilon)\propto\varepsilon^{(d-d_m)/(d-d_m+z)} .
+  \]
+  The exponent counts the directions in which the spectrum disperses, not
+  the dimension of space. The Goldstone case is $d_m=0$; for a surface of
+  degenerate wave vectors, $d_m=d-1$, $c\sim T^{1/z}$ in any dimension.
+\item \emph{Anisotropic scaling.} At a Lifshitz point, where the ordering
+  wave vector starts to move away from $\mathbf q=0$, the stiffness vanishes
+  in $m$ directions and $\omega$ scales as $q^{z}$ in $d-m$ directions and as
+  $q^{2z}$ in the others, so $c\sim T^{(d-m)/z+m/2z}$. The homogeneity
+  Eq.~\eqref{eq:filt_shomq} is generalised by a separate exponent $b_q$ for
+  each group of directions.
+\end{itemize}
+Two further statements follow from the same weight
+$P_T(\xi)=g\,e^{-\beta\xi}/\Xi$. Among degenerate ground states, the system at
+$T>0$ is found near those with the largest density of low-lying levels: the
+selection is made by $g$ and not by the energy (\emph{order by disorder}),
+and it can remove a soft manifold at the lowest temperatures. In the
+response, competing orders are several maxima of the curvature
+$\partial^{2}s/\partial h_{\mathbf q}^{2}$ of Eq.~\eqref{eq:filt_chiq} as a
+function of $\mathbf q$; order sets in at the wave vector where it first
+diverges, and when the maxima are nearly degenerate the ordering temperature
+is far below the scale of the couplings. In each case the signature, a power
+law, its exponent, its absence or a residual entropy, is read from $\ln g$
+near the ground state through the same Laplace transform, and no
+classification by order parameter or symmetry is needed.
+
+\paragraph{Disorder.} Quenched disorder\footnote{Random terms in the
+Hamiltonian (impurities, random bonds or fields) that are fixed in each
+sample and do not equilibrate.} does not create levels: the number of
+eigenstates is the dimension of the Fock space, and $\int d\xi\,g=D$ for
+every sample. It redistributes them. Degeneracies are lifted, each level is
+shifted by an amount that depends on the sample, and the density of states,
+which is the same for almost every large sample because $\ln g$ is
+extensive and self-averaging for short-range disorder, is the clean one with
+its sharp features broadened. The consequences are again read from the form
+of $g$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Broadened degenerate levels.} A level of degeneracy
+  $d_0=e^{Vs_0/k_B}$ spread over a width $W$ is the narrow bundle of the
+  previous paragraph: the residual entropy is released in a peak of $c$ at
+  $k_BT\sim W$.
+\item \emph{Filled gaps and rounded edges.} Levels are moved into a gap of
+  the clean spectrum, where rare regions of the sample produce an
+  exponentially small tail of $g$ (a Lifshitz tail). A strictly activated
+  heat capacity and the band-edge singularity
+  $\omega_{\rm sing}\propto|\delta\mu|^{r+2}$ are both rounded.
+\item \emph{A flat distribution of local splittings.} In a glass, groups of
+  atoms have two nearly degenerate configurations whose splitting $\Delta$
+  is distributed with a density $P_0$ per unit volume that stays finite as
+  $\Delta\to0$. Each is a two-level system, with heat capacity
+  $k_Bx^{2}e^{x}/(e^{x}+1)^{2}$, $x=\Delta/k_BT$ (a Schottky peak), and
+  integrating over $\Delta$ with
+  $\int_0^\infty dx\,x^{2}e^{x}/(e^{x}+1)^{2}=\pi^{2}/6$,
+  \[
+    c=\frac{\pi^{2}}{6}\,k_B^{2}P_0\,T ,
+  \]
+  linear in $T$ in an insulator and in any dimension, with
+  $s(\varepsilon)\propto\varepsilon^{1/2}$ as for a Fermi liquid.
+\item \emph{A power-law distribution of local scales.} If the local
+  splittings are distributed as $P(\Delta)\propto\Delta^{a-1}$ at small
+  $\Delta$, the same integral gives $c\sim T^{a}$ and, for local moments, a
+  susceptibility $\chi\sim T^{a-1}$ that diverges for $a<1$. The exponent $a$
+  is not universal and varies continuously with the parameters of the
+  Hamiltonian (random-singlet and Griffiths phases): power laws without a
+  critical point and without universality.
+\item \emph{Stability of a critical point.} Let the disorder shift the local
+  value of $t$ at random. Over the $V_c\sim|t|^{-\nu_*}$ components that
+  fluctuate coherently the shift averages to $V_c^{-1/2}=|t|^{\nu_*/2}$,
+  which is small compared with $|t|$ itself if and only if
+  \[
+    \nu_*>2 ,\qquad\text{i.e.}\quad \alpha<0\ \ \text{by}\ \ 2-\alpha=\nu_* .
+  \]
+  This is the Harris criterion ($d\nu>2$ with $\nu_*=d\nu$). In terms of the
+  spectrum, and with $\sigma=b_V$, weak disorder changes the exponents
+  precisely in the case $\sigma>2$ without a regular quadratic term, in which
+  the curvature of $\ln g$ vanishes at $\varepsilon_c$.
+\end{itemize}
+One limit of the formulation shows here. The density of states does not
+register whether the eigenstates are extended or localised: at an Anderson
+transition of non-interacting electrons $g$ is smooth, and the thermodynamics
+with it. That distinction lies in the eigenvectors, and it enters only
+through the change of the levels with a modulated field or with the boundary
+condition.
+
+\paragraph{Scope of the spectral formulation.} The input is the many-body
+density of states and its dependence on the parameters of the Hamiltonian
+(uniform and modulated fields, number of components), a microscopic object that is defined
+for every Hamiltonian and can be computed directly (by exact diagonalisation,
+or by sampling methods that estimate $g$). No property of a free energy is
+postulated, no diverging correlation length is assumed, and neither a
+coarse-graining, a fixed point nor universality is invoked. The formulation therefore covers every regime in which the spectrum
+is scale-free about some energy density, and not only continuous transitions:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item about $\varepsilon_c$, a critical point at finite temperature
+  (Eq.~\eqref{eq:filt_crit});
+\item about the ground state, the low-temperature power laws of
+  Eq.~\eqref{eq:filt_scalingform}, whose exponents need not be universal. A
+  non-Fermi liquid with $c\sim T^{2/3}$ (two-dimensional fermions coupled to a
+  gapless boson) has $r=-\tfrac13$ in Eq.~\eqref{eq:filt_powerT},
+  $s(\varepsilon)\propto\varepsilon^{2/5}$, against
+  $s(\varepsilon)\propto\varepsilon^{1/2}$ for a Fermi liquid;
+\item spectra that are not scale-free, for which
+  Eq.~\eqref{eq:filt_curv} still gives the singularities (the logarithm and
+  the essential singularity above).
+\end{itemize}
+Two limits of the formulation should be kept in view. Since the Legendre
+transform is invertible, homogeneity of $s_{\rm sing}$ and homogeneity of
+$\omega_{\rm sing}$ imply one another: at a critical point the relations among
+the exponents are those of Section~\ref{sec:critical}, as they must be. And
+the formulation reads the exponents off the spectrum but does not compute the
+spectrum: $(\sigma,b,b_q,b_V)$ are properties of $g$ that must be obtained from
+the Hamiltonian, exactly, numerically or otherwise.
 
 \paragraph{What $c(T)$ determines.} Given $C_\mu$ at all temperatures, the
 entropy and the excitation energy follow by integration,
@@ -2793,14 +3782,14 @@ $S(T)=S(0)+\int_0^TC_\mu\,dT'/T'$ and
 $\langle\hat{\mathcal H}\rangle(T)=\xi_0+\int_0^TC_\mu\,dT'$, and with them
 $\ln\Xi=S/k_B-\beta\langle\hat{\mathcal H}\rangle$. Hence
 \[
-  e^{\beta\xi_0}\,\Xi(\beta)=\int_0^\infty d\epsilon\;g(\xi_0+\epsilon)\,e^{-\beta\epsilon}
+  e^{\beta\xi_0}\,\Xi(\beta)=\int_0^\infty dE\;g(\xi_0+E)\,e^{-\beta E}
 \]
 is known for all $\beta>0$, up to the factor $e^{S(0)/k_B}=d_0$. A Laplace
 transform known on the whole half-line determines its original uniquely
 (Lerch's theorem), so the heat capacity fixes the many-body density of states
 above the ground state exactly, up to the ground-state degeneracy, with no
 assumption on $\hat H$. The inversion is severely ill-posed in practice: the
-kernel $e^{-\beta\epsilon}$ smooths $g$ over a window of width $k_BT$, so
+kernel $e^{-\beta E}$ smooths $g$ over a window of width $k_BT$, so
 structure in $g$ narrower than $k_BT$ at the lowest temperature measured is
 beyond the reach of thermodynamics and needs a spectroscopy. What survives
 robustly is the low-temperature asymptotic series, each term of which fixes
@@ -2862,897 +3851,16 @@ normalised weights and the delta limit, Eq.~\eqref{eq:filt_kernels} \\
 activated $ C_\mu $ of a gapped system; $ S(0) = k_B\ln d_0 $ &
 Sommerfeld law, Wilson ratio $ R_W = 1 $ \\
 high-$ T $ tail, Eq.~\eqref{eq:filt_mb_hiT}; sum rule, Eq.~\eqref{eq:filt_mb_sumrule} &
-$ c \sim T^{r+1} $ from $ \rho \sim |\varepsilon - \mu|^{r} $; $ s/c = 1/(r+1) $ \\
+$ c \sim T^{r+1} $ from $ \rho \sim |e - \mu|^{r} $; $ s/c = 1/(r+1) $ \\
 divergent response requires correlations; stretched-exponential $g$, Eq.~\eqref{eq:filt_stretched} &
 per-orbital bound on $ c_\mu $, Eq.~\eqref{eq:filt_bound} \\
+order parameter, susceptibility and correlation function from $ \partial_fg $, $ \partial_f^{2}g $, Eqs.~\eqref{eq:filt_param}, \eqref{eq:filt_corr}, \eqref{eq:filt_curv} &
+Lifshitz singularity $ \omega_{\rm sing} \propto |\delta\mu|^{r+2} $ \\
 inversion of $ c(T) $ for $ g(\xi) $ &
-inversion of $ c(T) $ for $ \rho(\varepsilon) $ \\
+inversion of $ c(T) $ for $ \rho(e) $ \\
 \bottomrule
 \end{tabular}
 \end{center}
-
-
-\section{Microscopic foundations: heat, information and the second law}
-\label{sec:foundations}
-
-The preceding sections take the equilibrium ensembles as given. This section asks
-where they come from. The starting point is a negative result. The microscopic
-dynamics of a closed system --- a density matrix $ \rho $ evolving under a Hamiltonian
-by the von~Neumann equation --- is reversible, and it conserves the Gibbs entropy
-exactly. The entropy therefore cannot be obtained from the microscopic equations of
-motion, however they are manipulated.
-
-What enters instead is the part of the Hamiltonian that no description contains. The
-Hamiltonian of a real body is
-\[
-  \hat H_{\rm tot} = \hat H + \hat H' ,
-\]
-where $ \hat H $ is the model, the part that is known and treated microscopically, and
-$ \hat H' $ comprises everything else: the degrees of freedom of the body itself that the
-model does not resolve --- strongly interacting states on energy and length scales
-beyond its ultraviolet or infrared cutoffs --- and the couplings to the walls, to the
-radiation field, to the molecules of a surrounding fluid, and to the contacts through
-which particles enter and leave. The effects of $ \hat H' $ are not small, but $ \hat H' $ cannot be written down
-in detail, either because it is too complex or because its mechanism is simply not
-known. The ideal gas is the simplest instance: its model Hamiltonian
-$ \sum_ip_i^{2}/2m $ contains no collisions, yet without collisions the gas would
-never equilibrate. Boltzmann's kinetic theory restores them through the
-\emph{Stosszahlansatz}, the assumption that the velocities of two molecules about
-to collide are uncorrelated; this single assumption, not the mechanics of the
-collisions, is what produces the $ H $-theorem and the approach to the Maxwell
-distribution. Equilibrium statistical mechanics goes one step further and keeps
-nothing of the collisions at all: their only trace is that the gas has a
-temperature and an entropy. A Brownian particle is the other paradigm: it is
-kicked by the molecules of the fluid, and nothing about the individual kicks is
-known. Statistical mechanics does not
-attempt to describe $ \hat H' $. It replaces it by \emph{devices} with very few
-parameters. The entropy, with its conjugate $ T $, is the device for the unknown
-exchange of energy; the term $ -\mu\hat N $ added to the Hamiltonian is the device for
-the unknown mechanism of creation/annihilation or exchange of particles.
-
-\subsection{Heat and work}
-\label{sec:found_heat}
-
-Heat and work are not two terms into which $ dU $ can be split by inspecting the state
-of the system; they are distinguished by the \emph{channel} through which the energy
-arrives. Let the Hamiltonian $ \hat H(\lambda) $ of the system depend on parameters
-$ \lambda $ that the experimenter controls (volume, field, strain), let the system be
-coupled, if at all, to a bath with Hamiltonian $ \hat H_{\rm B} $, and let
-$ U = \Tr(\rho\hat H) $ with $ \rho $ the state of the system. System and bath together
-are isolated except for the agent that moves $ \lambda $: their joint state evolves
-unitarily under $ \hat H_{\rm tot} = \hat H(\lambda(t)) + \hat H_{\rm B} + \hat H_{\rm int} $,
-whose only time dependence is through $ \lambda(t) $. Their energy therefore changes at
-the rate
-\[
-  \frac{d}{dt}\Tr\big(\rho_{\rm tot}\hat H_{\rm tot}\big)
-  = \Tr\big(\rho_{\rm tot}\,\partial_t\hat H_{\rm tot}\big)
-  = \sum_j\Big\langle\frac{\partial\hat H}{\partial\lambda_j}\Big\rangle\dot\lambda_j ,
-\]
-the term $ \Tr(\hat H_{\rm tot}\,\dot\rho_{\rm tot}) = -(i/\hbar)\Tr\big(\hat H_{\rm tot}[\hat H_{\rm tot}, \rho_{\rm tot}]\big) $
-vanishing by cyclicity of the trace. This is the \emph{work}, the energy delivered by
-the agent, $ \dbar W = \sum_j\langle\partial\hat H/\partial\lambda_j\rangle\,d\lambda_j $; for
-$ \lambda = V $ in equilibrium, $ \langle\partial\hat H/\partial V\rangle = -P $ and
-$ \dbar W = -P\,dV $. The \emph{heat} is the energy the system receives from the bath,
-$ \dbar Q = -d\langle\hat H_{\rm B}\rangle $ when the coupling energy
-$ \langle\hat H_{\rm int}\rangle $ is negligible (weak coupling), and the first law
-$ dU = \dbar W + \dbar Q $ is the conservation of the total energy. Without a bath there is
-no heat at all: a thermally isolated system receives energy only as work. In the
-language of this section, work is the energy that arrives through the known part of
-the Hamiltonian, the controlled parameters $ \lambda $, and heat is the energy that
-arrives through the part that is not known in detail,
-$ \hat H' = \hat H_{\rm B} + \hat H_{\rm int} $, especially, $ \hat H_{\rm int} $.
-
-Neither $ \dbar W $ nor $ \dbar Q $ is the differential of a function of the state
-(Appendix~\ref{app:exact}); along a quasi-static sequence of Gibbs
-states,\footnote{\label{fn:gibbsstate}\textbf{Gibbs state.} A density matrix of
-the form $ \rho = e^{-\beta\hat K}/\Tr e^{-\beta\hat K} $ for some Hermitian
-$ \hat K $: the canonical state for $ \hat K = \hat H $, the grand canonical state
-for $ \hat K = \hat H - \mu\hat N $, and so on. It is the equilibrium state of
-every ensemble of Section~\ref{sec:ensembles}.} Section~\ref{sec:partition}
-shows that $ \dbar Q = T\,dS $.
-
-\subsection{Reversibility of the microscopic dynamics}
-\label{sec:found_unitary}
-
-Consider an isolated system, $ i\hbar\,\partial_t\rho = [\hat H, \rho] $, so that
-$ \rho(t) = \hat U\rho(0)\hat U^\dagger $ with $ \hat U = e^{-i\hat Ht/\hbar} $. The evolution
-is reversible in two senses. It is \emph{invertible},
-$ \rho(0) = \hat U^\dagger\rho(t)\,\hat U $: the state at any time determines the state at
-every other time, so no information about the initial state is ever lost. And if
-$ \hat H $ commutes with the antiunitary time-reversal operator $ \Theta $, then with
-$ \rho(t) $ the time-reversed history $ \Theta\rho(-t)\Theta^{-1} $ is also a solution, so
-that every process can, in principle, run backwards (Loschmidt's objection to
-Boltzmann, 1876). Two exact statements follow.
-
-\emph{The Gibbs entropy is constant.} $ \rho(t) $ and $ \rho(0) $ are unitarily similar,
-so they have the same eigenvalues, and $ S[\rho(t)] = S[\rho(0)] $; more generally
-$ \Tr f(\rho) $ is conserved for every function $ f $. The Gibbs entropy of an
-isolated system never increases.
-
-\emph{The energy distribution is constant.} Let $ P_t(E) = \Tr[\rho(t)\,\delta(\hat H - E)] $.
-Since $ \hat U $ commutes with every function of $ \hat H $, cyclicity of the trace gives
-\[
-  P_t(E) = \Tr\big[\rho(0)\,\hat U^\dagger\delta(\hat H - E)\,\hat U\big]
-  = \Tr\big[\rho(0)\,\delta(\hat H - E)\big] = P_0(E) .
-\]
-All moments of $ \hat H $ are constants of motion.
-
-Both statements hold for \emph{any} Hamiltonian, and in particular for the full
-$ \hat H_{\rm tot} $ of system and surroundings. No functional of $ \rho $ determined by
-a completely known microscopic dynamics can therefore grow monotonically: a system
-described exactly has no second law. The macroscopic irreversibility
-(e.g., a gas filling a vessel, heat flowing from hot to cold, a stirred fluid warming up)
-must come from what the description leaves out, i.e. from $ \hat H' $.
-
-\subsection{The unknown part of the Hamiltonian}
-\label{sec:found_second}
-
-\paragraph{No body is isolated.} The many-body levels of a macroscopic body are
-spaced by about $ e^{-S/k_B} $ in natural units, i.e.\ by a quantity of order $ e^{-N} $.
-Any coupling to the outside (e.g., a thermal photon scattered by the walls, the
-vibrations of the container, the cosmic radiation, the gravitational field of distant masses)
-has matrix elements between these levels that exceed their spacing by a factor
-exponential in $ N $. The estimate is a sum rule. Let $ \hat H' $ be a coupling of
-energy scale $ \epsilon $, as small as one likes but independent of $ N $, and let
-$ |a\rangle $ be an eigenstate of $ \hat H $. The row sum
-$ \sum_b|H'_{ab}|^{2} = \langle a|\hat H'^{2}|a\rangle \sim \epsilon^{2} $ is shared among
-the states $ b $ that $ \hat H' $ connects to $ a $, of which there are of order
-$ e^{S/k_B} $ within the energy range that a local coupling can reach, so a
-typical matrix element is $ |H'_{ab}| \sim \epsilon\,e^{-S/2k_B} $, while the level
-spacing is $ \sim \epsilon_0 e^{-S/k_B} $ with $ \epsilon_0 $ a microscopic energy. Their
-ratio, $ (\epsilon/\epsilon_0)\,e^{S/2k_B} $, is astronomically large for any
-$ \epsilon $ that is not itself exponentially small in $ N $. Such a coupling mixes
-the eigenstates of the model Hamiltonian $ \hat H $ over an energy range that contains
-astronomically many of them, and the resulting state depends on details of $ \hat H' $
-that are neither known nor controlled. The eigenstates of an ``isolated'' macroscopic
-body are therefore an idealisation: they are sharp only on a scale that the real body
-never respects.
-
-The sensitivity is amplified by chaos. Classically, nearby trajectories of a chaotic
-system separate exponentially, so that an initially negligible perturbation soon
-dominates; Berry (1978) estimated that neglecting the gravitational pull of a single
-electron at the edge of the observable universe makes the trajectory of a molecule in
-a gas unpredictable after about fifty collisions. The quantum counterpart is the
-\emph{Loschmidt echo}
-\[
-  M(t) = \big|\langle\psi|\,e^{i\hat Ht/\hbar}\,e^{-i(\hat H + \hat H')t/\hbar}\,|\psi\rangle\big|^{2} ,
-\]
-the fidelity with which a state evolved forward under the true Hamiltonian
-$ \hat H + \hat H' $ is returned to its start by reversing only the model Hamiltonian
-$ \hat H $. For systems whose classical limit is chaotic, $ M(t) $ decays exponentially,
-and in a broad range of perturbation strengths at a rate set by the Lyapunov exponent
-of the unperturbed dynamics and independent of $ \hat H' $ (Jalabert and Pastawski,
-2001). A coupling too weak to be measured thus suffices to make the microscopic
-history unrepeatable and irreversible in practice.
-
-\paragraph{Brownian motion: the random kicks as a device.} A colloidal particle of
-mass $ m $ moves in an external potential $ \mathcal{V}(x) $ inside a fluid. The known
-Hamiltonian is $ p^{2}/2m + \mathcal{V}(x) $; the unknown part is the interaction with some
-$ 10^{20} $ fluid molecules, whose positions and velocities nobody knows. Langevin's
-equation (1908) replaces that part by two terms,
-\[
-  m\ddot x = -\mathcal{V}'(x) - \gamma\dot x + \zeta(t) , \qquad
-  \langle\zeta(t)\rangle = 0 , \qquad
-  \langle\zeta(t)\,\zeta(t')\rangle = 2\gamma k_BT\,\delta(t - t') :
-\]
-a friction $ -\gamma\dot x $, the average effect of the kicks, and a random force
-$ \zeta(t) $, their fluctuation. The two are not independent. The strength of the noise
-must be $ 2\gamma k_BT $ for a fluid at temperature $ T $ to bring the kinetic energy of
-the particle to its equipartition value $ k_BT/2 $; this is the
-fluctuation--dissipation relation, in Einstein's form (1905) $ D = k_BT/\gamma $ for
-the diffusion constant. The whole Hamiltonian of the fluid and of its coupling to the
-particle has been replaced by two numbers, $ \gamma $ and $ T $.
-
-On time scales long compared with $ m/\gamma $ the inertia can be dropped,
-$ \gamma\dot x = -\mathcal{V}'(x) + \zeta(t) $, and the probability density $ P(x, t) $ of
-the particle obeys the Smoluchowski equation
-\[
-  \frac{\partial P}{\partial t}
-  = \frac{\partial}{\partial x}\bigg[\frac{1}{\gamma}\Big(\mathcal{V}'P + k_BT\,\frac{\partial P}{\partial x}\Big)\bigg]
-  = \frac{\partial}{\partial x}\bigg[\frac{P}{\gamma}\,\frac{\partial}{\partial x}\big(\mathcal{V} + k_BT\ln P\big)\bigg] ,
-\]
-the drift coming from the force and the diffusion from the noise. Define
-\[
-  F[P] := \int dx\;P\,\big(\mathcal{V} + k_BT\ln P\big)
-  = \langle\mathcal{V}\rangle - T\,S[P] , \qquad
-  S[P] = -k_B\int dx\;P\ln P .
-\]
-With $ \psi := \mathcal{V} + k_BT\ln P $, the functional derivative is
-$ \delta F/\delta P = \psi + k_BT $, and an integration by parts (the boundary terms
-vanish for a confining potential) gives
-\[
-  \frac{dF}{dt} = \int dx\;\frac{\partial P}{\partial t}\,(\psi + k_BT)
-  = -\int dx\;\frac{P}{\gamma}\Big(\frac{\partial\psi}{\partial x}\Big)^{2} \;\leq\; 0 ,
-\]
-with equality only if $ \psi $ is constant, i.e.\ for $ P \propto e^{-\mathcal{V}/k_BT} $. (With
-inertia kept, the same holds for the density in $ (x, p) $, with
-$ \langle p^{2}/2m + \mathcal{V}\rangle $ in place of $ \langle\mathcal{V}\rangle $.)
-
-This calculation shows exactly where the entropy comes from. The known force alone,
-$ T \to 0 $, would minimise $ \langle\mathcal{V}\rangle $ and send the particle to the bottom
-of the well. The noise alone would spread it without limit. The term $ -T\,S[P] $ in
-the functional that the motion minimises is the entire imprint of the ``unknown kicks'':
-it vanishes with them. The friction $ \gamma $ fixes how fast the minimum is reached,
-not where it lies, and the equilibrium state retains $ T $ alone. The entropy enters
-not from the known dynamics but as the representation of the unknown part.
-
-\paragraph{The unknown part need not be external.} Nothing in the device requires the
-kicks to come from outside the body, nor any external time-dependent drive. Every
-model resolves the degrees of freedom of a body only within a window of length and
-energy scales. Beyond its ultraviolet cutoff (short lengths, high energies) and its
-infrared cutoff (long lengths, low energies) lie states that could be strongly
-interacting and far too complex to be treated microscopically, and they are related to
-$ \hat H' $. Their effect on the retained degrees of freedom is modelled, crudely, by a
-stochastic force or potential, as the fluid was for the Brownian particle. The
-conduction electrons of a metal damp a local magnetic moment and make its orientation
-fluctuate (Korringa relaxation, Gilbert damping); the lattice is the bath of the
-nuclear spins (the spin--lattice relaxation time $ T_1 $) and the phonons are a bath
-for the conduction electrons.\footnote{\label{fn:morizwanzig}\textbf{Mori--Zwanzig
-projection.} The exact form of this elimination is the projection-operator
-formalism of Zwanzig (1960) and Mori (1965). Projecting the equations of motion
-onto a chosen set of slow variables gives for them a \emph{generalised Langevin
-equation}: a systematic (mean-field) force, a friction term with a memory kernel
-built from the correlations of the eliminated fast variables, and a residual
-force that is orthogonal to the slow variables and is treated as noise. The
-memory kernel and the noise correlation are related by a fluctuation--dissipation
-relation at the temperature of the bath, as $ \gamma $ and $ 2\gamma k_BT $ are in
-Langevin's equation. Nothing is approximated in the derivation; the
-approximation enters when the memory kernel is replaced by a constant friction
-(Markov limit) and the orthogonal force by white noise.}
-The short-wavelength fluctuations of an order parameter
-$ \phi $, once eliminated, leave on the long-wavelength ones a damping and a noise,
-\[
-  \frac{\partial\phi}{\partial t} = -\Gamma\,\frac{\delta F[\phi]}{\delta\phi} + \zeta ,
-  \qquad
-  \langle\zeta(\mathbf{r}, t)\,\zeta(\mathbf{r}', t')\rangle
-  = 2\Gamma k_BT\,\delta(\mathbf{r} - \mathbf{r}')\,\delta(t - t') ,
-\]
-the field-theoretic Langevin equation (model~A of Hohenberg and Halperin, 1977), whose
-stationary distribution is $ \propto e^{-F[\phi]/k_BT} $ by the same calculation as above.
-In this example the ``known Hamiltonian'' $ F[\phi] $ of the retained modes is itself a
-coarse-grained free energy, of Landau--Ginzburg form, which already contains the
-entropy of the eliminated modes: the device is applied scale by scale. In all these
-cases the total Hamiltonian may be time-independent and the body isolated; seen from
-the retained variables, the eliminated ones act as a random force all the same.
-Isolation from the outside therefore does not exempt a macroscopic body from the
-second law: its own unresolved degrees of freedom suffice.
-
-\paragraph{Averaging over the unknown Hamiltonian.} The same mechanism, stated for a
-quantum system without any model of the noise, is an average over what is not known.
-Let the realisations of $ \hat H' $ that cannot be excluded be labelled by $ k $, with
-weights $ q_k > 0 $, $ \sum_kq_k = 1 $, and let each generate, together with $ \hat H $,
-the unitary $ \hat U_k $ over some interval of time. Each $ \hat U_k $ alone is reversible
-and conserves the entropy, but not knowing which one acted, the description after the
-interval is the mixture
-\[
-  \rho' = \sum_k q_k\,\rho_k , \qquad \rho_k := \hat U_k\rho\,\hat U_k^\dagger .
-\]
-Its entropy cannot be lower than that of $ \rho $. Applying Klein's inequality
-(Appendix~\ref{app:gibbsvar}) to each $ \rho_k $ against $ \rho' $ (the support of
-$ \rho_k $ lies in that of $ \rho' $, since $ \rho' \geq q_k\rho_k $) and using
-$ \sum_kq_k\rho_k = \rho' $,
-\[
-  0 \;\leq\; \sum_kq_k\,D(\rho_k\,\|\,\rho')
-  = \sum_kq_k\Tr(\rho_k\ln\rho_k) - \Tr(\rho'\ln\rho')
-  = \frac{1}{k_B}\Big(S[\rho'] - \sum_kq_k\,S[\rho_k]\Big) ,
-\]
-and $ S[\rho_k] = S[\rho] $ for every $ k $, so that
-\[
-  S[\rho'] \;\geq\; S[\rho] ,
-\]
-with equality only if every $ \rho_k $ equals $ \rho' $, i.e.\ only if all the
-realisations of $ \hat H' $ that cannot be excluded leave the state the same. The
-microscopic processes are reversible one by one; the entropy of the description grows
-because it is not known which of them took place.
-
-For a body that exchanges nothing with its surroundings, each $ \hat U_k $ conserves the
-energy to within a macroscopically small width and maps an energy shell into itself.
-If the unknown couplings are generic enough to connect every pair of states in the
-shell, the only state on which all of them act identically is the uniform one,
-proportional to the projector onto the shell, which commutes with every unitary
-acting within it. Repeated averaging therefore drives the description to the
-microcanonical state, and stops there, with $ S = k_B\ln W $ for $ W $ states in the
-shell. The energy survives because $ \hat H' $ conserves it; everything else about the
-microstate is erased.
-
-\paragraph{The master equation.} The mechanism can be made explicit when $ \hat H' $ is
-weak. Let $ |a\rangle $, $ E_a $ be the eigenstates of the model Hamiltonian $ \hat H $
-and $ p_a = \langle a|\rho|a\rangle $ their occupations. Over a time $ \Delta t $, second-order
-perturbation theory in $ \hat H' $, averaged over the unknown phases of the matrix
-elements $ H'_{ab} = \langle a|\hat H'|b\rangle $ (which removes the interference terms
-between different transitions and keeps $ \rho $ diagonal in $ |a\rangle $), gives Fermi's
-golden rule,
-\[
-  \frac{dp_a}{dt} = \sum_b W_{ab}\,(p_b - p_a) , \qquad
-  W_{ab} = \frac{2\pi}{\hbar}\,\overline{|H'_{ab}|^{2}}\;\delta_{\Delta t}(E_a - E_b) ,
-\]
-with $ W_{ab} $ the rate from $ b $ to $ a $ and $ \delta_{\Delta t} $ a peak of width
-$ \hbar/\Delta t $. Hermiticity of $ \hat H' $ makes the rates symmetric,
-$ W_{ab} = W_{ba} \geq 0 $. The entropy $ S = -k_B\sum_ap_a\ln p_a $ then obeys
-Boltzmann's $ H $-theorem in Pauli's form (1928). Since $ \sum_a\dot p_a = 0 $,
-\[
-  \begin{aligned}
-  \frac{dS}{dt} &= -k_B\sum_a\dot p_a\ln p_a
-  = -k_B\sum_{a,b}W_{ab}\,(p_b - p_a)\ln p_a \\
-  &= \frac{k_B}{2}\sum_{a,b}W_{ab}\,(p_b - p_a)(\ln p_b - \ln p_a) \;\geq\; 0 ,
-  \end{aligned}
-\]
-the last form following by exchanging $ a \leftrightarrow b $ and averaging, with
-$ W_{ab} = W_{ba} $. Each term is non-negative because the logarithm is increasing, and
-the sum vanishes only if $ p_a = p_b $ for every pair connected by a transition, i.e.\
-for the uniform distribution on the energy shell. The irreversibility enters at one
-identifiable step: the phases of $ \rho $ and of $ \hat H' $ are discarded at every
-interval $ \Delta t $ (Pauli's repeated random-phase assumption).\footnote{\label{fn:pauli}%
-\textbf{Pauli's random-phase assumption.} In deriving the master equation (1928)
-Pauli assumed that at the start of every interval $ \Delta t $ the off-diagonal
-elements of $ \rho $ in the eigenbasis of $ \hat H $ have random phases, so that
-their contribution averages to zero and only the occupations $ p_a $ evolve; the
-assumption is \emph{repeated} at each step because unitary evolution would
-otherwise rebuild the phases. It is the quantum form of Boltzmann's
-Stosszahlansatz. The \emph{random-phase approximation} of many-body perturbation
-theory (Bohm and Pines, 1953; the summation of ring diagrams for the dielectric
-function) shares the name and the idea of discarding terms whose phases are
-uncorrelated, but it is an approximation to the equilibrium correlation
-functions of an interacting system and not a statement about irreversibility;
-the two should not be confused.} Van~Hove (1955)
-showed that this step becomes exact for a macroscopic system in the weak-coupling
-limit, $ \hat H' \to 0 $ and $ t \to \infty $ with $ \|\hat H'\|^{2}t $ fixed. With $ \hat H' $
-known and the phases kept, the same calculation would give unitary evolution and a
-constant entropy. The master equation is the evolution of the description, not of the
-microstate.
-
-\paragraph{In contact with a bath.} A bath is the extreme case of an unknown
-$ \hat H' $. If each transition $ b \to a $ of the system takes the energy
-$ E_a - E_b $ from a large bath at temperature $ T $, the rates are no longer symmetric:
-the bath has fewer states at lower energy, by the factor
-$ \Omega_{\rm B}(E_{\rm tot} - E_a)/\Omega_{\rm B}(E_{\rm tot} - E_b) = e^{-\beta(E_a - E_b)} $
-(Section~\ref{sec:ensembles}), and the rates obey \emph{detailed balance},
-$ W_{ab}\,p_b^{\rm eq} = W_{ba}\,p_a^{\rm eq} =: K_{ab} = K_{ba} $, with
-$ p_a^{\rm eq} = e^{-\beta E_a}/Z $. The master equation becomes
-$ \dot p_a = \sum_b(W_{ab}p_b - W_{ba}p_a) = \sum_bK_{ab}(x_b - x_a) $ with
-$ x_a := p_a/p_a^{\rm eq} $, and the relative entropy
-$ D(p\,\|\,p^{\rm eq}) = \sum_ap_a\ln x_a $ obeys
-\[
-  \frac{dD}{dt} = \sum_a\dot p_a\ln x_a + \sum_a\dot p_a
-  = -\frac{1}{2}\sum_{a,b}K_{ab}\,(x_b - x_a)(\ln x_b - \ln x_a) \;\leq\; 0 ,
-\]
-where the second sum vanished and the same exchange of $ a $ and $ b $ was used. Since
-$ k_BT\,D(p\,\|\,p^{\rm eq}) = F[p] - F $ with $ F[p] = U[p] - TS[p] $
-(Appendix~\ref{app:gibbsvar}), the free energy of the system decreases monotonically
-to its equilibrium value, as it did for the Brownian particle. The bath enters only
-through the number $ T $ in the ratio of the rates; all other details of
-$ \hat H_{\rm B} $ and $ \hat H_{\rm int} $ are absorbed in the symmetric $ K_{ab} $, which, like
-$ \gamma $, sets how fast the system relaxes but not where. The minimum principle of
-Section~\ref{sec:minimum} appears here as the end point of the action of the unknown
-part of the Hamiltonian.
-
-\paragraph{Dephasing is not loss.} The model Hamiltonian $ \hat H $ by itself also
-makes the state look more disordered, but reversibly. For non-degenerate energy
-differences the matrix elements in the eigenbasis are
-$ \langle a|\rho(t)|b\rangle = \rho_{ab}(0)\,e^{-i(E_a - E_b)t/\hbar} $. The off-diagonal elements
-oscillate, and their time average vanishes,
-$ \tau^{-1}\int_0^\tau e^{-i\omega t}dt \to 0 $ for $ \omega \neq 0 $; hence
-\[
-  \bar\rho := \lim_{\tau\to\infty}\frac{1}{\tau}\int_0^\tau\rho(t)\,dt
-  = \sum_a\rho_{aa}\,|a\rangle\langle a| ,
-\]
-the \emph{diagonal ensemble}. A measurement averaged over long times, or of a
-few-body observable at a typical late time in a macroscopic system (whose level
-spacings are so dense that the off-diagonal contributions add with effectively
-random phases), sees $ \bar\rho $ rather than $ \rho(t) $. Because $ \ln\bar\rho $ is
-diagonal in the eigenbasis, $ \Tr[\rho(0)\ln\bar\rho] = \sum_a\rho_{aa}\ln\rho_{aa} =
-\Tr(\bar\rho\ln\bar\rho) $, and
-\[
-  S[\bar\rho] - S[\rho(0)] = k_B\,D\big(\rho(0)\,\|\,\bar\rho\big) \;\geq\; 0 ,
-\]
-with equality only if $ \rho(0) $ was already diagonal. This increase is only apparent.
-The information is still there, in the phases of $ \rho_{ab} $, and an operation that
-reverses the sign of $ \hat H $ recovers it. The nuclear spin echo (Hahn, 1950) does
-exactly this: nuclear spins precessing in an inhomogeneous field dephase and their
-net magnetisation disappears; a $ \pi $ pulse reverses the precession, and the
-magnetisation reappears, although the inhomogeneity was never known in detail ---
-only static. What the echo cannot recover decays with the time $ T_2 $, set by the
-interactions among the spins and by fluctuating fields, which the pulse does not
-reverse. The magic echo (Rhim, Pines and Waugh, 1971) reverses the dipolar
-interaction among the spins as well, and still recovers the signal only partially;
-the residual decay comes from the terms in the Hamiltonian that the reversal does not
-control. Dephasing under the known Hamiltonian displaces information; the unknown
-part of the Hamiltonian removes it beyond recovery.
-
-\paragraph{Correlations with the environment.} The unknown $ \hat H' $ couples the
-system to degrees of freedom that nobody monitors. Including those degrees of freedom
-makes the composite closed again, and then the information is not destroyed but
-transferred into correlations. Let a system $ A $ interact with an environment $ B $,
-the composite evolving unitarily, and let $ \rho_A = \Tr_B\rho_{AB} $,
-$ \rho_B = \Tr_A\rho_{AB} $ be the reduced states, which are all that measurements on one
-part can access. The mutual information
-\[
-  I(A{:}B) := S[\rho_A] + S[\rho_B] - S[\rho_{AB}] \;\geq\; 0
-\]
-is non-negative (subadditivity of the entropy, itself a case of Klein's inequality:
-$ I = k_B D(\rho_{AB}\,\|\,\rho_A\otimes\rho_B) $). Since $ S[\rho_{AB}] $ is conserved,
-$ S[\rho_A] + S[\rho_B] = S[\rho_{AB}] + I(A{:}B) $ grows by exactly the information
-stored in the correlations, including entanglement, that the interaction has built
-up. Recovering it would require a joint measurement on $ A $ and on every degree of
-freedom of $ B $ that $ A $ has touched; once these include the walls and the radiation
-field, the information is lost as surely as if it had been destroyed. For a small
-system and a large environment more is true (canonical typicality: Goldstein,
-Lebowitz, Tumulka and Zangh\`\i; Popescu, Short and Winter, 2006): for almost every
-\emph{pure} state of $ A + B $ in a narrow energy shell, $ \rho_A $ is close to
-$ e^{-\beta\hat H_A}/Z_A $, with $ \beta $ set by the shell. The canonical state of a
-subsystem is what remains of its description once the environment is traced out.
-
-\paragraph{Why the energy suffices: thermalisation.} The diagonal ensemble still
-remembers every $ \rho_{aa} $, i.e.\ exponentially many conserved quantities, and it is
-not the microcanonical state. That few-body observables nevertheless take their
-microcanonical values, before $ \hat H' $ has had time to equalise the $ \rho_{aa} $, is
-the content of the \emph{eigenstate thermalisation hypothesis} (Deutsch, 1991;
-Srednicki, 1994): the diagonal matrix elements $ \langle a|\hat O|a\rangle $ of a
-few-body observable are a smooth function $ O(E_a) $ of the energy, up to fluctuations
-exponentially small in the system size. Then
-$ \Tr(\bar\rho\hat O) = \sum_a\rho_{aa}O(E_a) \simeq O(U) $ whenever $ \rho_{aa} $ is
-concentrated in an energy window narrow on the scale over which $ O $ varies, which
-is the case for any physically preparable state of a macroscopic system; and $ O(U) $
-is also the microcanonical value. The information carried by the $ \rho_{aa} $ beyond
-the energy is real, but invisible to few-body observables. The hypothesis is a
-property of the Hamiltonian, well supported numerically for generic (chaotic)
-many-body systems. It fails for integrable systems,\footnote{\label{fn:integrable}\textbf{Integrable systems.} A
-classical system with $ f $ degrees of freedom is integrable (in the sense of
-Liouville) if it has $ f $ independent conserved quantities whose mutual Poisson
-brackets vanish; its motion is then confined to $ f $-dimensional invariant tori and is
-quasi-periodic, so it cannot explore the energy surface. In quantum mechanics there is
-no single accepted definition. In practice a many-body system is called integrable if
-it has an extensive set of local or quasi-local conserved operators that commute with
-$ \hat H $ and with each other: the occupations $ \hat n_\lambda $ of a quadratic
-Hamiltonian, or the hierarchies of interacting models solvable by the Bethe ansatz,
-such as the Heisenberg (XXZ) chain, the Lieb--Liniger Bose gas and the one-dimensional
-Hubbard model. A practical signature is the level statistics: Poissonian for
-integrable systems, Wigner--Dyson for chaotic ones.} where more than the energy
-survives: they relax instead to a \emph{generalised} Gibbs ensemble with one
-multiplier for each conserved quantity. It fails too for many-body localised
-systems, which do not thermalise at all.
-
-\subsection{Entropy and chemical potential as devices}
-\label{sec:found_info}
-
-\paragraph{The device for energy exchange.} The results of the previous subsection
-share one structure. The unknown part of the Hamiltonian, whatever it is, drives the
-description to a stationary state that depends on it through the single parameter
-$ T $, and the approach is governed by a functional
-\[
-  F[\rho] = \Tr(\rho\hat H) - T\,S[\rho]
-\]
-that decreases monotonically: $ F[P] $ for the Brownian particle, $ F[p] $ for the
-master equation with a bath. The first term is the known Hamiltonian. The second,
-$ -T\,S[\rho] $, is all that survives of $ \hat H' $: the entropy, multiplied by $ T $,
-stands in for the unknown exchange of energy, and without it ($ T \to 0 $) the known
-dynamics would minimise $ \langle\hat H\rangle $ alone. The details of $ \hat H' $ --- the
-friction $ \gamma $, the rates $ K_{ab} $ --- set how fast the minimum is approached, not
-where it lies; equilibrium thermodynamics keeps only $ T $.
-
-\paragraph{The device for particle exchange.} Particles enter and leave a body
-through processes at least as complex: tunnelling through a contact, adsorption at a
-surface, a chemical reaction, the creation and annihilation of photons and phonons at
-the walls. Let the transitions between the eigenstates $ |a\rangle $ (energies $ E_a $,
-particle numbers $ N_a $) now change $ N $ as well. The reservoir with which particles
-are exchanged, being large, fixes the ratio of the forward and backward rates through
-two numbers: removing the energy $ E_a - E_b $ and $ N_a - N_b $ particles from it
-multiplies its number of states by $ e^{-\beta[(E_a - E_b) - \mu(N_a - N_b)]} $, with $ \mu $
-the chemical potential of the reservoir (Section~\ref{sec:ensembles}). Detailed
-balance becomes $ W_{ab}\,e^{-\beta\xi_b} = W_{ba}\,e^{-\beta\xi_a} $ with
-$ \xi_a = E_a - \mu N_a $, and the argument of the bath paragraph goes through with
-$ E_a $ replaced by $ \xi_a $: the description relaxes to
-$ \rho_{\rm G} = e^{-\beta(\hat H - \mu\hat N)}/\Xi $, and the functional
-\[
-  \Omega[\rho] = \Tr\big[\rho\,(\hat H - \mu\hat N)\big] - T\,S[\rho]
-\]
-decreases monotonically to $ \Omega = -k_BT\ln\Xi $ (Appendix~\ref{app:gibbsvar}). The
-particle-exchange Hamiltonian, whatever it is, has been replaced by a single term
-added to the known Hamiltonian, $ \hat{\mathcal{H}} = \hat H - \mu\hat N $
-(Section~\ref{sec:filt_exact}): the simplest operator that can represent it, linear in
-the conserved quantity it exchanges, with $ \mu $ as its only parameter. Three examples
-show how much is hidden in that term.
-\begin{itemize}
-\item \emph{A quantum dot and a lead.} A level $ \varepsilon_d $ coupled by tunnelling,
-  $ \hat H_{\rm T} = \sum_k(t_k\hat c_k^\dagger\hat d + \text{h.c.}) $, to a metallic lead.
-  The many electrons of the lead and the amplitudes $ t_k $ are replaced, for the
-  equilibrium occupation of the dot in the weak-coupling limit, by the Fermi level
-  $ \mu $ of the lead alone, $ \langle\hat n_d\rangle = 1/(e^{\beta(\varepsilon_d - \mu)} + 1) $; the
-  tunnelling rate $ \Gamma = 2\pi\nu|t|^{2}/\hbar $, with $ \nu $ the density of states of
-  the lead at $ \mu $, plays the role of $ \gamma $ and sets only the time scale.
-\item \emph{Photons in a cavity.} The walls absorb and emit photons, so $ \hat H' $ does
-  not conserve their number, and no reservoir sets a price per photon. The photon
-  number is not among the quantities that survive, there is no term to add, and
-  $ \mu = 0 $: the Planck distribution. The same holds for phonons.
-\item \emph{Chemical reactions.} A reaction that converts $ \nu_i $ particles of species
-  $ i $ (with $ \nu_i < 0 $ for those consumed) leaves $ \sum_i\nu_i\hat N_i $ unchanged
-  but no single $ \hat N_i $. The device assigns a $ \mu_i $ to each species, and
-  stationarity of the reaction requires $ \sum_i\nu_i\mu_i = 0 $, the law of mass
-  action.
-\end{itemize}
-
-\paragraph{The general rule.} Each channel through which a conserved quantity
-$ \hat X $ is exchanged with uncontrolled surroundings is represented by a term
-$ -\lambda\hat X $ added to the Hamiltonian, with $ \lambda $ the conjugate intensive
-variable that the surroundings fix ($ \lambda = \mu $ for $ \hat X = \hat N $). Each such
-channel moves the description one ensemble down the list of
-Section~\ref{sec:ensembles}; on the thermodynamic side it is one Legendre transform.
-The energy itself is the exception: adding a term $ -\lambda\hat H $ would only rescale
-the Hamiltonian, so the unknown exchange of energy cannot be represented by an
-operator. It is represented instead by the noise, and its imprint is the term
-$ -T\,S[\rho] $, which depends on the state and not on any observable. The two
-devices are different in kind, and together they give the grand canonical state.
-
-\paragraph{Shannon's measure, and Jaynes' reading.} The form of the device is
-Shannon's. $ S[\rho] = -k_B\Tr(\rho\ln\rho) $ (footnote~\ref{fn:gibbsS}) has an
-operational meaning: $ S/(k_B\ln2) $ is the number of yes/no questions needed, on
-average and per copy in the limit of many copies, to identify the microstate of a
-system known only to be in the state $ \rho $. In the device it measures how widely the
-unknown part of the Hamiltonian has spread the state over the microstates of the
-known part. The same state $ \rho_{\rm G} $ is also the state of largest $ S $ among all
-states with the same $ \langle\hat H\rangle = U $ and $ \langle\hat N\rangle = \bar N $ (Jaynes,
-1957), and the proof needs no calculus of variations. Since
-$ \ln\rho_{\rm G} = -\beta(\hat H - \mu\hat N) - \ln\Xi $ is \emph{linear} in $ \hat H $ and
-$ \hat N $, every state $ \rho $ with the same averages has
-\[
-  \Tr(\rho\ln\rho_{\rm G}) = -\beta(U - \mu\bar N) - \ln\Xi = \Tr(\rho_{\rm G}\ln\rho_{\rm G}) ,
-\]
-and therefore
-\[
-  S[\rho_{\rm G}] - S[\rho] = k_B\big[\Tr(\rho\ln\rho) - \Tr(\rho\ln\rho_{\rm G})\big]
-  = k_B\,D(\rho\,\|\,\rho_{\rm G}) \;\geq\; 0 ,
-\]
-with equality only for $ \rho = \rho_{\rm G} $, by Klein's inequality. Read as inference,
-this says that $ \rho_{\rm G} $ is the least committal assignment given the conserved
-averages. Read as physics, it says that the unknown part of the Hamiltonian has
-erased everything except the conserved quantities. Only the second reading explains
-why the assignment predicts experiments: the inference alone would apply equally to a
-closed system with a completely known Hamiltonian, where the ignored details persist
-and could be recovered by reversing the dynamics (Section~\ref{sec:found_unitary}).
-
-\paragraph{The meaning of $ T $ and $ \mu $.} Neither parameter is a property of the
-known Hamiltonian; both are properties of the surroundings to which the unknown part
-couples, and they are all that equilibrium thermodynamics retains of that part. $ T $
-is the strength of the unknown kicks, in the precise sense of the
-fluctuation--dissipation relation, which fixes the strength of the noise at
-$ 2\gamma k_BT $ for a given friction $ \gamma $; equivalently, it fixes the ratio $ e^{-\beta(E_a - E_b)} $ of the rates up and
-down in energy. $ \mu $ is the price per particle in the ratio of the rates of uptake
-and release. For a macroscopic system the distinction between a closed body and one
-that exchanges energy or particles hardly matters for the potentials, because the
-distributions of $ E $ and $ N $ in the canonical and grand canonical states have
-relative widths $ O(N^{-1/2}) $ (Section~\ref{sec:equivalence}).
-
-\subsection{Equilibrium as a protocol}
-\label{sec:found_protocol}
-
-\paragraph{Separation of time scales.} The devices describe a stationary state, and a
-stationary state is reached only after the relaxation processes driven by $ \hat H' $
-have run their course. ``Equilibrium'' is therefore less a property of a state found
-in nature than a protocol: prepare the body, wait until the complex relaxation
-processes have happened, and then measure on a longer time scale still. Three time
-scales enter. The correlation time $ \tau_c $ of the stochastic force (for the Brownian
-particle, the duration of a molecular collision, about $ 10^{-13} $ s) must be short
-enough for the force to be represented as white noise; otherwise the friction acquires
-a memory kernel, which changes the kinetics but not the stationary state. The
-relaxation time $ \tau_{\rm rel} $ of the retained variables ($ m/\gamma $ and the
-diffusion time across the well for the Brownian particle, the inverse of the rates
-$ K_{ab} $ in the master equation) sets how long one must wait. And the observation time
-$ \tau_{\rm obs} $ over which a measurement averages must exceed $ \tau_{\rm rel} $, so that
-the measurement records stationary averages rather than individual kicks:
-\[
-  \tau_c \;\ll\; \tau_{\rm rel} \;\ll\; t_{\rm wait},\ \tau_{\rm obs} .
-\]
-Processes slower than the protocol are not part of the device at all. They are
-frozen, and the variables they would change enter as internal constraints
-(Section~\ref{sec:minimum}): the ortho and para forms of molecular hydrogen, which
-without a catalyst interconvert over days or longer; nuclear spins in an insulator at
-low temperature, whose spin--lattice relaxation can take hours; the configurational
-degrees of freedom of a glass below $ T_g $. The same body can
-be in equilibrium for one protocol and not for another, and the division of the
-Hamiltonian into $ \hat H $ and $ \hat H' $ is made relative to the time scales of the
-protocol. In Feynman's phrase, equilibrium is reached when all the fast things have
-happened and all the slow things have not.
-
-\paragraph{Entropy as a clock.} The known Hamiltonian cannot order events: every
-function of $ \rho $ is conserved under $ \hat H $ alone
-(Section~\ref{sec:found_unitary}). The unknown part can. Under the master equation
-$ S[p] $ grows monotonically and stops at the stationary state, so $ S $ itself, or
-$ -F $ with a bath, is an internal clock that runs only while $ \hat H' $ acts and
-reads ``equilibrium'' when it stops; the waiting time $ t_{\rm wait} $ of the protocol
-is the statement that this clock has run out. Barontini \cite{Barontini} realised the
-construction with an isolated condensate split by a barrier into an observed and an
-unobserved sector: the accumulated change of the coarse-grained entropy of the
-observed sector, $ \tau \propto \int|dS| $, orders its expansions and recollapses
-while the entropy of the whole stays constant, and $ \tau $ freezes when the exchange
-across the barrier stops. Two caveats. The clock uses $ |dS| $, so it runs in both
-directions of entropy flow and is an ordering parameter rather than an arrow; and on
-the time scale of the experiment the exchange is reversible, so it measures the
-amount of exchange through the coupling, not information lost.
-
-\paragraph{No assumption that the coupling is weak.} The derivation of the ensembles
-from a reservoir (Section~\ref{sec:ensembles}) treats system and reservoir as weakly
-coupled: the interaction energy at their interface, which grows as its area, is
-neglected against the bulk energies, which grow as the volumes, so that the energies
-add and the states of the reservoir can be counted separately. The definition of heat
-in Section~\ref{sec:found_heat} and the bath paragraph of
-Section~\ref{sec:found_second} rest on the same assumption. The device does not
-need it. The stochastic force represents the unknown part through its effect on the
-retained variables, whatever the strength of the coupling: in the Langevin equation
-$ \gamma $ may be as large as one likes, and the stationary distribution remains
-$ P \propto e^{-\mathcal{V}/k_BT} $; the strength of the coupling sets the kinetics, not the
-end point. When a strong coupling also modifies the retained degrees of freedom
-statically --- a polaronic shift of a level, the screening of an interaction, the
-energy of an interface --- the modification is absorbed into the known part, which
-becomes an effective, in general temperature-dependent, Hamiltonian
-$ \hat H_{\rm eff} $ (the Hamiltonian of mean force), and the stationary state is
-$ e^{-\beta\hat H_{\rm eff}}/Z_{\rm eff} $. Surface and interface interactions therefore need
-not be negligible compared with the bulk. What their size decides is not whether the
-ensemble applies but whether the resulting potentials are extensive
-(Appendix~\ref{app:extensivity}): in a nanoscale body, or across an interface, they
-survive as surface free energies without invalidating the description.
-
-\subsection{Clausius and Kelvin from reversible dynamics}
-\label{sec:found_statements}
-
-The classical statements of the second law can be derived from the microscopic
-dynamics with no assumption about irreversibility at all. Two ingredients
-suffice: the evolution of the whole is unitary, for any Hamiltonian
-whatever and however violently it is varied in time; and the bodies start in
-\emph{uncorrelated Gibbs states}. The arrow of time is entirely in the second
-ingredient.
-
-\paragraph{One identity.} Let a body $ B $ with Hamiltonian $ \hat H_B $ start in the
-Gibbs state $ \gamma_B = e^{-\beta\hat H_B}/Z_B $ and end, after any process, in a state
-$ \rho_B' $, which need not be a Gibbs state. With
-$ Q_B \equiv \Tr(\rho_B'\hat H_B) - \Tr(\gamma_B\hat H_B) $ the energy it has received
-and $ \Delta S_B = S[\rho_B'] - S[\gamma_B] $,
-\begin{equation}\label{eq:gibbs_identity}
-  \beta\,Q_B = \frac{\Delta S_B}{k_B} + D\big(\rho_B'\,\big\|\,\gamma_B\big)
-\end{equation}
-The proof is two lines. Since $ \ln\gamma_B = -\beta\hat H_B - \ln Z_B $,
-\[
-  D(\rho_B'\,\|\,\gamma_B) = \Tr(\rho_B'\ln\rho_B') - \Tr(\rho_B'\ln\gamma_B)
-  = -\frac{S[\rho_B']}{k_B} + \beta\Tr(\rho_B'\hat H_B) + \ln Z_B ,
-\]
-and the same expression with $ \rho_B' = \gamma_B $ vanishes,
-$ 0 = -S[\gamma_B]/k_B + \beta\Tr(\gamma_B\hat H_B) + \ln Z_B $; subtracting gives
-Eq.~\eqref{eq:gibbs_identity}. By Klein's inequality $ D \geq 0 $, so a body that
-starts in equilibrium obeys $ \Delta S_B \leq Q_B/T $ for \emph{every} process: its
-entropy cannot grow by more than the heat it receives divided by its initial
-temperature. The excess $ k_BD(\rho_B'\|\gamma_B) $ is the entropy that the body
-itself creates by being driven away from its Gibbs state. For a large body that
-remains close to a Gibbs state at a slightly shifted temperature it is of
-second order, $ k_BD \simeq Q_B^{2}/2T^{2}C_B $, and it vanishes for an ideal
-reservoir, $ C_B \to \infty $: this is property~(ii) of the reservoirs of
-Section~\ref{sec:clausius}, now derived.
-
-\paragraph{The Clausius inequality and the entropy produced.} Let a system $ A $,
-in an arbitrary state $ \rho_A $, be brought into contact with a bath $ B $ in the
-Gibbs state $ \gamma_B $ at temperature $ T $, the two uncorrelated,
-$ \rho_{AB} = \rho_A\otimes\gamma_B $. The composite evolves unitarily under
-$ \hat H_A(\lambda(t)) + \hat H_B + \hat H_{\rm int}(t) $, the coupling being switched off at
-the end, and $ Q \equiv -Q_B $ is the heat received by $ A $
-(Section~\ref{sec:found_heat}). Unitary evolution conserves
-$ S[\rho_{AB}] $, and the composite starts uncorrelated, so the sum of the entropies
-of the parts grows by exactly the mutual information that the process builds up,
-$ \Delta S_A + \Delta S_B = I'(A{:}B) $ (Section~\ref{sec:found_second}). Combined with
-Eq.~\eqref{eq:gibbs_identity} for the bath,
-\begin{equation}\label{eq:sigma_info}
-  \sigma\;\equiv\;\Delta S_A - \frac{Q}{T}
-  \;=\; I'(A{:}B) + k_B\,D\big(\rho_B'\,\big\|\,\gamma_B\big)\;\geq\;0\
-\end{equation}
-This is the Clausius inequality~\eqref{eq:clausius}, with the entropy produced
-$ \sigma $ given by an exact formula (Esposito, Lindenberg and Van den Broeck, 2010).
-It is the sum of two terms, each a quantity of information, and neither is
-accessible to the macroscopic controls: the correlations that the process has
-built between the system and the bath, and the displacement of the bath from its
-Gibbs state, which is spread over its unmonitored degrees of freedom. A process is
-reversible when both vanish, and that is the precise sense of the statement in
-Section~\ref{sec:secondlaw} that the entropy produced is the information moved out
-of reach of the macroscopic controls. If the final state of $ A $ is not itself a
-maximum-entropy state, its thermodynamic entropy exceeds $ S[\rho_A'] $
-(Section~\ref{sec:found_law}), and the inequality holds a fortiori for the
-thermodynamic $ \Delta S $.
-
-\paragraph{Kelvin's statement: Gibbs states are passive.} Let a system in contact
-with a single bath be driven through a cycle: the control parameters $ \lambda(t) $
-return to their initial values at the end, so that the Hamiltonian
-$ \hat H_{AB}(\lambda) $ of system and bath together is the same at the beginning
-and at the end. Let system and bath start in joint equilibrium at temperature $ T $,
-$ \gamma_{AB} = e^{-\beta\hat H_{AB}}/Z_{AB} $. The composite is closed except for the
-agent, so the work done on it is $ W = \Tr(\rho_{AB}'\hat H_{AB}) - \Tr(\gamma_{AB}\hat H_{AB}) $,
-and Eq.~\eqref{eq:gibbs_identity} applied to the composite as a single body, with
-$ \Delta S_{AB} = 0 $ by unitarity, gives
-\begin{equation}\label{eq:passivity}
-  \beta\,W = D\big(\rho_{AB}'\,\big\|\,\gamma_{AB}\big) \;\geq\; 0 .
-\end{equation}
-No cycle, however it is designed, extracts work from a system in equilibrium with a
-single bath: Gibbs states are \emph{passive} (Pusz and Woronowicz, 1978; Lenard,
-1978). Equality requires $ \rho_{AB}' = \gamma_{AB} $, i.e.\ a cycle that leaves
-everything as it was. The only assumption is the initial Gibbs state, and it is
-indispensable. For a Gibbs state with $ \beta < 0 $, the population-inverted state of
-Section~\ref{sec:secondlaw}, the same identity gives $ W \leq 0 $: work can be
-extracted from it by a cycle, which is one more reason why negative temperatures
-are excluded from these notes.
-
-\paragraph{Clausius' statement.} Let two bodies $ A $ and $ B $ start in Gibbs states at
-temperatures $ T_A $ and $ T_B $, uncorrelated, and let them interact in a way that
-exchanges energy between them without supplying any, i.e.\ by a unitary that
-commutes with $ \hat H_A + \hat H_B $. Then the heat received by $ A $ is
-$ Q = Q_A = -Q_B $. Eq.~\eqref{eq:gibbs_identity} for each body,
-$ \beta_AQ = \Delta S_A/k_B + D_A $ and $ -\beta_BQ = \Delta S_B/k_B + D_B $, added and combined
-with $ \Delta S_A + \Delta S_B = I'(A{:}B) $, gives
-\begin{equation}\label{eq:clausius_micro}
-  \big(\beta_A - \beta_B\big)\,Q \;=\; \frac{I'(A{:}B)}{k_B} + D_A + D_B \;\geq\; 0 .
-\end{equation}
-If $ T_A < T_B $, so that $ \beta_A > \beta_B $, then $ Q \geq 0 $: the heat flows into the
-colder body (Partovi, 2008; Jennings and Rudolph, 2010). This is Clausius'
-statement, obtained from the reversible dynamics of the two bodies and nothing else.
-
-\paragraph{Where the arrow is.} The three results use unitary, hence reversible,
-dynamics, and they are not time-symmetric; the asymmetry lies entirely in the
-assumption that the bodies start uncorrelated and in Gibbs states. Run the
-microscopic dynamics backwards from the final state, and the reversed process
-starts with correlations $ I'(A{:}B) > 0 $ and with a bath out of its Gibbs state;
-neither assumption holds, and Eq.~\eqref{eq:clausius_micro} no longer forbids heat
-to flow from the colder body to the hotter. With initial correlations prepared
-deliberately this has been observed: two nuclear spins in a molecule, initially
-correlated, exchange heat from cold to hot while their correlations are consumed
-(Micadei et al., 2019). The second law is therefore not a property of the
-dynamics but of the states in which bodies are found before they interact, and
-those are supplied by the unknown part of the Hamiltonian
-(Section~\ref{sec:found_second}): it erases the correlations left by earlier
-interactions and returns each body to a Gibbs state, so that every new process
-starts under the assumption that the derivations require.
-
-\subsection{Maxwell's demon and Landauer's principle}
-\label{sec:found_demon}
-
-\paragraph{The demon.} Maxwell (1867) imagined a being that operates a frictionless
-trap door in a wall dividing a gas at uniform temperature, opening it for fast
-molecules moving one way and for slow ones moving the other. It does no work, yet
-it produces a temperature difference from which work can be extracted, and the
-entropy of the gas decreases. Szilard (1929) reduced the paradox to its
-essentials, a single molecule in a box of volume $ V $ in contact with a bath at
-temperature $ T $. Insert a partition in the middle, which costs no work; find out
-which half contains the molecule, one bit of information; and let the molecule push
-the partition, now used as a piston, isothermally back to the empty end. The work
-delivered is
-\[
-  W_{\rm out} = \int_{V/2}^{V}\!P\,dV' = k_BT\int_{V/2}^{V}\frac{dV'}{V'} = k_BT\ln2 ,
-\]
-supplied as heat by the bath. The gas is back in its initial state, the bath has
-lost entropy $ k_B\ln2 $, and if nothing else had changed, Kelvin's statement, which
-Section~\ref{sec:found_statements} derived from the microscopic dynamics, would be
-violated.
-
-\paragraph{The memory.} Something else has changed: the outcome of the measurement
-is stored in a physical memory $ M $, a system with two macroscopically distinct
-sets of microstates, the logical states $ 0 $ and $ 1 $, taken of equal internal
-entropy. Measurement is a copy. Starting from $ M $ in the state $ 0 $, it maps
-(molecule left, $ 0 $) to (left, $ 0 $) and (right, $ 0 $) to (right, $ 1 $), a
-one-to-one map of the joint states that can be realised unitarily and, as Bennett
-(1982) showed, in principle without any expenditure of work. After the
-measurement the molecule and the memory share the mutual information
-$ I = k_B\ln2 $; the work extraction consumes it, leaving the molecule spread over
-the whole box again and uncorrelated with the record, while the memory is left
-in $ 0 $ or $ 1 $ with equal probabilities and entropy $ k_B\ln2 $. The entropy
-lost by the bath has gone into the memory, and the total has not decreased. The
-engine has not completed a cycle; the memory has not been returned to its
-initial state.
-
-\paragraph{Landauer's principle.} To work cyclically the demon must reset its
-memory to $ 0 $ whatever it holds. This \emph{erasure} is a many-to-one map of the
-logical states, and since unitary evolution is one-to-one, it cannot be carried out
-on the memory alone: it must be carried out by a unitary acting on the memory
-together with an environment, which is left holding the information. Let the
-environment be a bath at temperature $ T $, initially in its Gibbs state and
-uncorrelated with the memory. Equation~\eqref{eq:sigma_info} with $ A = M $ gives
-$ Q \leq T\,\Delta S_M $ for the heat received by the memory, i.e.\ for the heat
-delivered to the bath,
-\begin{equation}\label{eq:landauer}
-  Q_{\rm bath}\;\geq\;-T\,\Delta S_M\;=\;k_BT\,H(p) ,\qquad
-  H(p) = -p\ln p - (1-p)\ln(1-p) ,\
-\end{equation}
-where $ p $ is the probability that the memory held $ 1 $ and $ \Delta S_M = -k_BH(p) $
-is the entropy removed from it, the internal entropies of the two logical states
-being equal. For an unknown bit, $ p = 1/2 $, the bound is $ k_BT\ln2 $
-(Landauer, 1961). Equality is approached by erasing quasi-statically, for instance
-by lowering the barrier of a double well slowly, tilting it towards $ 0 $ and
-raising it again, and the bound has been measured in that form with a colloidal
-particle in a double-well optical trap, the mean dissipated heat approaching
-$ k_BT\ln2 $ for slow erasure (B\'erut et al., 2012). Landauer's principle is
-therefore not an additional postulate: it is the Clausius inequality applied to a
-memory, once the uncertainty about its logical state is counted, as the Gibbs
-entropy counts it, as part of its entropy.
-
-\paragraph{The balance.} Over a full cycle of Szilard's engine the bath supplies
-$ k_BT\ln2 $ as work and receives at least $ k_BT\ln2 $ as heat when the memory is
-erased; the net work delivered is $ W_{\rm out} \leq 0 $, and Kelvin's statement
-holds for engine, memory and bath together. The cost is in the erasure, not, as
-Szilard and Brillouin (1951) supposed, in the measurement. A demon that never
-erased would instead fill its memory with entropy $ k_B\ln2 $ per cycle; a tape of
-blank bits is a fuel, which the demon converts into work at the rate of at most
-$ k_BT\ln2 $ per bit. The general form of the balance, for any measurement that
-leaves a mutual information $ I $ between system and memory followed by feedback,
-bounds the work delivered by a system in contact with a bath at $ T $ as
-\[
-  W_{\rm out} \;\leq\; -\Delta F + T\,I
-\]
-(Sagawa and Ueda, 2008), with $ \Delta F = 0 $, $ I = k_B\ln2 $ for Szilard's engine;
-the conversion of information into work at this rate has been realised with a
-Brownian particle driven by feedback (Toyabe et al., 2010).
-
-\paragraph{What the demon shows.} The demon is an agent for which part of the
-unknown Hamiltonian is known: it follows individual molecules. This is precisely
-what the macroscopic constraints of the second law exclude
-(Section~\ref{sec:secondlaw}), and the paradox disappears as soon as the agent is
-included in the system, because its knowledge is stored in a physical memory whose
-entropy enters the balance. Information about the microstate is a thermodynamic
-resource, worth at most $ k_BT\ln2 $ of work per bit, and acquiring it, using it
-and discarding it is subject to the same inequality as any other exchange of
-energy. This is the sense in which the entropy, a measure of what is not known
-about the microstate, is a physical quantity: what is known can be turned into
-work, and forgetting it costs heat.
-
-\subsection{The second law as a statement about information}
-\label{sec:found_law}
-
-Assembled, the picture is this. Microscopic dynamics under any completely known
-Hamiltonian destroys no information: the Gibbs entropy of the full state and its
-entire energy distribution are conserved. The second law arises because the
-description of a macroscopic body never contains its whole Hamiltonian. The unknown
-part $ \hat H' $, whether external couplings or the body's own unresolved degrees of
-freedom, acts on the microstate far below the resolution of any measurement,
-conserves the energy and the particle number except through the channels represented
-by $ T $ and $ \mu $, and scrambles everything else. Its effect on the description is an
-average over unitaries, which can only increase $ S[\rho] $; at the end only the
-conserved quantities remain, and the state is the one that maximises $ S $ given them.
-The thermodynamic entropy is the entropy of that state,
-\[
-  S_{\rm th}(\mathcal{A}) := \max\big\{\,S[\rho] \;:\; \rho \text{ reproduces the macroscopic data } \mathcal{A}\,\big\} ,
-\]
-which for $ \mathcal{A} = (U, V, N) $ is the equilibrium entropy of
-Section~\ref{sec:ensembles}. In this form the second law has a two-line proof.
-Prepare the system in equilibrium under some internal constraint, so that its state
-$ \rho(0) $ is the maximiser for the initial data $ \mathcal{A}_0 $ and
-$ S[\rho(0)] = S_{\rm th}(\mathcal{A}_0) $. Release the constraint and wait, as the protocol
-of Section~\ref{sec:found_protocol} prescribes, until the system has evolved to new
-macroscopic data $ \mathcal{A}_1 $. The evolved state $ \rho(t) $ reproduces
-$ \mathcal{A}_1 $ (these are its own expectation values), so it is one of the
-candidates in the maximum defining $ S_{\rm th}(\mathcal{A}_1) $; hence
-\[
-  S_{\rm th}(\mathcal{A}_1) \;\geq\; S[\rho(t)] \;\geq\; S[\rho(0)] = S_{\rm th}(\mathcal{A}_0) .
-\]
-The middle inequality is an equality for exactly unitary evolution
-(Section~\ref{sec:found_unitary}), and holds in general once the average over the
-unknown part of the Hamiltonian is included (Section~\ref{sec:found_second}). The
-inequality is the entropy form of the minimum principle of Section~\ref{sec:minimum},
-and the same argument with a bath gives the potentials.
-
-The proof shows only that $ S_{\rm th} $ cannot decrease. That it actually increases,
-and that the increase is physical rather than a matter of bookkeeping, is the content
-of Section~\ref{sec:found_second}. Under exactly unitary evolution $ \rho(t) $ differs
-from the maximiser for $ \mathcal{A}_1 $, and the difference --- the information in
-phases and correlations --- could in principle be recovered by reversing the
-dynamics. The unknown part of the Hamiltonian removes that possibility: it erases the
-difference faster than any experiment could exploit it, so that $ \rho(t) $ becomes,
-for every feasible measurement and every feasible reversal, the maximum-entropy state
-itself. Equality holds only if no information has been moved out of reach of the
-macroscopic observables --- which is the microscopic meaning of a reversible process.
-
-The entropy is therefore neither a property of the microstate nor a product of the
-microscopic equations of the known Hamiltonian. It is the device by which a
-description that cannot contain the whole Hamiltonian accounts for the part it leaves
-out, as the term $ -\mu\hat N $ accounts for the unknown exchange of particles and as
-friction and noise account for the unknown kicks of the fluid on a Brownian particle.
-Shannon's formula gives the device its form; the unknown part of the Hamiltonian
-gives it its content; and the second law states that this part, which conserves the
-energy and scrambles the rest, can only increase it. Neither the energy variance nor
-any other property of the energy distribution can play the role of the entropy: the
-variance is conserved in an isolated system, and in a body cooled by a bath it falls,
-from $ k_BT_1^{2}C(T_1) $ to $ k_BT_2^{2}C(T_2) $ when $ C $ does not decrease with $ T $,
-while the total entropy grows.
 
 
 \section{Summary}
@@ -3777,8 +3885,8 @@ principles and stability inequalities (Section~\ref{sec:second}), phase
 transitions as the geometry of the potentials (Section~\ref{sec:transitions}),
 the ensembles that compute the potentials and the precise sense of their
 equivalence (Section~\ref{sec:ensembles}), the spectrum behind the potentials
-(Section~\ref{sec:filters}), and the part of the Hamiltonian behind the entropy
-(Section~\ref{sec:foundations}). Two caveats are worth carrying away. A
+(Section~\ref{sec:filters}); the part of the Hamiltonian behind the entropy is
+treated separately~\cite{ThermalNotes}. Two caveats are worth carrying away. A
 response function is labelled not only by what is differentiated but by
 everything held fixed while differentiating: fixed $\mu$ and fixed $N$ give
 different heat capacities even though the ensembles agree on every potential.
@@ -3793,10 +3901,14 @@ Mechanics and Thermodynamics} (Oxford University Press, Oxford, 2012).
 (Springer, Berlin, 2006).
 \bibitem{Plischke} M. Plischke and B. Bergersen, \emph{Equilibrium Statistical
 Physics}, 3rd ed.\ (World Scientific, Singapore, 2005).
+\bibitem{Zia} R.~K.~P. Zia, E.~F. Redish and S.~R. McKay, \emph{Making sense of
+  the Legendre transform}, Am.\ J.\ Phys.\ \textbf{77}, 614 (2009),
+  arXiv:0806.1147.
 \bibitem{YangLee} C.~N. Yang and T.~D. Lee, Phys.\ Rev.\ \textbf{87}, 404
 (1952); T.~D. Lee and C.~N. Yang, Phys.\ Rev.\ \textbf{87}, 410 (1952).
 \bibitem{Isakov} S.~N. Isakov, Commun.\ Math.\ Phys.\ \textbf{95}, 427 (1984).
-\bibitem{Barontini} G. Barontini, Phys.\ Rev.\ Res.\ \textbf{8}, L022047 (2026).
+\bibitem{ThermalNotes} \emph{Thermalization of Subsystems: Coupled Oscillators,
+Heat Baths, and Internal Baths}, lecture notes.
 \end{thebibliography}
 
 \clearpage
@@ -3867,7 +3979,7 @@ $dF=-S\,dT-P\,dV$ and $dG=-S\,dT+V\,dP$,
 \]
 These are the workhorses that convert an unmeasurable entropy derivative into a
 measurable equation-of-state derivative. They require $F,G\in C^{2}$, which is
-the symmetry of the Hessian (footnote~\ref{fn:Cn}).
+the symmetry of the Hessian (Section~\ref{sec:math}).
 
 \paragraph{Integrating factor.} Although $\dbar Q_{\rm rev}$ is inexact, dividing
 by $T$ makes it exact:
@@ -4507,7 +4619,7 @@ $ \hat{\mathcal{H}} = \hat H - \mu\hat N $ and $ \Xi = \Tr e^{-\beta\hat{\mathca
   = \Omega + k_BT\,D(\rho\,\|\,\rho_{\rm eq}) \;\geq\; \Omega = -k_BT\ln\Xi ,
 \]
 and $ \Omega \leq \Omega_0 + \langle\hat{\mathcal{H}} - \hat{\mathcal{H}}_0\rangle_0 $; the same holds with a field
-term $ -\mathcal{H}_M\hat M $ or a pressure term $ +P\hat V $ in $ \hat{\mathcal{H}} $.
+term $ -\hmag{}\hat M $ or a pressure term $ +P\hat V $ in $ \hat{\mathcal{H}} $.
 
 
 \section{Static response of a non-conserved quantity}
@@ -4633,50 +4745,50 @@ which is what a large chemical potential is supposed to do. With the opposite
 sign a high chemical potential would empty the system.
 
 
-\subsection*{Magnetic work: $\mathcal{H}_M\,dM$ versus $-M\,d\mathcal{H}_M$}
+\subsection*{Magnetic work: $\hmag{}\,dM$ versus $-M\,d\hmag{}$}
 Both, in different potentials; the pattern is that of $(\mu,N)$ with the total
-magnetisation $M$ playing the role of $N$ and the applied field $\mathcal{H}_M$
-that of $\mu$. (The script $\mathcal{H}_M$, with the subscript recalling the conjugate
+magnetisation $M$ playing the role of $N$ and the applied field $\hmag{}$
+that of $\mu$. (The script $\hmag{}$, with the subscript recalling the conjugate
 moment $M$, avoids two collisions: $H$ is the enthalpy, $\hat H$ the
 Hamiltonian and $\hat{\mathcal{H}}=\hat H-\mu\hat N$ the grand-canonical
-operator of Section~\ref{sec:filt_exact}. In density notation $h=\mathcal{H}_M$ and $m=M/V$.)
+operator of Section~\ref{sec:filt_exact}. In density notation $h=\hmag{}$ and $m=M/V$.)
 
-$M$ is extensive and $\mathcal{H}_M$ intensive, so $M$ joins $(S,V,N)$ as a natural
+$M$ is extensive and $\hmag{}$ intensive, so $M$ joins $(S,V,N)$ as a natural
 variable of $U$ and the work done \emph{on} the system is
-$\dbar W=\mathcal{H}_M\,dM$:
+$\dbar W=\hmag{}\,dM$:
 \[
-dU=T\,dS-P\,dV+\mu\,dN+\mathcal{H}_M\,dM ,
+dU=T\,dS-P\,dV+\mu\,dN+\hmag{}\,dM ,
 \]
-with $U=TS-PV+\mu N+\mathcal{H}_MM$ and $S\,dT-V\,dP+N\,d\mu+M\,d\mathcal{H}_M=0$.
-Note why $\mathcal{H}_M\,dM$ carries the opposite sign to $-P\,dV$: magnetising a
+with $U=TS-PV+\mu N+\hmag{}M$ and $S\,dT-V\,dP+N\,d\mu+M\,d\hmag{}=0$.
+Note why $\hmag{}\,dM$ carries the opposite sign to $-P\,dV$: magnetising a
 sample against a field costs energy, whereas expanding against a pressure
 releases it.
 
-An experiment fixes $\mathcal{H}_M$, not $M$, so one transforms:
+An experiment fixes $\hmag{}$, not $M$, so one transforms:
 \[
-\tilde F(T,V,N,\mathcal{H}_M)=F-\mathcal{H}_MM,
+\tilde F(T,V,N,\hmag{})=F-\hmag{}M,
 \qquad
-d\tilde F=-S\,dT-P\,dV+\mu\,dN-M\,d\mathcal{H}_M ,
+d\tilde F=-S\,dT-P\,dV+\mu\,dN-M\,d\hmag{} ,
 \]
-whence $M=-(\partial\tilde F/\partial\mathcal{H}_M)_{T,V,N}$ and
-$\chi=-(\partial^{2}\tilde F/\partial\mathcal{H}_M^{2})_{T,V,N}\geq0$. In the
+whence $M=-(\partial\tilde F/\partial\hmag{})_{T,V,N}$ and
+$\chi=-(\partial^{2}\tilde F/\partial\hmag{}^{2})_{T,V,N}\geq0$. In the
 partition function this is verbatim the construction of $\Xi$,
 \[
-\mathcal{Z}=\Tr\,e^{-\beta(\hat H-\mathcal{H}_M\hat M)},
+\mathcal{Z}=\Tr\,e^{-\beta(\hat H-\hmag{}\hat M)},
 \qquad
 \tilde F=-k_BT\ln\mathcal{Z},
 \qquad
 \Var(M)=k_BT\,\chi ,
 \]
 parallel to $\Var(N)=k_BT(\partial N/\partial\mu)_{T,V}$. So: the
-extensive-variable form $\mathcal{H}_M\,dM$ in $dU$, $dH$, $dF$, $dG$; the
-transformed form $-M\,d\mathcal{H}_M$ in whichever potential has traded $M$ away.
+extensive-variable form $\hmag{}\,dM$ in $dU$, $dH$, $dF$, $dG$; the
+transformed form $-M\,d\hmag{}$ in whichever potential has traded $M$ away.
 Which is correct is decided by what the apparatus holds fixed.
 
 Two cautions. The division of magnetic work between ``the sample'' and ``the
-field in the volume it occupies'' is convention-dependent, and $\mathcal{H}_M$
-versus $B$ versus $\mu_0\mathcal{H}_M$ differ by exactly such terms; the form above
-is the one in which $M$ is the sample's moment and $\mathcal{H}_M$ the applied
+field in the volume it occupies'' is convention-dependent, and $\hmag{}$
+versus $B$ versus $\mu_0\hmag{}$ differ by exactly such terms; the form above
+is the one in which $M$ is the sample's moment and $\hmag{}$ the applied
 field, which is what experiments report. And ferromagnets are precisely where
 hysteresis makes $U$ multivalued (Section~\ref{sec:states}), so these relations hold
 on the equilibrium branch, not around a loop.
@@ -6014,16 +6126,16 @@ involved. Three instances are needed below.
   electrostatic potential, is $ e^{2}\chi_c $, and the isothermal compressibility
   is $ \kappa_T = \chi_c/\bar n^{2} $ with $ \bar n = N/V $.
 \item \emph{Spin (Pauli) susceptibility.} For spin-$ \tfrac12 $ particles let
-  $ \lambda = (k, \sigma) $ with $ \sigma = \pm1 $, and let a field $ \mathcal{H}_M $ shift
+  $ \lambda = (k, \sigma) $ with $ \sigma = \pm1 $, and let a field $ \hmag{} $ shift
   the levels by the Zeeman energy, $ \varepsilon_{k\sigma} = \varepsilon_k - \sigma
-  m_0\mathcal{H}_M $, with $ m_0 = g\mu_B/2 $. Then $ \hat M = m_0\sum_{k\sigma}\sigma\,
+  m_0\hmag{} $, with $ m_0 = g\mu_B/2 $. Then $ \hat M = m_0\sum_{k\sigma}\sigma\,
   \hat n_{k\sigma} $, $ a_\lambda = b_\lambda = m_0\sigma $, and since $ \sigma^{2} = 1 $,
   \[
-    \chi_s := \frac{1}{V}\left(\frac{\partial M}{\partial\mathcal{H}_M}\right)_{T,\mu}\bigg|_{\mathcal{H}_M=0}
+    \chi_s := \frac{1}{V}\left(\frac{\partial M}{\partial\hmag{}}\right)_{T,\mu}\bigg|_{\hmag{}=0}
     = \frac{m_0^{2}}{Vk_BT}\sum_\lambda\Var(\hat n_\lambda) = \frac{\Var(M)}{Vk_BT}
     = m_0^{2}\,\chi_c .
   \]
-  The coupling is linear in $ \mathcal{H}_M $, so there is no diamagnetic term
+  The coupling is linear in $ \hmag{} $, so there is no diamagnetic term
   (Section~\ref{sec:convexity}); orbital (Landau) diamagnetism is excluded by
   construction.
 \item \emph{Heat capacity.} Changing $ T $ at fixed $ \mu $ is equivalent, by
