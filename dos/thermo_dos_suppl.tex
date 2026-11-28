@@ -83,8 +83,10 @@ the thermodynamic potential as an envelope of straight lines
 Hamiltonians, for which the many-body filters reduce to single-particle
 ones (Section~\ref{app:quadratic}), and the Lifshitz transition, whose
 exponents the main text states without derivation
-(Section~\ref{app:lifshitz}). Two further sections, on quantum spin
-liquids (Section~\ref{sec:spinliquids}) and on the level count of
+(Section~\ref{app:lifshitz}). Three further sections, on quantum spin
+liquids (Section~\ref{sec:spinliquids}), on the sum of delta functions
+that encodes a spectrum and its limit for large size
+(Section~\ref{sec:deltas}), and on the level count of
 Goldstone modes and of degenerate manifolds of wave vectors
 (Section~\ref{sec:goldstone}), are not used by the main text. Sections, equations and propositions of
 the supplement are numbered with the prefix S; numbers without it refer to
@@ -2648,6 +2650,209 @@ The statistics of the excitations, the gauge structure and the topological
 order are not properties of the level count, and the formulation makes no
 statement about them.
 %% ------------- END OF THE SECTION ON QUANTUM SPIN LIQUIDS -------------
+
+%% ---------------------------------------------------------------------------
+%% This section (the spectrum as a sum of delta functions) expands the remark
+%% of Section 2.2 of the main text. It is not referenced from any other part
+%% of the supplement or of the main text and can be deleted as a whole, down
+%% to the line "END OF THE SECTION ON THE SUM OF DELTA FUNCTIONS".
+%% ---------------------------------------------------------------------------
+\section{The spectrum as a sum of delta functions}
+\label{sec:deltas}
+
+Section~\ref{M-sec:filt_dist} of the main text describes the spectrum by the
+distribution $\rho(\enrg)=\sum_a\delta(\enrg-\enrg_a)$ and states its
+assumptions on the level count $\cN$ rather than on $\rho$. This section
+makes explicit what the sum of delta functions encodes, why nothing is lost
+when levels coalesce, what becomes of the sum for $V\to\infty$, where a
+continuous spectrum and the singularities of the limit appear, and how
+those singularities are read off a sequence of sums of delta functions.
+
+\subsection{Finite size: the roots of the characteristic equation}
+\label{sec:deltas_finite}
+
+For a Fock space of finite dimension $D$ the eigenvalue equation
+$\hat{\mathcal H}\psi=\enrg\psi$ has a solution exactly at the roots of the
+characteristic polynomial $\chi(\enrg):=\det(\enrg-\hat{\mathcal H})$, and a
+root of multiplicity $d_a$ is an eigenvalue with an eigenspace of dimension
+$d_a$ ($\hat{\mathcal H}$ is Hermitian, so that algebraic and geometric
+multiplicities coincide). The spectrum is therefore a finite multiset of
+real numbers, and a sum of delta functions is precisely the object that
+records a finite multiset: the sum over the eigenbasis contains $d_a$
+identical terms at $\enrg_a$, so that over the distinct eigenvalues
+\begin{equation}\label{eq:deltas_mult}
+  \rho(\enrg)=\sum_{a\ \text{distinct}}d_a\,\delta(\enrg-\enrg_a) ,
+  \qquad
+  \sum_ad_a=D .
+\end{equation}
+Coalescing levels do not lose information; they add their weights. The
+encoding is faithful in the strict sense that the characteristic polynomial
+is a pairing of $\rho$ with a test function,
+\begin{equation}\label{eq:deltas_det}
+  \ln\chi(\enrg)=\sum_a\ln(\enrg-\enrg_a)=\langle\rho,\ln(\enrg-\,\cdot\,)\rangle
+  \qquad(\enrg\notin\operatorname{spec}\hat{\mathcal H}) ,
+\end{equation}
+and conversely $\rho$ is recovered from $\chi$, or from the resolvent, by
+the Sokhotski--Plemelj formula $1/(x-i0)=\mathrm P(1/x)+i\pi\delta(x)$:
+\begin{equation}\label{eq:deltas_resolvent}
+  \rho(\enrg)=\frac1\pi\,\operatorname{Im}\frac{d}{d\enrg}\ln\chi(\enrg-i0)
+  =-\frac1\pi\,\operatorname{Im}\Tr\frac{1}{\enrg+i0-\hat{\mathcal H}} .
+\end{equation}
+A root of multiplicity $d_a$ is a pole of residue $d_a$ of the logarithmic
+derivative of $\chi$, and the delta function with weight $d_a$ is its
+boundary value on the real axis. The same information is carried by the
+power sums $\langle\rho,\enrg^{n}\rangle=\Tr\hat{\mathcal H}^{n}$, $n\le D$,
+from which Newton's identities reconstruct the coefficients of $\chi$, and
+by the Laplace transform $\Xi(\beta)=\langle\rho,e_\beta\rangle$, whose
+injectivity is Lerch's theorem (Section~\ref{M-sec:filt_dist}). What the sum
+of delta functions does not record is the eigenvectors: two Hamiltonians
+with the same characteristic polynomial, i.e.\ two unitarily equivalent
+Hamiltonians, have the same $\rho$, and every statement of the main text is
+invariant under the unitary group.
+
+In the language of distributions~\cite{GelfandShilov,Zemanian}, $\rho$ is a
+positive measure of finite total mass $D$, and a distribution of order
+zero: it is defined on continuous test functions, not only on smooth ones.
+This is why the main text can pair it with the Boltzmann factor, with the
+indicator function of $(-\infty,\enrg]$, which gives the level count
+$\cN(\enrg)=\langle\rho,\Theta(\enrg-\,\cdot\,)\rangle$, and with the
+logarithm of Eq.~\eqref{eq:deltas_det}.
+
+\subsection{Large size: a limit of sums of delta functions}
+\label{sec:deltas_limit}
+
+For a sequence of Hamiltonians $\hat{\mathcal H}_V$ the number of terms in
+Eq.~\eqref{eq:deltas_mult} is $D=e^{O(V)}$, and the question is in what
+sense a sequence of sums of $e^{O(V)}$ delta functions can converge. There
+are two answers, which correspond to the two densities of states of the
+main text and of Section~\ref{app:quadratic}.
+
+\paragraph{The single-particle density: weak convergence of measures.}
+For a quadratic Hamiltonian the $V$ single-particle levels $\epsilon_k$
+define $\varrho_V(E)=V^{-1}\sum_k\delta(E-\epsilon_k)$, a probability
+measure (Eq.~\eqref{eq:filt_dos}). A sequence of probability measures on
+a bounded interval has convergent subsequences in the \emph{weak} sense,
+$\langle\varrho_V,\varphi\rangle\to\langle\varrho,\varphi\rangle$ for every
+continuous $\varphi$, and for a translation-invariant lattice
+$\varrho_V\to\varrho$ with $\varrho(E)\,dE$ the measure of the wave vectors
+whose dispersion lies in $dE$. The limit measure may have three parts. An
+absolutely continuous part, with a density $\varrho(E)$: a band, i.e.\ a
+continuous line of solutions of the characteristic equation in the limit,
+which at finite size is a set of $V\varrho(E)\,dE$ delta functions in $dE$
+with the spacing $1/V\varrho(E)$. Atoms, $w\,\delta(E-E_1)$: a level of
+macroscopic degeneracy $wV$, such as a flat band, which at finite size is a
+coalescence of $wV$ delta functions, or of $wV$ delta functions within a
+distance $o(1)$ of $E_1$; the limit does not distinguish the two. And a
+singular continuous part, a measure without atoms and without a density,
+which occurs for quasi-periodic potentials and is the case in which the
+solutions of the characteristic equation form a Cantor set in the limit.
+Weak convergence makes no statement about $\varrho_V$ at a single energy:
+the value of a sum of delta functions at a point is not defined, and the
+limit is read only through pairings with test functions of a width that
+exceeds the level spacing, which is the finite resolution of
+Section~\ref{M-sec:filt_dist}.
+
+\paragraph{The many-body density: convergence of the logarithm.} The
+many-body $\rho_V$ has no weak limit after any normalisation by a power of
+$V$: the number of its delta functions in a window of width $O(V)$ is
+$e^{O(V)}$, and $\rho_V/D$, the normalised measure, concentrates for
+$V\to\infty$ on the energies at which $\lds$ is largest (the centre of the
+spectrum), where the delta functions have the spacing $e^{-O(V)}$. The
+object with a limit is the logarithm of the level count per unit volume,
+Eq.~\eqref{M-eq:filt_sdef}, and the statement
+$\rho_V(V\varepsilon)\asymp e^{V\lds(\varepsilon)/k_B}$ of
+Eq.~\eqref{M-eq:filt_rhos} is a convergence of \emph{rates}: the delta
+functions near the energy $V\varepsilon$ have the spacing
+$e^{-V\lds(\varepsilon)/k_B}$ to logarithmic accuracy, and it is this
+exponent, not the measure, that converges. In the language of probability,
+$\rho_V/D$ satisfies a large-deviation principle with the rate function
+$(\lds_{\max}-\lds)/k_B$~\cite{Touchette2009}. The thermodynamics reads
+only the rate, because the Boltzmann factor is itself exponential in $V$
+at a fixed energy per unit volume, and so the many-body spectrum of a large
+system is, for the thermodynamics, a continuum above the ground state
+whose only property is the exponential density of its points.
+
+\subsection{Reading the singularities of the limit}
+\label{sec:deltas_sing}
+
+A singularity of the limit is a property of how the delta functions are
+arranged at large $V$, and it can be read from a sequence of finite spectra
+by three means, in increasing order of refinement.
+
+\paragraph{From the spacing.} Let $\delta_V(E)$ be the local spacing of the
+levels at $E$, the inverse of the number of delta functions per unit energy.
+For the single-particle measure, $\delta_V(E)\simeq1/V\varrho(E)$: a
+power-law singularity $\varrho\propto|E-E_c|^{r}$ (a van Hove singularity,
+the image of a critical point of the dispersion; $r=-\tfrac12$ at a band
+edge in one dimension, $r=\tfrac12$ in three) appears as a spacing that
+scales as $|E-E_c|^{-r}/V$, i.e.\ as a local accumulation ($r<0$) or
+rarefaction ($r>0$) of the delta functions whose exponent does not depend
+on $V$; an atom appears as $wV$ levels within a window whose width tends
+to zero. For the many-body spectrum,
+$\delta_V(V\varepsilon)\asymp e^{-V\lds(\varepsilon)/k_B}$, and the
+singularities of Section~\ref{M-sec:transitions} are those of
+$-(k_B/V)\ln\delta_V$ as a function of $\varepsilon$: a linear stretch of
+$\lds$ (a discontinuous transition) is a range of energies over which the
+spacing decreases by a constant factor $e^{-\Delta\enrg/k_BT_1}$ per unit of
+energy, a vanishing curvature (a continuous transition) is a point at which
+the second derivative of $\ln\delta_V$ with respect to $\varepsilon$ is
+$o(V)$, and a residual entropy is a spacing $e^{-V\lds_0/k_B}$ already at
+the ground state. The level count $\cN_V$, the integral of the sum of delta
+functions, is the quantity in which these statements are made at finite
+size, and the convergence is in the logarithm (Eq.~\eqref{M-eq:filt_sdef})
+with the corrections of Section~\ref{sec:second_bounds}.
+
+\paragraph{From the analytic continuation.} The sum of delta functions is
+the boundary value of an analytic function, Eq.~\eqref{eq:deltas_resolvent}.
+For the single-particle measure the function $G_V(z)=V^{-1}\Tr(z-\hat h)^{-1}$
+has $V$ simple poles on the real axis and converges, for ${\rm Im}\,z\neq0$,
+to the Stieltjes transform $G(z)=\int dE\,\varrho(E)/(z-E)$ of the limit
+measure; the poles accumulate on the support, and a singularity of
+$\varrho$ at $E_c$ is a non-analytic point of the boundary value
+$G(E-i0)$, i.e.\ a branch point of $G$ on the real axis. The analytic
+function attached to the many-body spectrum is the Laplace transform
+$\Xi(\beta)$, which is entire in $\beta$ for a finite Fock space, with
+zeros in the complex $\beta$ plane (Appendix~\ref{M-app:generating}); a
+singularity of $\omega$ at a real temperature is the accumulation of these
+zeros on the real axis for $V\to\infty$~\cite{Fisher1965}. The two
+descriptions are related by the Legendre transform of
+Section~\ref{app:second}: a non-analytic point of $\lds$ in the energy and a
+non-analytic point of $\omega$ in the temperature are the same singularity
+in the two conjugate variables.
+
+\paragraph{From the solution curves in a parameter.} For a Hamiltonian
+$\hat{\mathcal H}_V(\hfield)$ the roots $\enrg_a(\hfield)$ of the
+characteristic equation are analytic functions of the parameter, except at
+the crossings that a symmetry allows (footnote~\ref{M-fn:crossing} of the
+main text), and so is every pairing $\langle\rho_V,\varphi\rangle$ with an
+analytic $\varphi$. A non-analytic dependence on $\hfield$ can therefore
+arise only in the limit, as the limit of a sequence of analytic functions
+that is not uniform in its derivatives. The lowest root is the simplest
+case: $\enrg_0(\hfield)/V$ is analytic at every size, and its limit
+$\varepsilon_0(\hfield)$ has a kink where the lowest levels of two families
+of eigenstates exchange, with an avoided crossing whose gap is $o(V)$ (the
+quantum transition of Section~\ref{M-sec:transitions}). In the sum of delta
+functions this is visible as a lower edge that moves with two different
+velocities $-a_\pm$ on the two sides of $\hfield_c$, the velocity being the
+mean of the diagonal elements of $\partial\hat{\mathcal H}/\partial\hfield$
+(Eq.~\eqref{M-eq:filt_HF}), and the continuity equation of
+Appendix~\ref{M-app:lehmann} describes the motion of the whole sum of
+delta functions along the energy axis as the parameter varies: the delta
+functions are conserved, and only their positions change. A continuous
+quantum transition, at which the lower edge keeps its velocity but the
+gap above it closes, is the case in which the arrangement of the delta
+functions just above the edge changes its exponent, Eq.~\eqref{M-eq:filt_shom0}.
+
+In summary, a sum of delta functions encodes a finite spectrum completely,
+with degeneracies as weights; its limit for $V\to\infty$ exists only after
+a normalisation, as a measure for the single-particle spectrum and as a
+rate for the many-body spectrum; and the singularities of the limit are
+properties of the spacing of the delta functions and of its scaling with
+the size, of the analytic continuation of the sum off the real axis, and of
+the motion of the delta functions under a change of a parameter. The main
+text uses the second normalisation throughout and reads the singularities
+from the spacing, through $\cN_V$.
+%% --------- END OF THE SECTION ON THE SUM OF DELTA FUNCTIONS ---------
 
 %% ---------------------------------------------------------------------------
 %% This section (Goldstone modes and degenerate manifolds) was moved here from
