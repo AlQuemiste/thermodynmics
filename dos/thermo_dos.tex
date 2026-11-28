@@ -111,6 +111,10 @@ the form of $\lds$ near that energy. The article is organised as follows.
   and the responses in terms of $\lds$ and its derivatives at
   $\varepsilon_*$: the heat capacity is the inverse curvature of the \lndos,
   Eq.~\eqref{eq:filt_curvmain}.
+\item \emph{The form of the \lndos} (Section~\ref{sec:forms}). The
+  thermodynamics is the image of the form of $\lds$ at the selected energy;
+  the ways in which $\lds$ can be non-analytic in the energy and in a
+  parameter are listed, and the following sections are their instances.
 \item \emph{Transitions and crossovers} (Section~\ref{sec:transitions}) are
   classified by the relocation of $\varepsilon_*(T)$ through the spectrum.
 \item \emph{Power laws and exponents} (Section~\ref{sec:filt_lowenergy}). A
@@ -919,66 +923,80 @@ alone. A property of $\omega$ is the image of a property of the spectrum: a
 power law of $\omega$ in $T$ is a power law of $\ln\cN$ in the excitation
 energy, a scaling form of $\omega$ is a homogeneity of $\ln\cN$, and a
 singularity of $\omega$ is a singularity of  $\ln\cN$ at the thermal energy or
-a discontinuity of the thermal energy. The following sections make
-these statements precise.
+a discontinuity of the thermal energy. Section~\ref{sec:forms} states
+this principle in general, and the following sections make it precise.
 
 
-\section{Phase transitions and crossovers}
-\label{sec:transitions}
+\section{The form of the logarithmic density of states}
+\label{sec:forms}
 
-For a finite system $\Xi(\beta)$ is a sum of analytic functions, and nothing
-is singular (Section~\ref{sec:filt_dist}). The limit $V\to\infty$ replaces
-the sum by the minimisation~\eqref{eq:filt_legendre}, and the minimum of a
-family of functions can be non-analytic in its parameters. A phase
-transition is therefore a property of a minimisation: the different ways in which the
-minimum value of a function can depend non-analytically on a parameter
-(Appendix~\ref{sec:tools_power}) are the kinds of transition.
-If $\Fen$ is analytic at its minimiser, with a non-zero second derivative, and the
-minimiser is unique, the stationarity condition~\eqref{eq:filt_stat} can be
-solved for an analytic $\varepsilon_*(T,\hfield)$, and $\omega$ is analytic
-(Appendix~\ref{sec:tools_power}). The thermodynamic potential is therefore
-non-analytic only where
-\begin{enumerate}[label=(\alph*),itemsep=0pt]
-\item the minimiser $\varepsilon_*$ jumps between two (or more) separate minima of $\Fen$;
-\item the minimiser $\varepsilon_*$ is unique and $\lds$ is non-analytic at
-  $\varepsilon_*$: its curvature vanishes there
-  ($\lds_{\varepsilon\varepsilon}\to0$, i.e.\ $c_\mu\to\infty$ by
-  Eq.~\eqref{eq:filt_curvmain}), or is discontinuous there
-  ($\lds_{\varepsilon\varepsilon}(\varepsilon_*^{+})\neq\lds_{\varepsilon\varepsilon}(\varepsilon_*^{-})$,
-  i.e.\ $c_\mu$ jumps), or is finite and continuous but not analytic;
-\item the lower edge $\varepsilon_0(\hfield)$ of the spectrum, at which the
-  minimiser lies for $T\to0$, is non-analytic in $\hfield$.
-\end{enumerate}
-These are the discontinuous, the continuous and the quantum transition
-(Fig.~\ref{fig:transitions}). The weaker the non-analyticity, the higher the
-order\footnote{In Ehrenfest's classification a transition is of order $k$ if
-the $k$th is the lowest derivative of the thermodynamic potential that is
-discontinuous or divergent.} of the transition. In case~(a) $\omega$ has a
-kink: first order. In case~(b) a non-analytic term
-$\propto|\varepsilon-\varepsilon_c|^{\sigma}$ of $\lds$ gives a non-analytic
-term $\propto|T-T_c|^{p}$ of $\omega$, with $p=\sigma/(\sigma-1)$ or
-$p=\sigma$ (Eqs.~\eqref{eq:filt_crit} and~\eqref{eq:filt_critexp2}), and the
-lowest singular derivative of $\omega$ is of the order $\lceil p\rceil$, the
-smallest integer not less than $p$. Notice that the classification is by the relocation
-of the thermal energy through the spectrum, not by a symmetry.\footnote{If $\lds$
-is analytic, the non-analyticities of the minimum are generically two minima of
-equal value and, when a second parameter is tuned, a minimum at which the second and third derivatives of
-$\Fen$ vanish (singularity theory~\cite{Arnold}). The latter has
-$\lds_{\rm sing}\propto-(\varepsilon-\varepsilon_c)^{4}$, i.e.\ $\sigma=4$ in
-Assumption~\ref{ass:crit} and $c_\mu\propto|t|^{-2/3}$: the mean-field
-critical end point of a line of discontinuous transitions, at which the
-energy responds to the temperature as a mean-field order parameter responds
-to its field. Any other exponent requires $\lds$ itself to be non-analytic at
-$\varepsilon_c$. In convex analysis, $\omega(T)$ is, up to signs, the
-Legendre--Fenchel transform of $\lds$; it is concave in $T$ and has a kink
-exactly where the minimiser is not unique~\cite{Rockafellar,Touchette2009}.}
+Every thermodynamic quantity at $(T,\hfield)$ is a function of $\lds$ and
+of its derivatives at the single point $(\varepsilon_*,\hfield)$
+(Section~\ref{sec:large_laplace}, Table~\ref{tab:relations}). The
+thermodynamics of a Hamiltonian is therefore decided by the
+\emph{form} of the graph of $\lds$ over the energy axis and by its
+dependence on the parameters: its slope and curvature, its lower edge, the
+intervals on which it is linear, and the points at which it is not
+analytic. This section states the guiding principle in general, before
+the following sections work out its instances: phase transitions and
+crossovers (Section~\ref{sec:transitions}), power laws and exponents
+(Section~\ref{sec:filt_lowenergy}), and the spectra of frustrated,
+disordered and non-Fermi-liquid systems (Section~\ref{sec:beyond}).
 
-\paragraph{The forms of the \lndos{} and their images.} Since $\omega$
-depends on the spectrum only through the form of $\lds(\varepsilon;\hfield)$
-at the selected energy, the thermodynamic phenomena can be listed
-systematically by the ways in which $\lds$ can fail to be analytic, or to
-be strictly concave, in its two arguments (Table~\ref{tab:forms}). The
-cases fall into two classes.
+\subsection{Regular and singular points}
+\label{sec:forms_regular}
+
+The \lndos{} is non-negative, non-decreasing and, for short-range
+interactions, concave (Section~\ref{sec:large_ext}); a concave function
+is continuous and differentiable except at countably many points, so that
+$\lds$ is a well-behaved function with isolated singular points, together
+with a lower edge $\varepsilon_0(\hfield)$ at which it starts. The
+minimisation~\eqref{eq:filt_legendre} is a map from the form of $\lds$ to
+the form of $\omega$, and the map preserves analyticity at a
+\emph{regular point}: if $\lds$ is analytic at $\varepsilon_*$ with
+$\lds_{\varepsilon\varepsilon}<0$, and analytic in $\hfield$ there, then
+the stationarity condition~\eqref{eq:filt_stat} can be solved for an
+analytic $\varepsilon_*(T,\hfield)$ by the implicit-function theorem, and
+$\omega$ is analytic (Appendix~\ref{sec:tools_power}). A non-analytic
+dependence of $\omega$ on $T$ or $\hfield$, a \emph{phase transition},
+requires one of three things: that $\lds$ be non-analytic at the selected
+energy, that its curvature vanish there, or that the selected energy be
+not unique. The last case arises where $\lds$ is linear or non-concave on
+an interval, and the first two are the non-analytic points of $\lds$ in
+the energy. A fourth possibility concerns the lower edge: at $T=0$ the
+selected energy is $\varepsilon_0(\hfield)$ itself, and a non-analytic
+dependence of the edge on a parameter is a transition at zero
+temperature. Where $\lds$ changes its form between two energies but is
+analytic throughout, $\omega$ is analytic and the observables change
+gradually between the two corresponding temperatures: a \emph{crossover}.
+All of these are properties of the graph of $\lds$, defined for every
+Hamiltonian, whether or not a symmetry or an order parameter is involved.
+
+The strength of a singularity of $\omega$ follows from that of $\lds$ by
+the rules of Appendix~\ref{sec:tools}. Near a singular point the local
+form of $\lds$ is a regular part plus a singular term
+$B_\pm|\delta\varepsilon|^{\sigma}$, possibly with a slowly varying
+factor (Eq.~\eqref{eq:tools_local}), and the singular term is
+\emph{leading} or \emph{subleading} to the regular quadratic term
+according as $\sigma<2$ or $\sigma>2$ with a non-zero curvature. The
+exponent of a leading term is transformed by the minimisation, into
+$\sigma/(\sigma-1)$, and that of a subleading term is transmitted
+unchanged (Lemmas~\ref{lem:balance} and~\ref{lem:sublead}). The two
+limiting forms are the logarithm, for which the local exponent
+$d\ln|\lds_{\rm sing}|/d\ln|\delta\varepsilon|$ tends to zero, and the
+essential singularity, for which it diverges; neither has an exponent in
+the usual sense (Appendix~\ref{sec:tools_logs}). A homogeneity of the
+singular term in the energy and the parameters jointly is the case in
+which the form of $\lds$ carries a set of exponents and no scale, and it
+is the source of the scaling forms (Section~\ref{sec:filt_lowenergy}).
+
+\subsection{Two classes of non-analyticity}
+\label{sec:forms_classes}
+
+The thermodynamic phenomena can therefore be listed systematically by the
+ways in which $\lds$ can fail to be analytic, or to be strictly concave,
+in its two arguments (Table~\ref{tab:forms}). The cases fall into two
+classes.
 \begin{enumerate}[label=(\arabic*),itemsep=0pt]
 \item \emph{Non-analyticity in the energy.} At a fixed $\hfield$ the
   graph of $\lds$ over the energy axis has a kink, a linear or a
@@ -996,8 +1014,7 @@ A homogeneity of $\lds$ in both arguments combines the two: the
 non-analytic point in the energy carries a field exponent $b$. Each row of
 the table is a property of the graph of $\lds$ alone, defined for every
 Hamiltonian, and its image in $\omega$ follows from
-Eq.~\eqref{eq:filt_legendre} by the rules of Appendix~\ref{sec:tools}. The
-sections named in the table work out the rows.
+Eq.~\eqref{eq:filt_legendre} by the rules of Appendix~\ref{sec:tools}.
 \begin{table}[htbp]
 \centering
 \small
@@ -1044,7 +1061,23 @@ essential singularity of $\omega$ & Kosterlitz--Thouless transition
 (Section~\ref{sec:filt_nonpower}) \\[2pt]
 power law $\cA(\delta\varepsilon)^{\sigma}$, $\sigma<1$, at the lower edge &
 $c_\mu\propto T^{\sigma/(1-\sigma)}$ & low-temperature power laws, gapless
-phases (Sections~\ref{sec:filt_power_mb}, \ref{sec:soc}) \\[2pt]
+phases, Fermi and non-Fermi liquids, two-level systems
+(Sections~\ref{sec:filt_power_mb}, \ref{sec:disorder}--\ref{sec:soc}) \\[2pt]
+$\lds-\lds_0\propto-x\ln x$ at the lower edge, $x\propto\delta\varepsilon/\Delta$ &
+$c_\mu\propto(\Delta/k_BT)^{2}e^{-\Delta/k_BT}$ & gap above the ground
+state (Section~\ref{sec:filt_power_mb}) \\[2pt]
+$\lds\to\lds_0>0$ at the lower edge &
+$S\to V\lds_0$ for $T\to0$ & residual entropy, frustration
+(Section~\ref{sec:frustration}) \\[2pt]
+rise of $\lds$ to $\lds_0$ within a width $W$ above the edge &
+maximum of $c_\mu$ at $k_BT\sim W$ with a $T^{-2}$ tail & narrow group of
+levels, frustration (Section~\ref{sec:frustration}) \\[2pt]
+several families of levels, $\lds=\max_k\lds_k$ &
+$\omega=\min_k\omega_k$; exchanges of the minimum & competing orders,
+order by disorder (Section~\ref{sec:frustration}) \\[2pt]
+essential singularity at the lower edge &
+transition rounded, no exponent & Lifshitz tail, disorder
+(Section~\ref{sec:disorder}) \\[2pt]
 \midrule
 \multicolumn{3}{l}{\emph{(1) and (2) combined: homogeneity in both arguments}} \\[2pt]
 homogeneous in $(\delta\varepsilon,\hfield)$ about $\varepsilon_*$ &
@@ -1062,6 +1095,76 @@ $\omega(0,\hfield)=\varepsilon_0(\hfield)$ non-analytic & quantum transition
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{The instances}
+\label{sec:forms_instances}
+
+The following sections are the rows of Table~\ref{tab:forms}.
+Section~\ref{sec:transitions} treats the rows whose image is a
+singularity of $\omega$, the discontinuous, continuous and quantum
+transitions, and the crossover as the regular case.
+Section~\ref{sec:filt_lowenergy} treats the rows that carry exponents, the
+power law at the lower edge and the homogeneity about an energy, from
+which the scaling functions, the critical exponents, the correlation
+length and finite-size scaling follow. Section~\ref{sec:beyond} treats the
+forms of $\lds$ at the lower edge that are produced by frustration (a
+residual entropy, a narrow group of levels, several families of levels),
+by disorder (a filled gap, a Lifshitz tail, a power law with a
+non-universal exponent) and by the absence of quasiparticles (a power
+law with $\sigma\neq\tfrac12$), none of which involves a broken symmetry.
+In every case the statement is the same: the thermodynamics is the image
+of the form of $\lds$ at the energy that the temperature selects.
+
+\section{Phase transitions and crossovers}
+\label{sec:transitions}
+
+For a finite system $\Xi(\beta)$ is a sum of analytic functions, and nothing
+is singular (Section~\ref{sec:filt_dist}). The limit $V\to\infty$ replaces
+the sum by the minimisation~\eqref{eq:filt_legendre}, and the minimum of a
+family of functions can be non-analytic in its parameters. A phase
+transition is therefore a property of a minimisation: the different ways in which the
+minimum value of a function can depend non-analytically on a parameter
+(Appendix~\ref{sec:tools_power}) are the kinds of transition, the rows of
+Table~\ref{tab:forms} whose image is a singularity of $\omega$.
+If $\Fen$ is analytic at its minimiser, with a non-zero second derivative, and the
+minimiser is unique, the stationarity condition~\eqref{eq:filt_stat} can be
+solved for an analytic $\varepsilon_*(T,\hfield)$, and $\omega$ is analytic
+(Appendix~\ref{sec:tools_power}). The thermodynamic potential is therefore
+non-analytic only where
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item the minimiser $\varepsilon_*$ jumps between two (or more) separate minima of $\Fen$;
+\item the minimiser $\varepsilon_*$ is unique and $\lds$ is non-analytic at
+  $\varepsilon_*$: its curvature vanishes there
+  ($\lds_{\varepsilon\varepsilon}\to0$, i.e.\ $c_\mu\to\infty$ by
+  Eq.~\eqref{eq:filt_curvmain}), or is discontinuous there
+  ($\lds_{\varepsilon\varepsilon}(\varepsilon_*^{+})\neq\lds_{\varepsilon\varepsilon}(\varepsilon_*^{-})$,
+  i.e.\ $c_\mu$ jumps), or is finite and continuous but not analytic;
+\item the lower edge $\varepsilon_0(\hfield)$ of the spectrum, at which the
+  minimiser lies for $T\to0$, is non-analytic in $\hfield$.
+\end{enumerate}
+These are the discontinuous, the continuous and the quantum transition
+(Fig.~\ref{fig:transitions}). The weaker the non-analyticity, the higher the
+order\footnote{In Ehrenfest's classification a transition is of order $k$ if
+the $k$th is the lowest derivative of the thermodynamic potential that is
+discontinuous or divergent.} of the transition. In case~(a) $\omega$ has a
+kink: first order. In case~(b) a non-analytic term
+$\propto|\varepsilon-\varepsilon_c|^{\sigma}$ of $\lds$ gives a non-analytic
+term $\propto|T-T_c|^{p}$ of $\omega$, with $p=\sigma/(\sigma-1)$ or
+$p=\sigma$ (Eqs.~\eqref{eq:filt_crit} and~\eqref{eq:filt_critexp2}), and the
+lowest singular derivative of $\omega$ is of the order $\lceil p\rceil$, the
+smallest integer not less than $p$. Notice that the classification is by the relocation
+of the thermal energy through the spectrum, not by a symmetry.\footnote{If $\lds$
+is analytic, the non-analyticities of the minimum are generically two minima of
+equal value and, when a second parameter is tuned, a minimum at which the second and third derivatives of
+$\Fen$ vanish (singularity theory~\cite{Arnold}). The latter has
+$\lds_{\rm sing}\propto-(\varepsilon-\varepsilon_c)^{4}$, i.e.\ $\sigma=4$ in
+Assumption~\ref{ass:crit} and $c_\mu\propto|t|^{-2/3}$: the mean-field
+critical end point of a line of discontinuous transitions, at which the
+energy responds to the temperature as a mean-field order parameter responds
+to its field. Any other exponent requires $\lds$ itself to be non-analytic at
+$\varepsilon_c$. In convex analysis, $\omega(T)$ is, up to signs, the
+Legendre--Fenchel transform of $\lds$; it is concave in $T$ and has a kink
+exactly where the minimiser is not unique~\cite{Rockafellar,Touchette2009}.}
 
 \begin{figure}[htbp]
 \centering
