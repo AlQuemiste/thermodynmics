@@ -922,15 +922,6 @@ singularity of $\omega$ is a singularity of  $\ln\cN$ at the thermal energy or
 a discontinuity of the thermal energy. The following sections make
 these statements precise.
 
-%% 1) Non-analyticity in \varepsilon;
-%% 2) Non-analyticity in \hfield;
-%% In each case of singularity, what can we say about the characteristic equation which determines the eigenvalues of H \Psi = E \Psi?
-%% What can be said about the operator structure of the Hamiltonian, in case of scaling?
-%% The solution of any eigenvalue equation can be encoded faithfully in \rho(\varepsilon) = \sum_{\alpha} \delta(\varepsilon - \varepsilon_{\alpha}).
-%% Every case can be categorised in terms of the spectrum. Categorisation of cases leads to a variety of phase transition, cross-over, etc.
-%% Can we say anything about the energy spectrum by inverting $\cN(\enrgy)$ to obtain $\enrgy(\cN)$, based on known exponents? What does $\enrgy(\cN)$ tell us? some "dispersion"?
-
-
 
 \section{Phase transitions and crossovers}
 \label{sec:transitions}
@@ -983,11 +974,27 @@ Legendre--Fenchel transform of $\lds$; it is concave in $T$ and has a kink
 exactly where the minimiser is not unique~\cite{Rockafellar,Touchette2009}.}
 
 \paragraph{The forms of the \lndos{} and their images.} Since $\omega$
-depends on the spectrum only through the form of $\lds$ at the selected
-energy, the thermodynamic phenomena can be listed systematically by the
-ways in which $\lds$ can fail to be analytic, or to be strictly concave,
-at an energy $\varepsilon_*$ or in a parameter (Table~\ref{tab:forms}).
-Each row is a property of the graph of $\lds$ alone, defined for every
+depends on the spectrum only through the form of $\lds(\varepsilon;\hfield)$
+at the selected energy, the thermodynamic phenomena can be listed
+systematically by the ways in which $\lds$ can fail to be analytic, or to
+be strictly concave, in its two arguments (Table~\ref{tab:forms}). The
+cases fall into two classes.
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item \emph{Non-analyticity in the energy.} At a fixed $\hfield$ the
+  graph of $\lds$ over the energy axis has a kink, a linear or a
+  non-concave stretch, a point of vanishing, discontinuous or singular
+  curvature, or an essential singularity, at an energy $\varepsilon_*$; the
+  image is a non-analytic dependence of $\omega$ on $T$ at the temperature
+  that selects $\varepsilon_*$. The lower edge $\varepsilon_0$ belongs to
+  this class as the energy selected by $T\to0$.
+\item \emph{Non-analyticity in the parameter.} At a fixed energy, or at
+  the lower edge, $\lds$ or $\varepsilon_0$ is non-analytic in $\hfield$
+  at some $\hfield_c$; the image is a non-analytic dependence of $\omega$
+  on $\hfield$ at a fixed temperature, including $T=0$.
+\end{enumerate}
+A homogeneity of $\lds$ in both arguments combines the two: the
+non-analytic point in the energy carries a field exponent $b$. Each row of
+the table is a property of the graph of $\lds$ alone, defined for every
 Hamiltonian, and its image in $\omega$ follows from
 Eq.~\eqref{eq:filt_legendre} by the rules of Appendix~\ref{sec:tools}. The
 sections named in the table work out the rows.
@@ -995,14 +1002,16 @@ sections named in the table work out the rows.
 \centering
 \small
 \caption{The forms of the \lndos{} and the thermodynamic phenomena they
-produce. $\delta\varepsilon=\varepsilon-\varepsilon_*$, and $t$ is the
+produce, by the variable in which $\lds$ is non-analytic.
+$\delta\varepsilon=\varepsilon-\varepsilon_*$, and $t$ is the
 relative distance of $T$ from the temperature that selects
 $\varepsilon_*$.}
 \label{tab:forms}
 \begin{tabular}{p{0.36\linewidth}p{0.30\linewidth}p{0.26\linewidth}}
 \toprule
-Form of $\lds$ at $\varepsilon_*$ & Image in $\omega(T,\hfield)$ & Phenomenon \\
+Form of $\lds$ & Image in $\omega(T,\hfield)$ & Phenomenon \\
 \midrule
+\multicolumn{3}{l}{\emph{(1) Non-analyticity in the energy, at $\varepsilon_*$ and fixed $\hfield$}} \\[2pt]
 analytic, $\lds_{\varepsilon\varepsilon}<0$; the form changes between two
 energies &
 $\omega$ analytic; the observables change between the two temperatures &
@@ -1036,9 +1045,13 @@ essential singularity of $\omega$ & Kosterlitz--Thouless transition
 power law $\cA(\delta\varepsilon)^{\sigma}$, $\sigma<1$, at the lower edge &
 $c_\mu\propto T^{\sigma/(1-\sigma)}$ & low-temperature power laws, gapless
 phases (Sections~\ref{sec:filt_power_mb}, \ref{sec:soc}) \\[2pt]
+\midrule
+\multicolumn{3}{l}{\emph{(1) and (2) combined: homogeneity in both arguments}} \\[2pt]
 homogeneous in $(\delta\varepsilon,\hfield)$ about $\varepsilon_*$ &
 $\omega_{\rm sing}$ a scaling function of $\hfield/|t|^{\Delta_\hfield}$ &
 scaling, exponents (Sections~\ref{sec:filt_scaling0}, \ref{sec:filt_critical}) \\[2pt]
+\midrule
+\multicolumn{3}{l}{\emph{(2) Non-analyticity in the parameter, at $\hfield_c$ and fixed $T$}} \\[2pt]
 $\lds=\max(\lds_+,\lds_-)$ of two families: kink in $\hfield$ at fixed
 $\varepsilon$ &
 kink of $\omega$ in $\hfield$; $a$ jumps & discontinuous transition in a
