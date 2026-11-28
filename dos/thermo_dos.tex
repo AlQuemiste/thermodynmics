@@ -361,8 +361,9 @@ $\rho\mapsto\Xi(\beta)$ has four properties.
   the scale $k_BT$. Thermodynamics at temperature $T$ does not resolve
   structure of $\rho$ finer than $k_BT$; otherwise test functions are required that
   are narrow in energy, i.e.\ a spectroscopy. The reconstruction of $\rho$
-  from $\Xi(\beta)$ at real $\beta$ is unique but unstable
-  (Appendix~\ref{app:generating}).
+  from $\Xi(\beta)$ at real $\beta$ is unique but unstable: the inverse
+  Laplace transform requires the analytic continuation of $\Xi$ to complex
+  $\beta$, which small errors of $\Xi$ spoil.
 \end{itemize}
 
 \subsection{Thermodynamic quantities as derivatives of the partition function}
@@ -3946,50 +3947,6 @@ $ \delta\hat A = \hat A - \langle\hat A\rangle $,
 with equality on the right if and only if $ \hat A $ connects only states
 of equal energy, i.e.\ is conserved. A conserved quantity responds exactly
 as much as it fluctuates; a non-conserved one responds less.
-
-\section{The partition function as a generating function}
-\label{app:generating}
-
-\paragraph{Cumulants and large deviations.} For a Fock space of finite
-dimension $D$, $\rho/D$ is the probability density of the energy when all
-eigenstates have equal weight ($T=\infty$), and
-$\Xi(\beta)/D=\langle e^{-\beta\enrg}\rangle_\infty$ is its moment-generating
-function: $\ln\Xi$ generates the cumulants of the
-energy~\cite[Sec.~4.3]{Honerkamp},
-$\partial^{n}\ln\Xi/\partial\beta^{n}=(-1)^{n}\kappa_n$ with $\kappa_n$ the
-$n$th cumulant under $P_T$ (Eq.~\eqref{eq:filt_moments} for $n=1,2$). A
-change of temperature is an exponential reweighting of one and the same
-distribution $\rho$. In these terms Section~\ref{sec:large} is an instance
-of the theory of large deviations~\cite{Touchette2009}: up to a constant,
-$-\lds/k_B$ is the rate function of the energy per unit volume, $-\beta\omega$
-is the scaled cumulant-generating function, and
-Eq.~\eqref{eq:filt_legendre} is the Legendre transform that relates them.
-
-\paragraph{Inversion and resolution.} $\Xi(\beta)$ is analytic in the
-half-plane ${\rm Re}\,\beta>0$. On the imaginary axis, $\beta=it/\hbar$,
-$\Xi=\Tr e^{-i\hat{\mathcal H}t/\hbar}$ is the trace of the evolution
-operator and the Fourier transform of $\rho$, which is inverted stably: a
-structure of width $\Delta$ in energy is resolved from times up to
-$\hbar/\Delta$ (spectroscopy). Thermodynamics has access to $\Xi$ on the real
-$\beta$ axis only. The inverse Laplace transform,
-\[
-  \rho(\enrg)=\frac{1}{2\pi i}\int_{\beta_0-i\infty}^{\beta_0+i\infty}
-  d\beta\;\Xi(\beta)\,e^{\beta\enrg} ,
-\]
-runs parallel to the imaginary axis and requires the analytic continuation
-of $\Xi$ from the real axis, which is unique but unstable against small
-errors of $\Xi$: the Laplace transform is injective and yet of finite
-resolution (Section~\ref{sec:filt_dist}). For $V\to\infty$ the inversion
-integral is dominated by the saddle point on the real axis at which
-$\enrg=-\partial\ln\Xi/\partial\beta$; there
-$\ln\rho\asymp\beta\enrg+\ln\Xi$, i.e.\
-$S=(\langle\hat{\mathcal H}\rangle-\Omega)/T$, the Legendre transform inverse
-to Eq.~\eqref{eq:filt_legendre}.
-
-\paragraph{Zeros.} For a finite Fock space $\Xi(\beta)$ is a finite sum of
-exponentials. It is positive on the real axis, and its zeros lie at complex
-$\beta$. A singularity of $\omega$ at a real temperature can arise for
-$V\to\infty$ only where zeros approach the real axis~\cite{Fisher1965}.
 
 \section{The transverse-field Ising chain: derivations}
 \label{app:tfim}
