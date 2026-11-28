@@ -104,7 +104,8 @@ the form of $\lds$ near that energy. The article is organised as follows.
   \emph{finite} system are its pairings with test functions built from the
   Boltzmann factor. In a finite system, an external field moves the levels
   without creating or removing any, and the static responses
-  are derivatives of $\rho$ with respect to the field.
+  are derivatives of $\rho$ with respect to the field
+  (Appendix~\ref{app:derivatives}).
 \item \emph{Large size} (Section~\ref{sec:large}). The Legendre
   transform~\eqref{eq:filt_legendre} gives the entropy, the heat capacity
   and the responses in terms of $\lds$ and its derivatives at
@@ -334,7 +335,7 @@ Boltzmann factor $e_\beta(\enrg):=e^{-\beta\enrg}$,
 and every equilibrium quantity is such a pairing: the moments of the energy
 are $\langle\rho,\enrg^{n}e_\beta\rangle/\Xi$, and the mean of $\hat A$ is
 $\langle\rho_A,e_\beta\rangle/\Xi$
-(Sections~\ref{sec:filt_mb} and~\ref{sec:filt_resp}). The map
+(Appendix~\ref{app:derivatives}). The map
 $\rho\mapsto\Xi(\beta)$ has four properties.
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item \emph{Linearity and additivity.} The map is linear in $\rho$. For two
@@ -364,188 +365,41 @@ $\rho\mapsto\Xi(\beta)$ has four properties.
   (Appendix~\ref{app:generating}).
 \end{itemize}
 
-\subsection{Energy, entropy and heat capacity}
-\label{sec:filt_mb}
+\subsection{Thermodynamic quantities as derivatives of the partition function}
+\label{sec:filt_summary}
 
-Since $\hat{\mathcal H}$ does not depend on $T$ at fixed $\mu$, each
-derivative of Eq.~\eqref{eq:filt_laplace} with respect to $\beta$ produces a
-factor $-\enrg$:
-\begin{equation}\label{eq:filt_moments}
-\begin{gathered}
-  \langle\hat{\mathcal H}^{n}\rangle
-  = \frac{(-1)^{n}}{\Xi}\frac{\partial^{n}\Xi}{\partial\beta^{n}}\evalat_{\mu, V}
-  = \frac{1}{\Xi}\int_{-\infty}^{+\infty} d\enrg\;\enrg^{n}\rho(\enrg)\,e^{-\beta\enrg} ,
-  \\
-  \langle\hat{\mathcal H}\rangle = -\frac{\partial\ln\Xi}{\partial\beta}\evalat_{\mu, V} ,
-  \qquad
-  \Var(\hat{\mathcal H}) = \frac{\partial^{2}\ln\Xi}{\partial\beta^{2}}\evalat_{\mu, V} .
-\end{gathered}
-\end{equation}
-The Gibbs entropy of $\hat\rho_{\rm eq}$ is $S=-k_B\sum_ap_a\ln p_a$; with
-$\ln p_a=-\beta\enrg_a-\ln\Xi$,
-\begin{equation}\label{eq:filt_mb}
-  S = k_B\Big(\ln\Xi - \beta\,\frac{\partial\ln\Xi}{\partial\beta}\Big)
-  = \frac{\langle\hat{\mathcal{H}}\rangle - \Omega}{T} , \qquad
-  C_\mu := T\,\frac{\partial S}{\partial T}\bigg|_{\mu, V}
-  = k_B\beta^{2}\,\frac{\partial^{2}\ln\Xi}{\partial\beta^{2}}
-  = \frac{\Var(\hat{\mathcal{H}})}{k_BT^{2}} .
-\end{equation}
-Since $\partial/\partial T=-k_B\beta^{2}\,\partial/\partial\beta$ and
-$\langle\hat{\mathcal H}\rangle=-\partial\ln\Xi/\partial\beta$, also
-$C_\mu=\partial\langle\hat{\mathcal H}\rangle/\partial T$ at fixed $\mu$ and
-$V$.
-
-\subsection{Response and correlation functions}
-\label{sec:filt_corr}\label{sec:filt_resp}
-
-Let fields $\hfield_i$ couple to Hermitian operators $\hat A_i$,
-$ \hat{\mathcal{H}}(\{\hfield_i\}) = \hat{\mathcal{H}} - \sum_i\hfield_i\hat A_i $.
-Since the Boltzmann factor in Eq.~\eqref{eq:filt_laplace} is independent of
-the fields, every derivative with respect to a field acts on $ \rho $ alone:
-\begin{equation}\label{eq:Xi-derivatives}
-  \Xi^{(i)} := \frac{\partial\Xi}{\partial \hfield_i}
-  = \int d\enrg\;\frac{\partial\rho}{\partial \hfield_i}\,e^{-\beta\enrg} ,
-  \qquad
-  \Xi^{(ij)} := \frac{\partial^{2}\Xi}{\partial \hfield_i\,\partial \hfield_j}
-  = \int d\enrg\;\frac{\partial^{2}\rho}{\partial \hfield_i\,\partial \hfield_j}\,e^{-\beta\enrg} .
-\end{equation}
-The first derivative is evaluated as follows:
-\begin{equation}\label{eq:filt_Xi1}
-\begin{aligned}
-  \Xi^{(i)}
-  &=\Big\langle\frac{\partial\rho}{\partial\hfield_i},e_\beta\Big\rangle
-  =\Big\langle\frac{\partial\rho_{A_i}}{\partial\enrg},e_\beta\Big\rangle
-  =-\langle\rho_{A_i},e_\beta'\rangle
-  \\
-  &=\beta\,\langle\rho_{A_i},e_\beta\rangle
-  =\beta\,\Tr\big[\hat A_i\,e^{-\beta\hat{\mathcal H}}\big]
-  =\beta\,\Xi\,\langle\hat A_i\rangle .
-\end{aligned}
-\end{equation}
-None of the steps requires the $\hat A_i$ to commute with $\hat{\mathcal H}$ or with each other.
-With $\Omega=-k_BT\ln\Xi$, Eq.~\eqref{eq:filt_Xi1} and its derivative with
-respect to $\hfield_j$ give
-\begin{equation}\label{eq:filt_param}
-\begin{aligned}
-  \langle\hat A_i\rangle &= k_BT\,\frac{\Xi^{(i)}}{\Xi}
-  =k_BT\,\frac{\partial\ln\Xi}{\partial\hfield_i}
-  =-\frac{\partial\Omega}{\partial\hfield_i} ,
-  \\
-  \chi_{ij} &:= \frac{\partial\langle\hat A_i\rangle}{\partial \hfield_j}\bigg|_{T,\mu, V}
-  =k_BT\,\frac{\partial^{2}\ln\Xi}{\partial\hfield_i\,\partial\hfield_j}
-  = k_BT\left[\frac{\Xi^{(ij)}}{\Xi} - \frac{\Xi^{(i)}\,\Xi^{(j)}}{\Xi^{2}}\right] :
-\end{aligned}
-\end{equation}
-the conjugate quantity is the Laplace transform of
-$\partial \rho/\partial \hfield_i$, and the static response function that of
-the mixed second derivative of $\rho$ less the product of the first ones,
-each normalised by $ \Xi $. The response function is symmetric,
-$\chi_{ij}=\chi_{ji}$, because the two derivatives of $\ln\Xi$ commute: for
-a Fock space of finite dimension $\Xi$ is an analytic function of the fields.
-The expression of $\chi_{ij}$ in terms of the slopes and curvatures of the
-levels is Eq.~\eqref{eq:filt_corr} of Appendix~\ref{app:lehmann}.
-
-\paragraph{Correlation function.} Let $\hat A_i=\hat m_i$ be the
-order-parameter operator of the component (site) $i$ at position
-$\mathbf r_i$, and $\hfield_i$ the local field at this site. If all
-$\hat m_i$ commute with $\hat{\mathcal H}$ and with each other (a classical
-model such as the Ising model), they are diagonal in the eigenbasis,
-$\hat m_i|a\rangle=m^{i}_a|a\rangle$, and the fields shift the levels
-linearly without changing the eigenvectors,
-$\enrg_a(\{\hfield_i\})=\enrg_a-\sum_i\hfield_i\,m^{i}_a$. The derivatives of
-$\Xi=\sum_a\exp[-\beta(\enrg_a-\sum_i\hfield_im^{i}_a)]$ are
-$\Xi^{(i)}=\beta\,\Xi\,\langle\hat m_i\rangle$ and
-$\Xi^{(ij)}=\beta^{2}\,\Xi\,\langle\hat m_i\hat m_j\rangle$, and
-Eq.~\eqref{eq:filt_param} becomes
-\begin{equation}\label{eq:filt_G}
-  k_BT\,\chi_{ij}=G_{ij}:=\langle\hat m_i\hat m_j\rangle
-  -\langle\hat m_i\rangle\langle\hat m_j\rangle
-\end{equation}
-exactly\footnote{In a quantum model $k_BT\chi_{ij}$ is the zero-frequency
-part of the correlation function and differs from the equal-time $G_{ij}$
-(Appendix~\ref{app:lehmann}).}: two sites are positively correlated if the
-levels that are lowered by a field at $i$ are also lowered by a field at
-$j$.
-
-\paragraph{Modulated field.} A modulated field of a single wave vector
-$\mathbf q$, $\hfield_i=\hfield_{\mathbf q}\cos(\mathbf q\cdot\mathbf r_i)$,
-with the real amplitude $\hfield_{\mathbf q}$ as its only
-parameter,\footnote{A general field is the superposition
-$\sum_{\mathbf q}\hfield_{\mathbf q}\hat M_{\mathbf q}$ of such modes. One
-mode suffices here, because $\chi(\mathbf q)$ is the second derivative with
-respect to $\hfield_{\mathbf q}$ alone. The modulation is a cosine, not
-$e^{i\mathbf q\cdot\mathbf r_i}$, so that $\hat M_{\mathbf q}$ is Hermitian;
-it is the real part of the Fourier component
-$\sum_ie^{i\mathbf q\cdot\mathbf r_i}\hat m_i$.} changes the Hamiltonian to
-\begin{equation}\label{eq:filt_Mq}
-  \hat{\mathcal H}-\sum_i\hfield_i\,\hat m_i
-  =\hat{\mathcal H}-\hfield_{\mathbf q}\,\hat M_{\mathbf q} ,
-  \qquad
-  \hat M_{\mathbf q}:=\sum_i\cos(\mathbf q\cdot\mathbf r_i)\,\hat m_i :
-\end{equation}
-the amplitude is a single parameter of the Hamiltonian, conjugate to
-$\hat M_{\mathbf q}$. For a translation-invariant system (a lattice of $V$
-sites with periodic boundary conditions) $\chi_{ij}=\chi(\mathbf r_i-\mathbf r_j)$
-at $\hfield_{\mathbf q}=0$, and the \emph{susceptibility at the wave vector}
-$\mathbf q$ is the Fourier transform
-\begin{equation}\label{eq:filt_chiq_def}
-  \chi(\mathbf q):=\sum_{\mathbf r}e^{-i\mathbf q\cdot\mathbf r}\chi(\mathbf r)
-  =\sum_{\mathbf r}\cos(\mathbf q\cdot\mathbf r)\,\chi(\mathbf r)
-\end{equation}
-at the wave vectors allowed by the boundary conditions; the second form
-holds because $\chi_{ij}=\chi_{ji}$ gives $\chi(\mathbf r)=\chi(-\mathbf r)$,
-so that $\chi(\mathbf q)$ is real and even in $\mathbf q$. It is obtained
-directly as the response of $\hat M_{\mathbf q}$ to its conjugate field.
-The modulated field changes the mean of $\hat m_i$ through the local fields
-$\hfield_j=\hfield_{\mathbf q}\cos(\mathbf q\cdot\mathbf r_j)$: by
-Eq.~\eqref{eq:filt_param} and the chain rule,
-$\partial\langle\hat m_i\rangle/\partial\hfield_{\mathbf q}
-=\sum_j\chi_{ij}\cos(\mathbf q\cdot\mathbf r_j)$, and therefore
-\begin{equation}\label{eq:filt_chiq_exact}
-  \frac{\partial\langle\hat M_{\mathbf q}\rangle}{\partial\hfield_{\mathbf q}}\bigg|_{\hfield_{\mathbf q}=0}
-  =\sum_{ij}\cos(\mathbf q\cdot\mathbf r_i)\cos(\mathbf q\cdot\mathbf r_j)\,\chi_{ij}
-  =\tfrac12V\chi(\mathbf q) .
-\end{equation}
-The second equality is evaluated with
-$\cos a\cos b=\tfrac12[\cos(a-b)+\cos(a+b)]$ and
-$\mathbf r:=\mathbf r_i-\mathbf r_j$: the double sum consists of two terms.
-The first,
-$\tfrac12\sum_j\sum_{\mathbf r}\cos(\mathbf q\cdot\mathbf r)\,\chi(\mathbf r)$,
-equals $\tfrac12V\chi(\mathbf q)$ by Eq.~\eqref{eq:filt_chiq_def}. The second,
-$\tfrac12\sum_{\mathbf r}\chi(\mathbf r)\sum_j\cos(\mathbf q\cdot\mathbf r+2\mathbf q\cdot\mathbf r_j)
-=\tfrac12\,{\rm Re}\sum_{\mathbf r}e^{i\mathbf q\cdot\mathbf r}\chi(\mathbf r)
-\sum_je^{2i\mathbf q\cdot\mathbf r_j}$,
-vanishes by the lattice sum
-\begin{equation}\label{eq:filt_latsum}
-  \sum_{j=1}^{V}e^{i\mathbf k\cdot\mathbf r_j}
-  =\begin{cases} V & \text{if $\mathbf k$ is a reciprocal-lattice vector,}\\[2pt]
-  0 & \text{for every other allowed $\mathbf k$,}\end{cases}
-\end{equation}
-applied to $\mathbf k=2\mathbf q$.\footnote{For a hypercubic lattice of
-$V=L^{d}$ sites with periodic boundary conditions the allowed wave vectors
-are $\mathbf k=2\pi\mathbf n/L$ with integer $\mathbf n$, and the sum
-factorises into $d$ geometric sums,
-$\prod_{\alpha}\sum_{x=0}^{L-1}e^{ik_\alpha x}
-=\prod_\alpha(1-e^{ik_\alpha L})/(1-e^{ik_\alpha})$. Each numerator vanishes
-for an allowed $\mathbf k$, so that the product vanishes unless a
-denominator does, i.e.\ unless $e^{ik_\alpha}=1$ for every $\alpha$, in which
-case every term of the sum equals $1$. For $\mathbf k=2\mathbf q$ with
-$\mathbf q$ in the first Brillouin zone the exceptions are $\mathbf q=0$
-and the wave vectors with $2\mathbf q$ on the zone boundary, e.g.\
-$\mathbf q=(\pi,0,\dots)$; there the factor $\tfrac12$, the mean of
-$\cos^{2}$, is replaced by $1$. The same sum with $\mathbf k=\mathbf q$ gives
-$\sum_j\cos(\mathbf q\cdot\mathbf r_j)=0$ for every allowed
-$\mathbf q\neq0$ in the first Brillouin zone, which is used in
-Section~\ref{sec:large_laplace}.} Since
-$\langle\hat M_{\mathbf q}\rangle=k_BT\,\partial\ln\Xi/\partial\hfield_{\mathbf q}$
-(Eq.~\eqref{eq:filt_param} with $\hat A=\hat M_{\mathbf q}$),
-\begin{equation}\label{eq:filt_chiq_lnXi}
-  \chi(\mathbf q)=\frac{2}{V}\,\frac{\partial\langle\hat M_{\mathbf q}\rangle}{\partial\hfield_{\mathbf q}}\bigg|_{\hfield_{\mathbf q}=0}
-  =\frac{2k_BT}{V}\,\frac{\partial^{2}\ln\Xi}{\partial \hfield_{\mathbf q}^{2}}\bigg|_{\hfield_{\mathbf q}=0} :
-\end{equation}
-the susceptibility at the wave vector $\mathbf q$ is the second derivative
-of $\ln\Xi$ with respect to the amplitude of a modulated field.
-Section~\ref{sec:large_laplace} expresses it through the \lndos.
+Every equilibrium quantity of the finite system is a derivative of $\ln\Xi$,
+i.e.\ a pairing of $\rho$ or of its derivatives with the Boltzmann factor.
+The derivations are collected in Appendix~\ref{app:derivatives}; the
+results used below are the following.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Energy, entropy and heat capacity} (Appendix~\ref{sec:filt_mb}).
+  The moments of the energy are
+  $\langle\hat{\mathcal H}^{n}\rangle=(-1)^{n}\Xi^{-1}\partial^{n}\Xi/\partial\beta^{n}$,
+  the entropy is $S=(\langle\hat{\mathcal H}\rangle-\Omega)/T$, and the heat
+  capacity at fixed $\mu$ and $V$ is the variance of the energy,
+  $C_\mu=\Var(\hat{\mathcal H})/k_BT^{2}=\partial\langle\hat{\mathcal H}\rangle/\partial T$
+  (Eqs.~\eqref{eq:filt_moments} and~\eqref{eq:filt_mb}).
+\item \emph{Response to a field} (Appendix~\ref{sec:filt_resp}). For
+  $\hat{\mathcal H}(\{\hfield_i\})=\hat{\mathcal H}-\sum_i\hfield_i\hat A_i$,
+  the conjugate quantity and the static response function are
+  $\langle\hat A_i\rangle=k_BT\,\partial\ln\Xi/\partial\hfield_i$ and
+  $\chi_{ij}=k_BT\,\partial^{2}\ln\Xi/\partial\hfield_i\partial\hfield_j$
+  (Eq.~\eqref{eq:filt_param}), i.e.\ the Laplace transforms of
+  $\partial\rho/\partial\hfield_i$ and of its second derivatives, by
+  Eq.~\eqref{eq:filt_gA}; no commutation of the $\hat A_i$ with
+  $\hat{\mathcal H}$ is required. For commuting local order parameters
+  $\hat m_i$, $k_BT\chi_{ij}$ is the correlation function $G_{ij}$
+  (Eq.~\eqref{eq:filt_G}).
+\item \emph{Modulated field.} The susceptibility at the wave vector
+  $\mathbf q$ of a translation-invariant system,
+  $\chi(\mathbf q)=\sum_{\mathbf r}e^{-i\mathbf q\cdot\mathbf r}\chi(\mathbf r)$
+  (Eq.~\eqref{eq:filt_chiq_def}), is the second derivative of $\ln\Xi$ with
+  respect to the amplitude $\hfield_{\mathbf q}$ of a field modulated with
+  $\cos(\mathbf q\cdot\mathbf r_i)$,
+  $\chi(\mathbf q)=(2k_BT/V)\,\partial^{2}\ln\Xi/\partial\hfield_{\mathbf q}^{2}$
+  (Eq.~\eqref{eq:filt_chiq_lnXi}).
+\end{itemize}
 
 \section{The limit of large size}
 \label{sec:large}
@@ -905,7 +759,7 @@ then give
 \end{equation}
 where the second relation uses Eq.~\eqref{eq:filt_legendre} and the third
 $C_\mu=\partial\langle\hat{\mathcal H}\rangle/\partial T$
-(Section~\ref{sec:filt_mb}) divided by $V$.
+(Appendix~\ref{sec:filt_mb}) divided by $V$.
 The derivatives are taken at fixed $\mu$ and $\hfield$.
 The minimiser is the thermodynamic energy (per volume), and the
 \lndos{} at the minimiser is the thermodynamic entropy (per volume):
@@ -1690,7 +1544,7 @@ whatever its symmetries.
 $ c_\mu = \mathcal C_0\,T^{\kappa} $ at low temperature, with $S(T=0)=0$.
 Then, by $C_\mu=T\,\partial S/\partial T$ and
 $C_\mu=\partial\langle\hat{\mathcal H}\rangle/\partial T$
-(Eq.~\eqref{eq:filt_mb} and Section~\ref{sec:filt_mb}), with
+(Eq.~\eqref{eq:filt_mb} and Appendix~\ref{sec:filt_mb}), with
 $u-\mu n\to\varepsilon_0$ for $T\to0$,
 $S/V = \int_0^{T}c_\mu\,dT'/T' = \mathcal C_0T^{\kappa}/\kappa$ and
 $u-\mu n-\varepsilon_0 = \int_0^{T}c_\mu\,dT' = \mathcal C_0T^{\kappa+1}/(\kappa+1)$.
@@ -2133,7 +1987,7 @@ order gives
 \]
 The term linear in $\mathbf q$ vanishes because
 $\chi(\mathbf r)=\chi(-\mathbf r)$. This follows from $\chi_{ij}=\chi_{ji}$
-(Section~\ref{sec:filt_corr}) and does not require an inversion symmetry of
+(Appendix~\ref{sec:filt_corr}) and does not require an inversion symmetry of
 the lattice. For an isotropic system, or a lattice of cubic symmetry,
 $\sum_{\mathbf r}(\mathbf q\cdot\mathbf r)^{2}\chi(\mathbf r)
 =(q^{2}/d)\sum_{\mathbf r}r^{2}\chi(\mathbf r)$ in $d$ dimensions,\footnote{The
@@ -3649,13 +3503,203 @@ responses (Sec.~\ref{sec:large_laplace}) & $\varepsilon$ & $T$, $\hfield$ & $\va
 \end{tabular}
 \end{table}
 
+\section{Thermodynamic quantities as derivatives of the partition function}
+\label{app:derivatives}
+
+This appendix derives the exact relations of a finite system summarised in
+Section~\ref{sec:filt_summary}: the energy, the entropy and the heat
+capacity, and the static response to fields, including the susceptibility
+at a wave vector $\mathbf q$.
+
+\subsection{Energy, entropy and heat capacity}
+\label{sec:filt_mb}
+
+Since $\hat{\mathcal H}$ does not depend on $T$ at fixed $\mu$, each
+derivative of Eq.~\eqref{eq:filt_laplace} with respect to $\beta$ produces a
+factor $-\enrg$:
+\begin{equation}\label{eq:filt_moments}
+\begin{gathered}
+  \langle\hat{\mathcal H}^{n}\rangle
+  = \frac{(-1)^{n}}{\Xi}\frac{\partial^{n}\Xi}{\partial\beta^{n}}\evalat_{\mu, V}
+  = \frac{1}{\Xi}\int_{-\infty}^{+\infty} d\enrg\;\enrg^{n}\rho(\enrg)\,e^{-\beta\enrg} ,
+  \\
+  \langle\hat{\mathcal H}\rangle = -\frac{\partial\ln\Xi}{\partial\beta}\evalat_{\mu, V} ,
+  \qquad
+  \Var(\hat{\mathcal H}) = \frac{\partial^{2}\ln\Xi}{\partial\beta^{2}}\evalat_{\mu, V} .
+\end{gathered}
+\end{equation}
+The Gibbs entropy of $\hat\rho_{\rm eq}$ is $S=-k_B\sum_ap_a\ln p_a$; with
+$\ln p_a=-\beta\enrg_a-\ln\Xi$,
+\begin{equation}\label{eq:filt_mb}
+  S = k_B\Big(\ln\Xi - \beta\,\frac{\partial\ln\Xi}{\partial\beta}\Big)
+  = \frac{\langle\hat{\mathcal{H}}\rangle - \Omega}{T} , \qquad
+  C_\mu := T\,\frac{\partial S}{\partial T}\bigg|_{\mu, V}
+  = k_B\beta^{2}\,\frac{\partial^{2}\ln\Xi}{\partial\beta^{2}}
+  = \frac{\Var(\hat{\mathcal{H}})}{k_BT^{2}} .
+\end{equation}
+Since $\partial/\partial T=-k_B\beta^{2}\,\partial/\partial\beta$ and
+$\langle\hat{\mathcal H}\rangle=-\partial\ln\Xi/\partial\beta$, also
+$C_\mu=\partial\langle\hat{\mathcal H}\rangle/\partial T$ at fixed $\mu$ and
+$V$.
+
+\subsection{Response and correlation functions}
+\label{sec:filt_corr}\label{sec:filt_resp}
+
+Let fields $\hfield_i$ couple to Hermitian operators $\hat A_i$,
+$ \hat{\mathcal{H}}(\{\hfield_i\}) = \hat{\mathcal{H}} - \sum_i\hfield_i\hat A_i $.
+Since the Boltzmann factor in Eq.~\eqref{eq:filt_laplace} is independent of
+the fields, every derivative with respect to a field acts on $ \rho $ alone:
+\begin{equation}\label{eq:Xi-derivatives}
+  \Xi^{(i)} := \frac{\partial\Xi}{\partial \hfield_i}
+  = \int d\enrg\;\frac{\partial\rho}{\partial \hfield_i}\,e^{-\beta\enrg} ,
+  \qquad
+  \Xi^{(ij)} := \frac{\partial^{2}\Xi}{\partial \hfield_i\,\partial \hfield_j}
+  = \int d\enrg\;\frac{\partial^{2}\rho}{\partial \hfield_i\,\partial \hfield_j}\,e^{-\beta\enrg} .
+\end{equation}
+The first derivative is evaluated as follows:
+\begin{equation}\label{eq:filt_Xi1}
+\begin{aligned}
+  \Xi^{(i)}
+  &=\Big\langle\frac{\partial\rho}{\partial\hfield_i},e_\beta\Big\rangle
+  =\Big\langle\frac{\partial\rho_{A_i}}{\partial\enrg},e_\beta\Big\rangle
+  =-\langle\rho_{A_i},e_\beta'\rangle
+  \\
+  &=\beta\,\langle\rho_{A_i},e_\beta\rangle
+  =\beta\,\Tr\big[\hat A_i\,e^{-\beta\hat{\mathcal H}}\big]
+  =\beta\,\Xi\,\langle\hat A_i\rangle .
+\end{aligned}
+\end{equation}
+None of the steps requires the $\hat A_i$ to commute with $\hat{\mathcal H}$ or with each other.
+With $\Omega=-k_BT\ln\Xi$, Eq.~\eqref{eq:filt_Xi1} and its derivative with
+respect to $\hfield_j$ give
+\begin{equation}\label{eq:filt_param}
+\begin{aligned}
+  \langle\hat A_i\rangle &= k_BT\,\frac{\Xi^{(i)}}{\Xi}
+  =k_BT\,\frac{\partial\ln\Xi}{\partial\hfield_i}
+  =-\frac{\partial\Omega}{\partial\hfield_i} ,
+  \\
+  \chi_{ij} &:= \frac{\partial\langle\hat A_i\rangle}{\partial \hfield_j}\bigg|_{T,\mu, V}
+  =k_BT\,\frac{\partial^{2}\ln\Xi}{\partial\hfield_i\,\partial\hfield_j}
+  = k_BT\left[\frac{\Xi^{(ij)}}{\Xi} - \frac{\Xi^{(i)}\,\Xi^{(j)}}{\Xi^{2}}\right] :
+\end{aligned}
+\end{equation}
+the conjugate quantity is the Laplace transform of
+$\partial \rho/\partial \hfield_i$, and the static response function that of
+the mixed second derivative of $\rho$ less the product of the first ones,
+each normalised by $ \Xi $. The response function is symmetric,
+$\chi_{ij}=\chi_{ji}$, because the two derivatives of $\ln\Xi$ commute: for
+a Fock space of finite dimension $\Xi$ is an analytic function of the fields.
+The expression of $\chi_{ij}$ in terms of the slopes and curvatures of the
+levels is Eq.~\eqref{eq:filt_corr} of Appendix~\ref{app:lehmann}.
+
+\paragraph{Correlation function.} Let $\hat A_i=\hat m_i$ be the
+order-parameter operator of the component (site) $i$ at position
+$\mathbf r_i$, and $\hfield_i$ the local field at this site. If all
+$\hat m_i$ commute with $\hat{\mathcal H}$ and with each other (a classical
+model such as the Ising model), they are diagonal in the eigenbasis,
+$\hat m_i|a\rangle=m^{i}_a|a\rangle$, and the fields shift the levels
+linearly without changing the eigenvectors,
+$\enrg_a(\{\hfield_i\})=\enrg_a-\sum_i\hfield_i\,m^{i}_a$. The derivatives of
+$\Xi=\sum_a\exp[-\beta(\enrg_a-\sum_i\hfield_im^{i}_a)]$ are
+$\Xi^{(i)}=\beta\,\Xi\,\langle\hat m_i\rangle$ and
+$\Xi^{(ij)}=\beta^{2}\,\Xi\,\langle\hat m_i\hat m_j\rangle$, and
+Eq.~\eqref{eq:filt_param} becomes
+\begin{equation}\label{eq:filt_G}
+  k_BT\,\chi_{ij}=G_{ij}:=\langle\hat m_i\hat m_j\rangle
+  -\langle\hat m_i\rangle\langle\hat m_j\rangle
+\end{equation}
+exactly\footnote{In a quantum model $k_BT\chi_{ij}$ is the zero-frequency
+part of the correlation function and differs from the equal-time $G_{ij}$
+(Appendix~\ref{app:lehmann}).}: two sites are positively correlated if the
+levels that are lowered by a field at $i$ are also lowered by a field at
+$j$.
+
+\paragraph{Modulated field.} A modulated field of a single wave vector
+$\mathbf q$, $\hfield_i=\hfield_{\mathbf q}\cos(\mathbf q\cdot\mathbf r_i)$,
+with the real amplitude $\hfield_{\mathbf q}$ as its only
+parameter,\footnote{A general field is the superposition
+$\sum_{\mathbf q}\hfield_{\mathbf q}\hat M_{\mathbf q}$ of such modes. One
+mode suffices here, because $\chi(\mathbf q)$ is the second derivative with
+respect to $\hfield_{\mathbf q}$ alone. The modulation is a cosine, not
+$e^{i\mathbf q\cdot\mathbf r_i}$, so that $\hat M_{\mathbf q}$ is Hermitian;
+it is the real part of the Fourier component
+$\sum_ie^{i\mathbf q\cdot\mathbf r_i}\hat m_i$.} changes the Hamiltonian to
+\begin{equation}\label{eq:filt_Mq}
+  \hat{\mathcal H}-\sum_i\hfield_i\,\hat m_i
+  =\hat{\mathcal H}-\hfield_{\mathbf q}\,\hat M_{\mathbf q} ,
+  \qquad
+  \hat M_{\mathbf q}:=\sum_i\cos(\mathbf q\cdot\mathbf r_i)\,\hat m_i :
+\end{equation}
+the amplitude is a single parameter of the Hamiltonian, conjugate to
+$\hat M_{\mathbf q}$. For a translation-invariant system (a lattice of $V$
+sites with periodic boundary conditions) $\chi_{ij}=\chi(\mathbf r_i-\mathbf r_j)$
+at $\hfield_{\mathbf q}=0$, and the \emph{susceptibility at the wave vector}
+$\mathbf q$ is the Fourier transform
+\begin{equation}\label{eq:filt_chiq_def}
+  \chi(\mathbf q):=\sum_{\mathbf r}e^{-i\mathbf q\cdot\mathbf r}\chi(\mathbf r)
+  =\sum_{\mathbf r}\cos(\mathbf q\cdot\mathbf r)\,\chi(\mathbf r)
+\end{equation}
+at the wave vectors allowed by the boundary conditions; the second form
+holds because $\chi_{ij}=\chi_{ji}$ gives $\chi(\mathbf r)=\chi(-\mathbf r)$,
+so that $\chi(\mathbf q)$ is real and even in $\mathbf q$. It is obtained
+directly as the response of $\hat M_{\mathbf q}$ to its conjugate field.
+The modulated field changes the mean of $\hat m_i$ through the local fields
+$\hfield_j=\hfield_{\mathbf q}\cos(\mathbf q\cdot\mathbf r_j)$: by
+Eq.~\eqref{eq:filt_param} and the chain rule,
+$\partial\langle\hat m_i\rangle/\partial\hfield_{\mathbf q}
+=\sum_j\chi_{ij}\cos(\mathbf q\cdot\mathbf r_j)$, and therefore
+\begin{equation}\label{eq:filt_chiq_exact}
+  \frac{\partial\langle\hat M_{\mathbf q}\rangle}{\partial\hfield_{\mathbf q}}\bigg|_{\hfield_{\mathbf q}=0}
+  =\sum_{ij}\cos(\mathbf q\cdot\mathbf r_i)\cos(\mathbf q\cdot\mathbf r_j)\,\chi_{ij}
+  =\tfrac12V\chi(\mathbf q) .
+\end{equation}
+The second equality is evaluated with
+$\cos a\cos b=\tfrac12[\cos(a-b)+\cos(a+b)]$ and
+$\mathbf r:=\mathbf r_i-\mathbf r_j$: the double sum consists of two terms.
+The first,
+$\tfrac12\sum_j\sum_{\mathbf r}\cos(\mathbf q\cdot\mathbf r)\,\chi(\mathbf r)$,
+equals $\tfrac12V\chi(\mathbf q)$ by Eq.~\eqref{eq:filt_chiq_def}. The second,
+$\tfrac12\sum_{\mathbf r}\chi(\mathbf r)\sum_j\cos(\mathbf q\cdot\mathbf r+2\mathbf q\cdot\mathbf r_j)
+=\tfrac12\,{\rm Re}\sum_{\mathbf r}e^{i\mathbf q\cdot\mathbf r}\chi(\mathbf r)
+\sum_je^{2i\mathbf q\cdot\mathbf r_j}$,
+vanishes by the lattice sum
+\begin{equation}\label{eq:filt_latsum}
+  \sum_{j=1}^{V}e^{i\mathbf k\cdot\mathbf r_j}
+  =\begin{cases} V & \text{if $\mathbf k$ is a reciprocal-lattice vector,}\\[2pt]
+  0 & \text{for every other allowed $\mathbf k$,}\end{cases}
+\end{equation}
+applied to $\mathbf k=2\mathbf q$.\footnote{For a hypercubic lattice of
+$V=L^{d}$ sites with periodic boundary conditions the allowed wave vectors
+are $\mathbf k=2\pi\mathbf n/L$ with integer $\mathbf n$, and the sum
+factorises into $d$ geometric sums,
+$\prod_{\alpha}\sum_{x=0}^{L-1}e^{ik_\alpha x}
+=\prod_\alpha(1-e^{ik_\alpha L})/(1-e^{ik_\alpha})$. Each numerator vanishes
+for an allowed $\mathbf k$, so that the product vanishes unless a
+denominator does, i.e.\ unless $e^{ik_\alpha}=1$ for every $\alpha$, in which
+case every term of the sum equals $1$. For $\mathbf k=2\mathbf q$ with
+$\mathbf q$ in the first Brillouin zone the exceptions are $\mathbf q=0$
+and the wave vectors with $2\mathbf q$ on the zone boundary, e.g.\
+$\mathbf q=(\pi,0,\dots)$; there the factor $\tfrac12$, the mean of
+$\cos^{2}$, is replaced by $1$. The same sum with $\mathbf k=\mathbf q$ gives
+$\sum_j\cos(\mathbf q\cdot\mathbf r_j)=0$ for every allowed
+$\mathbf q\neq0$ in the first Brillouin zone, which is used in
+Section~\ref{sec:large_laplace}.} Since
+$\langle\hat M_{\mathbf q}\rangle=k_BT\,\partial\ln\Xi/\partial\hfield_{\mathbf q}$
+(Eq.~\eqref{eq:filt_param} with $\hat A=\hat M_{\mathbf q}$),
+\begin{equation}\label{eq:filt_chiq_lnXi}
+  \chi(\mathbf q)=\frac{2}{V}\,\frac{\partial\langle\hat M_{\mathbf q}\rangle}{\partial\hfield_{\mathbf q}}\bigg|_{\hfield_{\mathbf q}=0}
+  =\frac{2k_BT}{V}\,\frac{\partial^{2}\ln\Xi}{\partial \hfield_{\mathbf q}^{2}}\bigg|_{\hfield_{\mathbf q}=0} :
+\end{equation}
+the susceptibility at the wave vector $\mathbf q$ is the second derivative
+of $\ln\Xi$ with respect to the amplitude of a modulated field.
+Section~\ref{sec:large_laplace} expresses it through the \lndos.
 \section{Static response and the motion of the levels}
 \label{app:lehmann}\label{app:continuity}
 
 This appendix proves Eq.~\eqref{eq:filt_gA} and derives the static response
 to a field $ \hfield $ coupled to a Hermitian operator $ \hat A $,
 $ \hat{\mathcal{H}}(\hfield) = \hat{\mathcal{H}} - \hfield\hat A $, in the
-notation of Section~\ref{sec:filt_resp}.
+notation of Appendix~\ref{sec:filt_resp}.
 
 \paragraph{Derivative of a trace.} For a Fock space of finite dimension and
 every continuously differentiable function $\varphi$,
@@ -3724,7 +3768,7 @@ with
 $ -\partial^{2}\enrg_a/\partial \hfield^{2} = 2\sum_{b:\,\enrg_b\neq\enrg_a}|A_{ab}|^{2}/(\enrg_b - \enrg_a) $
 from second-order perturbation theory and
 $ A_{ab} := \langle a|\hat A|b\rangle $. For several fields $\hfield_i$
-coupled to operators $\hat A_i$ (Section~\ref{sec:filt_resp}) the same steps
+coupled to operators $\hat A_i$ (Appendix~\ref{sec:filt_resp}) the same steps
 give
 \begin{equation}\label{eq:filt_corr}
   \chi_{ij}=\frac{1}{k_BT}\Big[\sum_ap_a\,A^{i}_{aa}A^{j}_{aa}
