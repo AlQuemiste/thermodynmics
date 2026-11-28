@@ -83,9 +83,10 @@ the thermodynamic potential as an envelope of straight lines
 Hamiltonians, for which the many-body filters reduce to single-particle
 ones (Section~\ref{app:quadratic}), and the Lifshitz transition, whose
 exponents the main text states without derivation
-(Section~\ref{app:lifshitz}). A fourth section, on the level count of
+(Section~\ref{app:lifshitz}). Two further sections, on quantum spin
+liquids (Section~\ref{sec:spinliquids}) and on the level count of
 Goldstone modes and of degenerate manifolds of wave vectors
-(Section~\ref{sec:goldstone}), is not used by the main text. Sections, equations and propositions of
+(Section~\ref{sec:goldstone}), are not used by the main text. Sections, equations and propositions of
 the supplement are numbered with the prefix S; numbers without it refer to
 the main text, whose notation is used throughout.
 
@@ -2335,7 +2336,7 @@ produces it.
 \section{The Lifshitz transition}
 \label{app:lifshitz}
 
-The main text mentions the Lifshitz transition (Section~\ref{M-sec:filt_scaling0})
+The main text mentions the Lifshitz transition (Section~\ref{M-sec:ex_lifshitz})
 as a quantum transition at which no symmetry changes and no order parameter
 exists, and states its exponents without derivation. This section gives
 its complete treatment in the formulation of the main text: the
@@ -2556,6 +2557,97 @@ are the three regimes of Fig.~\ref{fig:lifshitz}b.
   $c_\mu=\tfrac{\pi^{2}}{3}k_B^{2}\varrho(\mu)\,T$ with
   $\varrho(\mu)=B\,\hfield^{\,r}$.
 \end{itemize}
+
+%% ---------------------------------------------------------------------------
+%% This section (quantum spin liquids) was moved here from Section
+%% "Frustration" of the main text. It is not referenced from any other part
+%% of the supplement or of the main text and can be deleted as a whole, down
+%% to the line "END OF THE SECTION ON QUANTUM SPIN LIQUIDS", together with
+%% the bibliography entries SavaryBalents2017, Kitaev2006, Hermele2004,
+%% Gingras2014, Nasu2015, Motrunich2005, Yamashita2008 and Ran2007, which
+%% are cited only here.
+%% ---------------------------------------------------------------------------
+\section{Quantum spin liquids}
+\label{sec:spinliquids}
+
+A quantum spin liquid is a magnet that
+breaks no symmetry at $T=0$ and has no residual entropy:
+$\lds(\delta\varepsilon)\to0$ for $\delta\varepsilon\to0$, with
+$\lds$ homogeneous in the parameters as in a gapless phase
+(Section~\ref{M-sec:soc}) or activated~\cite{SavaryBalents2017}. The
+results of the main text on low-temperature power laws and on frustration
+(Sections~\ref{M-sec:filt_lowenergy} and~\ref{M-sec:frustration}) fix what
+the thermodynamics can and cannot say about its low-energy spectrum.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Degeneracy without a local order parameter.} The
+  topological degeneracy of a gapped spin liquid on a torus ($K=4$ for a
+  $\mathbb Z_2$ spin liquid~\cite{Kitaev2006}) is a set of $K$ families
+  with identical spectra and $\delta_k=0$ in Eq.~\eqref{M-eq:filt_compete}.
+  In contrast to the two families of the ordered Ising chain
+  (Section~\ref{M-sec:ex_tfim}), no local field distinguishes them:
+  $m_k=0$ for every local parameter of the Hamiltonian, $\omega$ has no
+  kink, and the degeneracy contributes $k_B\ln K/V\to0$. A gapped spin
+  liquid therefore has the thermodynamics of any gapped paramagnet, the
+  activated law~\eqref{M-eq:filt_gap}, and bulk thermodynamics at zero field
+  cannot tell it from a valence-bond solid.
+\item \emph{Two scales and the amplitude of the level count.} Let the
+  spin liquid be built on a classical degenerate manifold of entropy
+  $\lds_0$, lifted by a quantum term of scale $W\ll J$ (quantum spin ice:
+  the ice manifold, $\lds_0\simeq\tfrac12k_B\ln\tfrac32$, and the
+  transverse exchange~\cite{Hermele2004,Gingras2014}). The group of width
+  $W$ above is then the manifold itself: the entropy $\lds_0$ is released
+  in a maximum of $c_\mu$ at $k_BT\sim W$, with the tail $v_2/k_BT^{2}$
+  above it, in which $v_2$ is the variance per site of the quantum term
+  within the classical manifold, a quantity of the classical model. Below
+  $W$ the sum rule $\int_0^{W/k_B}c_\mu\,dT/T=\lds_0$ fixes the amplitude of
+  the level count within the group: for
+  $\lds=\mathcal A(\delta\varepsilon)^{\sigma}$ at $\delta\varepsilon\lesssim W$,
+  $\lds(W)\simeq\lds_0$ gives $\mathcal A\simeq\lds_0W^{-\sigma}$, larger by
+  the factor $(J/W)^{\sigma}$ than for a spectrum of the single scale $J$.
+  The solvable case is Kitaev's honeycomb model with the couplings
+  $J_x,J_y,J_z$~\cite{Kitaev2006}, in which the spins fractionalise into
+  Majorana fermions of bandwidth $2(J_x+J_y+J_z)$ and static $\mathbb Z_2$
+  fluxes, whose excitation energy is a small fraction of that bandwidth:
+  the entropy $k_B\ln2$ per spin is released in two maxima of $c_\mu$ of
+  $\tfrac12k_B\ln2$ each, at $k_BT_H\simeq0.5\,(J_x+J_y+J_z)$ (fermions)
+  and, in the isotropic case, at $k_BT_L\simeq0.01\,(J_x+J_y+J_z)$
+  (fluxes)~\cite{Nasu2015}, and the power law $c_\mu\propto T^{2}$ of the
+  Majorana fermions, which have a Dirac spectrum ($r=1$ in
+  Table~\ref{M-tab:gases}), holds only below $T_L$.
+\item \emph{What the exponent determines.} The heat-capacity exponent
+  $\kappa$ fixes $\sigma=d/(d+z)$ and nothing else. In $d=2$, $\kappa=1$
+  is the level count of a spinon Fermi surface~\cite{Motrunich2005}, the
+  reading given to the linear heat capacity of the insulator
+  $\kappa$-(ET)$_2$Cu$_2$(CN)$_3$~\cite{Yamashita2008}, but also that of
+  any excitation with $z=2$ (a quadratic band touching, ferromagnetic
+  magnons); $\kappa=2$ is the level count of a Dirac spin
+  liquid~\cite{Ran2007}, but also that of the magnons of an ordered
+  antiferromagnet. Bethe's formula is one of several spectra with
+  $\sigma=\tfrac12$ (Section~\ref{M-sec:ex_gases}), and the inference
+  from a linear heat capacity in an insulator to neutral fermions is not a
+  thermodynamic statement. A spinon Fermi surface coupled to its gauge
+  field has $\sigma=\tfrac25$: the non-Fermi liquid of
+  Section~\ref{M-sec:nfl}, in an insulator.
+\item \emph{The field exponent as the discriminating quantity.} Let the
+  magnetisation be conserved and the low-energy spectrum have $z=1$. A
+  Zeeman field $\hfield$ is then a chemical potential for a conserved
+  charge and scales as an energy: $b=1/(d+1)$ in
+  Assumption~\ref{M-ass:hom0}, by the argument of
+  Appendix~\ref{M-app:tfim}, whatever the interactions. For a Dirac spin
+  liquid in $d=2$, $\sigma=\tfrac23$ and $b=\tfrac13$, so that
+  $\omega-\varepsilon_0=T^{3}\Phi(\hfield/T)$: $c_\mu/T^{2}$ and
+  $m/T^{2}$ are functions of $\hfield/T$ alone, with $c_\mu\propto\hfield T$
+  and $m\propto\hfield^{2}$ for $\hfield\gg k_BT$ (the field creates
+  spinon Fermi pockets) and $\chi\propto T$ at $\hfield=0$~\cite{Ran2007}.
+  The magnons of an ordered antiferromagnet keep $c_\mu\propto T^{2}$ in a
+  field, and for a spinon Fermi surface the field is a regular parameter
+  (Pauli susceptibility): neither gives this collapse. The scaling in
+  $(T,\hfield)$, not the exponent $\kappa$, is the thermodynamic test.
+\end{itemize}
+The statistics of the excitations, the gauge structure and the topological
+order are not properties of the level count, and the formulation makes no
+statement about them.
+%% ------------- END OF THE SECTION ON QUANTUM SPIN LIQUIDS -------------
 
 %% ---------------------------------------------------------------------------
 %% This section (Goldstone modes and degenerate manifolds) was moved here from
