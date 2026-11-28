@@ -921,6 +921,16 @@ singularity of $\omega$ is a singularity of  $\ln\cN$ at the thermal energy or
 a discontinuity of the thermal energy. The following sections make
 these statements precise.
 
+%% 1) Non-analyticity in \varepsilon;
+%% 2) Non-analyticity in \hfield;
+%% In each case of singularity, what can we say about the characteristic equation which determines the eigenvalues of H \Psi = E \Psi?
+%% What can be said about the operator structure of the Hamiltonian, in case of scaling?
+%% The solution of any eigenvalue equation can be encoded faithfully in \rho(\varepsilon) = \sum_{\alpha} \delta(\varepsilon - \varepsilon_{\alpha}).
+%% Every case can be categorised in terms of the spectrum. Categorisation of cases leads to a variety of phase transition, cross-over, etc.
+%% Can we say anything about the energy spectrum by inverting $\cN(\enrgy)$ to obtain $\enrgy(\cN)$, based on known exponents? What does $\enrgy(\cN)$ tell us? some "dispersion"?
+
+
+
 \section{Phase transitions and crossovers}
 \label{sec:transitions}
 
@@ -937,11 +947,13 @@ solved for an analytic $\varepsilon_*(T,\hfield)$, and $\omega$ is analytic
 (Appendix~\ref{sec:tools_power}). The thermodynamic potential is therefore
 non-analytic only where
 \begin{enumerate}[label=(\alph*),itemsep=0pt]
-\item the minimiser $\varepsilon_*$ jumps between two (or more) separate minima of
-  $\Fen$;
-\item the minimiser $\varepsilon_*$ is unique and $\lds$ is non-analytic at $\varepsilon_*$, or its curvature vanishes
-  there ($\lds_{\varepsilon\varepsilon}\to0$, i.e.\ $c_\mu\to\infty$ by
-  Eq.~\eqref{eq:filt_curvmain});
+\item the minimiser $\varepsilon_*$ jumps between two (or more) separate minima of $\Fen$;
+\item the minimiser $\varepsilon_*$ is unique and $\lds$ is non-analytic at
+  $\varepsilon_*$: its curvature vanishes there
+  ($\lds_{\varepsilon\varepsilon}\to0$, i.e.\ $c_\mu\to\infty$ by
+  Eq.~\eqref{eq:filt_curvmain}), or is discontinuous there
+  ($\lds_{\varepsilon\varepsilon}(\varepsilon_*^{+})\neq\lds_{\varepsilon\varepsilon}(\varepsilon_*^{-})$,
+  i.e.\ $c_\mu$ jumps), or is finite and continuous but not analytic;
 \item the lower edge $\varepsilon_0(\hfield)$ of the spectrum, at which the
   minimiser lies for $T\to0$, is non-analytic in $\hfield$.
 \end{enumerate}
@@ -968,6 +980,74 @@ to its field. Any other exponent requires $\lds$ itself to be non-analytic at
 $\varepsilon_c$. In convex analysis, $\omega(T)$ is, up to signs, the
 Legendre--Fenchel transform of $\lds$; it is concave in $T$ and has a kink
 exactly where the minimiser is not unique~\cite{Rockafellar,Touchette2009}.}
+
+\paragraph{The forms of the \lndos{} and their images.} Since $\omega$
+depends on the spectrum only through the form of $\lds$ at the selected
+energy, the thermodynamic phenomena can be listed systematically by the
+ways in which $\lds$ can fail to be analytic, or to be strictly concave,
+at an energy $\varepsilon_*$ or in a parameter (Table~\ref{tab:forms}).
+Each row is a property of the graph of $\lds$ alone, defined for every
+Hamiltonian, and its image in $\omega$ follows from
+Eq.~\eqref{eq:filt_legendre} by the rules of Appendix~\ref{sec:tools}. The
+sections named in the table work out the rows.
+\begin{table}[htbp]
+\centering
+\small
+\caption{The forms of the \lndos{} and the thermodynamic phenomena they
+produce. $\delta\varepsilon=\varepsilon-\varepsilon_*$, and $t$ is the
+relative distance of $T$ from the temperature that selects
+$\varepsilon_*$.}
+\label{tab:forms}
+\begin{tabular}{p{0.36\linewidth}p{0.30\linewidth}p{0.26\linewidth}}
+\toprule
+Form of $\lds$ at $\varepsilon_*$ & Image in $\omega(T,\hfield)$ & Phenomenon \\
+\midrule
+analytic, $\lds_{\varepsilon\varepsilon}<0$; the form changes between two
+energies &
+$\omega$ analytic; the observables change between the two temperatures &
+crossover (this section) \\[2pt]
+kink: the slope drops from $1/T_a$ to $1/T_b$ &
+$\varepsilon_*$ pinned for $T_a\le T\le T_b$: $\omega$ linear in $T$,
+$c_\mu=0$ & edge of a band of levels (Section~\ref{sec:ex_cw}) \\[2pt]
+linear on $[\varepsilon_-,\varepsilon_+]$, concave &
+kink of $\omega$ at $T_1$; $\varepsilon_*$ jumps & discontinuous
+transition, latent heat (this section) \\[2pt]
+non-concave on an interval &
+two minima of $\Fen$ exchange at $T_1$ & discontinuous transition with
+metastable states (this section) \\[2pt]
+$\lds_{\rm sing}\propto-|\delta\varepsilon|^{\sigma}$ leading, $\sigma>2$:
+$\lds_{\varepsilon\varepsilon}(\varepsilon_*)=0$ &
+$c_\mu\propto|t|^{-\alpha}$, $\alpha=(\sigma-2)/(\sigma-1)$ & continuous
+transition, divergent $c_\mu$ (Section~\ref{sec:filt_critical}) \\[2pt]
+$\lds_{\rm sing}\propto-|\delta\varepsilon|^{\sigma}$ subleading to a
+quadratic term, $\sigma>2$ &
+$c_\mu$ finite with a cusp $|t|^{\sigma-2}$, $\alpha=2-\sigma$ &
+continuous transition, finite $c_\mu$ (Section~\ref{sec:filt_critical}) \\[2pt]
+$\lds_{\varepsilon\varepsilon}$ jumps ($\sigma=2$, $B_+\neq B_-$) &
+$c_\mu$ jumps at $T_c$, $\alpha=0$ & mean-field-like transition
+(Sections~\ref{sec:filt_critical}, \ref{sec:ex_cw}) \\[2pt]
+quadratic term with a logarithm &
+$c_\mu\propto\ln(1/|t|)$ & two-dimensional Ising class
+(Section~\ref{sec:filt_nonpower}) \\[2pt]
+essential singularity &
+essential singularity of $\omega$ & Kosterlitz--Thouless transition
+(Section~\ref{sec:filt_nonpower}) \\[2pt]
+power law $\cA(\delta\varepsilon)^{\sigma}$, $\sigma<1$, at the lower edge &
+$c_\mu\propto T^{\sigma/(1-\sigma)}$ & low-temperature power laws, gapless
+phases (Sections~\ref{sec:filt_power_mb}, \ref{sec:soc}) \\[2pt]
+homogeneous in $(\delta\varepsilon,\hfield)$ about $\varepsilon_*$ &
+$\omega_{\rm sing}$ a scaling function of $\hfield/|t|^{\Delta_\hfield}$ &
+scaling, exponents (Sections~\ref{sec:filt_scaling0}, \ref{sec:filt_critical}) \\[2pt]
+$\lds=\max(\lds_+,\lds_-)$ of two families: kink in $\hfield$ at fixed
+$\varepsilon$ &
+kink of $\omega$ in $\hfield$; $a$ jumps & discontinuous transition in a
+parameter (this section) \\[2pt]
+lower edge $\varepsilon_0(\hfield)$ non-analytic &
+$\omega(0,\hfield)=\varepsilon_0(\hfield)$ non-analytic & quantum transition
+(this section, Section~\ref{sec:filt_scaling0}) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[htbp]
 \centering
@@ -1218,7 +1298,18 @@ the thermodynamic consequences.
 The singularity of $\omega$ lies in the selection of the energy and \emph{not in
 the form of $\lds$}: the slope and the curvature of $\lds$ are finite at
 $\varepsilon_-$ from below and at $\varepsilon_+$ from above, and no exponent
-is associated with the transition.
+is associated with the transition. The forms of $\lds$ below
+$\varepsilon_-$ and above $\varepsilon_+$ are those of the two phases: each
+has its own heat capacity at $T_1$,
+$c_\mp=-1/T_1^{2}\lds_{\varepsilon\varepsilon}(\varepsilon_\mp)$, and may carry
+power laws, crossovers or further transitions of its own, to which the
+following sections apply. A discontinuous transition and a crossover
+(Fig.~\ref{fig:transitions}a and~c) are both a change of the form of $\lds$
+between two energies; they differ in the connecting piece. At a crossover
+it is strictly concave, the thermal energy moves through it continuously,
+and every energy in it is selected by some temperature. At a discontinuous
+transition it is exactly linear, no temperature other than $T_1$ selects an
+energy inside it, and the thermal energy jumps across it.
 
 Between $\varepsilon_-$ and $\varepsilon_+$ two forms of $\lds$ occur.
 
@@ -1306,7 +1397,19 @@ the family with the larger conjugate density is selected at the larger
 field. The potential has a kink at $\hfield_c$, the conjugate density
 $a=-\partial\omega/\partial\hfield$ jumps from $a_-$ to $a_+$, and
 $\chi=\partial a/\partial\hfield$ contains the term
-$(a_+-a_-)\,\delta(\hfield-\hfield_c)$. Two cases are distinguished.
+$(a_+-a_-)\,\delta(\hfield-\hfield_c)$. This is the exchange of the two
+minima of $\Fen$ at $T_1$ with the parameter in the place of the
+temperature: the two families play the part of the two phases, and the
+equality $\omega_+=\omega_-$ at $\hfield_c$ that of Eq.~\eqref{eq:filt_equal}.
+With short-range interactions the phase-separated levels exist here as
+well: a state in which a fraction $x$ of the sample belongs to the family
+$+$ has the conjugate density $(1-x)a_-+xa_+$ and the potential
+$(1-x)\omega_-+x\omega_+$, up to the non-extensive energy of the interface.
+These levels add to the level count without changing the minimum, since
+their potential equals $\omega$ only at $\hfield_c$, where every $x$ is
+selected, exactly as the phase-separated levels of case~(i) are minimisers
+only at $T_1$; the two-family description, which omits them, gives the same
+$\omega$. Two cases are distinguished.
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \emph{Spontaneous order.} If a symmetry of the Hamiltonian at
   $\hfield=0$ maps the two families onto each other and reverses the sign of
@@ -1322,8 +1425,7 @@ $(a_+-a_-)\,\delta(\hfield-\hfield_c)$. Two cases are distinguished.
   $\hfield_c=0$, $T<T_c$, of discontinuous transitions ends at the critical
   point.
 \item \emph{Zero temperature.} For $T\to0$, $\omega_\pm(T,\hfield)$ tends to
-  $\varepsilon_0^{\pm}(\hfield)$, the lowest level of each
-  family per unit volume, and Eq.~\eqref{eq:filt_two} becomes
+  $\varepsilon_0^{\pm}(\hfield)$, the lowest level of each family, and Eq.~\eqref{eq:filt_two} becomes
   $\varepsilon_0=\min(\varepsilon_0^{+},\varepsilon_0^{-})$. This is the
   discontinuous quantum transition described below: it is the end point at
   $T=0$ of the line $\hfield_c(T)$ of discontinuous transitions.
@@ -1457,13 +1559,46 @@ Section~\ref{sec:filt_scaling0}.
 
 Eq.~\eqref{eq:filt_legendre} turns an assumption on the form of
 $\lds$, i.e.\ on the many-body level count on the
-logarithmic scale, into a statement on the observables. In each case the
-path is: \lndos, thermodynamic potential, then entropy, heat capacity and
-responses by differentiation (see Table~\ref{tab:tools}).
+logarithmic scale, into a statement on the observables (see Table~\ref{tab:tools}).
+
+\paragraph{One assumption, two cases.} The assumptions of this section are
+instances of a single statement about a reference energy
+$\varepsilon^{\ast}$: near it, $\lds$ is the sum of its tangent and of a
+singular part without an intrinsic scale,
+\begin{equation}\label{eq:filt_onehom}
+  \lds(\varepsilon;\hfield)=\lds^{\ast}+\frac{\varepsilon-\varepsilon^{\ast}}{T^{\ast}}
+  +\lds_{\rm sing}(\varepsilon-\varepsilon^{\ast};\hfield) ,
+  \qquad
+  \lds_{\rm sing}(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
+  =\lambda^{\sigma}\lds_{\rm sing}(\delta\varepsilon;\hfield) ,
+\end{equation}
+with $1/T^{\ast}$ the slope of $\lds$ at $\varepsilon^{\ast}$, i.e.\
+$T^{\ast}$ the temperature that selects $\varepsilon^{\ast}$
+(Eq.~\eqref{eq:filt_stat}). The exponent decides where the reference
+energy can lie. For $\sigma<1$ the singular term dominates the linear one
+as $\delta\varepsilon\to0$ and its slope diverges at $\varepsilon^{\ast}$;
+since the slope of a concave function does not increase, a vertical
+tangent occurs only at the lower edge of the spectrum. Then
+$\varepsilon^{\ast}=\varepsilon_0$, $T^{\ast}=0$, the linear term is absent,
+$\lds^{\ast}=\lds_0$ is the residual entropy (zero in
+Assumption~\ref{ass:power}), and the levels concerned are those above the
+ground state: Assumptions~\ref{ass:power} and~\ref{ass:hom0}, with
+$T\to0$ as the limit in which $\varepsilon_*\to\varepsilon^{\ast}$. For
+$\sigma>1$ the singular term is subleading, the slope at
+$\varepsilon^{\ast}$ is finite, and $\varepsilon^{\ast}$ can lie in the
+interior of the spectrum: Assumption~\ref{ass:crit}, with
+$\varepsilon^{\ast}=\varepsilon_c$, $T^{\ast}=T_c$ and $t=(T-T_c)/T_c\to0$
+as the limit. The minimisation is the same in both cases
+(Lemma~\ref{lem:balance}, with the two orderings of the exponents of the
+competing terms), and so is the status of the results: they hold to
+leading order as $T\to T^{\ast}$, which is $T\to0$ at the lower edge and
+$T\to T_c$ in the interior. A singular term with $\sigma<1$ at an interior
+energy is possible only for a non-concave $\lds$ (long-range
+interactions); it is then a point across which the thermal energy jumps
+(Section~\ref{sec:transitions}, case~(ii)), not a critical point.
 
 \subsection{Low-temperature power laws}
 \label{sec:filt_power_mb}
-
 \begin{assumption}[Power law above the ground state]\label{ass:power}
 With $\delta\varepsilon:=\varepsilon-\varepsilon_0$ the excitation energy per
 unit volume, for $\delta\varepsilon\to0^{+}$,
@@ -1502,7 +1637,7 @@ Under Assumption~\ref{ass:power}, to leading order for $T\to0$,
   u-\mu n-\varepsilon_0=\delta\varepsilon_* ,
   \\
   \frac{S}{V} = \cA\,(\delta\varepsilon_*)^{\sigma}=\frac{\delta\varepsilon_*}{\sigma T} ,\qquad
-  c_\mu = \frac{\delta\varepsilon_*}{(1-\sigma)\,T} .
+  c_\mu = \frac{\delta\varepsilon_*}{(1-\sigma)\,T} ~.
 \end{gathered}
 \end{equation}
 All are powers of $T$:
@@ -2702,28 +2837,6 @@ on $\hfield$: a \emph{gapless phase}. The Fermi liquid
 only for the homogeneity in the parameter itself, Assumption~\ref{ass:hom0},
 i.e.\ at a quantum critical point.
 
-\emph{Self-organised criticality}~\cite{BTW1987} denotes power laws without
-tuning in the stationary state of a slowly driven dissipative system, of
-which the sandpile model is the standard example. This state is not an
-equilibrium state: its weights are not Boltzmann factors of the levels of a
-Hamiltonian, and Eq.~\eqref{eq:filt_laplace} does not apply to it. The
-present formulation therefore does not cover it, and only an analogy can be
-stated, for the Abelian sandpile model~\cite{Dhar1990}. Its stationary state
-gives equal weight to the recurrent configurations. Their number is
-$\det\Delta$, with $\Delta$ the toppling matrix, a lattice Laplacian with
-open boundaries, so that the entropy per site is $V^{-1}\ln\det\Delta$, the
-mean logarithm of the eigenvalues of $\Delta$. The mean number of topplings
-at the site $j$ caused by a grain added at the site $i$ is the element
-$(\Delta^{-1})_{ij}$ of the inverse matrix, which decays as a power of the
-distance in $d>2$ dimensions because the spectrum of $\Delta$ has no gap for
-$V\to\infty$. The gap is absent because the toppling rule conserves the
-number of grains in the bulk; a dissipation in the bulk produces a gap and
-cuts the power laws off. The conservation law is thus the reason for a
-gapless spectrum at all values of the parameters, as a broken continuous
-symmetry is for the Goldstone modes of an ordered phase. The spectrum
-involved is, however, that of the relaxation operator $\Delta$ and not the
-level count of a Hamiltonian. A formulation of self-organised criticality
-in terms of a density of states is an open problem.
 
 \section{Examples}
 \label{sec:examples}
