@@ -30,7 +30,7 @@
 \newcommand{\cA}{{\mathcal{A}_0}}   % amplitude of the logarithmic density of states
 \newcommand{\evalat}{\bigg\vert}  % evaluation bar, as in (d/d beta)|_mu
 \newcommand{\lndos}{{logdos}}  % abbreviation for the logarithmic density of states
-\newcommand{\hfield}{\mathscr{h}}  % parameter (field or coupling) of the Hamiltonian
+\newcommand{\hfield}{{h}}  % parameter (field or coupling) of the Hamiltonian
 \newcommand{\enrg}{\mathcal{E}}  % energy eigenvalue of H - mu N
 \newcommand{\cE}{\mathcal{E}_{\rm x}}  % many-body excitation energy, E - E_0
 \newcommand{\Fen}[1][T]{\mathscr{F}_{#1}}  % F_T(eps) = eps - T s(eps): free energy per unit volume at a prescribed energy
@@ -102,19 +102,16 @@ the form of $\lds$ near that energy. The article is organised as follows.
 \item \emph{Exact relations} (Section~\ref{sec:filters}). The density of
   states $\rho$ is a distribution, and the thermodynamic quantities of a
   \emph{finite} system are its pairings with test functions built from the
-  Boltzmann factor. In a finite system, an external field moves the levels
-  without creating or removing any, and the static responses
-  are derivatives of $\rho$ with respect to the field
-  (Appendix~\ref{app:derivatives}).
+  Boltzmann factor.
 \item \emph{Large size} (Section~\ref{sec:large}). The Legendre
   transform~\eqref{eq:filt_legendre} gives the entropy, the heat capacity
   and the responses in terms of $\lds$ and its derivatives at
-  $\varepsilon_*$: the heat capacity is the inverse curvature of the \lndos,
+  a certain energy $\varepsilon_*$: the heat capacity is the inverse curvature of the \lndos,
   Eq.~\eqref{eq:filt_curvmain}.
 \item \emph{The form of the \lndos} (Section~\ref{sec:forms}). The
   thermodynamics is the image of the form of $\lds$ at the selected energy;
   the ways in which $\lds$ can be non-analytic in the energy and in a
-  parameter are listed, and the following sections are their instances.
+  parameter are categorised, and the following sections are their instances.
 \item \emph{Transitions and crossovers} (Section~\ref{sec:transitions}) are
   classified by the relocation of $\varepsilon_*(T)$ through the spectrum.
 \item \emph{Power laws and exponents} (Section~\ref{sec:filt_lowenergy}). A
@@ -136,15 +133,14 @@ the form of $\lds$ near that energy. The article is organised as follows.
   the \lndos{} is known.
 \end{enumerate}
 
-\paragraph{Contribution and relation to earlier work.} The contribution of
-this note is a reformulation of phase transitions, crossovers and power laws
+The contribution of this note is a reformulation of phase transitions, crossovers and power laws
 directly in terms of the microscopic spectrum, instead of the free energy.
 The objects of the description are the features of the graph of $\lds$ over
 the energy axis: its slope, its curvature, its lower and upper edges, the
 intervals on which it is linear and the points at which it is non-analytic.
-They constitute the geometry of the spectrum and are referred to below as
+They constitute a `geometry' of the spectrum and are referred to below as
 the \emph{form} of the \lndos; a
-thermodynamic phenomenon is a property of this form at the energy `selected'
+thermodynamic phenomenon is a property of this form at the energy `probed'
 by the temperature. Since the form is defined for every Hamiltonian, the
 description does not presuppose a broken symmetry or an order parameter, and
 it covers the cases outside Landau's paradigm in the same terms as those
@@ -266,7 +262,7 @@ the linear functional that assigns a scalar to a test function $\varphi$,
   =\sum_a\varphi(\enrg_a)=\Tr\varphi(\hat{\mathcal H}) .
 \end{equation}
 The last form is independent of the basis. Since the support of $\rho$ is
-bounded below, the pairing is defined for every continuous $\varphi$ that
+bounded below, the pairing is defined for every $\varphi$ that
 decays for $\enrg\to+\infty$ faster than the levels accumulate.\footnote{%
 No condition is needed if the Fock space has a finite dimension $D$.}
 Two properties are used below.
@@ -276,7 +272,7 @@ Two properties are used below.
   that can be bounded and compared. The assumptions on the spectrum
   (Sections~\ref{sec:large} and~\ref{sec:filt_lowenergy}) are therefore
   stated for $\cN$. A value of $\rho$, the number of levels per unit energy,
-  is used only for large size, where it is the derivative of the smooth
+  is used only for the limit of large size, where it is the derivative of the smooth
   function that replaces $\cN$ to logarithmic accuracy
   (Eq.~\eqref{eq:filt_rhosmooth}).
 \item \emph{Dependence on a parameter.} Let
@@ -315,7 +311,7 @@ Two properties are used below.
   Eq.~\eqref{eq:filt_gA} holds whether or not $\hat A$ commutes with
   $\hat{\mathcal H}$; Appendix~\ref{app:lehmann} gives a proof that does not
   assume the levels to be differentiable. Two consequences are used below.
-  \emph{(i)~Conservation of the levels.} For a Fock space of finite dimension
+  \emph{(i)~Conservation of the levels.} For a Fock space of \emph{finite} dimension
   $D$, the test function $\varphi\equiv1$ in Eq.~\eqref{eq:filt_gAproof}
   gives $\partial_\hfield\langle\rho,1\rangle=-\langle\rho_A,0\rangle=0$: the
   number of levels $\langle\rho,1\rangle=D$ does not depend on $\hfield$. A
@@ -444,16 +440,14 @@ exactly
   \Xi=\beta V\int_{\enrg_0/V}^{\infty}d\varepsilon\;
   \exp\left\{-\frac{V}{k_BT}\big[\varepsilon-T\,\lds_V(\varepsilon)\big]\right\} .
 \end{equation}
-The exponent is proportional to $V$. It is the sum of the logarithm of the
-Boltzmann factor, which decreases with the energy, and the logarithm of the
-level count, which increases.
+The exponent is proportional to $V$.
 
 The exponent of Eq.~\eqref{eq:filt_sV}, $V\lds_V(\varepsilon)/k_B=\ln\cN_V$, is
 Boltzmann's entropy $k_B\ln W$ divided by $k_B$, with $W=\cN_V(V\varepsilon)$
 the number of levels up to the energy: Boltzmann's formula emerges here with
 no further input, as the logarithm that makes the level count proportional
 to the size (the count in a shell of energies gives the same value to
-leading order, see below).
+leading order, see below); that is \emph{extensivity}.
 
 For a macroscopic system the limit
 $\varepsilon_0:=\lim_{V\to\infty}\enrg_0/V$, the ground-state energy per unit
@@ -556,27 +550,14 @@ along with them.
 \subsection{The thermodynamic potential as a Legendre transform}
 \label{sec:large_laplace}
 
-Extensive quantities are referred to unit volume:
-\begin{equation}\label{eq:filt_intensive}
-  \omega := \frac{\Omega}{V}=-\frac{k_BT}{V}\ln\Xi , \qquad
-  u-\mu n:=\frac{\langle\hat{\mathcal H}\rangle}{V} , \qquad
-  c_\mu := \frac{C_\mu}{V} , \qquad
-  a := \frac{\langle\hat A\rangle}{V} ,
-\end{equation}
-with $u=\langle\hat H\rangle/V$ the energy density and
-$n=\langle\hat N\rangle/V$ the particle density. Dividing
-Eqs.~\eqref{eq:filt_moments} and~\eqref{eq:filt_mb} by $V$, with
-$\ln\Xi=-\beta V\omega$, gives at every size
-\begin{equation}\label{eq:filt_exactV}
-  u-\mu n=\frac{\partial(\beta\omega)}{\partial\beta}\bigg|_{\mu, V} ,\qquad
-  \frac{S}{V}=-\frac{\partial\omega}{\partial T}\bigg|_{\mu, V} ,
-  \qquad
-  c_\mu=-T\,\frac{\partial^{2}\omega}{\partial T^{2}}\bigg|_{\mu, V} .
-\end{equation}
-The spectrum enters these relations through $\omega$ alone.
+Extensive quantities are referred to unit volume: $\omega:=\Omega/V$,
+$u-\mu n:=\langle\hat{\mathcal H}\rangle/V$, $c_\mu:=C_\mu/V$ and
+$a:=\langle\hat A\rangle/V$ (Eq.~\eqref{eq:filt_intensive} of
+Appendix~\ref{sec:filt_mb}), in terms of which the exact relations of
+Section~\ref{sec:filt_summary} hold at every size in the form of
+Eq.~\eqref{eq:filt_exactV} there.
 
-\paragraph{Thermodynamic potential.} For $V\to\infty$, $\lds_V$ in the exact
-Eq.~\eqref{eq:filt_laplace_V} is replaced by its limit:
+For $V\to\infty$, $\lds_V$ in the exact Eq.~\eqref{eq:filt_laplace_V} is replaced by its limit:
 \begin{equation}\label{eq:filt_laplace_log}
   \Xi\asymp V\int_{\varepsilon_0}^{\infty}d\varepsilon\;
   \exp\left\{-\frac{V}{k_BT}\,\Fen(\varepsilon)\right\} ,
@@ -596,8 +577,8 @@ minimum on such an interval. The \lndos{} is taken to be continuous;
 a concave function is continuous in the interior of its domain. If the level
 count grew faster than exponentially in the energy, $\Fen$ would be unbounded
 below and $\Xi$ would not exist at any temperature; if it grows
-exponentially, $\Xi$ exists only for $T<\Tmax$.}. Since the exponent in
-Eq.~\eqref{eq:filt_laplace_log} is proportional to $V$, the integral is
+exponentially, $\Xi$ exists only for $T<\Tmax$.}
+Since the exponent in Eq.~\eqref{eq:filt_laplace_log} is proportional to $V$, the integral is
 dominated by the neighbourhood of the minimum of $\Fen$ (the steepest-descent, or
 Laplace, method): it equals $e^{-(V/k_BT)\min\Fen}$ up to a factor that is
 not exponential in $V$ (footnote~\ref{fn:finite}). Let $\varepsilon_*(T)$ be
@@ -643,7 +624,7 @@ $\lds(\varepsilon)\le\lds(\varepsilon_*)+(\varepsilon-\varepsilon_*)/T$. With
 increasing $T$ the point of contact moves from the ground state ($T\to0$) to
 the energy at which $\lds$ reaches its maximum ($T\to\infty$).
 
-The potential $\omega(T)$ is a concave function of $T$ whatever the form of
+The potential $\omega(T)$ is a \emph{concave} function of $T$ regardless of the form of
 $\lds$: concave, convex, or neither. For each fixed $\varepsilon$ the
 function $T\mapsto\varepsilon-T\lds(\varepsilon)$ is linear in $T$. For
 $T=(1-x)T_1+xT_2$ with $0\le x\le1$ it therefore equals
@@ -660,8 +641,7 @@ Hamiltonian (short-range interactions), and where it fails $\omega$ remains
 concave and determines only the concave hull of $\lds$
 (Section~\ref{sec:transitions}).
 
-\paragraph{The temperature as the unit of the excitation energy.} For
-$T>0$ let $x:=(\varepsilon-\varepsilon_0)/T\ge0$ be the excitation energy
+For $T>0$ let $x:=(\varepsilon-\varepsilon_0)/T\ge0$ be the excitation energy
 per unit volume in units of the temperature. Then
 $\Fen(\varepsilon)=\varepsilon_0+T\,[x-\lds(\varepsilon_0+Tx)]$, and
 Eq.~\eqref{eq:filt_legendre} becomes
@@ -670,8 +650,8 @@ Eq.~\eqref{eq:filt_legendre} becomes
 \end{equation}
 The temperature enters the function to be minimised only through the
 argument of $\lds$: a change of the temperature is a dilation of the
-excitation-energy axis of the \lndos{}. Three consequences follow, which
-the later sections work out.
+excitation-energy axis of the \lndos{}.
+The consequences below are noticed, which the later sections work out.
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \emph{Homogeneous \lndos.} Let
   $\lds(\varepsilon_0+\lambda\,\delta\varepsilon)=\lambda^{\sigma}\lds(\varepsilon_0+\delta\varepsilon)$
@@ -688,26 +668,29 @@ the later sections work out.
   power of $T$ (Proposition~\ref{prop:power}). The powers
   $\lds\propto(\delta\varepsilon)^{\sigma}$ are the only continuous functions
   that a dilation of the argument multiplies by a constant.
-\item \emph{Any other form.} A \lndos{} that is not homogeneous contains at
-  least one scale of the excitation energy, and the minimum in
-  Eq.~\eqref{eq:filt_dilate} depends on the temperature through the ratio
-  of the thermal excitation energy to that scale: a crossover, or a
-  transition if $\lds$ is non-analytic there
-  (Section~\ref{sec:transitions}).
-\item \emph{A parameter.} A parameter $\hfield$ of the Hamiltonian (a field
-  strength or a coupling) enters
-  Eq.~\eqref{eq:filt_dilate} as a second argument of $\lds$, which the
+\item \emph{Any other form.} A \lndos{} that is not homogeneous is mapped
+  by no dilation onto a multiple of itself. Its graph then singles out at
+  least one excitation energy $\delta\varepsilon_\times$ at which its form
+  changes, a \emph{scale}: the width of the gap above the ground state,
+  the width of a band of levels, or the distance from the edge to a kink
+  or to a singular point. The minimum in Eq.~\eqref{eq:filt_dilate} then
+  depends on the temperature through the ratio of the thermal excitation
+  energy $\varepsilon_*(T)-\varepsilon_0$ to that scale, and the
+  observables change their behaviour at the temperature at which the two
+  are equal: a crossover, or a transition if $\lds$ is non-analytic at
+  $\varepsilon_0+\delta\varepsilon_\times$ (Section~\ref{sec:transitions}).
+\item \emph{A parameter.} A parameter $\hfield$ of the Hamiltonian (coupling strength)
+  enters Eq.~\eqref{eq:filt_dilate} as a second argument of $\lds$, which the
   dilation leaves unchanged. The temperature can then be removed from the
-  minimisation only if $\lds$ is homogeneous in the excitation energy and the
-  parameter jointly, the parameter with an exponent $b$ of its own; the
+  minimisation only if $\lds$ is homogeneous in the excitation energy $\delta \varepsilon$
+  and the parameter $\hfield$ jointly, the parameter with an exponent $b$ of its own; the
   potential then depends on $\hfield$ through the ratio
   $\hfield/T^{\,b/(1-\sigma)}$ (Assumption~\ref{ass:hom0} and
   Proposition~\ref{prop:scaling0}).
 \end{itemize}
-Homogeneity of the level count is therefore
-inherited by the thermodynamic potential whatever the Hamiltonian; the
-exponents are an input and the scaling form is not.\footnote{These
-statements are instances of a property of the Legendre transform: it
+Homogeneity of the level count $\lds$ is therefore
+inherited by the thermodynamic potential whatever the Hamiltonian.\footnote{%
+These statements are instances of a property of the Legendre transform: it
 respects dilations. For a function $f$ of the excitation energy let
 $f^{\star}(\beta):=\min_{x\ge0}[\beta x-f(x)]$, so that
 Eq.~\eqref{eq:filt_legendre} reads
@@ -764,10 +747,9 @@ then give
 \end{equation}
 where the second relation uses Eq.~\eqref{eq:filt_legendre} and the third
 $C_\mu=\partial\langle\hat{\mathcal H}\rangle/\partial T$
-(Appendix~\ref{sec:filt_mb}) divided by $V$.
-The derivatives are taken at fixed $\mu$ and $\hfield$.
+(Appendix~\ref{sec:filt_mb}).
 The minimiser is the thermodynamic energy (per volume), and the
-\lndos{} at the minimiser is the thermodynamic entropy (per volume):
+\lndos{} at the minimiser is basically the thermodynamic entropy (per volume):
 Eq.~\eqref{eq:filt_legendre} is $\Omega=U-TS-\mu N$ with $S$ the
 microcanonical entropy at the mean energy, the equivalence of the ensembles.
 The derivative of Eq.~\eqref{eq:filt_stat} with respect to $T$ is
@@ -831,10 +813,26 @@ density conjugate to the field is therefore
   =\bar a(\varepsilon_*) ,
 \end{equation}
 the last form by Eq.~\eqref{eq:filt_sh} with $T_{\varepsilon_*}=T$: the
-conjugate density is the mean of $A_{aa}/V$ over the levels at the thermal
-energy. This is $\langle\hat A\rangle=k_BT\,\Xi^{(i)}/\Xi=\sum_ap_aA_{aa}$ of
+conjugate density is the mean of $A_{aa}/V$ over the levels at the thermal energy.
+This is $\langle\hat A\rangle=k_BT\,\Xi^{(i)}/\Xi=\sum_ap_aA_{aa}$ of
 Eqs.~\eqref{eq:filt_Xi1} and~\eqref{eq:filt_param} in the limit of large
 size.
+
+Eq.~\eqref{eq:filt_af} is the analogue of the stationarity
+condition~\eqref{eq:filt_stat} with the roles of $\varepsilon$ and $\hfield$
+exchanged: the two partial derivatives of the \lndos{} at the thermal
+energy are the conjugates of its two arguments,
+\begin{equation}\label{eq:filt_gibbs}
+  \frac{\partial\lds}{\partial\varepsilon}\bigg|_{\varepsilon_*}=\frac1T ,
+  \qquad
+  \frac{\partial\lds}{\partial\hfield}\bigg|_{\varepsilon_*}=\frac aT ,
+  \qquad\text{i.e.}\qquad
+  T\,d\lds=d\varepsilon+a\,d\hfield ,
+\end{equation}
+the Gibbs relation of the entropy density, in which the energy includes
+the field term $-\hfield\hat A$ of Eq.~\eqref{eq:filt_param}. The
+temperature is read off the slope of $\lds$ in the energy, the conjugate
+density off its slope in the parameter.
 
 For the susceptibility, Eqs.~\eqref{eq:filt_stat} and~\eqref{eq:filt_af},
 written as $\lds_\varepsilon(\varepsilon_*(T,\hfield);\hfield)=1/T$ and
@@ -922,8 +920,8 @@ enters through $\varepsilon_*(T,\hfield)$ and through explicit factors of $T$
 alone. A property of $\omega$ is the image of a property of the spectrum: a
 power law of $\omega$ in $T$ is a power law of $\ln\cN$ in the excitation
 energy, a scaling form of $\omega$ is a homogeneity of $\ln\cN$, and a
-singularity of $\omega$ is a singularity of  $\ln\cN$ at the thermal energy or
-a discontinuity of the thermal energy. Section~\ref{sec:forms} states
+singularity of $\omega$ is a singularity of  $\ln\cN$ at the thermal energy,
+or a discontinuity of the thermal energy. Section~\ref{sec:forms} states
 this principle in general, and the following sections make it precise.
 
 
@@ -933,12 +931,17 @@ this principle in general, and the following sections make it precise.
 Every thermodynamic quantity at $(T,\hfield)$ is a function of $\lds$ and
 of its derivatives at the single point $(\varepsilon_*,\hfield)$
 (Section~\ref{sec:large_laplace}, Table~\ref{tab:relations}). The
-thermodynamics of a Hamiltonian is therefore decided by the
-\emph{form} of the graph of $\lds$ over the energy axis and by its
-dependence on the parameters: its slope and curvature, its lower edge, the
-intervals on which it is linear, and the points at which it is not
-analytic. This section states the guiding principle in general, before
-the following sections work out its instances: phase transitions and
+thermodynamics of a Hamiltonian is therefore decided by the \emph{form}
+of the graph of $\lds$ over the energy axis, and by the way this graph
+depends on the parameters: its slope and its curvature, its lower edge,
+the intervals on which it is linear, and the points at which it is not
+analytic. This section states the principle in general, by answering
+three questions in turn: at which points of the graph the thermodynamics
+is singular (Section~\ref{sec:forms_regular}); in which variable the
+singularity lies, and where (Section~\ref{sec:forms_classes}); and which
+phenomenon each form of the graph produces
+(Section~\ref{sec:forms_instances}, Table~\ref{tab:forms}). The
+following sections work out the instances: phase transitions and
 crossovers (Section~\ref{sec:transitions}), power laws and exponents
 (Section~\ref{sec:filt_lowenergy}), and the spectra of frustrated,
 disordered and non-Fermi-liquid systems (Section~\ref{sec:beyond}).
@@ -947,56 +950,69 @@ disordered and non-Fermi-liquid systems (Section~\ref{sec:beyond}).
 \label{sec:forms_regular}
 
 The \lndos{} is non-negative, non-decreasing and, for short-range
-interactions, concave (Section~\ref{sec:large_ext}); a concave function
+interactions, concave (Section~\ref{sec:large_ext}). A concave function
 is continuous and differentiable except at countably many points, so that
 $\lds$ is a well-behaved function with isolated singular points, together
 with a lower edge $\varepsilon_0(\hfield)$ at which it starts. The
-minimisation~\eqref{eq:filt_legendre} is a map from the form of $\lds$ to
-the form of $\omega$, and the map preserves analyticity at a
-\emph{regular point}: if $\lds$ is analytic at $\varepsilon_*$ with
-$\lds_{\varepsilon\varepsilon}<0$, and analytic in $\hfield$ there, then
-the stationarity condition~\eqref{eq:filt_stat} can be solved for an
-analytic $\varepsilon_*(T,\hfield)$ by the implicit-function theorem, and
-$\omega$ is analytic (Appendix~\ref{sec:tools_power}). A non-analytic
-dependence of $\omega$ on $T$ or $\hfield$, a \emph{phase transition},
-requires one of three things: that $\lds$ be non-analytic at the selected
-energy, that its curvature vanish there, or that the selected energy be
-not unique. The last case arises where $\lds$ is linear or non-concave on
-an interval, and the first two are the non-analytic points of $\lds$ in
-the energy. A fourth possibility concerns the lower edge: at $T=0$ the
-selected energy is $\varepsilon_0(\hfield)$ itself, and a non-analytic
-dependence of the edge on a parameter is a transition at zero
-temperature. Where $\lds$ changes its form between two energies but is
-analytic throughout, $\omega$ is analytic and the observables change
-gradually between the two corresponding temperatures: a \emph{crossover}.
-All of these are properties of the graph of $\lds$, defined for every
-Hamiltonian, whether or not a symmetry or an order parameter is involved.
+minimisation~\eqref{eq:filt_legendre} is a map from the form of $\lds$
+to the form of $\omega$.
 
-The strength of a singularity of $\omega$ follows from that of $\lds$ by
-the rules of Appendix~\ref{sec:tools}. Near a singular point the local
-form of $\lds$ is a regular part plus a singular term
-$B_\pm|\delta\varepsilon|^{\sigma}$, possibly with a slowly varying
-factor (Eq.~\eqref{eq:tools_local}), and the singular term is
-\emph{leading} or \emph{subleading} to the regular quadratic term
-according as $\sigma<2$ or $\sigma>2$ with a non-zero curvature. The
-exponent of a leading term is transformed by the minimisation, into
-$\sigma/(\sigma-1)$, and that of a subleading term is transmitted
-unchanged (Lemmas~\ref{lem:balance} and~\ref{lem:sublead}). The two
-limiting forms are the logarithm, for which the local exponent
-$d\ln|\lds_{\rm sing}|/d\ln|\delta\varepsilon|$ tends to zero, and the
-essential singularity, for which it diverges; neither has an exponent in
-the usual sense (Appendix~\ref{sec:tools_logs}). A homogeneity of the
-singular term in the energy and the parameters jointly is the case in
-which the form of $\lds$ carries a set of exponents and no scale, and it
-is the source of the scaling forms (Section~\ref{sec:filt_lowenergy}).
+\paragraph{Regular points.} The map preserves analyticity. If $\lds$ is
+analytic at $\varepsilon_*$ with $\lds_{\varepsilon\varepsilon}<0$, and
+analytic in $\hfield$ there, the stationarity
+condition~\eqref{eq:filt_stat} can be solved for an analytic
+$\varepsilon_*(T,\hfield)$ by the implicit-function theorem, and $\omega$
+is analytic (Appendix~\ref{sec:tools_power}). Such a point is
+\emph{regular}. In particular, where $\lds$ changes its form between two
+energies but is analytic throughout, $\omega$ is analytic and the
+observables change gradually between the two corresponding temperatures:
+a \emph{crossover} is the image of a regular stretch of the graph.
 
-\subsection{Two classes of non-analyticity}
+\paragraph{Singular points.} A non-analytic dependence of $\omega$ on
+$T$ or on $\hfield$, a \emph{phase transition}, therefore requires one
+of four things:
+\begin{enumerate}[label=(\roman*),itemsep=0pt]
+\item $\lds$ is non-analytic at the selected energy $\varepsilon_*$;
+\item the curvature of $\lds$ vanishes at $\varepsilon_*$;
+\item the selected energy is not unique, which happens where $\lds$ is
+  linear or non-concave on an interval;
+\item at $T=0$, where the selected energy is the lower edge
+  $\varepsilon_0(\hfield)$ itself, the edge depends non-analytically on
+  a parameter.
+\end{enumerate}
+The first three are the non-analytic points of $\lds$ in the energy, the
+fourth is a non-analytic point of its edge in the parameter. All four
+are properties of the graph of $\lds$, defined for every Hamiltonian,
+whether or not a symmetry or an order parameter is present.
+
+\paragraph{Strength of a singularity.} The strength of a singularity of
+$\omega$ follows from that of $\lds$ by the rules of
+Appendix~\ref{sec:tools}. Near a singular point the local form of $\lds$
+is a regular part plus a singular term $B_\pm|\delta\varepsilon|^{\sigma}$,
+possibly with a slowly varying factor (Eq.~\eqref{eq:tools_local}). The
+singular term is \emph{leading} or \emph{subleading} to the regular
+quadratic term according as $\sigma<2$ or $\sigma>2$ with a non-zero
+curvature. The minimisation transforms the exponent of a leading term
+into $\sigma/(\sigma-1)$, and transmits that of a subleading term
+unchanged (Lemmas~\ref{lem:balance} and~\ref{lem:sublead}). Two limiting
+forms have no exponent in the usual sense: the logarithm, for which the
+local exponent $d\ln|\lds_{\rm sing}|/d\ln|\delta\varepsilon|$ tends to
+zero, and the essential singularity, for which it diverges
+(Appendix~\ref{sec:tools_logs}). If the singular term is homogeneous in
+the energy and the parameters jointly, the form of $\lds$ carries a set
+of exponents and no scale; this is the source of the scaling forms
+(Section~\ref{sec:filt_lowenergy}).
+
+\subsection{Two classes of non-analyticity, and the position of the singular point}
 \label{sec:forms_classes}
 
-The thermodynamic phenomena can therefore be listed systematically by the
-ways in which $\lds$ can fail to be analytic, or to be strictly concave,
-in its two arguments (Table~\ref{tab:forms}). The cases fall into two
-classes.
+The thermodynamic phenomena can be listed systematically by the ways in
+which $\lds$ can fail to be analytic, or to be strictly concave, in its
+two arguments (Table~\ref{tab:forms}). Two distinctions organise the
+list: the variable in which $\lds$ is non-analytic, and the position of
+the singular point in that variable.
+
+\paragraph{The variable.} The cases fall into two classes.
 \begin{enumerate}[label=(\arabic*),itemsep=0pt]
 \item \emph{Non-analyticity in the energy.} At a fixed $\hfield$ the
   graph of $\lds$ over the energy axis has a kink, a linear or a
@@ -1012,43 +1028,218 @@ classes.
 \end{enumerate}
 A homogeneity of $\lds$ in both arguments combines the two: the
 non-analytic point in the energy carries a field exponent $b$. Each row of
-the table is a property of the graph of $\lds$ alone, defined for every
-Hamiltonian, and its image in $\omega$ follows from
+Table~\ref{tab:forms} is a property of the graph of $\lds$ alone, defined
+for every Hamiltonian, and its image in $\omega$ follows from
 Eq.~\eqref{eq:filt_legendre} by the rules of Appendix~\ref{sec:tools}.
 
-\paragraph{Where the singularity lies.} A second distinction cuts across
-both classes: the position of the singular point in each variable. In the
-energy, the singularity lies either at the lower edge,
+\paragraph{The position of the singularity.} A second distinction cuts
+across both classes: where the singular point lies in each variable
+(Fig.~\ref{fig:where}, Table~\ref{tab:where}).
+
+In the energy, the singularity lies either at the lower edge,
 $\delta\varepsilon=\varepsilon-\varepsilon_0=0$, or in the interior of the
 spectrum, $\delta\varepsilon\neq0$. The two positions differ in three
-respects. The edge is reached by $T\to0$ in every system, whereas an
-interior energy $\varepsilon_c$ is selected only at $T=T_c$: a singularity
-at the edge needs no tuning of the temperature, one in the interior does.
-At the edge the slope of $\lds$ may diverge, so that the exponent of a
-power law is $\sigma<1$ and the singular term is leading; in the interior
-the slope is finite, $\sigma>1$, and the singular term is subleading to
-the tangent (Section~\ref{sec:filt_lowenergy}, ``one assumption, two
-cases''). And the edge is one-sided, the levels lying above it, whereas an
-interior point has levels on both sides, with independent amplitudes
-$B_\pm$. In the parameter, the singularity lies either at the reference
-value $\hfield=0$ or at some $\hfield_c\neq0$. A singular point at
-$\hfield=0$ is in general fixed there by a symmetry of the Hamiltonian
-that reverses the sign of $\hfield$, as for the field conjugate to an
-order parameter: $\lds$ is then even in $\hfield$, the non-analyticity is
-a kink $\propto|\hfield|$ or a scaling in $|\hfield|$, and the position
-needs no tuning. A singular point at $\hfield_c\neq0$ is a property of the
-couplings that has to be located, by a duality where one exists (the
-transverse-field Ising chain, Section~\ref{sec:ex_tfim}) and otherwise by
-tuning. The four combinations are the four kinds of singular point that
-the following sections treat (Table~\ref{tab:where}): the liquid--gas
-critical point, which has no symmetry to fix its field and requires the
-tuning of two parameters, and the Ising critical point at $\hfield=0$,
-which requires one, differ precisely in the second entry.
+respects.
+\begin{itemize}[itemsep=0pt]
+\item \emph{Tuning.} The edge is reached by $T\to0$ in every system,
+  whereas an interior energy $\varepsilon_c$ is selected only at
+  $T=T_c$: a singularity at the edge needs no tuning of the temperature,
+  one in the interior does.
+\item \emph{Exponent.} At the edge the slope of $\lds$ may diverge, so
+  that the exponent of a power law is $\sigma<1$ and the singular term is
+  leading; in the interior the slope is finite, $\sigma>1$, and the
+  singular term is subleading to the tangent
+  (Section~\ref{sec:filt_lowenergy}).
+\item \emph{Sides.} The edge is one-sided, the levels lying above it,
+  whereas an interior point has levels on both sides, with independent
+  amplitudes $B_\pm$.
+\end{itemize}
+In the parameter, the singularity lies either at the reference value
+$\hfield=0$ or at some $\hfield_c\neq0$. A singular point at $\hfield=0$
+is in general fixed there by a symmetry of the Hamiltonian that reverses
+the sign of $\hfield$, as for the field conjugate to an order parameter:
+$\lds$ is then even in $\hfield$, the non-analyticity is a kink
+$\propto|\hfield|$ or a scaling in $|\hfield|$, and the position needs
+no tuning of $(T,\hfield)$. A singular point at $\hfield_c\neq0$ is a
+property of the couplings that has to be located, by a duality where one
+exists (the transverse-field Ising chain, Section~\ref{sec:ex_tfim}) and
+otherwise by tuning.
+
+The four combinations are the four kinds of singular point that the
+following sections treat (Fig.~\ref{fig:where}, Table~\ref{tab:where}).
+They differ in the number of parameters that have to be tuned to reach
+them: none for a gapless phase (edge, $\hfield=0$), one for a quantum
+critical point (edge, $\hfield_c$) and for the thermal critical point of
+a symmetric Hamiltonian (interior, $\hfield=0$), and two for a critical
+point without a symmetry (interior, $\hfield_c$). The liquid--gas
+critical point, which has no symmetry to fix its field, and the Ising
+critical point at $\hfield=0$ differ precisely in the second entry.
+
+\begin{figure}[htbp]
+\centering
+% the four kinds of singular point of Table tab:where. rows: position in the
+% energy (lower edge, interior); columns: position in the parameter (h = 0,
+% h_c != 0). in each panel, left: the logdos over the energy axis at the
+% singular value of the parameter, the singular point marked by a dot;
+% right: the (h, T) plane with the locus of the singularity of omega
+\tikzset{
+  ldsgraph/.style={>=Stealth,font=\small,x=0.95cm,y=1.25cm},
+  phasegraph/.style={>=Stealth,font=\small,x=0.95cm,y=1.1cm},
+  lds/.style={very thick,blue!60!black},
+  edge/.style={thick,orange!85!black},
+  guide/.style={thin,dotted,gray!80!black},
+  alt/.style={very thick,red!75!black,dashed},
+  tline/.style={very thick,red!75!black},
+  xover/.style={thick,gray!60!black,dashed},
+  route/.style={->,thick,teal!70!black},
+}
+\makebox[0.5\linewidth]{\small at $\hfield=0$ (fixed by a symmetry)}%
+\makebox[0.5\linewidth]{\small at $\hfield_c\neq0$ (to be located)}
+
+\vspace{1mm}
+
+% ---------------- upper row: singular point at the lower edge
+\begin{tikzpicture}[ldsgraph]
+  % panel (a): gapless phase, power law s = A (delta eps)^sigma with sigma = 1/2 at the edge
+  \node[font=\normalsize] at (-0.4,2.3) {(a)};
+  \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
+  \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
+  \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({3.2*\t*\t},{1.1*sqrt(3.2)*\t});
+  % tangent at a small excitation energy: a steep slope 1/T, T -> 0
+  \draw[edge] (0,0.246) -- (1.3,1.845);
+  \node[orange!85!black,anchor=west,font=\scriptsize] at (1.4,1.7) {slope $1/T$, $T\to0$};
+  \fill (0,0) circle (1.8pt);
+  \node[below,font=\scriptsize] at (0,0) {$\varepsilon_0$};
+  \node[font=\scriptsize,anchor=north west,blue!60!black] at (1.6,0.9) {$\propto(\delta\varepsilon)^{\sigma}$, $\sigma<1$};
+\end{tikzpicture}\hspace{1mm}%
+\begin{tikzpicture}[phasegraph]
+  % phase diagram (a): the singularity is reached by T -> 0 at every h
+  \draw[->] (-1.5,0) -- (1.6,0) node[below left]{$\hfield$};
+  \draw (0,-0.2) -- (0,1.6) node[above]{$T$};
+  \draw[route] (0,1.3) -- (0,0.1);
+  \fill (0,0) circle (1.8pt);
+  \node[font=\scriptsize,anchor=west] at (0.08,0.9) {$T\to0$};
+  \node[font=\scriptsize,anchor=north] at (0,-0.05) {$0$};
+  \node[font=\scriptsize,anchor=south west] at (-1.5,1.15) {no tuning};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[ldsgraph]
+  % panel (b): quantum critical point; at h = h_c a power law at the edge (sigma = 2/3),
+  % at h != h_c a gapped spectrum, whose logdos lies below it near the edge
+  \node[font=\normalsize] at (-0.4,2.3) {(b)};
+  \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
+  \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
+  \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({3.2*\t*\t*\t},{0.95*(3.2)^(2/3)*\t*\t});
+  \draw[alt,domain=0.02:3.2,samples=60,smooth] plot (\x,{0.95*(\x)^(2/3)*sqrt(\x/(\x+0.7))});
+  \fill (0,0) circle (1.8pt);
+  \node[below,font=\scriptsize] at (0,0) {$\varepsilon_0(\hfield_c)$};
+  \draw[lds] (1.5,0.55) -- (1.9,0.55) node[right,font=\scriptsize,black]{$\hfield=\hfield_c$};
+  \draw[alt] (1.5,0.25) -- (1.9,0.25) node[right,font=\scriptsize,black]{$\hfield\neq\hfield_c$ (gap)};
+\end{tikzpicture}\hspace{1mm}%
+\begin{tikzpicture}[phasegraph]
+  % phase diagram (b): the singular point at (h_c, 0), with the crossover lines
+  % k_B T ~ |h - h_c|^{(1-sigma)/b} of the quantum critical fan
+  \draw[->] (-0.2,0) -- (3.0,0) node[below left]{$\hfield$};
+  \draw[->] (0,-0.2) -- (0,1.6) node[above]{$T$};
+  \draw[xover,domain=0.25:1.4,samples=30,smooth] plot (\x,{1.3*(1.4-\x)^0.8});
+  \draw[xover,domain=1.4:2.55,samples=30,smooth] plot (\x,{1.3*(\x-1.4)^0.8});
+  \draw[route] (1.4,1.3) -- (1.4,0.1);
+  \fill (1.4,0) circle (1.8pt);
+  \node[font=\scriptsize,anchor=north] at (1.4,-0.05) {$\hfield_c$};
+  \node[font=\scriptsize,anchor=west,gray!60!black] at (1.75,0.3) {$T\sim|\hfield-\hfield_c|^{(1-\sigma)/b}$};
+  \node[font=\scriptsize,anchor=south] at (1.4,1.33) {$T\to0$};
+\end{tikzpicture}
+
+\vspace{2mm}
+
+% ---------------- lower row: singular point in the interior of the spectrum
+\begin{tikzpicture}[ldsgraph]
+  % panel (c): thermal critical point at h = 0; s = s_c + du/T_c - B|du|^3 (sigma = 3)
+  \node[font=\normalsize] at (-0.4,2.3) {(c)};
+  \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
+  \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
+  \draw[lds,domain=0:3.4,samples=80,smooth] plot (\x,{1.15+0.5*(\x-1.7)-0.05*abs(\x-1.7)^3});
+  \draw[edge] (0.1,0.35) -- (3.3,1.95);
+  \node[orange!85!black,anchor=south east,font=\scriptsize] at (2.9,1.95) {slope $1/T_c$};
+  \fill (1.7,1.15) circle (1.8pt);
+  \draw[guide] (1.7,0) -- (1.7,1.15);
+  \node[below,font=\scriptsize] at (1.7,0) {$\varepsilon_c$};
+  \node[below,font=\scriptsize] at (0,0) {$\varepsilon_0$};
+\end{tikzpicture}\hspace{1mm}%
+\begin{tikzpicture}[phasegraph]
+  % phase diagram (c): the line h = 0, T < T_c of discontinuous transitions, ending at T_c
+  \draw[->] (-1.5,0) -- (1.6,0) node[below left]{$\hfield$};
+  \draw (0,-0.2) -- (0,1.6) node[above]{$T$};
+  \draw[tline] (0,0) -- (0,1.0);
+  \draw[route] (0,1.5) -- (0,1.08);
+  \fill (0,1.0) circle (1.8pt);
+  \node[font=\scriptsize,anchor=west] at (0.08,1.0) {$T_c$};
+  \node[font=\scriptsize,anchor=east,red!75!black] at (-0.08,0.5) {discontinuous};
+  \node[font=\scriptsize,anchor=north] at (0,-0.05) {$0$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[ldsgraph]
+  % panel (d): a transition line crossed at a generic point: at h = h_c the logdos
+  % is linear between eps_- and eps_+ (discontinuous transition at the given T)
+  \node[font=\normalsize] at (-0.4,2.3) {(d)};
+  \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
+  \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
+  \draw[lds,variable=\t,domain=0:1,samples=40,smooth] plot ({0.9*\t*\t},{1.05*sqrt(0.9)*\t});
+  \draw[lds] (0.9,1.0) -- (2.0,1.55);
+  \draw[lds,domain=2.0:3.4,samples=40,smooth] plot (\x,{1.55+0.5*(\x-2.0)-0.12*(\x-2.0)^2});
+  \draw[edge] (0.1,0.6) -- (3.0,2.05);
+  \node[orange!85!black,anchor=south east,font=\scriptsize] at (2.9,2.05) {slope $1/T$};
+  \fill (0.9,1.0) circle (1.8pt); \fill (2.0,1.55) circle (1.8pt);
+  \draw[guide] (0.9,0) -- (0.9,1.0); \draw[guide] (2.0,0) -- (2.0,1.55);
+  \node[below,font=\scriptsize] at (0.9,0) {$\varepsilon_-$};
+  \node[below,font=\scriptsize] at (2.0,0) {$\varepsilon_+$};
+\end{tikzpicture}\hspace{1mm}%
+\begin{tikzpicture}[phasegraph]
+  % phase diagram (d): a transition line T_c(h) crossed at a generic point (h_c, T)
+  % by varying h at fixed T; the line ends at a critical point, reached only by
+  % tuning both T and h
+  \draw[->] (-0.2,0) -- (3.0,0) node[below left]{$\hfield$};
+  \draw[->] (0,-0.2) -- (0,1.6) node[above]{$T$};
+  \draw[tline,domain=0:2.2,samples=40,smooth] plot (\x,{1.45-0.22*(\x)^1.5});
+  \draw[route] (0.5,1.0) -- (2.1,1.0);
+  \fill (1.61,1.0) circle (1.8pt);
+  \draw[fill=white] (2.2,0.732) circle (2pt);
+  \node[font=\scriptsize,anchor=north] at (1.61,-0.05) {$\hfield_c$};
+  \draw[guide] (1.61,0) -- (1.61,1.0);
+  \node[font=\scriptsize,anchor=south west,red!75!black] at (0.9,1.08) {$T_c(\hfield)$};
+  \node[font=\scriptsize,anchor=north west] at (2.0,0.65) {critical point:};
+  \node[font=\scriptsize,anchor=north west] at (2.0,0.42) {two parameters};
+\end{tikzpicture}
+\caption{The four kinds of singular point of $\lds$ (Table~\ref{tab:where}).
+Rows: the position in the energy, at the lower edge (upper row) or in
+the interior of the spectrum (lower row). Columns: the position in the
+parameter, at $\hfield=0$ (left) or at $\hfield_c\neq0$ (right). In each
+panel, the left graph is $\lds$ over the energy axis at the singular
+value of the parameter, the singular point marked by a dot and the
+tangent of slope $1/T$ in orange; the right graph is the $(\hfield,T)$
+plane, with the path (green arrow) along which the singularity is
+reached.
+(a)~Gapless phase: a power law with $\sigma<1$ at the edge, reached by
+$T\to0$ without tuning.
+(b)~Quantum critical point: at $\hfield_c$ a power law at the edge
+(blue), at $\hfield\neq\hfield_c$ a gap (red, dashed); in the plane, the
+point $(\hfield_c,0)$ and the crossover lines (grey) of the scaling
+region, Section~\ref{sec:filt_scaling0}.
+(c)~Thermal critical point of a symmetric Hamiltonian: the curvature of
+$\lds$ vanishes at an interior energy $\varepsilon_c$, selected at
+$T_c$; in the plane, the line $\hfield=0$, $T<T_c$ of discontinuous
+transitions (red) ending at $T_c$.
+(d)~A transition line $T_c(\hfield)$ crossed at a generic point: at
+$(\hfield_c,T)$ the graph of $\lds$ is linear between $\varepsilon_-$ and
+$\varepsilon_+$ (discontinuous transition, Section~\ref{sec:transitions});
+the line ends at a critical point (open circle) that is reached only by
+tuning $T$ and $\hfield$ together.}
+\label{fig:where}
+\end{figure}
 \begin{table}[htbp]
 \centering
 \small
 \caption{The position of the singular point of $\lds$ in the energy and in
-the parameter, and the phenomena at the four combinations.}
+the parameter, and the phenomena at the four combinations
+(Fig.~\ref{fig:where}).}
 \label{tab:where}
 \begin{tabular}{p{0.16\linewidth}p{0.38\linewidth}p{0.38\linewidth}}
 \toprule
@@ -1087,16 +1278,16 @@ Form of $\lds$ & Image in $\omega(T,\hfield)$ & Phenomenon \\
 analytic, $\lds_{\varepsilon\varepsilon}<0$; the form changes between two
 energies &
 $\omega$ analytic; the observables change between the two temperatures &
-crossover (this section) \\[2pt]
+crossover (Section~\ref{sec:transitions}) \\[2pt]
 kink: the slope drops from $1/T_a$ to $1/T_b$ &
 $\varepsilon_*$ pinned for $T_a\le T\le T_b$: $\omega$ linear in $T$,
 $c_\mu=0$ & edge of a band of levels (Section~\ref{sec:ex_cw}) \\[2pt]
 linear on $[\varepsilon_-,\varepsilon_+]$, concave &
 kink of $\omega$ at $T_1$; $\varepsilon_*$ jumps & discontinuous
-transition, latent heat (this section) \\[2pt]
+transition, latent heat (Section~\ref{sec:transitions}) \\[2pt]
 non-concave on an interval &
 two minima of $\Fen$ exchange at $T_1$ & discontinuous transition with
-metastable states (this section) \\[2pt]
+metastable states (Section~\ref{sec:transitions}) \\[2pt]
 $\lds_{\rm sing}\propto-|\delta\varepsilon|^{\sigma}$ leading, $\sigma>2$:
 $\lds_{\varepsilon\varepsilon}(\varepsilon_*)=0$ &
 $c_\mu\propto|t|^{-\alpha}$, $\alpha=(\sigma-2)/(\sigma-1)$ & continuous
@@ -1143,10 +1334,10 @@ scaling, exponents (Sections~\ref{sec:filt_scaling0}, \ref{sec:filt_critical}) \
 $\lds=\max(\lds_+,\lds_-)$ of two families: kink in $\hfield$ at fixed
 $\varepsilon$ &
 kink of $\omega$ in $\hfield$; $a$ jumps & discontinuous transition in a
-parameter (this section) \\[2pt]
+parameter (Section~\ref{sec:transitions}) \\[2pt]
 lower edge $\varepsilon_0(\hfield)$ non-analytic &
 $\omega(0,\hfield)=\varepsilon_0(\hfield)$ non-analytic & quantum transition
-(this section, Section~\ref{sec:filt_scaling0}) \\
+(Sections~\ref{sec:transitions}, \ref{sec:filt_scaling0}) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1204,10 +1395,8 @@ the $k$th is the lowest derivative of the thermodynamic potential that is
 discontinuous or divergent.} of the transition. In case~(a) $\omega$ has a
 kink: first order. In case~(b) a non-analytic term
 $\propto|\varepsilon-\varepsilon_c|^{\sigma}$ of $\lds$ gives a non-analytic
-term $\propto|T-T_c|^{p}$ of $\omega$, with $p=\sigma/(\sigma-1)$ or
-$p=\sigma$ (Eqs.~\eqref{eq:filt_crit} and~\eqref{eq:filt_critexp2}), and the
-lowest singular derivative of $\omega$ is of the order $\lceil p\rceil$, the
-smallest integer not less than $p$. Notice that the classification is by the relocation
+term $\propto|T-T_c|^{p}$ of $\omega$ (Eqs.~\eqref{eq:filt_crit} and~\eqref{eq:filt_critexp2}).
+Notice that the classification is by the relocation
 of the thermal energy through the spectrum, not by a symmetry.\footnote{If $\lds$
 is analytic, the non-analyticities of the minimum are generically two minima of
 equal value and, when a second parameter is tuned, a minimum at which the second and third derivatives of
@@ -1726,6 +1915,35 @@ edge changes there (Fig.~\ref{fig:transitions}f). If this form is
 scale-free, the thermodynamics at $T>0$ near $\hfield_c$ is that of
 Section~\ref{sec:filt_scaling0}.
 
+\paragraph{Quantum crossover.} The criterion that separates a crossover
+from a transition applies at $T=0$ unchanged, with the parameter in the
+place of the temperature. If $\varepsilon_0(\hfield)$ is analytic at
+every $\hfield$ but changes its form between $\hfield_1$ and $\hfield_2$,
+the ground state changes its character gradually in that interval, and
+so do the conjugate density $a=-\partial\varepsilon_0/\partial\hfield$ and
+the form of $\lds$ above the edge: a \emph{quantum crossover}, with
+nothing singular. The sharp feature that underlies it lies in the same
+two places as for the thermal crossover. (i)~In the spectrum of the single
+excitations: if the gap $E_\times(\hfield)$ has a minimum $E_{\min}>0$ at
+some $\hfield_\times$ instead of vanishing, the crossover line
+$k_BT_\times\sim E_\times(\hfield)$ does not reach $T=0$, and the
+observables at $T>0$ change gradually across $\hfield_\times$; at $T=0$
+nothing happens at all. (ii)~In the spectrum at a neighbouring value of a
+second parameter: a quantum transition that exists at $\hfield'=0$ appears
+at $\hfield'\neq0$ as a crossover, extending over an interval of $\hfield$
+about $\hfield_c$ whose width vanishes as a power of $\hfield'$ (as
+$|t|\lesssim|\hfield|^{1/\Delta_\hfield}$ in case~(ii) above); an example is
+the transverse-field Ising chain in an additional longitudinal field, which
+mixes the two sectors of the symmetry and turns the crossing of the two
+lowest levels into an avoided one. Likewise, at every finite size the
+lowest eigenvalue $\enrg_0(\hfield)$ is analytic through an avoided
+crossing (footnote~\ref{fn:crossing}), and a quantum transition appears as
+a crossover extending over the interval
+$|\hfield-\hfield_c|\lesssim2|W|/V|a_+-a_-|$ of the parameter in which the
+two lowest levels are closer than the gap $2|W|$; the kink of
+$\varepsilon_0$ appears in the limit $V\to\infty$ exactly as the kink of
+$\omega(T)$ in Section~\ref{sec:filt_size}.
+
 \section{Power laws and exponents from the spectrum}
 \label{sec:filt_lowenergy}
 
@@ -1733,37 +1951,36 @@ Eq.~\eqref{eq:filt_legendre} turns an assumption on the form of
 $\lds$, i.e.\ on the many-body level count on the
 logarithmic scale, into a statement on the observables (see Table~\ref{tab:tools}).
 
-\paragraph{One assumption, two cases.} The assumptions of this section are
-instances of a single statement about a reference energy
-$\varepsilon^{\ast}$: near it, $\lds$ is the sum of its tangent and of a
+The assumptions of this section are instances of a single statement about a reference energy
+$\varepsilon^{\star}$: near it, $\lds$ is the sum of its tangent and of a
 singular part without an intrinsic scale,
 \begin{equation}\label{eq:filt_onehom}
-  \lds(\varepsilon;\hfield)=\lds^{\ast}+\frac{\varepsilon-\varepsilon^{\ast}}{T^{\ast}}
-  +\lds_{\rm sing}(\varepsilon-\varepsilon^{\ast};\hfield) ,
+  \lds(\varepsilon;\hfield)=\lds^{\star}+\frac{\varepsilon-\varepsilon^{\star}}{T^{\star}}
+  +\lds_{\rm sing}(\varepsilon-\varepsilon^{\star};\hfield) ,
   \qquad
   \lds_{\rm sing}(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
   =\lambda^{\sigma}\lds_{\rm sing}(\delta\varepsilon;\hfield) ,
 \end{equation}
-with $1/T^{\ast}$ the slope of $\lds$ at $\varepsilon^{\ast}$, i.e.\
-$T^{\ast}$ the temperature that selects $\varepsilon^{\ast}$
+with $1/T^{\star}$ the slope of $\lds$ at $\varepsilon^{\star}$, i.e.\
+$T^{\star}$ the temperature that selects $\varepsilon^{\star}$
 (Eq.~\eqref{eq:filt_stat}). The exponent decides where the reference
 energy can lie. For $\sigma<1$ the singular term dominates the linear one
-as $\delta\varepsilon\to0$ and its slope diverges at $\varepsilon^{\ast}$;
+as $\delta\varepsilon\to0$ and its slope diverges at $\varepsilon^{\star}$;
 since the slope of a concave function does not increase, a vertical
 tangent occurs only at the lower edge of the spectrum. Then
-$\varepsilon^{\ast}=\varepsilon_0$, $T^{\ast}=0$, the linear term is absent,
-$\lds^{\ast}=\lds_0$ is the residual entropy (zero in
+$\varepsilon^{\star}=\varepsilon_0$, $T^{\star}=0$, the linear term is absent,
+$\lds^{\star}=\lds_0$ is the residual entropy (zero in
 Assumption~\ref{ass:power}), and the levels concerned are those above the
 ground state: Assumptions~\ref{ass:power} and~\ref{ass:hom0}, with
-$T\to0$ as the limit in which $\varepsilon_*\to\varepsilon^{\ast}$. For
+$T\to0$ as the limit in which $\varepsilon_*\to\varepsilon^{\star}$. For
 $\sigma>1$ the singular term is subleading, the slope at
-$\varepsilon^{\ast}$ is finite, and $\varepsilon^{\ast}$ can lie in the
+$\varepsilon^{\star}$ is finite, and $\varepsilon^{\star}$ can lie in the
 interior of the spectrum: Assumption~\ref{ass:crit}, with
-$\varepsilon^{\ast}=\varepsilon_c$, $T^{\ast}=T_c$ and $t=(T-T_c)/T_c\to0$
+$\varepsilon^{\star}=\varepsilon_c$, $T^{\star}=T_c$ and $t=(T-T_c)/T_c\to0$
 as the limit. The minimisation is the same in both cases
 (Lemma~\ref{lem:balance}, with the two orderings of the exponents of the
 competing terms), and so is the status of the results: they hold to
-leading order as $T\to T^{\ast}$, which is $T\to0$ at the lower edge and
+leading order as $T\to T^{\star}$, which is $T\to0$ at the lower edge and
 $T\to T_c$ in the interior. A singular term with $\sigma<1$ at an interior
 energy is possible only for a non-concave $\lds$ (long-range
 interactions); it is then a point across which the thermal energy jumps
@@ -2567,7 +2784,12 @@ Propositions~\ref{prop:power}--\ref{prop:crit} use none of these notions.
 Their input is the \lndos{} and its dependence on the parameters of the
 Hamiltonian. A symmetry, where there is one, is a reason for a
 particular form of the \lndos{} and for its robustness; the thermodynamics
-depends on the form. The formulation therefore applies without change to
+depends on the form. The power laws are thereby disentangled from symmetry
+and its breaking: a power law of the observables in $T$ is a homogeneity
+of $\lds$ at the lower edge (Proposition~\ref{prop:power}), whatever
+produces it, and the Goldstone modes of a broken symmetry are one source
+of such a homogeneity among others, a Fermi surface, a critical point,
+frustration or disorder. The formulation therefore applies without change to
 transitions without a change of symmetry (the Lifshitz transition,
 Section~\ref{sec:ex_lifshitz}) or without a local order parameter (the
 Kosterlitz--Thouless transition, Section~\ref{sec:filt_nonpower}), to
@@ -3826,6 +4048,27 @@ Since $\partial/\partial T=-k_B\beta^{2}\,\partial/\partial\beta$ and
 $\langle\hat{\mathcal H}\rangle=-\partial\ln\Xi/\partial\beta$, also
 $C_\mu=\partial\langle\hat{\mathcal H}\rangle/\partial T$ at fixed $\mu$ and
 $V$.
+
+\paragraph{Quantities per unit volume.} Extensive quantities are referred
+to unit volume:
+\begin{equation}\label{eq:filt_intensive}
+  \omega := \frac{\Omega}{V}=-\frac{k_BT}{V}\ln\Xi , \qquad
+  u-\mu n:=\frac{\langle\hat{\mathcal H}\rangle}{V} , \qquad
+  c_\mu := \frac{C_\mu}{V} , \qquad
+  a := \frac{\langle\hat A\rangle}{V} ,
+\end{equation}
+with $u=\langle\hat H\rangle/V$ the energy density and
+$n=\langle\hat N\rangle/V$ the particle density. Dividing
+Eqs.~\eqref{eq:filt_moments} and~\eqref{eq:filt_mb} by $V$, with
+$\ln\Xi=-\beta V\omega$, gives at every size
+\begin{equation}\label{eq:filt_exactV}
+  u-\mu n=\frac{\partial(\beta\omega)}{\partial\beta}\bigg|_{\mu, V} ,\qquad
+  \frac{S}{V}=-\frac{\partial\omega}{\partial T}\bigg|_{\mu, V} ,
+  \qquad
+  c_\mu=-T\,\frac{\partial^{2}\omega}{\partial T^{2}}\bigg|_{\mu, V} .
+\end{equation}
+The spectrum enters these relations through $\omega$ alone; the derivatives
+are taken at fixed $\mu$, $V$ and $\hfield$.
 
 \subsection{Response and correlation functions}
 \label{sec:filt_corr}\label{sec:filt_resp}
