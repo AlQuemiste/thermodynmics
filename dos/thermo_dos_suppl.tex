@@ -99,7 +99,8 @@ the main text, whose notation is used throughout.
 
 Section~\ref{M-sec:large} uses the thermodynamic limit of the Laplace
 transform in the form of Eq.~\eqref{M-eq:filt_legendre}. This section provides
-where it comes from: Boltzmann's entropy $S=k_B\ln W$, with the number of
+where it comes from: Boltzmann's entropy $S=\ln W$ (natural units
+$\hbar=c=k_B=1$ are used throughout, as in the main text), with the number of
 states $W$ written in terms of the density of states
 (Section~\ref{sec:second_mc}); the existence and concavity of $\lds$ for
 short-range interactions (Section~\ref{sec:second_conc}); the
@@ -126,35 +127,35 @@ probability $1/W$ to each of these states (the fundamental hypothesis of
 equal a priori probabilities~\cite[Eq.~(2.2.8)]{Schwabl}), and its entropy
 is Boltzmann's~\cite[Eq.~(2.3.4)]{Schwabl}
 \begin{equation}\label{eq:filt_Smc}
-  S_{\rm mc}(\enrg)=k_B\ln W(\enrg)=k_B\ln\big[\bar\rho(\enrg)\,\Delta\big] :
+  S_{\rm mc}(\enrg)=\ln W(\enrg)=\ln\big[\bar\rho(\enrg)\,\Delta\big] :
 \end{equation}
 the number of states $W$ of the textbook definition is a pairing of the
 distribution $\rho$ with the indicator function of the shell. For a large
 system the width $\Delta$ is immaterial, and $\bar\rho\Delta$ may be
 replaced by $\cN$~\cite[Eq.~(2.3.6)]{Schwabl}. Indeed, with
-$\cN=e^{V\lds(\varepsilon)/k_B}$ and $\Delta\ll V$,
+$\cN=e^{V\lds(\varepsilon)}$ and $\Delta\ll V$,
 \[
-  W=\cN(\enrg)\Big[e^{V[\lds(\varepsilon+\Delta/V)-\lds(\varepsilon)]/k_B}-1\Big]
-  =\cN(\enrg)\,\big[e^{\Delta\,\lds_\varepsilon/k_B}-1\big] ,
+  W=\cN(\enrg)\Big[e^{V[\lds(\varepsilon+\Delta/V)-\lds(\varepsilon)]}-1\Big]
+  =\cN(\enrg)\,\big[e^{\Delta\,\lds_\varepsilon}-1\big] ,
   \qquad
   \ln W=\ln\cN+O(1) ,
 \]
 wherever $\lds_\varepsilon:=\partial \lds/\partial\varepsilon>0$, while
 $\ln\cN=O(V)$. Hence
 \begin{equation}\label{eq:filt_sg}
-  \lds(\varepsilon)=\lim_{V\to\infty}\frac{k_B}{V}\ln\cN(V\varepsilon)
-  =\lim_{V\to\infty}\frac{k_B}{V}\ln\bar\rho(V\varepsilon)
+  \lds(\varepsilon)=\lim_{V\to\infty}\frac1V\ln\cN(V\varepsilon)
+  =\lim_{V\to\infty}\frac1V\ln\bar\rho(V\varepsilon)
   =\lim_{V\to\infty}\frac{S_{\rm mc}(V\varepsilon)}{V} :
 \end{equation}
 the logarithmic density of states of Section~\ref{M-sec:large},
 Eq.~\eqref{M-eq:filt_sdef}, is the microcanonical entropy density. The mean
 level spacing is
-$\Delta/W=\Delta\,e^{-S_{\rm mc}/k_B}\sim e^{-V}$~\cite[Eq.~(2.3.7)]{Schwabl}:
-a shell far narrower than $k_BT$ contains a number of levels exponential in
+$\Delta/W=\Delta\,e^{-S_{\rm mc}}\sim e^{-V}$~\cite[Eq.~(2.3.7)]{Schwabl}:
+a shell far narrower than $T$ contains a number of levels exponential in
 $V$. This is why the sum of delta functions $\rho$ may be replaced by the
 smooth function $\bar\rho$ under the integral of Eq.~\eqref{M-eq:filt_laplace},
 and it is the precise meaning of Eq.~\eqref{M-eq:filt_rhos},
-$\rho(V\varepsilon)\asymp\exp[V\lds(\varepsilon)/k_B]$.
+$\rho(V\varepsilon)\asymp\exp[V\lds(\varepsilon)]$.
 
 \subsection{Short-range interactions: existence and concavity}
 \label{sec:second_conc}
@@ -176,7 +177,7 @@ $\|\hat{\mathcal H}_{12}\|$ (Weyl's inequality), so
 The shift of the energy density, $\|\hat{\mathcal H}_{12}\|/V=O(V^{-1/d})$,
 vanishes for $V\to\infty$ (the surface term is neglected). Hence
 $ \ln\cN_V(V\varepsilon) $ is superadditive in $ V $, which implies that
-$ (k_B/V)\ln\cN_V(V\varepsilon) $ converges\footnote{A sequence with
+$ (1/V)\ln\cN_V(V\varepsilon) $ converges\footnote{A sequence with
 $ a_{m+n} \geq a_m + a_n $ has a limit $ \lim a_n/n = \sup a_n/n $ (Fekete's
 lemma).}, and the logarithm of the inequality, divided by $ V $, becomes
 \begin{equation}\label{eq:filt_concave}
@@ -194,7 +195,7 @@ is, up to a factor that is not exponential in $V$,
 Eq.~\eqref{M-eq:filt_laplace_log},
 \[
   \Xi = V\int_{\varepsilon_0}^{\infty}d\varepsilon\;
-  \exp\left\{-\frac{V}{k_BT}\big[\varepsilon - T\,\lds(\varepsilon;\hfield)\big]\right\} .
+  \exp\left\{-\frac{V}{T}\big[\varepsilon - T\,\lds(\varepsilon;\hfield)\big]\right\} .
 \]
 For $ V \to \infty $ the integral is dominated by the smallest value of the
 bracket (the steepest-descent method\footnote{For a real exponent this is
@@ -203,7 +204,7 @@ $\phi''(\varepsilon_*)>0$, then
 $\int d\varepsilon\,e^{-V\phi(\varepsilon)}
 =e^{-V\phi(\varepsilon_*)}\,[2\pi/V\phi''(\varepsilon_*)]^{1/2}\,[1+O(1/V)]$.
 The steepest-descent (saddle-point) method is its extension to complex
-exponents.}), and $ \omega = -(k_BT/V)\ln\Xi $ becomes
+exponents.}), and $ \omega = -(T/V)\ln\Xi $ becomes
 Eq.~\eqref{M-eq:filt_legendre}, with the stationarity
 condition~\eqref{M-eq:filt_stat}; since $\lds$ is concave the stationary point is
 the minimum. Three further results follow; subscripts on $ \lds $ denote partial
@@ -225,12 +226,12 @@ derivatives, evaluated at $ (\varepsilon_*,\hfield) $.
   the probability density of the energy density is
   \begin{equation}\label{eq:filt_gauss}
     V P_T(V\varepsilon)\;\propto\;
-    \exp\left[-\frac{(\varepsilon - \varepsilon_*)^{2}}{2\,k_BT^{2}c_\mu/V}\right] ,
+    \exp\left[-\frac{(\varepsilon - \varepsilon_*)^{2}}{2\,T^{2}c_\mu/V}\right] ,
     \qquad
     c_\mu = -\frac{1}{T^{2}\,\lds_{\varepsilon\varepsilon}} ,
   \end{equation}
-  a Gaussian of width $ (k_BT^{2}c_\mu/V)^{1/2} \propto V^{-1/2} $, which is
-  $ \Var(\hat{\mathcal{H}}) = k_BT^{2}C_\mu $. Only the levels in a vanishing
+  a Gaussian of width $ (T^{2}c_\mu/V)^{1/2} \propto V^{-1/2} $, which is
+  $ \Var(\hat{\mathcal{H}}) = T^{2}C_\mu $. Only the levels in a vanishing
   neighbourhood of $ \varepsilon_* $ carry weight.
 \item \emph{Responses as curvatures.} Differentiating the stationarity
   condition $ T\,\lds_\varepsilon(\varepsilon_*;\hfield) = 1 $ with respect to $ T $
@@ -306,7 +307,7 @@ $\beta'=(1-\delta)\beta$, $0<\delta<1$, Eq.~\eqref{eq:filt_bounds} becomes
   0\;\le\;\ln\Xi(\beta)-\Phi(\beta)\;\le\;\delta\,\beta\,\big[\enrg_*\big((1-\delta)\beta\big)-\enrg_0\big]+\ln\frac1\delta .
 \end{equation}
 The bracket is the thermal energy measured from the ground state, at a
-temperature slightly above $T$; in units of $k_BT$ it is the number of
+temperature slightly above $T$; in units of $T$ it is the number of
 thermal quanta the system holds, of order $V$ for a macroscopic system. The
 choice $\delta=1/V$ makes the first term $O(1)$ and the second $\ln V$,
 whereas $\Phi$ itself, the logarithm of the number of thermally populated
@@ -323,7 +324,7 @@ Dividing Eq.~\eqref{eq:filt_bounds2} by $V$ with $\delta=1/V$, the right-hand
 side is $O(\ln V/V)$ as long as the thermal energy density stays bounded,
 which the linear bound~\eqref{M-eq:filt_linbound} guarantees for $T<T_{\max}$:
 the bracket of Eq.~\eqref{eq:filt_Phi} per unit size is at most
-$c_0/k_B-(\beta-1/k_BT_{\max})\,\varepsilon$, which falls below its value near
+$c_0-(\beta-1/T_{\max})\,\varepsilon$, which falls below its value near
 $\varepsilon_0$ once $\varepsilon$ exceeds some $\varepsilon_{\max}(\beta)$
 independent of $V$. On the bounded interval
 $[\varepsilon_0,\varepsilon_{\max}]$ the convergence of
@@ -335,8 +336,8 @@ height $1$ that becomes narrower and moves as $V$ grows tends to zero at
 every fixed $\varepsilon$, while its supremum stays $1$.}:
 \[
   \frac{\Phi_V(\beta)}{V}
-  \;\longrightarrow\;\sup_{\varepsilon\ge\varepsilon_0}\Big[\frac{\lds(\varepsilon)}{k_B}-\beta\varepsilon\Big]
-  =-\frac{\omega(T)}{k_BT} ,
+  \;\longrightarrow\;\sup_{\varepsilon\ge\varepsilon_0}\Big[\lds(\varepsilon)-\beta\varepsilon\Big]
+  =-\frac{\omega(T)}{T} ,
 \]
 which is Eq.~\eqref{M-eq:filt_legendre}, with no assumption on the concavity
 of $\lds$. The energy and the entropy, Eq.~\eqref{M-eq:filt_SI}, follow because
@@ -349,7 +350,7 @@ for every $\eta>0$. Applying this to $F=\ln\Xi_V/V$, letting $V\to\infty$
 and then $\eta\to0$, both bounds tend to the derivative of the limit.}:
 $\langle\hat{\mathcal H}\rangle/V=-\partial(\ln\Xi_V/V)/\partial\beta\to\varepsilon_*$
 where the minimiser is unique, and
-$S/Vk_B=\ln\Xi_V/V+\beta\langle\hat{\mathcal H}\rangle/V\to \lds(\varepsilon_*)/k_B$
+$S/V=\ln\Xi_V/V+\beta\langle\hat{\mathcal H}\rangle/V\to \lds(\varepsilon_*)$
 by Eq.~\eqref{M-eq:filt_mb}. The same argument applies to the derivative with
 respect to a parameter $\hfield$, Eq.~\eqref{M-eq:filt_af}, because $\ln\Xi$ is
 convex in $\hfield$ ($\chi_{AA}\ge0$, Eq.~\eqref{M-eq:filt_chibound}). The heat
@@ -970,7 +971,7 @@ no role in the trace of a diagonal operator. The result is:
 \qquad
 \Kappa(u):=\sum_{n\ \rm allowed} e^{-nu},
 \qquad
-\;u_\lambda:=\frac{\enrg_\lambda}{k_BT}=\frac{\varepsilon_\lambda-\mu}{k_BT}\
+\;u_\lambda:=\frac{\enrg_\lambda}{T}=\frac{\varepsilon_\lambda-\mu}{T}\
 \end{equation}
 The same factorisation holds for the probabilities themselves: the probability of
 a Fock state is
@@ -1006,7 +1007,7 @@ basis are in general correlated, and it is these covariances that the many-body
 weight of Appendix~\ref{M-sec:filt_mb} retains and the factorised form discards.
 Writing $\varphi(u):=-\ln\Kappa(u)$ for the dimensionless one-orbital grand potential,
 \begin{equation}\label{eq:filt_Omega}
-\;\Omega(T,\mu)=k_BT\sum_\lambda\varphi(u_\lambda)\
+\;\Omega(T,\mu)=T\sum_\lambda\varphi(u_\lambda)\
 \end{equation}
 
 Since a calorimeter measures, and a theory predicts, intensive quantities, all
@@ -1038,8 +1039,8 @@ functions $ f_T $ labelled by a parameter $ T $ is \emph{scale covariant} if cha
 the parameter is equivalent to rescaling the argument, $ f_T(\varepsilon) =
 f_{T_0}\big(\varepsilon\,T_0/T\big) $: the functions are not unchanged by a change of
 $ T $ (which would be invariance) but change in a prescribed way, by a dilation. Here
-the Boltzmann factor $ e^{-(\varepsilon - \mu)/k_BT} $ is unchanged when
-$ \varepsilon - \mu $ and $ k_BT $ are multiplied by the same factor, so any weight
+the Boltzmann factor $ e^{-(\varepsilon - \mu)/T} $ is unchanged when
+$ \varepsilon - \mu $ and $ T $ are multiplied by the same factor, so any weight
 it generates at temperature $ T $ is the weight at $ T_0 $ with the energy axis
 stretched about $ \mu $ by $ T/T_0 $. Covariance fails as soon as the system has an
 intrinsic energy scale that does \emph{not} scale with $ T $ --- but that scale then
@@ -1071,15 +1072,15 @@ variance is therefore
   = -\varphi''(u_\lambda) ,
 \]
 the second step being the quotient rule. Finally, $ u_\lambda $ depends on
-$ \varepsilon_\lambda $ and $ \mu $ only through $ (\varepsilon_\lambda - \mu)/k_BT $,
-so $ \partial/\partial\varepsilon_\lambda = -\partial/\partial\mu = (k_BT)^{-1}d/du $
+$ \varepsilon_\lambda $ and $ \mu $ only through $ (\varepsilon_\lambda - \mu)/T $,
+so $ \partial/\partial\varepsilon_\lambda = -\partial/\partial\mu = T^{-1}d/du $
 on any function of $ u_\lambda $. Collecting,
 \begin{equation}\label{eq:filt_master}
 \;n_\lambda=\varphi'(u_\lambda)=\frac{\partial\Omega}{\partial\varepsilon_\lambda},
 \qquad
 \Var(\hat n_\lambda)=-\varphi''(u_\lambda)
-=-k_BT\,\frac{\partial n_\lambda}{\partial\varepsilon_\lambda}
-=k_BT\,\frac{\partial n_\lambda}{\partial\mu}\
+=-T\,\frac{\partial n_\lambda}{\partial\varepsilon_\lambda}
+=T\,\frac{\partial n_\lambda}{\partial\mu}\
 \end{equation}
 The form $ n_\lambda = \partial\Omega/\partial\varepsilon_\lambda $ is the
 Hellmann--Feynman theorem, $ \partial(\hat H - \mu\hat N)/\partial\varepsilon_\lambda
@@ -1097,38 +1098,38 @@ which is the one relation the rest of the subsection rests on. With
 $S=-(\partial\Omega/\partial T)_{V,\mu}$ applied to Eq.~\eqref{eq:filt_Omega},
 \[
 \frac{\partial\Omega}{\partial T}\bigg|_{\mu}
-=k_B\sum_\lambda\varphi(u_\lambda)
-+k_BT\sum_\lambda\varphi'(u_\lambda)\left(-\frac{u_\lambda}{T}\right),
+=\sum_\lambda\varphi(u_\lambda)
++T\sum_\lambda\varphi'(u_\lambda)\left(-\frac{u_\lambda}{T}\right),
 \]
 so that
 \begin{equation}\label{eq:filt_Sgen}
-\;s(T,\mu)=\frac{k_B}{V}\sum_\lambda\Big[\,u_\lambda\varphi'(u_\lambda)
+\;s(T,\mu)=\frac1V\sum_\lambda\Big[\,u_\lambda\varphi'(u_\lambda)
 -\varphi(u_\lambda)\,\Big]\
 \end{equation}
 Differentiating again, the derivative of the bracket with respect to $u$ is
 $\varphi'+u\varphi''-\varphi'=u\varphi''$: the two $ \varphi' $ terms, one from the
 product rule on $ u\varphi' $ and one from $ -\varphi $, cancel exactly, leaving a
 single term. One more application of Eq.~\eqref{eq:filt_dudT} gives
-$ \partial s/\partial T = (k_B/V)\sum_\lambda u_\lambda\varphi''(u_\lambda)\,(-u_\lambda/T) $,
+$ \partial s/\partial T = (1/V)\sum_\lambda u_\lambda\varphi''(u_\lambda)\,(-u_\lambda/T) $,
 hence the volumetric heat capacity $c_\mu:= T(\partial s/\partial T)_{V,\mu}$:
 \begin{equation}\label{eq:filt_Cgen}
-\;c_\mu(T)=-\frac{k_B}{V}\sum_\lambda u_\lambda^{2}\,\varphi''(u_\lambda)
-\;=\;\frac{k_B}{V}\sum_\lambda u_\lambda^{2}\,\Var(\hat n_\lambda)\
+\;c_\mu(T)=-\frac1V\sum_\lambda u_\lambda^{2}\,\varphi''(u_\lambda)
+\;=\;\frac1V\sum_\lambda u_\lambda^{2}\,\Var(\hat n_\lambda)\
 \end{equation}
 Every term is non-negative, so $c_\mu>0$ mode by mode; i.e., the thermodynamic stability condition $c_\mu\geq0$, here without any thermodynamic argument and without
 any commitment about statistics.
 
 \paragraph{The same quantity as a fluctuation.} The exact many-body result,
-Eq.~\eqref{M-eq:filt_mb}, is $ c_\mu = \Var(\hat{\mathcal{H}})/Vk_BT^{2} $ for any Hamiltonian. That
+Eq.~\eqref{M-eq:filt_mb}, is $ c_\mu = \Var(\hat{\mathcal{H}})/VT^{2} $ for any Hamiltonian. That
 identity and Eq.~\eqref{eq:filt_Cgen} are the same statement here. The operator
 $ \hat{\mathcal{H}} = \hat H - \mu\hat N = \sum_\lambda\enrg_\lambda\hat n_\lambda $ is
 a sum of \emph{independent} terms, so variances add (the covariances vanish,
 Section~\ref{sec:filt_twolevel}),
-and $\enrg_\lambda^2=(k_BT)^2u_\lambda^2$, so
+and $\enrg_\lambda^2=T^2u_\lambda^2$, so
 \begin{equation}\label{eq:filt_C_fluct}
-\frac{\Var(E-\mu N)}{Vk_BT^{2}}
-=\frac{1}{Vk_BT^{2}}\sum_\lambda\enrg_\lambda^{2}\Var(\hat n_\lambda)
-=\frac{k_B}{V}\sum_\lambda u_\lambda^{2}\,\Var(\hat n_\lambda).
+\frac{\Var(E-\mu N)}{VT^{2}}
+=\frac{1}{VT^{2}}\sum_\lambda\enrg_\lambda^{2}\Var(\hat n_\lambda)
+=\frac1V\sum_\lambda u_\lambda^{2}\,\Var(\hat n_\lambda).
 \end{equation}
 Equation~\eqref{eq:filt_Cgen} is thus a sum, over orbitals, of the variance
 $ \Var\big(\enrg_\lambda\hat n_\lambda\big) =
@@ -1146,8 +1147,8 @@ fa_\lambda $. By Eq.~\eqref{eq:filt_master} and the chain rule,
 \begin{equation}\label{eq:filt_response}
   \frac{\partial\langle\hat B\rangle}{\partial \hfield}\bigg|_{T,\mu}
   = \sum_\lambda b_\lambda\,\frac{\partial n_\lambda}{\partial\varepsilon_\lambda}\,(-a_\lambda)
-  = \frac{1}{k_BT}\sum_\lambda a_\lambda b_\lambda\,\Var(\hat n_\lambda)
-  = \frac{\Cov(\hat A, \hat B)}{k_BT} ,
+  = \frac{1}{T}\sum_\lambda a_\lambda b_\lambda\,\Var(\hat n_\lambda)
+  = \frac{\Cov(\hat A, \hat B)}{T} ,
 \end{equation}
 the last step by independence of the orbitals. This is the exact
 Eq.~\eqref{M-eq:filt_mb_response} in the additive case: $ \hat A $ and $ \hat B $ are
@@ -1162,7 +1163,7 @@ involved. Three instances are needed below.
   $ a_\lambda = b_\lambda = 1 $, $ \hfield = \mu $:
   \[
     \chi_c := \frac{1}{V}\left(\frac{\partial N}{\partial\mu}\right)_{T,V}
-    = \frac{1}{Vk_BT}\sum_\lambda\Var(\hat n_\lambda) = \frac{\Var(N)}{Vk_BT} .
+    = \frac{1}{VT}\sum_\lambda\Var(\hat n_\lambda) = \frac{\Var(N)}{VT} .
   \]
   The charge susceptibility proper, the response of the charge density to an
   electrostatic potential, is $ e^{2}\chi_c $, and the isothermal compressibility
@@ -1174,7 +1175,7 @@ involved. Three instances are needed below.
   \hat n_{k\sigma} $, $ a_\lambda = b_\lambda = m_0\sigma $, and since $ \sigma^{2} = 1 $,
   \[
     \chi_s := \frac{1}{V}\left(\frac{\partial M}{\partial\hmag{}}\right)_{T,\mu}\bigg|_{\hmag{}=0}
-    = \frac{m_0^{2}}{Vk_BT}\sum_\lambda\Var(\hat n_\lambda) = \frac{\Var(M)}{Vk_BT}
+    = \frac{m_0^{2}}{VT}\sum_\lambda\Var(\hat n_\lambda) = \frac{\Var(M)}{VT}
     = m_0^{2}\,\chi_c .
   \]
   The coupling is linear in $ \hmag{} $, so there is no diamagnetic term;
@@ -1193,7 +1194,7 @@ involved. Three instances are needed below.
     c_N = c_\mu - T\,\frac{[(\partial n/\partial T)_\mu]^{2}}{(\partial n/\partial\mu)_T} ,
   \]
   which for the degenerate Fermi gas reproduces the shift
-  $ \mu(T) = \varepsilon_F[1 - \tfrac{\pi^{2}}{12}(k_BT/\varepsilon_F)^{2}] $ and
+  $ \mu(T) = \varepsilon_F[1 - \tfrac{\pi^{2}}{12}(T/\varepsilon_F)^{2}] $ and
   a correction to $ c $ of relative order $ T^{2} $~\cite[Sec.~6.3.2]{Honerkamp}.
 \end{itemize}
 The entropy is the one quantity of interest that is not of this form, being a
@@ -1264,24 +1265,24 @@ limit of the two quantum rows when $ u \gg 1 $, where $ n \ll 1 $ and
 $ n(1 \pm n) \to n $.
 
 Substituting each into Eq.~\eqref{eq:filt_Cgen} gives the whole of elementary
-statistical mechanics in one line apiece: $k_Bu^{2}n(1-n)$ is
+statistical mechanics in one line apiece: $u^{2}n(1-n)$ is
 the Schottky anomaly\footnote{\textbf{Schottky anomaly.} The heat-capacity peak of a
 system with a few discrete levels separated by a gap $ \Delta $, e.g.\ paramagnetic
 ions in a crystal field or nuclear spins in a hyperfine field. For two levels,
-$ C = k_B(\Delta/k_BT)^{2}e^{\Delta/k_BT}/(1 + e^{\Delta/k_BT})^{2} $, which vanishes
-exponentially for $ k_BT \ll \Delta $, as $ T^{-2} $ for $ k_BT \gg \Delta $, and peaks
-at $ k_BT \simeq 0.42\,\Delta $. It is ``anomalous'' only relative to the
+$ C = (\Delta/T)^{2}e^{\Delta/T}/(1 + e^{\Delta/T})^{2} $, which vanishes
+exponentially for $ T \ll \Delta $, as $ T^{-2} $ for $ T \gg \Delta $, and peaks
+at $ T \simeq 0.42\,\Delta $. It is ``anomalous'' only relative to the
 monotonic Debye and electronic contributions. A fermionic orbital is precisely a
 two-level system with $ \Delta = \varepsilon_\lambda - \mu $.} and, summed over a
 band, the Sommerfeld result\footnote{\textbf{Sommerfeld result.} The electronic
-heat capacity of a metal at $ k_BT \ll \varepsilon_F $, $ c = \gamma T $ with
-$ \gamma = (\pi^{2}/3)k_B^{2}\varrho(\varepsilon_F) $, linear in $ T $ and proportional to
+heat capacity of a metal at $ T \ll \varepsilon_F $, $ c = \gamma T $ with
+$ \gamma = (\pi^{2}/3)\varrho(\varepsilon_F) $, linear in $ T $ and proportional to
 the density of states at the Fermi level. Sommerfeld obtained it from the
 low-temperature (Sommerfeld) expansion of integrals over the Fermi function; here
 it appears as Eq.~\eqref{eq:filt_sommerfeld}.};
-$k_Bu^{2}n(1+n)$ is the Einstein heat capacity of an oscillator,
+$u^{2}n(1+n)$ is the Einstein heat capacity of an oscillator,
 and over a phonon spectrum the Debye result;
-$k_Bu^{2}e^{-u}$ is its classical counterpart. The three differ in shape
+$u^{2}e^{-u}$ is its classical counterpart. The three differ in shape
 but not in structure.
 
 \subsection{The fermionic case}
@@ -1290,10 +1291,10 @@ but not in structure.
 This section specialises to Fermi--Dirac statistics, both because that
 is the case of interest for electrons and because it admits a symmetric form that
 makes the shape of the weights transparent. For fermions $\Kappa(u)=1+e^{-u}$ and it
-pays to measure distance from $\mu$ in units of $2k_BT$,
+pays to measure distance from $\mu$ in units of $2T$,
 \begin{equation}\label{eq:filt_x}
 \;x_\lambda:=\frac{u_\lambda}{2}
-=\frac{\varepsilon_\lambda-\mu}{2k_BT}\
+=\frac{\varepsilon_\lambda-\mu}{2T}\
 \end{equation}
 The factor of two is not cosmetic. A single fermionic mode is a two-level system
 with levels $0$ and $\varepsilon_\lambda-\mu$, i.e.\ a spin-$\tfrac12$ in a
@@ -1309,7 +1310,7 @@ whose first term is the $T$-independent zero-point piece and whose second is the
 entire thermal content. Equation~\eqref{eq:filt_Omega} becomes
 \begin{equation}\label{eq:filt_OmegaF}
 \Omega(T,\mu)=\sum_\lambda\Big[\;\tfrac12\big(\varepsilon_\lambda-\mu\big)
-\;-\;k_BT\,\ln\big(2\cosh x_\lambda\big)\;\Big],
+\;-\;T\,\ln\big(2\cosh x_\lambda\big)\;\Big],
 \end{equation}
 each mode contributing its own two-level grand potential.
 
@@ -1330,36 +1331,35 @@ $ e^{-x_\lambda} $. Putting $\varphi=-\ln(1+e^{-2x})=x-\ln(2\cosh x)$ into
 Eqs.~\eqref{eq:filt_Sgen} and~\eqref{eq:filt_Cgen}, or equivalently
 differentiating Eq.~\eqref{eq:filt_OmegaF} directly, gives
 \begin{equation}\label{eq:filt_S}
-s(T,\mu)=\frac{k_B}{V}\sum_\lambda\Big[\;\ln\big(2\cosh x_\lambda\big)
+s(T,\mu)=\frac1V\sum_\lambda\Big[\;\ln\big(2\cosh x_\lambda\big)
 \;-\;x_\lambda\tanh x_\lambda\;\Big] ,
 \end{equation}
 in agreement with the Gibbs entropy of independent orbitals\footnote{The Gibbs
 entropy of a product distribution is the sum of the one-orbital entropies,
-$ S = -k_B\sum_\lambda[\,n_\lambda\ln n_\lambda+(1-n_\lambda)\ln(1-n_\lambda)\,] $.
+$ S = -\sum_\lambda[\,n_\lambda\ln n_\lambda+(1-n_\lambda)\ln(1-n_\lambda)\,] $.
 From Eq.~\eqref{eq:filt_n}, $\ln n_\lambda=-x_\lambda-\ln(2\cosh x_\lambda)$ and
 $\ln(1-n_\lambda)=+x_\lambda-\ln(2\cosh x_\lambda)$, so the bracket is
 $ -\ln(2\cosh x_\lambda) - x_\lambda(n_\lambda - 1 + n_\lambda) $, and
-$ -k_B $ times it is $ k_B[\ln(2\cosh x_\lambda) - x_\lambda(1-2n_\lambda)] $, which is
+$ -1 $ times it is $ [\ln(2\cosh x_\lambda) - x_\lambda(1-2n_\lambda)] $, which is
 Eq.~\eqref{eq:filt_S} by the last of Eqs.~\eqref{eq:filt_n}. The two routes agree,
 as they must.}.
 
-For the heat capacity, write the per-orbital entropy as $ k_B\sigma(x) $, with
+For the heat capacity, write the per-orbital entropy as $ \sigma(x) $, with
 \[
   \sigma(x):=\ln(2\cosh x)-x\tanh x ,
 \]
-so that $ s = V^{-1}\sum_\lambda k_B\sigma(x_\lambda) = \int d\varepsilon\,\varrho\,k_B\sigma $.
-Using $ d\ln(2\cosh x)/dx = \tanh x $ and
-$ d(x\tanh x)/dx = \tanh x + x\operatorname{sech}^2x $, the two $ \tanh x $ terms
-cancel,
+so that $ s = V^{-1}\sum_\lambda \sigma(x_\lambda) $, i.e.\ $ s = \int d\varepsilon\,\varrho\,\sigma $.
+Using $ d\ln(2\cosh x)/dx = \tanh x $ and $ d(x\tanh x)/dx = \tanh x + x\operatorname{sech}^2x $,
+the two $ \tanh x $ terms cancel,
 \begin{equation}\label{eq:filt_sprime}
 \frac{d\sigma}{dx}=\tanh x-\tanh x-x\operatorname{sech}^2x
 =-x\operatorname{sech}^2x ,
 \end{equation}
 the cancellation being the reason the entropy filter is smooth at its maximum,
 and Eq.~\eqref{eq:filt_dxdT} then gives
-$ T\,\partial(k_B\sigma)/\partial T = k_BT(d\sigma/dx)(-x/T) = k_Bx^{2}\operatorname{sech}^{2}x $, i.e.
+$ T\,\partial(\sigma)/\partial T = T(d\sigma/dx)(-x/T) = x^{2}\operatorname{sech}^{2}x $, i.e.
 \begin{equation}\label{eq:filt_C}
-\;c_\mu(T)=\frac{k_B}{V}\sum_\lambda x_\lambda^{2}\operatorname{sech}^2x_\lambda\
+\;c_\mu(T)=\frac1V\sum_\lambda x_\lambda^{2}\operatorname{sech}^2x_\lambda\
 \end{equation}
 This is Eq.~\eqref{eq:filt_Cgen} in the fermionic case. To see it, compute the
 variance from the Fermi--Dirac row of the table, $ \Var(\hat n_\lambda) =
@@ -1370,8 +1370,8 @@ n_\lambda(1-n_\lambda) $, and insert the first two of Eqs.~\eqref{eq:filt_n}:
 =\frac{1}{4\cosh^2x_\lambda}
 =\tfrac14\operatorname{sech}^2x_\lambda\,.
 \end{equation}
-Then $u_\lambda^{2}=4x_\lambda^{2}$ turns $k_Bu^{2}\Var(\hat n)$ into
-$k_Bx^{2}\operatorname{sech}^{2}x$. The variance is largest, $ \tfrac14 $, for a level
+Then $u_\lambda^{2}=4x_\lambda^{2}$ turns $u^{2}\Var(\hat n)$ into
+$x^{2}\operatorname{sech}^{2}x$. The variance is largest, $ \tfrac14 $, for a level
 at $ \mu $ ($ n = \tfrac12 $, a fair coin) and falls off as $ e^{-2|x|} $ on either side.
 
 \subsection{The bosonic case}
@@ -1389,11 +1389,11 @@ analogue of Eq.~\eqref{eq:filt_identity},
 the grand potential is
 \[
   \Omega(T,\mu) = \sum_\lambda\Big[\,-\tfrac12\big(\varepsilon_\lambda - \mu\big)
-  + k_BT\ln\big(2\sinh x_\lambda\big)\Big] .
+  + T\ln\big(2\sinh x_\lambda\big)\Big] .
 \]
-For a harmonic mode ($ \mu = 0 $, $ \varepsilon_\lambda = \hbar\omega_\lambda $) the
+For a harmonic mode ($ \mu = 0 $, $ \varepsilon_\lambda = \omega_\lambda $) the
 second term alone is the free energy of a quantum oscillator \emph{including} its
-zero-point energy $ \tfrac12\hbar\omega_\lambda $; the first removes it, since
+zero-point energy $ \tfrac12\omega_\lambda $; the first removes it, since
 $ \varepsilon_\lambda $ is measured from the zero-point level. In the symmetric
 variable, by the same manipulations as Eq.~\eqref{eq:filt_n},
 \[
@@ -1409,7 +1409,7 @@ so that, from the Bose--Einstein row of the table,
   = \tfrac14\operatorname{csch}^{2}x_\lambda .
 \]
 The entropy per orbital, from Eq.~\eqref{eq:filt_Sgen} with $ u\varphi' = 2x\cdot
-\tfrac12(\coth x - 1) $, is $ k_B\sigma_{\rm B}(x) $ with
+\tfrac12(\coth x - 1) $, is $ \sigma_{\rm B}(x) $ with
 \begin{gather*}
   \sigma_{\rm B}(x) = x\coth x - \ln\big(2\sinh x\big),
   \\
@@ -1419,20 +1419,20 @@ The entropy per orbital, from Eq.~\eqref{eq:filt_Sgen} with $ u\varphi' = 2x\cdo
 the two $ \coth x $ terms cancelling exactly as the $ \tanh x $ terms did, and the
 heat capacity per orbital is
 \[
-  k_Bu^{2}\Var(\hat n) = k_B\,x^{2}\operatorname{csch}^{2}x
-  = k_B\left(\frac{x}{\sinh x}\right)^{2} .
+  u^{2}\Var(\hat n) = x^{2}\operatorname{csch}^{2}x
+  = \left(\frac{x}{\sinh x}\right)^{2} .
 \]
-For a phonon, $ x = \hbar\omega_\lambda/2k_BT $ and this is the Einstein function.
-Its limits are the two classic ones: $ k_B $ (equipartition) as $ x \to 0 $, and
-$ 4k_Bx^{2}e^{-2x} $ (frozen out) as $ x \to \infty $.
+For a phonon, $ x = \omega_\lambda/2T $ and this is the Einstein function.
+Its limits are the two classic ones: $ 1 $ (equipartition) as $ x \to 0 $, and
+$ 4x^{2}e^{-2x} $ (frozen out) as $ x \to \infty $.
 
 The comparison with the fermionic per-orbital heat capacity
-$ k_Bx^{2}\operatorname{sech}^{2}x $ is instructive. Both are (energy cost)$
+$ x^{2}\operatorname{sech}^{2}x $ is instructive. Both are (energy cost)$
 {}^{2}\times{} $(occupancy variance), but the bosonic variance $ \tfrac14\operatorname
 {csch}^{2}x \simeq 1/4x^{2} $ \emph{diverges} as a level approaches $ \mu $, because a
 bosonic mode can hold arbitrarily many quanta, and the divergence exactly
 compensates the vanishing energy cost $ x^{2} $. The Bose contribution is
-therefore largest, $ k_B $, at the level nearest $ \mu $ and decreases monotonically
+therefore largest, $ 1 $, at the level nearest $ \mu $ and decreases monotonically
 away from it, whereas the Fermi contribution vanishes there. Fermionic blindness at $ \mu $
 (Section~\ref{sec:filt_blind}) is a consequence of the bounded occupancy
 variance, $ \Var(\hat n) \leq \tfrac14 $, imposed by the exclusion principle.
@@ -1443,17 +1443,17 @@ variance, $ \Var(\hat n) \leq \tfrac14 $, imposed by the exclusion principle.
 Return to fermions (the bosonic counterparts are collected at the end of this
 subsection) and replace the orbital sums by integrals with
 Eq.~\eqref{eq:filt_dos}. Every response of Eq.~\eqref{eq:filt_response} has the
-form $ V^{-1}\sum_\lambda a_\lambda b_\lambda\Var(\hat n_\lambda)/k_BT $, and by
+form $ V^{-1}\sum_\lambda a_\lambda b_\lambda\Var(\hat n_\lambda)/T $, and by
 Eq.~\eqref{eq:filt_var_n} the one-orbital factor is
 \begin{equation}\label{eq:filt_window}
-\delta_T(\varepsilon-\mu):=\frac{\Var(\hat n)}{k_BT}\bigg|_{\varepsilon}
-=\frac{\operatorname{sech}^{2}x}{4k_BT}
+\delta_T(\varepsilon-\mu):=\frac{\Var(\hat n)}{T}\bigg|_{\varepsilon}
+=\frac{\operatorname{sech}^{2}x}{4T}
 =-\frac{\partial f}{\partial\varepsilon},
-\qquad x=\frac{\varepsilon-\mu}{2k_BT},
+\qquad x=\frac{\varepsilon-\mu}{2T},
 \end{equation}
 with $ f(\varepsilon) = (e^{2x} + 1)^{-1} $ the Fermi function; the last form
 follows from $ \partial f/\partial x = -\tfrac12\operatorname{sech}^{2}x $ and
-$ \partial x/\partial\varepsilon = 1/2k_BT $. Every second derivative of
+$ \partial x/\partial\varepsilon = 1/2T $. Every second derivative of
 $ \Omega $ therefore has the same structure,
 \begin{equation}\label{eq:filt_integrals}
 \;o(T,\mu)=\int d\varepsilon\;\varrho(\varepsilon)\;
@@ -1467,9 +1467,9 @@ $ A_o = a\,b $ is specific to the observable:
 \chi_c = \tfrac{1}{V}\big(\tfrac{\partial N}{\partial\mu}\big)_{T}:&\quad
   A_\chi = 1, \qquad
 \chi_s:\quad A_{s} = m_0^{2}, \\[2pt]
-c_\mu:&\quad A_c = \frac{(\varepsilon-\mu)^{2}}{T} = 4k_B^{2}T\,x^{2}, \\[2pt]
+c_\mu:&\quad A_c = \frac{(\varepsilon-\mu)^{2}}{T} = 4T\,x^{2}, \\[2pt]
 \tfrac{1}{V}\big(\tfrac{\partial N}{\partial T}\big)_{\mu}:&\quad
-  A_{N,T} = \frac{\varepsilon-\mu}{T} = 2k_B\,x .
+  A_{N,T} = \frac{\varepsilon-\mu}{T} = 2x .
 \end{aligned}
 \end{equation}
 
@@ -1482,14 +1482,14 @@ of a filter, each with a direct physical reading.
   $ n \leftrightarrow 1 - n $ under $ x \to -x $, which leaves $ n(1-n) $ unchanged.
 \item \emph{It is non-negative}, being a variance.
 \item \emph{It is unimodal and centred on $ \mu $}: it has a single maximum,
-  $ 1/4k_BT $, at $ \varepsilon = \mu $, where the level is a fair coin, and
-  decreases monotonically to $ e^{-|\varepsilon-\mu|/k_BT}/k_BT $ on both sides,
+  $ 1/4T $, at $ \varepsilon = \mu $, where the level is a fair coin, and
+  decreases monotonically to $ e^{-|\varepsilon-\mu|/T}/T $ on both sides,
   where the level is frozen full or frozen empty.
 \item \emph{It is normalised}, $ \int d\varepsilon\,\delta_T = f(-\infty) - f(\infty)
   = 1 $, whatever the temperature.
 \item \emph{Its width is set by $ T $ alone}: half maximum is reached at
   $ \cosh x = \sqrt2 $, $ |x| = 0.8814 $, so the full width at half maximum is
-  $ 3.53\,k_BT $. This is scale covariance seen one level at a time: a change of
+  $ 3.53\,T $. This is scale covariance seen one level at a time: a change of
   temperature dilates the window about $ \mu $ without deforming it, and the
   spectrum, which enters only through $ \varrho $, contributes nothing to the
   resolution.
@@ -1517,22 +1517,22 @@ so that every weight has unit area, $ \int d\varepsilon\,w_o = 1 $. The prefacto
 $ \Lambda_o $ is the response of a flat band of unit density of states, and
 carries all the dimensions and the explicit temperature dependence; the weight
 $ w_o $ is a probability density on the energy axis, and says \emph{where} the
-observable looks. With $ d\varepsilon = 2k_BT\,dx $ and the integrals
+observable looks. With $ d\varepsilon = 2T\,dx $ and the integrals
 $ \int\operatorname{sech}^{2}x\,dx = 2 $ and
 $ \int x^{2}\operatorname{sech}^{2}x\,dx = \pi^{2}/6 $, the weights are
 \begin{equation}\label{eq:filt_kernels}
 \begin{aligned}
-\chi_c:&\quad w_\chi=\delta_T=\frac{1}{2k_BT}\cdot\frac{\operatorname{sech}^{2}x}{2},
+\chi_c:&\quad w_\chi=\delta_T=\frac{1}{2T}\cdot\frac{\operatorname{sech}^{2}x}{2},
 &\Lambda_\chi&=1,\\[2pt]
-c_\mu:&\quad w_c=\frac{1}{2k_BT}\cdot\frac{6}{\pi^{2}}\,x^{2}\operatorname{sech}^{2}x,
-&\Lambda_c&=\frac{\pi^{2}}{3}k_B^{2}T,\\[2pt]
-s:&\quad w_S=\frac{1}{2k_BT}\cdot\frac{6}{\pi^{2}}\,\sigma(x),
-&\Lambda_S&=\frac{\pi^{2}}{3}k_B^{2}T,
+c_\mu:&\quad w_c=\frac{1}{2T}\cdot\frac{6}{\pi^{2}}\,x^{2}\operatorname{sech}^{2}x,
+&\Lambda_c&=\frac{\pi^{2}}{3}T,\\[2pt]
+s:&\quad w_S=\frac{1}{2T}\cdot\frac{6}{\pi^{2}}\,\sigma(x),
+&\Lambda_S&=\frac{\pi^{2}}{3}T,
 \end{aligned}
 \end{equation}
 and $ \chi_s = m_0^{2}\chi_c $. The entropy, a \emph{first} derivative of $ \Omega $,
 is not of the product form~\eqref{eq:filt_integrals}, but by Eq.~\eqref{eq:filt_S}
-it is $ s = \int d\varepsilon\,\varrho\,k_B\sigma(x) $, and since $ \sigma \geq 0 $ it can be
+it is $ s = \int d\varepsilon\,\varrho\,\sigma(x) $, and since $ \sigma \geq 0 $ it can be
 normalised in the same way. Its weight is built from the same window: integrating
 Eq.~\eqref{eq:filt_sprime} from $ x $ to $ \infty $, where $ \sigma $ vanishes,
 \[
@@ -1546,15 +1546,15 @@ normalised weight of its own.
 \paragraph{Every weight is a delta representation.} Each weight in
 Eq.~\eqref{eq:filt_kernels} has the form
 \[
-  w_o(\varepsilon-\mu;T) = \frac{1}{2k_BT}\,\hat w_o\left(\frac{\varepsilon-\mu}{2k_BT}\right),
+  w_o(\varepsilon-\mu;T) = \frac{1}{2T}\,\hat w_o\left(\frac{\varepsilon-\mu}{2T}\right),
   \qquad \hat w_o \geq 0, \qquad \int\hat w_o(x)\,dx = 1 ,
 \]
 with a temperature-independent shape $ \hat w_o $; this is scale covariance once
 more. For any $ F $ continuous and bounded near $ \mu $, substituting
-$ \varepsilon = \mu + 2k_BT\,x $,
+$ \varepsilon = \mu + 2T\,x $,
 \[
   \int d\varepsilon\;F(\varepsilon)\,w_o(\varepsilon-\mu;T)
-  = \int dx\;F(\mu + 2k_BT\,x)\,\hat w_o(x)
+  = \int dx\;F(\mu + 2T\,x)\,\hat w_o(x)
   \;\xrightarrow[T\to0]{}\; F(\mu)\int dx\;\hat w_o(x) = F(\mu) ,
 \]
 the limit being taken under the integral because $ \hat w_o $ is integrable and
@@ -1564,7 +1564,7 @@ o(T,\mu)\;\simeq\;\Lambda_o(T)\Big[\varrho(\mu)+\tfrac12\,\varrho''(\mu)\,M_o+\d
 \qquad
 M_o:=\int d\varepsilon\,(\varepsilon-\mu)^{2}\,w_o ,
 \end{equation}
-for $ \varrho $ smooth on the scale $ k_BT $: Taylor-expanding $ \varrho $ about $ \mu $,
+for $ \varrho $ smooth on the scale $ T $: Taylor-expanding $ \varrho $ about $ \mu $,
 the zeroth moment of $ w_o $ is one and the odd moments vanish because all three
 weights are even. At low temperature \emph{every} observable reads $ \varrho(\mu) $,
 multiplied by its own flat-band prefactor; the observables differ only in the
@@ -1579,38 +1579,38 @@ precise sense of ``each observable sees the spectrum through its own window''.
   by one moves one particle (or one moment $ m_0 $) whatever the energy of the
   level, so the amplitude is constant. The weight is the window itself:
   $ \chi_c $ counts the levels whose occupation fluctuates, each with unit weight,
-  i.e.\ it is the particle-number variance per $ k_BT $, and $ \chi_c \to \varrho(\mu) $.
+  i.e.\ it is the particle-number variance per $ T $, and $ \chi_c \to \varrho(\mu) $.
 \item \emph{Heat capacity.} The amplitude $ A_c \propto (\varepsilon - \mu)^{2} $ is
   the square of the energy $ \varepsilon - \mu $ that a unit change of the occupation
   moves, measured from the reservoir. By Eq.~\eqref{eq:filt_C_fluct},
   \[
-    k_BT^{2}c_\mu = \frac{\Var(E - \mu N)}{V}
+    T^{2}c_\mu = \frac{\Var(E - \mu N)}{V}
     = \int d\varepsilon\;\varrho(\varepsilon)\,(\varepsilon - \mu)^{2}\,\Var(\hat n)\big|_{\varepsilon} ,
   \]
   so the heat capacity is \emph{the variance of the energy carried by the states in
   the window around $ \mu $}: the second moment, in $ \varepsilon - \mu $, of the
   density of states seen through the window. The two factors are maximised in
   different places, and their product vanishes at $ \mu $ and peaks at
-  $ |\varepsilon - \mu| = 2.40\,k_BT $ (Section~\ref{sec:filt_blind}).
+  $ |\varepsilon - \mu| = 2.40\,T $ (Section~\ref{sec:filt_blind}).
 \item \emph{Entropy.} $ \hat w_S $ is even, non-negative and unimodal, with maximum
-  at $ \mu $: $ k_B\sigma $ is the Shannon entropy of the occupation of one orbital,
+  at $ \mu $: $ \sigma $ is the Shannon entropy of the occupation of one orbital,
   and one orbital with $ n = \tfrac12 $ carries exactly one bit, $ \sigma(0) = \ln2 $.
   It weighs the fluctuating levels by the \emph{information} missing about their
   occupation, not by any charge they carry.
 \end{itemize}
 
 \paragraph{Constants of the weights.} Collecting the relevant numbers, in the
-dimensionless form $ \hat w_o = 2k_BT\,w_o $:
+dimensionless form $ \hat w_o = 2T\,w_o $:
 \begin{center}
 \small
 \begin{tabular}{lccccc}
 \toprule
 Weight & $\Lambda_o$ & $\hat w_o(0)$ & peak at $|\varepsilon-\mu|$
-& peak of $\hat w_o$ & $M_o/(k_BT)^{2}$ \\
+& peak of $\hat w_o$ & $M_o/T^{2}$ \\
 \midrule
 $w_\chi=\delta_T$ & $1$ & $1/2$ & $0$ & $1/2$ & $\pi^{2}/3=3.290$ \\
-$w_c$ & $\pi^{2}k_B^{2}T/3$ & $0$ & $2.3994\,k_BT$ & $0.26702$ & $7\pi^{2}/5=13.82$ \\
-$w_S$ & $\pi^{2}k_B^{2}T/3$ & $6\ln2/\pi^{2}$ & $0$ & $0.42138$ & $7\pi^{2}/15=4.606$ \\
+$w_c$ & $\pi^{2}T/3$ & $0$ & $2.3994\,T$ & $0.26702$ & $7\pi^{2}/5=13.82$ \\
+$w_S$ & $\pi^{2}T/3$ & $6\ln2/\pi^{2}$ & $0$ & $0.42138$ & $7\pi^{2}/15=4.606$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1618,13 +1618,13 @@ Each entry is elementary.
 The derivative of $ x^{2}\operatorname{sech}^{2}x $ is
 $ 2x\operatorname{sech}^2x\,(1-x\tanh x) $, which vanishes at the root $x_\ast$
 of $x\tanh x=1$, namely $x_\ast=1.199679$, i.e.\
-$|\varepsilon-\mu|=2x_\ast k_BT=2.3994\,k_BT$; at that point
+$|\varepsilon-\mu|=2x_\ast T=2.3994\,T$; at that point
 $\operatorname{sech}^2x_\ast=1-\tanh^2x_\ast=1-x_\ast^{-2}$, so the largest
 heat capacity a single orbital can have is exactly
 \begin{equation}\label{eq:filt_peak}
 \max_x\,x^{2}\operatorname{sech}^{2}x=x_\ast^{2}-1=0.439229\ldots,
 \end{equation}
-in units of $ k_B $, and the peak of $ \hat w_c $ is $ 6/\pi^{2} $ times this.
+and the peak of $ \hat w_c $ is $ 6/\pi^{2} $ times this.
 The area of $ \sigma $ reduces to that of $ x^{2}\operatorname{sech}^{2}x $ by parts,
 using Eq.~\eqref{eq:filt_sprime}:
 \begin{equation}\label{eq:filt_byparts}
@@ -1646,8 +1646,8 @@ the only one of the observables whose amplitude is constant.
 
 The equal prefactors $ \Lambda_c = \Lambda_S $ are the reason that
 \begin{equation}\label{eq:filt_sommerfeld}
-c_\mu\;\simeq\;s\;\simeq\;\frac{\pi^{2}}{3}k_B^{2}T\,\varrho(\mu)
-\qquad(\varrho\text{ smooth on the scale }k_BT),
+c_\mu\;\simeq\;s\;\simeq\;\frac{\pi^{2}}{3}T\,\varrho(\mu)
+\qquad(\varrho\text{ smooth on the scale }T),
 \end{equation}
 which is the Sommerfeld result, here obtained without a Sommerfeld expansion: it is
 the delta limit~\eqref{eq:filt_delta_limit} of two weights with the same
@@ -1656,14 +1656,14 @@ different levels, is a coincidence of prefactors and nothing deeper; the second
 moments already differ by a factor of three, $ M_c = 3M_S $, and
 Section~\ref{sec:filt_power} shows the two fail to coincide as soon as $\varrho$ has
 structure. Combined with $ \chi_s = m_0^{2}\varrho(\mu) $ it also fixes the
-\emph{Wilson ratio} $ R_W := (\pi^{2}k_B^{2}/3m_0^{2})\,\chi_s/\gamma $, with
+\emph{Wilson ratio} $ R_W := (\pi^{2}/3m_0^{2})\,\chi_s/\gamma $, with
 $ \gamma = c_\mu/T $, to exactly $ 1 $ for independent electrons: both quantities
 count the same states, with different amplitudes.
 
-The prefactor $ \Lambda_c = k_B\times(\pi^{2}/3)k_BT \approx k_B\times3.29\,k_BT $ is
-the precise version of ``the specific heat counts the levels within $k_BT$ of the
-chemical potential'': for smooth $ \varrho $, $c_\mu/k_B$ equals the number of levels
-per unit volume in a \emph{box} of width $3.29\,k_BT$ centred on $\mu$ and of unit
+The prefactor $ \Lambda_c = (\pi^{2}/3)T \approx 3.29\,T $ is
+the precise version of ``the specific heat counts the levels within $T$ of the
+chemical potential'': for smooth $ \varrho $, $c_\mu$ equals the number of levels
+per unit volume in a \emph{box} of width $3.29\,T$ centred on $\mu$ and of unit
 weight. The actual weight is not that box, and the difference is the subject of
 Section~\ref{sec:filt_blind}.
 
@@ -1672,24 +1672,24 @@ form of $ \Var(\hat n) $ carries over to bosons unchanged: the factorisation int
 a window and an amplitude, Eq.~\eqref{eq:filt_integrals}, and the amplitudes
 themselves, Eq.~\eqref{eq:filt_amplitudes}, which depend only on the charges of an
 orbital and not on its statistics. What changes is the window, and with it the
-weights. From Section~\ref{sec:filt_bose}, with $ x = (\varepsilon - \mu)/2k_BT > 0 $,
+weights. From Section~\ref{sec:filt_bose}, with $ x = (\varepsilon - \mu)/2T > 0 $,
 \[
-  \delta^{\rm B}_T(\varepsilon - \mu) := \frac{\Var(\hat n)}{k_BT}\bigg|_{\varepsilon}
-  = \frac{\operatorname{csch}^{2}x}{4k_BT}
+  \delta^{\rm B}_T(\varepsilon - \mu) := \frac{\Var(\hat n)}{T}\bigg|_{\varepsilon}
+  = \frac{\operatorname{csch}^{2}x}{4T}
   = -\frac{\partial f_{\rm B}}{\partial\varepsilon} ,
   \qquad f_{\rm B}(\varepsilon) = \frac{1}{e^{2x} - 1} ,
 \]
 the last form from $ \partial f_{\rm B}/\partial x = -2e^{2x}/(e^{2x} - 1)^{2} =
 -\tfrac12\operatorname{csch}^{2}x $. It is non-negative and decreases monotonically
 away from $ \mu $, but it is one-sided ($ \varepsilon > \mu $ only) and it is
-\emph{not normalisable}: near $ \mu $, $ \delta^{\rm B}_T \simeq k_BT/(\varepsilon - \mu)^{2} $, and
+\emph{not normalisable}: near $ \mu $, $ \delta^{\rm B}_T \simeq T/(\varepsilon - \mu)^{2} $, and
 $ \int_\mu^\infty d\varepsilon\,\delta^{\rm B}_T = f_{\rm B}(\mu^{+}) = \infty $. The bosonic
 window is therefore not a representation of the delta function, and the
 compressibility $ \chi_c = \int d\varepsilon\,\varrho\,\delta^{\rm B}_T $ is finite only if
 $ \varrho $ vanishes faster than $ \varepsilon - \mu $ at $ \mu $, or if $ \mu $ lies strictly
 below the bottom of the spectrum. The divergence is that of the number fluctuations
-of a bosonic mode, $ \Var(\hat n) = n(1+n) \simeq (k_BT/\enrg_\lambda)^{2} $ for
-$ \enrg_\lambda \ll k_BT $: the precursor of Bose--Einstein condensation.
+of a bosonic mode, $ \Var(\hat n) = n(1+n) \simeq (T/\enrg_\lambda)^{2} $ for
+$ \enrg_\lambda \ll T $: the precursor of Bose--Einstein condensation.
 
 The heat capacity and the entropy are better behaved, because their amplitudes
 vanish at $ \mu $ fast enough to cure the divergence. With
@@ -1711,7 +1711,7 @@ weights on $ x > 0 $ are therefore
   \qquad
   \hat w^{\rm B}_S(x) = \frac{6}{\pi^{2}}\,\sigma_{\rm B}(x) ,
   \qquad
-  \Lambda^{\rm B}_c = \Lambda^{\rm B}_S = \frac{\pi^{2}}{3}k_B^{2}T ,
+  \Lambda^{\rm B}_c = \Lambda^{\rm B}_S = \frac{\pi^{2}}{3}T ,
 \]
 with exactly the fermionic prefactors. Their shapes differ from the fermionic ones
 in the way anticipated in Section~\ref{sec:filt_bose}: $ \hat w^{\rm B}_c $ is largest
@@ -1723,14 +1723,14 @@ $ \int d\varepsilon\,F\,w^{\rm B}_o \to F(\mu^{+}) $ as $ T \to 0 $. For a power
 $ \varrho = A(\varepsilon - \mu)^{r} $ on $ \varepsilon > \mu $, the analogue of
 Eq.~\eqref{eq:filt_power_C} below is
 \begin{equation}\label{eq:filt_power_CB}
-  c^{\rm B}_\mu = k_BA\,(2k_BT)^{r+1}\int_0^\infty x^{r+2}\operatorname{csch}^{2}x\,dx
-  = k_BA\,(k_BT)^{r+1}\,\Gamma(r+3)\,\zeta(r+2) ,
+  c^{\rm B}_\mu = A\,(2T)^{r+1}\int_0^\infty x^{r+2}\operatorname{csch}^{2}x\,dx
+  = A\,T^{r+1}\,\Gamma(r+3)\,\zeta(r+2) ,
 \end{equation}
 and $ s/c^{\rm B}_\mu = 1/(r+1) $,
 the ratio following by the same integration by parts as for fermions. For acoustic
-phonons, $ \mu = 0 $ and $ \varrho = 3\varepsilon^{2}/2\pi^{2}\hbar^{3}v^{3} $ (three branches
+phonons, $ \mu = 0 $ and $ \varrho = 3\varepsilon^{2}/2\pi^{2}v^{3} $ (three branches
 of velocity $ v $), so $ r = 2 $, $ \Gamma(5)\zeta(4) = 24\pi^{4}/90 $, and
-$ c = (2\pi^{2}/5)\,k_B(k_BT/\hbar v)^{3} $ with $ s = c/3 $: the Debye $ T^{3} $ law.
+$ c = (2\pi^{2}/5)\,(T/v)^{3} $ with $ s = c/3 $: the Debye $ T^{3} $ law.
 
 \begin{figure}[htbp]
 \centering
@@ -1754,13 +1754,13 @@ $ c = (2\pi^{2}/5)\,k_B(k_BT/\hbar v)^{3} $ with $ s = c/3 $: the Debye $ T^{3} 
          plot ({\x},{\x});
   \end{scope}
   \node[anchor=west,font=\scriptsize,red!75!black] at (2.15,4.1)
-       {$A_c/4k_B^{2}T = x^{2}$};
+       {$A_c/4T = x^{2}$};
   \node[anchor=west,font=\scriptsize,orange!85!black] at (3.0,3.4)
-       {$A_{N,T}/2k_B = x$};
+       {$A_{N,T}/2 = x$};
   \node[anchor=west,font=\scriptsize,green!45!black] at (2.6,1.35)
        {$A_\chi = 1$};
   \node[anchor=west,font=\scriptsize,black] at (1.6,-0.8)
-       {$4k_BT\,\delta_T = \operatorname{sech}^{2}x$};
+       {$4T\,\delta_T = \operatorname{sech}^{2}x$};
   \draw[black,thin] (1.62,-0.7) -- (0.75,0.55);
 \end{tikzpicture}
 
@@ -1805,8 +1805,8 @@ $ c = (2\pi^{2}/5)\,k_B(k_BT/\hbar v)^{3} $ with $ s = c/3 $: the Debye $ T^{3} 
 \begin{tikzpicture}[>=Stealth,font=\small,x=0.85cm,y=6.00cm]
   % panel (c): the delta limit of w_c as T -> 0
   \node[font=\normalsize] at (-6.0,0.58) {(c)};
-  \draw[->] (-6.5,0) -- (6.7,0) node[below right]{$(\varepsilon-\mu)/k_BT_0$};
-  \draw[->] (0,0) -- (0,0.62) node[left]{$k_BT_0\,w_c$};
+  \draw[->] (-6.5,0) -- (6.7,0) node[below right]{$(\varepsilon-\mu)/T_0$};
+  \draw[->] (0,0) -- (0,0.62) node[left]{$T_0\,w_c$};
   \foreach \t in {-6,-4,-2,2,4,6}
     \draw (\t,0) -- (\t,-0.009) node[below,font=\scriptsize]{$\t$};
   \draw[very thick,red!30,domain=-6.5:6.5,samples=200,smooth,variable=\e]
@@ -1820,19 +1820,19 @@ $ c = (2\pi^{2}/5)\,k_B(k_BT/\hbar v)^{3} $ with $ s = c/3 $: the Debye $ T^{3} 
   \node[anchor=west,font=\scriptsize,red!40] at (3.1,0.15) {$T = T_0$};
 \end{tikzpicture}
 \caption{The filter of Eq.~\eqref{eq:filt_integrals} taken apart, against the
-symmetric variable $x=(\varepsilon-\mu)/2k_BT$.
+symmetric variable $x=(\varepsilon-\mu)/2T$.
 (a)~The two factors. The fluctuation window
-$ \delta_T = \operatorname{sech}^{2}x/4k_BT = -\partial f/\partial\varepsilon $
+$ \delta_T = \operatorname{sech}^{2}x/4T = -\partial f/\partial\varepsilon $
 (black) is common to every observable: even, non-negative, single-peaked at $\mu$,
 of unit area and of width set by $T$ alone. The amplitudes,
 Eq.~\eqref{eq:filt_amplitudes}, are shown in dimensionless form: $ A_\chi $ is
 constant (a unit change of an occupation moves one particle), $ A_c \propto x^{2} $
 (the energy it moves, squared), and $ A_{N,T} \propto x $ is odd, so that
 $ (\partial N/\partial T)_\mu $ has no normalised weight of its own.
-(b)~The normalised weights of Eq.~\eqref{eq:filt_kernels}, $ \hat w_o = 2k_BT\,w_o $,
+(b)~The normalised weights of Eq.~\eqref{eq:filt_kernels}, $ \hat w_o = 2T\,w_o $,
 each of unit area. The entropy weight peaks at $\mu$ ($ \sigma(0) = \ln2 $: an
 orbital with $ n = \tfrac12 $ carries one bit). The heat-capacity weight \emph{vanishes} at
-$\mu$, where the amplitude does, and peaks at $|\varepsilon-\mu|=2.3994\,k_BT$.
+$\mu$, where the amplitude does, and peaks at $|\varepsilon-\mu|=2.3994\,T$.
 (c)~The delta limit: $ w_c $ at $ T_0 $, $ T_0/2 $ and $ T_0/4 $, on a fixed energy
 axis. The area stays one while the width shrinks $ \propto T $, so
 $ w_c \to \delta(\varepsilon - \mu) $; $ w_\chi $ and $ w_S $ do the same.}
@@ -1845,7 +1845,7 @@ $ w_c \to \delta(\varepsilon - \mu) $; $ w_\chi $ and $ w_S $ do the same.}
 The vanishing of $w_c$ at $\varepsilon=\mu$ --- visible in
 Fig.~\ref{fig:filt_kernels}, and easy to miss because it contradicts the usual
 picture of $c_V$ as a count of thermally ``available'' states --- is a statement
-about \emph{energy fluctuations}. By Eq.~\eqref{eq:filt_C_fluct}, $ k_BT^{2}c_\mu $ is
+about \emph{energy fluctuations}. By Eq.~\eqref{eq:filt_C_fluct}, $ T^{2}c_\mu $ is
 the variance of $ E - \mu N $ per unit volume, and for independent orbitals it is a
 sum of one-orbital energy variances,
 \begin{equation}\label{eq:filt_product}
@@ -1874,7 +1874,7 @@ fermions those are precisely the fluctuations of the levels at $ \mu $.
 \begin{quote}
 The heat capacity measures the energy variance of the levels in the fluctuation
 window; it sees only the levels whose occupation simultaneously \emph{fluctuates}
-and which are \emph{displaced} from $ \mu $, and $|\varepsilon-\mu|=2.4\,k_BT$ is where the
+and which are \emph{displaced} from $ \mu $, and $|\varepsilon-\mu|=2.4\,T$ is where the
 product of the two is largest.
 \end{quote}
 
@@ -1882,14 +1882,14 @@ Availability alone is therefore not sufficient. Each observable asks a different
 question of the same window: $ s $ asks how much information is missing about
 the occupations of the fluctuating levels, $ \chi_c $ how many particles their fluctuations move, and $ c_\mu $ how
 much energy. The same structure explains the exponential decay on both sides,
-which is that of the window, $ e^{-|\varepsilon-\mu|/k_BT} $: a level a few $ k_BT $
+which is that of the window, $ e^{-|\varepsilon-\mu|/T} $: a level a few $ T $
 from $ \mu $ is frozen, and the polynomial prefactors ($ x^{2} $ for $ w_c $, $ 2|x| $
 for $ w_S $) only decide how the weights approach that common fate.
 
 \paragraph{The microscopic view of a phase transition.} The variance form says at
 once what a divergent response requires. For independent orbitals with a fixed
 spectrum each term of Eq.~\eqref{eq:filt_product} is bounded, by
-$ (k_BT)^{2}\times0.4392 $ for fermions (Eq.~\eqref{eq:filt_peak}), so
+$ T^{2}\times0.4392 $ for fermions (Eq.~\eqref{eq:filt_peak}), so
 $ \Var(E - \mu N) $ grows at most like the \emph{number} of orbitals: independent
 fluctuations add like the steps of a random walk, and the response per unit volume
 stays finite (Eq.~\eqref{eq:filt_bound} below). The same holds for $ \Var(N) $ and
@@ -1910,22 +1910,22 @@ turns a scale-free spectrum into an exponent by inspection. Let
 \begin{equation}\label{eq:filt_powerlaw}
 \varrho(\varepsilon)=A\,|\varepsilon-\mu|^{r},\qquad r>-1,
 \end{equation}
-over a window wide compared with $k_BT$; $r=0$ is a flat band, $r=1$ a Dirac
+over a window wide compared with $T$; $r=0$ is a flat band, $r=1$ a Dirac
 point in two dimensions, $r=2$ in three, $-1<r<0$ a divergent van Hove-like
 enhancement. Substituting into Eq.~\eqref{eq:filt_integrals} with
-$\varepsilon-\mu=2k_BTx$ and $d\varepsilon=2k_BT\,dx$, the temperature comes out
+$\varepsilon-\mu=2Tx$ and $d\varepsilon=2T\,dx$, the temperature comes out
 of the integral entirely:
 \begin{equation}\label{eq:filt_power_C}
-c_\mu=k_B A\,(2k_BT)^{r+1}\int_{-\infty}^{\infty}|x|^{r}
+c_\mu=A\,(2T)^{r+1}\int_{-\infty}^{\infty}|x|^{r}
 x^{2}\operatorname{sech}^{2}x\,dx
-\;=\;2k_B A\,(k_BT)^{r+1}\,\Gamma(r+3)\,\eta(r+2),
+\;=\;2A\,T^{r+1}\,\Gamma(r+3)\,\eta(r+2),
 \end{equation}
 where the moment integral is evaluated by expanding
 $\operatorname{sech}^{2}x=4\sum_{n\ge1}(-1)^{n-1}n\,e^{-2nx}$ term by term for
 $x>0$, giving $\int_0^\infty x^{s-1}\operatorname{sech}^2x\,dx=
 4\,\Gamma(s)\,\eta(s-1)/2^{s}$ with $\eta(s)=(1-2^{1-s})\zeta(s)$ the Dirichlet
 eta function. At $r=0$ this returns
-$2k_BA\,k_BT\,\Gamma(3)\eta(2)=\tfrac{\pi^2}{3}k_B^{2}AT$, i.e.\
+$2A\,T\,\Gamma(3)\eta(2)=\tfrac{\pi^2}{3}AT$, i.e.\
 Eq.~\eqref{eq:filt_sommerfeld}. So
 \begin{equation}\label{eq:filt_exponent}
 \;\varrho\sim|\varepsilon-\mu|^{r}\;\Longrightarrow\;c_\mu\sim T^{\,r+1},
@@ -1986,7 +1986,7 @@ System & effective $ \varrho $ near $ \mu $ & $ c_{\rm el}(T) $ & $ s/c $ \\
 \midrule
 simple metal & $ \varrho(\mu) $, band value & $ \gamma T $ & $ 1 $ \\
 Fermi liquid & $ (m^\ast/m)\,\varrho_{\rm band}(\mu) $ & $ \gamma^\ast T $ & $ 1 $ \\
-marginal Fermi liquid & $ \propto\ln(\Lambda/|\varepsilon-\mu|) $ & $ \propto T\ln(\Lambda/k_BT) $ & $ \simeq 1 $ \\
+marginal Fermi liquid & $ \propto\ln(\Lambda/|\varepsilon-\mu|) $ & $ \propto T\ln(\Lambda/T) $ & $ \simeq 1 $ \\
 non-Fermi liquid & $ |\varepsilon-\mu|^{r} $, $ -1<r<0 $ & $ T^{1+r} $ & $ 1/(1+r) > 1 $ \\
 2D Dirac (graphene) & $ |\varepsilon-\mu| $ & $ T^{2} $ & $ \tfrac12 $ \\
 3D Dirac/Weyl semimetal & $ (\varepsilon-\mu)^{2} $ & $ T^{3} $ & $ \tfrac13 $ \\
@@ -2001,7 +2001,7 @@ assumed here, with a renormalised density of states $ \propto m^\ast $; the filt
 then measures $ m^\ast $, and in heavy-fermion compounds $ \gamma $ is enhanced by
 factors $ 10^{2} $--$ 10^{3} $. What distinguishes a Fermi liquid from free electrons
 is not $ c $ alone but its comparison with other windows: the spin susceptibility
-sees the same states with amplitude $ m_0^{2} $ instead of $ k_Bx^{2} $, and the
+sees the same states with amplitude $ m_0^{2} $ instead of $ x^{2} $, and the
 Wilson ratio, $ 1 $ for independent electrons, becomes $ 1/(1 + F_0^{a}) $ with
 $ F_0^{a} $ the Landau parameter, typically of order $ 2 $ in heavy fermions. A
 \emph{bad metal} --- one whose resistivity exceeds the Mott--Ioffe--Regel limit, so
@@ -2011,7 +2011,7 @@ It remains useful as a definition: a measured $ c(T) $ defines an effective
 thermodynamic density of states by inverting the filter (below), and the
 characteristic signatures of strange and bad metals, $ c/T \sim \ln(1/T) $ or
 $ c/T \sim T^{r} $ with $ r < 0 $, are then read as $ \varrho $ logarithmically or
-power-law enhanced at $ \mu $ on the scale of $ k_BT $ --- i.e.\ as the absence of any
+power-law enhanced at $ \mu $ on the scale of $ T $ --- i.e.\ as the absence of any
 energy scale below which the electronic states settle into a Fermi liquid.
 
 \subsection{What the heat capacity determines}
@@ -2028,13 +2028,13 @@ $C_\mu=\partial\langle\hat{\mathcal H}\rangle/\partial T$
 (Appendix~\ref{M-sec:filt_mb}),
 $S(T)=S(0)+\int_0^TC_\mu\,dT'/T'$ and
 $\langle\hat{\mathcal H}\rangle(T)=\enrg_0+\int_0^TC_\mu\,dT'$, with
-$S(0)=k_B\ln d_0$ (at fixed size the Boltzmann weights tend to $1/d_0$ on
+$S(0)=\ln d_0$ (at fixed size the Boltzmann weights tend to $1/d_0$ on
 the ground manifold as $T\to0$). Inserting these in
 Eq.~\eqref{M-eq:filt_mb} in the form
-$\ln\Xi+\beta\enrg_0=S/k_B-\beta(\langle\hat{\mathcal H}\rangle-\enrg_0)$,
+$\ln\Xi+\beta\enrg_0=S-\beta(\langle\hat{\mathcal H}\rangle-\enrg_0)$,
 \begin{equation}\label{eq:filt_XifromC}
   \ln\frac{e^{\beta\enrg_0}\,\Xi(\beta)}{d_0}
-  =\int_0^{T}\frac{C_\mu(T')}{k_BT'}\,dT'-\frac{1}{k_BT}\int_0^{T}C_\mu(T')\,dT' ,
+  =\int_0^{T}\frac{C_\mu(T')}{T'}\,dT'-\frac{1}{T}\int_0^{T}C_\mu(T')\,dT' ,
   \qquad
   \frac{e^{\beta\enrg_0}\,\Xi(\beta)}{d_0}=\Big\langle\frac{\rho(\enrg_0+\,\cdot\,)}{d_0}\,,\,e_\beta\Big\rangle :
 \end{equation}
@@ -2060,14 +2060,14 @@ $\int_0^1x^{n}(\dots)\,dx$ of a function on $[0,1]$, and a continuous
 function all of whose moments vanish is zero, since it can be approximated
 uniformly by polynomials (Weierstrass)~\cite{Widder}.}), which with
 Eq.~\eqref{eq:filt_XifromC} gives the first statement. For the second,
-$C_\mu=\Var(\hat{\mathcal H})/k_BT^{2}$ is unchanged by a shift of all
+$C_\mu=\Var(\hat{\mathcal H})/T^{2}$ is unchanged by a shift of all
 levels, $\enrg_a\to\enrg_a+{\rm const}$, and by a multiplication of all
 degeneracies by a common factor, $\rho\to{\rm const}\times \rho$.
 \end{proof}
 What is determined is the distribution, i.e.\ the measure $d\cN$, not values
 of $\rho$ at points, which do not exist. The two undetermined constants are
 fixed by other data: $d_0$ by the entropy sum rule
-$\ln(D/d_0)=\int_0^\infty C_\mu\,dT/k_BT$, Eq.~\eqref{eq:filt_sumrule}, if the
+$\ln(D/d_0)=\int_0^\infty C_\mu\,dT/T$, Eq.~\eqref{eq:filt_sumrule}, if the
 dimension $D$ of the Fock space is known; and $\enrg_0$, as a function of
 $\mu$, by the equation of state, $\langle\hat N\rangle=-\partial\Omega/\partial\mu$.
 
@@ -2083,8 +2083,8 @@ $\partial^{2}\rho/\partial \hfield^{2}$. The eigenvectors enter the thermodynami
 only through these derivatives of the levels.
 
 \paragraph{The inverse map is not continuous.} The inversion is exact but
-severely ill-posed: the test function $e_\beta$ varies on the scale $k_BT$,
-so two spectra that differ only in structure narrower than $k_BT_{\min}$,
+severely ill-posed: the test function $e_\beta$ varies on the scale $T$,
+so two spectra that differ only in structure narrower than $T_{\min}$,
 with $T_{\min}$ the lowest temperature measured, have heat capacities that
 differ by an arbitrarily small amount. Such structure is beyond the reach of
 thermodynamics and needs a spectroscopy. What is recovered robustly is the
@@ -2111,17 +2111,17 @@ thermopower. Combining several even weights cannot recover the antisymmetric par
 since they all see the same $ \varrho_s $; but, as shown at the end of this
 subsection, it does help to determine $ \varrho_s $ itself.
 
-\emph{Exact inversion.} Write $ \tau = 2k_BT $ and $ k(y) = y^{2}\operatorname{sech}^{2}y $,
+\emph{Exact inversion.} Write $ \tau = 2T $ and $ k(y) = y^{2}\operatorname{sech}^{2}y $,
 so that, folding the integral over $ \varepsilon $ onto $ \omega = |\varepsilon - \mu| $,
 \[
-  c_\mu(\tau) = 2k_B\int_0^{\infty} d\omega\;\varrho_s(\omega)\,k(\omega/\tau) .
+  c_\mu(\tau) = 2\int_0^{\infty} d\omega\;\varrho_s(\omega)\,k(\omega/\tau) .
 \]
 Scale covariance makes this a convolution on a \emph{logarithmic} energy axis, which
 the Mellin transform diagonalises. Multiplying by $ \tau^{-s-1} $, integrating over
 $ \tau $ and substituting $ y = \omega/\tau $ in the inner integral,
 \[
   \int_0^{\infty} d\tau\;\tau^{-s-1}c_\mu(\tau)
-  = 2k_B\,G(s)\int_0^{\infty} d\omega\;\omega^{-s}\varrho_s(\omega),
+  = 2G(s)\int_0^{\infty} d\omega\;\omega^{-s}\varrho_s(\omega),
 \]
 with
 \[
@@ -2137,7 +2137,7 @@ factor $ \Gamma(s+2) $ in $ G $ decays as $ e^{-\pi|t|/2} $. Dividing by $ G $ t
 amplifies the components of the data that oscillate rapidly in $ \ln T $
 exponentially in their frequency, and any noise there swamps the reconstruction.
 The resolution is fixed on a logarithmic scale: at temperature $ T $ the weight
-samples $ \varrho $ around $ |\omega| \approx 2.4\,k_BT $ with a width of the same order, so
+samples $ \varrho $ around $ |\omega| \approx 2.4\,T $ with a width of the same order, so
 structure at energy $ \omega $ can be resolved only to within a factor of order one
 in $ \omega $ itself. Lowering $ T $ improves the \emph{absolute} resolution, since the
 window shrinks, but not the \emph{relative} one. What survives robustly is the
@@ -2147,11 +2147,11 @@ low-temperature asymptotic series. Matching Eq.~\eqref{eq:filt_power_C} term by 
   \quad\Longleftrightarrow\quad
   \varrho_s(\omega) \simeq \sum_r A_r\,\omega^{r},
   \qquad
-  A_r = \frac{a_r}{2k_B^{r+2}\,\Gamma(r+3)\,\eta(r+2)} ,
+  A_r = \frac{a_r}{2\,\Gamma(r+3)\,\eta(r+2)} ,
 \]
 so the leading power and amplitude of $ c(T) $ fix the leading behaviour of $ \varrho_s $
 at low energy exactly, and each further term the next correction. Fine structure
-in $ \varrho $ narrower than a few $ k_BT $ at the lowest measured temperature is beyond the
+in $ \varrho $ narrower than a few $ T $ at the lowest measured temperature is beyond the
 reach of thermodynamics and requires a spectroscopy (tunnelling, photoemission)
 whose resolution is not tied to $ T $.
 
@@ -2166,7 +2166,7 @@ by its flat-band prefactor, $ \hat o := o/\Lambda_o $. Taylor-expanding $ \varrh
 $ \mu $ under the integral of Eq.~\eqref{eq:filt_norm}, and using that the even weights
 have vanishing odd moments,
 \[
-  \hat o(T) = \sum_{k\geq0}\frac{\varrho_{2k}}{(2k)!}\,(2k_BT)^{2k}\,m^{(2k)}_o ,
+  \hat o(T) = \sum_{k\geq0}\frac{\varrho_{2k}}{(2k)!}\,(2T)^{2k}\,m^{(2k)}_o ,
   \qquad
   m^{(2k)}_o := \int dx\; x^{2k}\,\hat w_o(x) ,
 \]
@@ -2175,14 +2175,14 @@ coefficients $ m^{(2k)}_o $ known once and for all. To the first non-trivial ord
 second moments of the table above give, for the three normalised observables
 \[
   \hat\chi := \chi_c = \frac{\chi_s}{m_0^{2}} , \qquad
-  \hat c := \frac{c_\mu}{\pi^{2}k_B^{2}T/3} , \qquad
-  \hat s := \frac{s}{\pi^{2}k_B^{2}T/3} ,
+  \hat c := \frac{c_\mu}{\pi^{2}T/3} , \qquad
+  \hat s := \frac{s}{\pi^{2}T/3} ,
 \]
 the system
 \[
   \begin{pmatrix} \hat\chi \\ \hat c \\ \hat s \end{pmatrix}
   = \begin{pmatrix} 1 & \pi^{2}/6 \\ 1 & 7\pi^{2}/10 \\ 1 & 7\pi^{2}/30 \end{pmatrix}
-  \begin{pmatrix} \varrho(\mu) \\ (k_BT)^{2}\varrho''(\mu) \end{pmatrix}
+  \begin{pmatrix} \varrho(\mu) \\ T^{2}\varrho''(\mu) \end{pmatrix}
   + O(T^{4}) .
 \]
 Any two rows determine both unknowns. From the compressibility and the heat
@@ -2190,13 +2190,13 @@ capacity,
 \[
   \varrho(\mu) \simeq \frac{21\,\hat\chi - 5\,\hat c}{16} ,
   \qquad
-  \varrho''(\mu) \simeq \frac{15}{8\pi^{2}}\,\frac{\hat c - \hat\chi}{(k_BT)^{2}} ,
+  \varrho''(\mu) \simeq \frac{15}{8\pi^{2}}\,\frac{\hat c - \hat\chi}{T^{2}} ,
 \]
 so that the curvature of the density of states at the Fermi level is read off from
 the \emph{difference} between the normalised heat capacity and the normalised
 compressibility (or spin susceptibility) at one temperature, without fitting a
 temperature dependence; for independent electrons the Wilson ratio
-$ R_W = \hat\chi/\hat c $ deviates from $ 1 $ by $ -(8\pi^{2}/15)(k_BT)^{2}\varrho''/\varrho $.
+$ R_W = \hat\chi/\hat c $ deviates from $ 1 $ by $ -(8\pi^{2}/15)T^{2}\varrho''/\varrho $.
 The third row is then a consistency check: the residual
 $ \hat s - \tfrac18(7\hat\chi + \hat c) $, which vanishes to this order, measures the
 $ O(T^{4}) $ terms.
@@ -2204,7 +2204,7 @@ The antisymmetric part follows from the odd observable: with
 $ A_{N,T} = (\varepsilon - \mu)/T $ and the second moment of the window,
 \[
   \frac{1}{V}\left(\frac{\partial N}{\partial T}\right)_{\mu}
-  = \frac{\pi^{2}}{3}k_B^{2}T\,\varrho'(\mu) + O(T^{3}) ,
+  = \frac{\pi^{2}}{3}T\,\varrho'(\mu) + O(T^{3}) ,
 \]
 which fixes $ \varrho'(\mu) $. With $ J $ even observables and the expansion truncated
 after $ J $ even coefficients, the system is square, and it is solvable whenever the matrix
@@ -2214,8 +2214,8 @@ over-determines it.
 Two limitations should be kept in view. First, the moment matrix is ill-conditioned:
 the weights are all of similar shape, their moments differ by factors of order one,
 and the information about $ \varrho_2 $ enters at relative order
-$ (k_BT)^{2}\varrho''/\varrho $, so the differences of observables must be measured to that
-relative accuracy; each further coefficient costs another factor $ (k_BT)^{2} $. This
+$ T^{2}\varrho''/\varrho $, so the differences of observables must be measured to that
+relative accuracy; each further coefficient costs another factor $ T^{2} $. This
 is the same ill-posedness as that of the Mellin inversion, now in a finite-dimensional
 form. Second, the combination presupposes that all observables see the same
 independent levels. In an interacting system they need not: in a Fermi liquid
@@ -2233,7 +2233,7 @@ The elementary reading of the specific heat is calorimetric: $c=\dbar Q/dT$, so
 $\Delta T\simeq\Delta Q/c$, and a large $c$ means that a given amount of heat
 raises the temperature little because the system has somewhere to put it. The
 filter form makes this quantitative and corrects it in one respect: ``somewhere
-to put it'' is neither the total number of states nor the number below $k_BT$,
+to put it'' is neither the total number of states nor the number below $T$,
 but the number that $w_c$ actually weighs. With that correction, the standard
 readings of the \emph{shape} of $c(T)$ follow, and they are worth listing because
 the practical use of a measured $c(T)$ consists in running them backwards.
@@ -2259,7 +2259,7 @@ end.
 
 \paragraph{Peaks, and the staircase caveat.} A peak is the generic shape whenever
 the spectrum has a largest relevant scale. Its rising side is the filling of the
-window; its falling side is \emph{exhaustion} --- once $k_BT$ exceeds the largest
+window; its falling side is \emph{exhaustion} --- once $T$ exceeds the largest
 splitting in the group of levels concerned, they are all equally populated, their
 occupations stop changing with temperature, and by
 Eq.~\eqref{eq:filt_product} the sector ceases to absorb heat. The bookkeeping is
@@ -2282,22 +2282,22 @@ the previous paragraph.
 \paragraph{High temperature.} Whether $c$ must vanish as $T\to\infty$ is settled
 by the same sum rule, and the answer is conditional. If the spectrum is bounded
 and the degrees of freedom have finite dimension, then $s(\infty)$ is bounded by
-$k_B\ln(\dim\mathcal{H})/V$ and Eq.~\eqref{eq:filt_sumrule} forces $c\to0$. The
+$\ln(\dim\mathcal{H})/V$ and Eq.~\eqref{eq:filt_sumrule} forces $c\to0$. The
 explicit form, for any Hamiltonian with a finite Fock space, is the tail
-$c_\mu=\Var_\infty(\hat{\mathcal H})/Vk_BT^{2}+O(T^{-3})$, with $\Var_\infty$
+$c_\mu=\Var_\infty(\hat{\mathcal H})/VT^{2}+O(T^{-3})$, with $\Var_\infty$
 the variance of the spectrum over all states with equal weights; in the
 additive case it is the Schottky tail obtained from
 Eq.~\eqref{eq:filt_C} at $x_\lambda\to0$,
 \begin{equation}\label{eq:filt_schottky}
-c_\mu\;\xrightarrow[T\to\infty]{}\;\frac{k_B}{V}\sum_\lambda x_\lambda^{2}
-=\frac{\Var_\infty(E-\mu N)}{Vk_BT^{2}}\;\propto\;\frac{1}{T^{2}},
+c_\mu\;\xrightarrow[T\to\infty]{}\;\frac1V\sum_\lambda x_\lambda^{2}
+=\frac{\Var_\infty(E-\mu N)}{VT^{2}}\;\propto\;\frac{1}{T^{2}},
 \end{equation}
 with a finite coefficient. Degrees of freedom of unbounded spectrum and unbounded
-occupation --- harmonic modes --- instead settle at the equipartition value $k_B$
+occupation --- harmonic modes --- instead settle at the equipartition value $1$
 per mode, with $S$ growing as $\ln T$ without bound. That value is not an
 exception to the framework but a reading of it: the per-orbital Bose heat capacity of
-Section~\ref{sec:filt_twolevel} is $k_Bu^{2}n(1+n)$, and since $n\simeq1/u$ as
-$u\to0$ it tends to $k_B$ rather than vanishing there, which is equipartition. A vanishing
+Section~\ref{sec:filt_twolevel} is $u^{2}n(1+n)$, and since $n\simeq1/u$ as
+$u\to0$ it tends to $1$ rather than vanishing there, which is equipartition. A vanishing
 high-temperature $c$ is thus a statement about the finite dimension of the local
 Hilbert space, not a thermodynamic requirement.
 
@@ -2305,13 +2305,13 @@ Hilbert space, not a thermodynamic requirement.
 what it can and cannot mean. Since Eq.~\eqref{eq:filt_C} is a sum of terms each
 bounded by Eq.~\eqref{eq:filt_peak}, the bound holds term by term:
 \begin{equation}\label{eq:filt_bound}
-\;c_\mu\;\leq\;0.4393\,k_B\times(\text{number of orbitals per unit volume})\
+\;c_\mu\;\leq\;0.4393\times(\text{number of orbitals per unit volume})\
 \end{equation}
 at \emph{every} temperature. The constant is the fermionic one; the same argument
-bounds the per-orbital Bose heat capacity by its $u\to0$ value $k_B$ and the Boltzmann one by
-$4e^{-2}k_B=0.5413\,k_B$, so in every case the bound is $\mathcal{O}(k_B)$ per
+bounds the per-orbital Bose heat capacity by its $u\to0$ value $1$ and the Boltzmann one by
+$4e^{-2}=0.5413$, so in every case the bound is $O(1)$ per
 mode. A lattice model with finitely many modes per site and a
-temperature-independent spectrum therefore has an $\mathcal{O}(k_B)$ heat
+temperature-independent spectrum therefore has an $O(1)$ heat
 capacity per site and cannot diverge at all. (Without additivity the bound is
 replaced by the decomposition of $ \Var(\hat{\mathcal{H}}) $ into the
 variances and covariances of the local terms of $ \hat{\mathcal{H}} $:
@@ -2395,24 +2395,24 @@ $a=n$. The following results are derived in Section~\ref{sec:lif_deriv}.
   $\omega(T,\hfield)=T^{\,r+2}\,\Phi(\hfield/T)$. The direct evaluation for
   independent fermions confirms it:
   \begin{equation}\label{eq:lif_omega}
-    \omega(T,\hfield)=B\,(k_BT)^{r+2}\,\Phi_r\Big(\frac{\hfield}{k_BT}\Big) ,
+    \omega(T,\hfield)=B\,T^{r+2}\,\Phi_r\Big(\frac{\hfield}{T}\Big) ,
     \qquad
     \Phi_r(y):=-\frac{1}{r+1}\int_0^{\infty}dx\,\frac{x^{r+1}}{e^{x-y}+1} .
   \end{equation}
 \item \emph{Regimes} (Fig.~\ref{fig:lifshitz}b). For $\hfield<0$ and
-  $k_BT\ll|\hfield|$ (empty band) all quantities are activated with the gap
-  $|\hfield|$, $\omega\simeq-B\,\Gamma(r+1)\,(k_BT)^{r+2}e^{-|\hfield|/k_BT}$.
-  For $|\hfield|\ll k_BT$ (critical regime)
-  $c_\mu=k_BB\,\Gamma(r+3)\,\etaD(r+2)\,(k_BT)^{r+1}$: the power law of
+  $T\ll|\hfield|$ (empty band) all quantities are activated with the gap
+  $|\hfield|$, $\omega\simeq-B\,\Gamma(r+1)\,T^{r+2}e^{-|\hfield|/T}$.
+  For $|\hfield|\ll T$ (critical regime)
+  $c_\mu=B\,\Gamma(r+3)\,\etaD(r+2)\,T^{r+1}$: the power law of
   Proposition~\ref{M-prop:power} with $\kappa=r+1=\sigma/(1-\sigma)$. For
-  $\hfield>0$ and $k_BT\ll\hfield$ (Fermi liquid)
-  $\omega\simeq\varepsilon_0(\hfield)-\tfrac{\pi^{2}}{6}B\,\hfield^{\,r}(k_BT)^{2}$:
+  $\hfield>0$ and $T\ll\hfield$ (Fermi liquid)
+  $\omega\simeq\varepsilon_0(\hfield)-\tfrac{\pi^{2}}{6}B\,\hfield^{\,r}T^{2}$:
   the ground-state energy~\eqref{eq:lif_ground}, $\propto\hfield^{1/b}$ as
   required by Eq.~\eqref{M-eq:tools_match}, and the Sommerfeld
   law~\eqref{M-eq:filt_sommerfeld} with $\varrho(\mu)=B\,\hfield^{\,r}$.
 \end{itemize}
 Since $\Phi_r(y)$ is analytic at every finite $y$, the boundaries
-$k_BT\sim|\hfield|$ of the critical regime are crossovers, and the
+$T\sim|\hfield|$ of the critical regime are crossovers, and the
 transition is confined to $T=0$. No symmetry and no order parameter has been
 used: the exponents~\eqref{eq:lif_exp} and the three regimes follow from one
 property of the spectrum, the power law of the single-particle density of
@@ -2447,7 +2447,7 @@ states at the band edge, which makes the many-body level count homogeneous.
   \node[font=\normalsize] at (-2.55,1.55) {(b)};
   \fill[orange!20] (0,0) -- (1.35,1.35) -- (-1.35,1.35) -- cycle;
   \draw[->] (-2.3,0) -- (2.4,0) node[below left]{$\hfield$};
-  \draw[->] (0,-0.1) -- (0,1.5) node[above]{$k_BT$};
+  \draw[->] (0,-0.1) -- (0,1.5) node[above]{$T$};
   \draw[dashed,thick,gray!60!black] (0,0) -- (1.35,1.35);
   \draw[dashed,thick,gray!60!black] (0,0) -- (-1.35,1.35);
   \fill (0,0) circle (1.6pt);
@@ -2455,14 +2455,14 @@ states at the band edge, which makes the many-body level count homogeneous.
   \node[font=\scriptsize,align=center] at (-1.55,0.45) {empty band:\\ activated, gap $|\hfield|$};
   \node[font=\scriptsize,align=center] at (1.6,0.45) {Fermi liquid:\\ $c_\mu\propto\varrho(\mu)\,T$};
   \node[font=\scriptsize,align=center,fill=orange!20,inner sep=1pt] at (0,1.0) {critical:\\ $c_\mu\propto T^{\,r+1}$};
-  \node[font=\scriptsize,gray!40!black,anchor=west] at (1.38,1.3) {$k_BT=\hfield$};
+  \node[font=\scriptsize,gray!40!black,anchor=west] at (1.38,1.3) {$T=\hfield$};
 \end{tikzpicture}
 \caption{The Lifshitz transition.
 (a)~Single-particle density of states at a band edge $E_0$; the chemical
 potential lies below the edge for $\hfield<0$ (empty band) and inside the
 band for $\hfield>0$ (occupied states shaded).
-(b)~The regimes of the scaling function $\Phi_r(\hfield/k_BT)$,
-Eq.~\eqref{eq:lif_omega}: the critical regime $|\hfield|\lesssim k_BT$
+(b)~The regimes of the scaling function $\Phi_r(\hfield/T)$,
+Eq.~\eqref{eq:lif_omega}: the critical regime $|\hfield|\lesssim T$
 (shaded) is bounded by crossovers (dashed), and the transition (dot) is at
 $T=0$.}
 \label{fig:lifshitz}
@@ -2509,7 +2509,7 @@ parameter $\hfield$, and the level counts are equal,
   \cN_V(\Lambda\enrg;\Lambda\hfield)
   =\cN_{\Lambda^{r+1}V}(\enrg;\hfield) .
 \]
-Taking $(k_B/V)\ln$ of both sides for $V\to\infty$, with
+Taking $(1/V)\ln$ of both sides for $V\to\infty$, with
 $\varepsilon=\enrg/\Lambda^{r+1}V$ the energy per unit volume of the larger
 system, so that $\Lambda\enrg/V=\Lambda^{r+2}\varepsilon$, gives
 Eq.~\eqref{eq:lif_hom}. The relation is exact in the range of energies in
@@ -2518,17 +2518,17 @@ which $\varrho$ is a power law.
 \paragraph{Scaling function.} For independent
 fermions~\cite[Ch.~4]{Schwabl}
 \[
-  \omega=-k_BT\int dE\,\varrho(E)\,\ln\big(1+e^{-(E-\mu)/k_BT}\big) .
+  \omega=-T\int dE\,\varrho(E)\,\ln\big(1+e^{-(E-\mu)/T}\big) .
 \]
-The substitution $E-E_0=k_BT\,x$, with $y:=\hfield/k_BT$, gives
+The substitution $E-E_0=T\,x$, with $y:=\hfield/T$, gives
 \[
-  \omega=-B\,(k_BT)^{r+2}\int_0^{\infty}dx\,x^{r}\ln\big(1+e^{y-x}\big) ,
+  \omega=-B\,T^{r+2}\int_0^{\infty}dx\,x^{r}\ln\big(1+e^{y-x}\big) ,
 \]
 and a partial integration, whose boundary terms vanish for $r>-1$, gives
 Eq.~\eqref{eq:lif_omega}. The density is
 \[
   n=-\frac{\partial\omega}{\partial\hfield}
-  =B\,(k_BT)^{r+1}\int_0^{\infty}dx\,\frac{x^{r}}{e^{x-y}+1} ,
+  =B\,T^{r+1}\int_0^{\infty}dx\,\frac{x^{r}}{e^{x-y}+1} ,
 \]
 with the prefactor $T^{(1-b)/(1-\sigma)}=T^{\,r+1}$ of
 Proposition~\ref{M-prop:scaling0}.
@@ -2536,27 +2536,27 @@ Proposition~\ref{M-prop:scaling0}.
 \paragraph{Limits of the scaling function.} The three limits of $\Phi_r(y)$
 are the three regimes of Fig.~\ref{fig:lifshitz}b.
 \begin{itemize}\setlength{\itemsep}{0pt}
-\item \emph{Empty band}, $\hfield<0$ and $k_BT\ll|\hfield|$ ($y\to-\infty$):
+\item \emph{Empty band}, $\hfield<0$ and $T\ll|\hfield|$ ($y\to-\infty$):
   $\Phi_r\simeq-\Gamma(r+1)\,e^{y}$, so that
-  $\omega\simeq-B\,\Gamma(r+1)\,(k_BT)^{r+2}e^{-|\hfield|/k_BT}$. All
+  $\omega\simeq-B\,\Gamma(r+1)\,T^{r+2}e^{-|\hfield|/T}$. All
   quantities are activated, with the gap $|\hfield|$.
-\item \emph{Critical regime}, $|\hfield|\ll k_BT$ ($y\to0$):
+\item \emph{Critical regime}, $|\hfield|\ll T$ ($y\to0$):
   $\Phi_r(0)=-\Gamma(r+1)\,\etaD(r+2)$, and
   $c_\mu=-T\,\partial^{2}\omega/\partial T^{2}
-  =k_BB\,\Gamma(r+3)\,\etaD(r+2)\,(k_BT)^{r+1}$: a power law with
+  =B\,\Gamma(r+3)\,\etaD(r+2)\,T^{r+1}$: a power law with
   $\kappa=r+1=\sigma/(1-\sigma)$, as in Proposition~\ref{M-prop:power} (one
   half of the value of Table~\ref{M-tab:gases}, where $\varrho$ extends to
   both sides of $\mu$).
-\item \emph{Fermi liquid}, $\hfield>0$ and $k_BT\ll\hfield$ ($y\to+\infty$):
+\item \emph{Fermi liquid}, $\hfield>0$ and $T\ll\hfield$ ($y\to+\infty$):
   by the Sommerfeld expansion\footnote{For a smooth function $g$ and
   $y\gg1$,
   $\int_0^{\infty}dx\,g(x)/(e^{x-y}+1)=\int_0^{y}dx\,g(x)+\tfrac{\pi^{2}}{6}\,g'(y)+\dots$~\cite[Sec.~4.3]{Schwabl}.},
   $\Phi_r\simeq-y^{r+2}/(r+1)(r+2)-\tfrac{\pi^{2}}{6}\,y^{r}$, so that
-  $\omega\simeq\varepsilon_0(\hfield)-\tfrac{\pi^{2}}{6}B\,\hfield^{\,r}(k_BT)^{2}$.
+  $\omega\simeq\varepsilon_0(\hfield)-\tfrac{\pi^{2}}{6}B\,\hfield^{\,r}T^{2}$.
   The first term is the ground-state energy~\eqref{eq:lif_ground},
   $\propto\hfield^{1/b}$ as required by Eq.~\eqref{M-eq:tools_match}; the
   second gives the Sommerfeld law~\eqref{M-eq:filt_sommerfeld},
-  $c_\mu=\tfrac{\pi^{2}}{3}k_B^{2}\varrho(\mu)\,T$ with
+  $c_\mu=\tfrac{\pi^{2}}{3}\varrho(\mu)\,T$ with
   $\varrho(\mu)=B\,\hfield^{\,r}$.
 \end{itemize}
 
@@ -2588,20 +2588,20 @@ the thermodynamics can and cannot say about its low-energy spectrum.
   In contrast to the two families of the ordered Ising chain
   (Section~\ref{M-sec:ex_tfim}), no local field distinguishes them:
   $m_k=0$ for every local parameter of the Hamiltonian, $\omega$ has no
-  kink, and the degeneracy contributes $k_B\ln K/V\to0$. A gapped spin
+  kink, and the degeneracy contributes $\ln K/V\to0$. A gapped spin
   liquid therefore has the thermodynamics of any gapped paramagnet, the
   activated law~\eqref{M-eq:filt_gap}, and bulk thermodynamics at zero field
   cannot tell it from a valence-bond solid.
 \item \emph{Two scales and the amplitude of the level count.} Let the
   spin liquid be built on a classical degenerate manifold of entropy
   $\lds_0$, lifted by a quantum term of scale $W\ll J$ (quantum spin ice:
-  the ice manifold, $\lds_0\simeq\tfrac12k_B\ln\tfrac32$, and the
+  the ice manifold, $\lds_0\simeq\tfrac12\ln\tfrac32$, and the
   transverse exchange~\cite{Hermele2004,Gingras2014}). The group of width
   $W$ above is then the manifold itself: the entropy $\lds_0$ is released
-  in a maximum of $c_\mu$ at $k_BT\sim W$, with the tail $v_2/k_BT^{2}$
+  in a maximum of $c_\mu$ at $T\sim W$, with the tail $v_2/T^{2}$
   above it, in which $v_2$ is the variance per site of the quantum term
   within the classical manifold, a quantity of the classical model. Below
-  $W$ the sum rule $\int_0^{W/k_B}c_\mu\,dT/T=\lds_0$ fixes the amplitude of
+  $W$ the sum rule $\int_0^{W}c_\mu\,dT/T=\lds_0$ fixes the amplitude of
   the level count within the group: for
   $\lds=\mathcal A(\delta\varepsilon)^{\sigma}$ at $\delta\varepsilon\lesssim W$,
   $\lds(W)\simeq\lds_0$ gives $\mathcal A\simeq\lds_0W^{-\sigma}$, larger by
@@ -2610,9 +2610,9 @@ the thermodynamics can and cannot say about its low-energy spectrum.
   $J_x,J_y,J_z$~\cite{Kitaev2006}, in which the spins fractionalise into
   Majorana fermions of bandwidth $2(J_x+J_y+J_z)$ and static $\mathbb Z_2$
   fluxes, whose excitation energy is a small fraction of that bandwidth:
-  the entropy $k_B\ln2$ per spin is released in two maxima of $c_\mu$ of
-  $\tfrac12k_B\ln2$ each, at $k_BT_H\simeq0.5\,(J_x+J_y+J_z)$ (fermions)
-  and, in the isotropic case, at $k_BT_L\simeq0.01\,(J_x+J_y+J_z)$
+  the entropy $\ln2$ per spin is released in two maxima of $c_\mu$ of
+  $\tfrac12\ln2$ each, at $T_H\simeq0.5\,(J_x+J_y+J_z)$ (fermions)
+  and, in the isotropic case, at $T_L\simeq0.01\,(J_x+J_y+J_z)$
   (fluxes)~\cite{Nasu2015}, and the power law $c_\mu\propto T^{2}$ of the
   Majorana fermions, which have a Dirac spectrum ($r=1$ in
   Table~\ref{M-tab:gases}), holds only below $T_L$.
@@ -2639,7 +2639,7 @@ the thermodynamics can and cannot say about its low-energy spectrum.
   liquid in $d=2$, $\sigma=\tfrac23$ and $b=\tfrac13$, so that
   $\omega-\varepsilon_0=T^{3}\Phi(\hfield/T)$: $c_\mu/T^{2}$ and
   $m/T^{2}$ are functions of $\hfield/T$ alone, with $c_\mu\propto\hfield T$
-  and $m\propto\hfield^{2}$ for $\hfield\gg k_BT$ (the field creates
+  and $m\propto\hfield^{2}$ for $\hfield\gg T$ (the field creates
   spinon Fermi pockets) and $\chi\propto T$ at $\hfield=0$~\cite{Ran2007}.
   The magnons of an ordered antiferromagnet keep $c_\mu\propto T^{2}$ in a
   field, and for a spinon Fermi surface the field is a regular parameter
@@ -2760,13 +2760,13 @@ $V\to\infty$ on the energies at which $\lds$ is largest (the centre of the
 spectrum), where the delta functions have the spacing $e^{-O(V)}$. The
 object with a limit is the logarithm of the level count per unit volume,
 Eq.~\eqref{M-eq:filt_sdef}, and the statement
-$\rho_V(V\varepsilon)\asymp e^{V\lds(\varepsilon)/k_B}$ of
+$\rho_V(V\varepsilon)\asymp e^{V\lds(\varepsilon)}$ of
 Eq.~\eqref{M-eq:filt_rhos} is a convergence of \emph{rates}: the delta
 functions near the energy $V\varepsilon$ have the spacing
-$e^{-V\lds(\varepsilon)/k_B}$ to logarithmic accuracy, and it is this
+$e^{-V\lds(\varepsilon)}$ to logarithmic accuracy, and it is this
 exponent, not the measure, that converges. In the language of probability,
 $\rho_V/D$ satisfies a large-deviation principle with the rate function
-$(\lds_{\max}-\lds)/k_B$~\cite{Touchette2009}. The thermodynamics reads
+$(\lds_{\max}-\lds)$~\cite{Touchette2009}. The thermodynamics reads
 only the rate, because the Boltzmann factor is itself exponential in $V$
 at a fixed energy per unit volume, and so the many-body spectrum of a large
 system is, for the thermodynamics, a continuum above the ground state
@@ -2789,14 +2789,14 @@ scales as $|E-E_c|^{-r}/V$, i.e.\ as a local accumulation ($r<0$) or
 rarefaction ($r>0$) of the delta functions whose exponent does not depend
 on $V$; an atom appears as $wV$ levels within a window whose width tends
 to zero. For the many-body spectrum,
-$\delta_V(V\varepsilon)\asymp e^{-V\lds(\varepsilon)/k_B}$, and the
+$\delta_V(V\varepsilon)\asymp e^{-V\lds(\varepsilon)}$, and the
 singularities of Section~\ref{M-sec:transitions} are those of
-$-(k_B/V)\ln\delta_V$ as a function of $\varepsilon$: a linear stretch of
+$-(1/V)\ln\delta_V$ as a function of $\varepsilon$: a linear stretch of
 $\lds$ (a discontinuous transition) is a range of energies over which the
-spacing decreases by a constant factor $e^{-\Delta\enrg/k_BT_1}$ per unit of
+spacing decreases by a constant factor $e^{-\Delta\enrg/T_1}$ per unit of
 energy, a vanishing curvature (a continuous transition) is a point at which
 the second derivative of $\ln\delta_V$ with respect to $\varepsilon$ is
-$o(V)$, and a residual entropy is a spacing $e^{-V\lds_0/k_B}$ already at
+$o(V)$, and a residual entropy is a spacing $e^{-V\lds_0}$ already at
 the ground state. The level count $\cN_V$, the integral of the sum of delta
 functions, is the quantity in which these statements are made at finite
 size, and the convergence is in the logarithm (Eq.~\eqref{M-eq:filt_sdef})
@@ -2877,7 +2877,7 @@ follows from a general statement on independent modes.
 
 \begin{lemma}[Homogeneous dispersion]\label{lem:disp}
 Let the modes have a dispersion $\nu(\mathbf q)\ge0$, the energy of the mode
-of wave vector $\mathbf q$ ($\hbar=1$), that is homogeneous near its zeros,
+of wave vector $\mathbf q$, that is homogeneous near its zeros,
 $\nu(\lambda^{a_1}q_1,\dots,\lambda^{a_d}q_d)=\lambda\,\nu(\mathbf q)$
 for all $\lambda>0$, with exponents $a_i\ge0$ and $\mathfrak a:=\sum_ia_i>0$. Then
 the density of modes per unit volume is a power law of the mode energy $E$,
@@ -2887,7 +2887,7 @@ the density of modes per unit volume is a power law of the mode energy $E$,
 \]
 and independent bosonic modes of this density give
 \begin{equation}\label{eq:filt_lemma}
-  c_\mu=k_B\,\varrho(1)\,\Gamma(\mathfrak a+2)\,\zeta(\mathfrak a+1)\,(k_BT)^{\mathfrak a} ,
+  c_\mu=\varrho(1)\,\Gamma(\mathfrak a+2)\,\zeta(\mathfrak a+1)\,T^{\mathfrak a} ,
   \qquad
   \lds\propto (\delta\varepsilon)^{\mathfrak a/(\mathfrak a+1)} .
 \end{equation}
@@ -2969,18 +2969,18 @@ $\propto(E/\delta)^{d_m/2}$. Hence
 \begin{equation}\label{eq:filt_neardeg}
   c_\mu\sim
   \begin{cases}
-    T^{(d-d_m)/z} , & \delta\ll k_BT ,\\[2pt]
-    \delta^{-d_m/2}\,T^{(d-d_m)/z+d_m/2} , & k_BT\ll\delta ,
+    T^{(d-d_m)/z} , & \delta\ll T ,\\[2pt]
+    \delta^{-d_m/2}\,T^{(d-d_m)/z+d_m/2} , & T\ll\delta ,
   \end{cases}
 \end{equation}
 the second line being Lemma~\ref{lem:disp} with $a_i=\tfrac12$ along the
 manifold. The thermodynamics is that of degenerate orders down to
-$k_BT\sim\delta$, and the selected order appears only below. A manifold at
+$T\sim\delta$, and the selected order appears only below. A manifold at
 a finite energy gives the activated law~\eqref{M-eq:filt_gap} with a prefactor
 fixed by the same geometry: the rotons of superfluid helium,
 $\nu=\Delta+(q-q_0)^{2}/2m^{*}$ on a sphere ($d_m=2$), have
 $\varrho(E)\propto(E-\Delta)^{-1/2}$ and
-$c\propto\Delta^{2}T^{-3/2}e^{-\Delta/k_BT}$~\cite[Sec.~6.9.2]{Honerkamp}.
+$c\propto\Delta^{2}T^{-3/2}e^{-\Delta/T}$~\cite[Sec.~6.9.2]{Honerkamp}.
 
 The broken symmetry is not an ingredient of Lemma~\ref{lem:disp} or of
 Proposition~\ref{M-prop:power}: any Hamiltonian with the same low-energy level
