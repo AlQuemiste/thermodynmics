@@ -2911,6 +2911,76 @@ are degenerate on a manifold of wave vectors, the fluctuations of the
 gapless modes on the manifold suppress the divergence, and the transition is driven to low temperature or becomes
 discontinuous~\cite{Brazovskii1975}.
 
+\paragraph{Exponentially many competing states.} Let the number $K$ of the
+families grow exponentially with the size. The term $T\ln K/V$ is then
+not negligible, and the smallest $g_k$ no longer gives the potential. At the
+temperature $T$ let $e^{V\Sigma(g)}$ families have a potential per unit
+volume $g_k$ below $g$, to logarithmic accuracy; $\Sigma\ge0$ is the
+logarithm of the number of families per unit volume (the
+\emph{configurational entropy}), and it depends on $T$ through the $g_k$.
+The sum over the families is then an integral of the form of
+Eq.~\eqref{eq:filt_laplace_log},
+$\Xi=\sum_ke^{-Vg_k/T}\asymp\int dg\,\exp\{-V[g-T\Sigma(g)]/T\}$, and
+\begin{equation}\label{eq:filt_complexity}
+  \omega-\varepsilon_0=\min_{g\ge g_{\min}}\big[g-T\,\Sigma(g)\big] :
+\end{equation}
+the minimisation of Eq.~\eqref{eq:filt_legendre}, with the count of the
+families in the place of the count of the levels and with the lowest
+potential $g_{\min}$ as the lower edge. Two cases follow, as for the thermal
+energy.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Minimiser above the edge.} If $\Sigma(g_*)>0$ at the minimiser
+  $g_*$, the equilibrium state is the mixture of $e^{V\Sigma(g_*)}$
+  families, each with the weight $e^{-V\Sigma(g_*)}$. No family and no
+  finite set of families carries a non-vanishing weight, and the entropy
+  per unit volume is $\Sigma(g_*)$ plus the entropy within a family.
+\item \emph{Minimiser at the edge.} If $\Sigma$ vanishes at $g_{\min}$ with
+  a finite slope, the minimiser lies at $g_{\min}$ wherever
+  $\partial\Sigma/\partial g|_{g_{\min}}<1/T$. The weight is then carried by
+  the lowest families, whose number is not exponential in the size, and
+  $\Sigma$ does not contribute to the entropy. The temperature $T_K$ at
+  which the minimiser reaches the edge on cooling is a transition
+  (Kauzmann's temperature~\cite{Kauzmann1948}): the configurational entropy
+  vanishes continuously, and the heat capacity loses the part due to the
+  redistribution of the weight among the families.
+\end{itemize}
+The second case does not occur for the levels under
+Assumption~\ref{ass:power}, because the slope of $\lds$ diverges at the lower
+edge for $\sigma<1$. It occurs if the slope at the edge is finite. The
+simplest instance is the random-energy model~\cite{Derrida1980}, in which
+each family is a single level: $2^{V}$ levels are independent Gaussian
+random variables of zero mean and variance $VJ^{2}/2$. The mean number of
+levels below $V\varepsilon$ is $e^{V[\ln2-\varepsilon^{2}/J^{2}]}$ to
+logarithmic accuracy for $\varepsilon<0$. Where this number is exponentially
+large the count of a sample agrees with it, and where it is exponentially
+small almost every sample has no level. Hence
+\[
+  \lds(\varepsilon)=\Big[\ln2-\frac{\varepsilon^{2}}{J^{2}}\Big]
+  \quad(\varepsilon_0\le\varepsilon\le0) ,\qquad
+  \varepsilon_0=-J\sqrt{\ln2} ,\qquad
+  \frac{1}{T_K}:=\frac{\partial\lds}{\partial\varepsilon}\bigg|_{\varepsilon_0}
+  =\frac{2\sqrt{\ln2}}{J} .
+\]
+For $T>T_K$ the thermal energy and the heat capacity are those of
+Eq.~\eqref{eq:filt_sk}. For $T<T_K$ the slope of the concave $\lds$ is
+nowhere as large as $1/T$, $\Fen$ increases with the energy on the whole
+spectrum, and $\varepsilon_*=\varepsilon_0$: $\omega=\varepsilon_0$, $S=0$
+and $c_\mu=0$. At $T_K$ the heat capacity drops from $2\ln2$ to zero
+without a latent heat.
+
+A \emph{glass} is, in these terms, a system whose equilibrium weight is
+divided among exponentially many families that no symmetry of the
+Hamiltonian relates and that no periodic order distinguishes. The level
+count gives its equilibrium properties: $\Sigma$, the temperature $T_K$ if
+there is one, and the form of $\lds$ within a family. Whether a sample at
+the temperature $T$ passes from one family to another within the time of
+observation is a property of the dynamics, on which the formulation makes no
+statement. If it does not, the sample is confined to one family: its
+potential is $g_*$ and not $\omega$, its entropy lacks $\Sigma(g_*)$, and its
+heat capacity and its responses lack the parts due to the redistribution of
+the weight among the families (Eq.~\eqref{eq:fkm_C} of
+Appendix~\ref{app:fkm} for the heat capacity).
+
 \paragraph{Exponentially many ground states.} If the number of ground
 states is exponential in the size, $d_0=e^{V\lds_0}$, the Boltzmann
 weights tend to $1/d_0$ on the ground states for $T\to0$, and
@@ -4491,85 +4561,148 @@ are the regimes of Fig.~\ref{fig:tfim}b.
 \end{itemize}
 
 %% ---------------------------------------------------------------------------
-%% This appendix is a self-contained suggestion. It is not referenced from any
-%% other part of the text and can be deleted as a whole (down to the line "END
+%% This appendix is a self-contained suggestion. It can be deleted as a whole (down to the line "END
 %% OF THE APPENDIX ON THE FALICOV--KIMBALL MODEL"), together with the
-%% bibliography entries NejatiLenk2026, Oliveira2019 and
-%% FerrenbergSwendsen1989, which are cited only here.
+%% bibliography entries NejatiLenk2026, Oliveira2019,
+%% FerrenbergSwendsen1989, SchmalianWolynes2000, Kagawa2013, Mahmoudian2015,
+%% EdwardsAnderson1975, BunchNielsenSorensen1978, GuEisenstat1994 and
+%% LeeKosterlitz1990, which are cited only here. The main text refers to
+%% this appendix once, at the end of the paragraph "Exponentially many
+%% competing states" (Eq. fkm_C).
 %% ---------------------------------------------------------------------------
-\section{Suggested test: the Falicov--Kimball model on the triangular lattice}
+\section{The Falicov--Kimball model on the triangular lattice: three questions and their tests}
 \label{app:fkm}
 
-This appendix outlines a test of Section~\ref{sec:frustration} on a model
-whose spectrum consists of families of levels exactly. The test has not been
-carried out. Eqs.~\eqref{eq:fkm_levels}--\eqref{eq:fkm_hist} are exact
-properties of the spectrum. The statements that follow them are predictions,
-and conditions that an interpretation of the reported heat capacity must
-satisfy; each names the assumption on which it rests.
+This appendix applies the formulation to a model whose spectrum consists of
+families of levels exactly, and states which measurements decide three open
+questions.
+\begin{enumerate}[label=(\roman*),itemsep=0pt]
+\item \emph{The charge liquid.} Which levels carry its heat capacity; whether
+  its entropy vanishes for $T\to0$ as a power of $T$ or remains finite; and
+  whether a quantum critical point divides it
+  (Section~\ref{sec:fkm_liquid}).
+\item \emph{The transition from the charge liquid to the charge-density
+  wave.} Its order, its latent heat, and the form of its boundary
+  (Section~\ref{sec:fkm_transition}).
+\item \emph{A charge glass.} Whether, near that boundary, the localised
+  particles have exponentially many disordered arrangements that are stable,
+  and whether these form an equilibrium phase or a metastable state
+  (Section~\ref{sec:fkm_glass}).
+\end{enumerate}
+Every statement is of one of three kinds. \emph{Exact}: an identity for the
+Hamiltonian~\eqref{eq:fkm_H} at every size; all statements of
+Section~\ref{sec:fkm_exact} are of this kind. \emph{Conditional}: a
+consequence of an assumption, which is named. \emph{Open}: a question,
+together with the measured quantity and the dependence on the size that
+decide it. No test has been carried out; the only numerical results used are
+those reported in Refs.~\cite{NejatiLenk2026,Oliveira2019}.
+Table~\ref{tab:fkm} collects the quantities and the criteria. The relations
+of Section~\ref{sec:fkm_exact} hold at any densities. The questions and the
+tests are formulated for the single case
+$(n_f,n_c)=(\tfrac13,\tfrac23)$, for which both studies report results.
 
-\paragraph{Model.} Itinerant spinless fermions (operators $\hat c_i$) hop
-between neighbouring sites of a triangular lattice of $V$ sites and repel
-localised particles, whose occupation $f_i\in\{0,1\}$ of the site $i$ is
-conserved. The two particle numbers are conserved separately, each with its
-chemical potential:
+\subsection{Model and reported results}
+\label{sec:fkm_model}
+
+Itinerant spinless fermions (operators $\hat c_i$) hop between neighbouring
+sites of a triangular lattice of $V=L^{2}$ sites with periodic boundary
+conditions and repel localised particles, whose occupation $f_i\in\{0,1\}$
+of the site $i$ is conserved. The two particle numbers are conserved
+separately, each with its chemical potential:
 \begin{equation}\label{eq:fkm_H}
   \hat{\mathcal H}=-t\sum_{\langle ij\rangle}\big(\hat c_i^{\dagger}\hat c_j+{\rm h.c.}\big)
   +U\sum_i f_i\,\hat c_i^{\dagger}\hat c_i
   -\mu_c\sum_i\hat c_i^{\dagger}\hat c_i-\mu_f\sum_i f_i .
 \end{equation}
-A Monte Carlo study~\cite{NejatiLenk2026} finds a charge-density wave at low
-temperature and, between it and the weakly correlated regime, a regime in
-which several ordering wave vectors compete and the criteria of universal
-scaling fail; the order of the transition was not determined. No order
-parameter characterises the intermediate regime. For the densities
-$n_c=\tfrac23$ and $n_f=\tfrac13$, Ref.~\cite{Oliveira2019} reports that
-the configurations of the localised particles remain disordered down to the
-lowest temperatures for $U<U_c\simeq5.2\,t$ (a \emph{charge liquid}), with a
-discontinuous transition to the charge-density wave; that the heat capacity
-of the charge liquid follows power laws of the temperature other than the
-linear law of a Fermi liquid; and that a crossover line divides the charge
-liquid and ends at $T=0$ in a quantum critical point at a coupling
-$U_{\rm QCP}$, across which the law changes from $C\propto T^{2}$ to
-$C\propto T^{4}$.
+The densities are $n_f=V^{-1}\langle\sum_if_i\rangle$ and
+$n_c=V^{-1}\langle\sum_i\hat c_i^{\dagger}\hat c_i\rangle$; the allowed wave
+vectors are $(h_1\mathbf b_1+h_2\mathbf b_2)/L$ with integers $h_{1,2}$ and
+the reciprocal-lattice vectors $\mathbf b_{1,2}$. Two studies are referred
+to.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Ref.~\cite{NejatiLenk2026}: Monte Carlo sampling of the configurations
+  with single-site changes, for $L=8,10,12$ and $0.01\le T/t\le0.15$, in
+  three cases: fixed chemical potentials $\mu_c=\mu_f=U/2$, and the fixed
+  densities $(n_f,n_c)=(\tfrac13,\tfrac23)$ and $(\tfrac12,\tfrac12)$. A
+  charge-density wave is found at low temperature and large $U$. The
+  criteria of a continuous transition with universal scaling (maxima of the
+  susceptibilities of both species at the same temperature, growing with
+  $L$, and the corresponding behaviour of the Binder cumulant) are met above
+  $U\simeq2.3\,t$, $4.8\,t$ and $6.1\,t$ in the three cases. Below these
+  couplings the susceptibility has maxima at several wave vectors, among
+  them $\tfrac12(\mathbf b_1\pm\mathbf b_2)$,
+  $\tfrac13(\mathbf b_1\pm\mathbf b_2)$ and
+  $\tfrac14(\mathbf b_1\pm\mathbf b_2)$, and none of them grows with $L$ as
+  a Bragg peak. At $(n_f,n_c)=(\tfrac13,\tfrac23)$ the maxima are at
+  $\tfrac12(\mathbf b_1\pm\mathbf b_2)$ near $U\simeq4.8\,t$ and at
+  $\tfrac13(\mathbf b_1\pm\mathbf b_2)$ for $U\gtrsim6.1\,t$. The order of the transition was not determined, and no
+  exponent of the heat capacity was extracted.
+\item Ref.~\cite{Oliveira2019}: for $(n_f,n_c)=(\tfrac13,\tfrac23)$ the
+  configurations remain disordered down to the lowest temperatures for
+  $U<U_c\simeq5.2\,t$ (a \emph{charge liquid}), with a discontinuous
+  transition to the charge-density wave; the heat capacity of the charge
+  liquid follows power laws other than the linear law of a Fermi liquid; and
+  a crossover line divides the charge liquid and ends at $T=0$ in a quantum
+  critical point at a coupling $U_{\rm QCP}$, across which the law changes
+  from $C\propto T^{2}$ to $C\propto T^{4}$.
+\end{itemize}
+
+\subsection{Exact relations}
+\label{sec:fkm_exact}
 
 \paragraph{Families of levels.} For a fixed configuration
-$\mathbf f=(f_1,\dots,f_V)$ the itinerant fermions are independent. Let
-$E_k[\mathbf f]$, $k=1,\dots,V$, be the single-particle energies of the
-hopping term in the potential $Uf_i$, and $n_k\in\{0,1\}$ their occupations.
-The many-body levels are
+$\mathbf f=(f_1,\dots,f_V)$ the itinerant fermions are independent. Let $h$
+be the $V\times V$ matrix of the hopping term with the potential $Uf_i$ on
+its diagonal, $E_k[\mathbf f]$ and $\psi_k$ ($k=1,\dots,V$) its eigenvalues
+and orthonormal real eigenvectors, and $n_k\in\{0,1\}$ the occupations. The
+many-body levels are
 \begin{equation}\label{eq:fkm_levels}
-  \enrg[\mathbf f,\{n_k\}]=-\mu_f\sum_if_i+\sum_k\big(E_k[\mathbf f]-\mu_c\big)\,n_k .
+  \enrg[\mathbf f,\{n_k\}]=-\mu_f\sum_if_i+\sum_k\big(E_k[\mathbf f]-\mu_c\big)\,n_k ,
 \end{equation}
-Each configuration $\mathbf f$ defines a family of $2^{V}$ levels in the sense
-of Section~\ref{sec:frustration}: the families are disjoint sets of
-eigenstates, so that the level counts and the partition functions add,
+with the lowest level
+$E_0[\mathbf f]:=-\mu_f\sum_if_i+\sum_k\min(E_k[\mathbf f]-\mu_c,0)$ of the
+configuration. Each configuration defines a family of $2^{V}$ levels in the
+sense of Section~\ref{sec:frustration}. The $2^{V}$ families are disjoint
+sets of eigenstates, so that the level counts and the partition functions
+add,
 \begin{equation}\label{eq:fkm_sum}
   \cN_V(\enrg)=\sum_{\mathbf f}\cN_{\mathbf f}(\enrg) ,\qquad
   \Xi=\sum_{\mathbf f}\Xi_{\mathbf f} ,\qquad
   \Xi_{\mathbf f}=e^{\beta\mu_f\sum_if_i}\prod_k\Big(1+e^{-\beta(E_k[\mathbf f]-\mu_c)}\Big) .
 \end{equation}
 The equilibrium probability of a family is
-$P_T(\mathbf f)=\Xi_{\mathbf f}/\Xi$; this is the weight sampled by a Monte
-Carlo simulation over the configurations. The number of families, $2^{V}$,
-is exponential in the size. Let the families be grouped into classes
-$\mathfrak c$ of equal intensive properties (density and correlations of the
-$f_i$), with $e^{Vs_{\rm conf}(\mathfrak c)}$ members, and let the \lndos{}
-$\lds_{\mathfrak c}(\varepsilon)$ of the levels~\eqref{eq:fkm_levels} be the
-same for almost all members of a class. The sum~\eqref{eq:fkm_sum} is then
-dominated by its largest term,
-\begin{equation}\label{eq:fkm_s}
-  \lds(\varepsilon)=\max_{\mathfrak c}\big[s_{\rm conf}(\mathfrak c)+\lds_{\mathfrak c}(\varepsilon)\big] ,
+$P_T(\mathbf f)=\Xi_{\mathbf f}/\Xi$; it is the weight sampled by the
+simulation. The total number of levels is $4^{V}$, so that the \lndos{}
+ranges from $0$ to $2\ln2$.
+
+\paragraph{Potential and count of the families.} Let
+\begin{equation}\label{eq:fkm_g}
+  g_{\mathbf f}(T):=-\frac{T}{V}\ln\Xi_{\mathbf f} ,
   \qquad
-  \omega(T)=\min_{\mathfrak c}\Big\{\min_\varepsilon\big[\varepsilon-T\lds_{\mathfrak c}(\varepsilon)\big]-T\,s_{\rm conf}(\mathfrak c)\Big\} ,
+  \Sigma(g;T):=\frac1V\,\ln\#\{\mathbf f:\ g_{\mathbf f}(T)\le g\}
 \end{equation}
-which is Eq.~\eqref{eq:filt_compete} with the entropy of the class added. The
-\lndos{} ranges from $0$ to $2\ln2$, the logarithm of the total number
-$4^{V}$ of levels per unit volume.
+be the potential per site of a family and the logarithm of the number of
+families with a potential below $g$. Then
+$\Xi=\sum_{\mathbf f}e^{-Vg_{\mathbf f}/T}$, and to logarithmic accuracy
+\begin{equation}\label{eq:fkm_s}
+  \omega(T)=\min_g\big[g-T\,\Sigma(g;T)\big] ,
+\end{equation}
+which is Eq.~\eqref{eq:filt_complexity}. For $T\to0$,
+$g_{\mathbf f}\to E_0[\mathbf f]/V$ and $\Sigma(g;T)$ becomes the count of
+the configurations by their lowest level,
+\[
+  \Sigma_0(e):=\frac1V\,\ln\#\{\mathbf f:\ E_0[\mathbf f]\le Ve\} ,
+  \qquad e_0:=\min_{\mathbf f}E_0[\mathbf f]/V .
+\]
+For a set $\mathcal S$ of families let
+$\omega_{\mathcal S}(T):=-(T/V)\ln\sum_{\mathbf f\in\mathcal S}\Xi_{\mathbf f}$.
+If the families are divided into $K$ sets, then
+$\omega=\min_{\mathcal S}\omega_{\mathcal S}$ up to a term $T\ln K/V$
+(Eq.~\eqref{eq:filt_compete}); the phases are defined below as such sets.
 
 \paragraph{Heat capacity within and between the families.} Let
-$\bar n_k=1/(e^{\beta(E_k[\mathbf f]-\mu_c)}+1)$ be the mean occupation of
-the single-particle level $k$. The mean and the variance of the energy
-within the family $\mathbf f$ are
+$\bar n_k=1/(e^{\beta(E_k[\mathbf f]-\mu_c)}+1)$. The mean and the variance
+of the energy within the family $\mathbf f$ are
 \[
   \bar\enrg_{\mathbf f}=-\mu_f\sum_if_i+\sum_k\big(E_k[\mathbf f]-\mu_c\big)\,\bar n_k ,
   \qquad
@@ -4578,12 +4711,6 @@ within the family $\mathbf f$ are
 since the occupations are independent, each with the variance
 $\bar n_k(1-\bar n_k)$. The variance of the energy over all levels is the
 mean of the variances within the families plus the variance of the means,
-\[
-  \Var(\hat{\mathcal H})
-  =\sum_{\mathbf f}P_T(\mathbf f)\,v_{\mathbf f}
-  +\Big[\sum_{\mathbf f}P_T(\mathbf f)\,\bar\enrg_{\mathbf f}^{2}
-  -\Big(\sum_{\mathbf f}P_T(\mathbf f)\,\bar\enrg_{\mathbf f}\Big)^{2}\Big] ,
-\]
 so that Eq.~\eqref{eq:filt_mb} becomes, at fixed $\mu_c$ and $\mu_f$,
 \begin{equation}\label{eq:fkm_C}
   C_\mu=C_{\rm in}+C_{\rm ex} ,\qquad
@@ -4592,11 +4719,17 @@ so that Eq.~\eqref{eq:filt_mb} becomes, at fixed $\mu_c$ and $\mu_f$,
 \end{equation}
 $C_{\rm in}$ is the heat capacity of the levels within the families, and
 $C_{\rm ex}$ that of the redistribution of the weight among families of
-different energy. Both are averages over the sampled configurations. Since
+different mean energy. Both are averages over the sampled configurations;
+a simulation that evaluates $C_\mu$ from the fluctuation of the energy
+accumulates the two terms separately. Since
 $\bar n_k(1-\bar n_k)=1/4\cosh^{2}x$ with $x=(E_k-\mu_c)/2T$,
-$C_{\rm in}/V$ is the fermionic heat capacity of Eq.~\eqref{eq:filt_cF} with
-the single-particle density of states averaged over the families,
-$\bar\varrho_T(E):=V^{-1}\sum_{\mathbf f}P_T(\mathbf f)\sum_k\delta(E-E_k[\mathbf f])$.
+\begin{equation}\label{eq:fkm_Cin}
+  \frac{C_{\rm in}}{V}=\int dE\;\bar\varrho_T(E)\,\frac{x^{2}}{\cosh^{2}x} ,
+  \qquad
+  \bar\varrho_T(E):=\frac1V\sum_{\mathbf f}P_T(\mathbf f)\sum_k\delta\big(E-E_k[\mathbf f]\big) :
+\end{equation}
+the fermionic heat capacity of Eq.~\eqref{eq:filt_cF} with the
+single-particle density of states averaged over the families.
 
 \paragraph{The \lndos{} from the distribution of the energy.} By
 Section~\ref{sec:filt_exact} the distribution of the energy is
@@ -4608,174 +4741,362 @@ $\ln\Xi=-V\omega/T$,
 \end{equation}
 to logarithmic accuracy, for the energies that occur at the temperature $T$.
 In the simulation $P_T(\enrg)$ is the average over the sampled families of
-the distribution within a family, a Gaussian of mean $\bar\enrg_{\mathbf f}$
-and variance $v_{\mathbf f}$ for large $V$. Histograms at neighbouring
-temperatures overlap and determine $\lds_V$ over the whole range of energies
-up to one additive constant (the multiple-histogram
+the distribution within a family, which has the mean $\bar\enrg_{\mathbf f}$
+and the variance $v_{\mathbf f}$ and is Gaussian for large $V$. Histograms at
+neighbouring temperatures overlap and determine $\lds_V$ over the whole
+range of energies up to one additive constant (the multiple-histogram
 method~\cite{FerrenbergSwendsen1989}), which is fixed by the value
 $2\ln2$ at the upper end or by the exact enumeration of a small lattice.
 
-\paragraph{Predictions.}
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item \emph{Order of the transition.} By Section~\ref{sec:transitions}, at a
-  continuous transition the curvature of $\lds$ vanishes at a single energy,
-  and at a discontinuous one $\lds$ is linear on the interval
-  $[\varepsilon_-,\varepsilon_+]$. At a finite size the latter appears as an
-  interval of positive curvature of $\lds_V$, since the levels of the
-  phase-separated states are reduced in number by the interface, and as two
-  maxima of $P_T(\enrg)$. The criterion is the dependence on the size: the
-  width of the interval tends to the latent heat at a discontinuous
-  transition and to zero at a continuous one, where such an interval can
-  also occur at finite size~\cite{Behringer2006}. For classes of families
-  with different ordering wave vectors and nearly equal energies,
-  Section~\ref{sec:frustration} gives discontinuous exchanges between the
-  classes, with a latent heat set by the near-degeneracy. Whether this
-  accounts for the absence of universal scaling in the intermediate regime
-  is a conjecture that Eq.~\eqref{eq:fkm_hist} can decide.
-\item \emph{Entropy of the frustrated configurations.} For $U\gg t$ and the
-  densities $n_f=n_c=\tfrac12$, each site carries one particle at low
-  energy, and to leading order in $t/U$ the configurations $\mathbf f$
-  interact as an antiferromagnetic Ising model on the triangular lattice,
-  with a coupling of order $t^{2}/U$; higher orders lift its
-  degeneracy~\cite{NejatiLenk2026}. The ground states of that Ising model
-  number $e^{V\lds_0}$ with
-  $\lds_0=0.323$~\cite{Wannier1950}. They form the narrow group of
-  levels of Section~\ref{sec:frustration}, of a width $W\ll t^{2}/U$ per
-  site: $\lds_V(\varepsilon)$ rises to $\lds_0$ within
-  $\delta\varepsilon\sim W$, and the heat capacity has a maximum at
-  $T\sim W$ in addition to a broad one at $T\sim t^{2}/U$. Since the
-  itinerant fermions fill the sites without a localised particle and have a
-  gap of order $U$, $C_{\rm in}$ is activated, and the test is free of
-  parameters:
-  \[
-    \int\frac{dT}{T}\,\frac{C_{\rm ex}}{V}=\lds_0=0.323
-  \]
-  over the maximum at $T\sim W$. The heat capacity reported for these
-  densities at large $U$ has a broad feature and a sharp peak at a much
-  lower temperature~\cite{NejatiLenk2026}; the integral has not been
-  evaluated.
-\item \emph{Fermi-gas form without quasiparticles.} Where
-  $\bar\varrho_T(E)$ is finite and smooth on the scale $T$ about $\mu_c$,
-  Eq.~\eqref{eq:fkm_C} gives the Sommerfeld law for the first part,
-  $C_{\rm in}/V=\tfrac{\pi^{2}}{3}\,\bar\varrho_T(\mu_c)\,T$, with the
-  density of states at the Fermi level that the simulation computes. It
-  holds whether the single-particle states are extended or localised, and
-  although the itinerant fermions scatter from the static configuration and
-  are not quasiparticles of a Fermi liquid. A deviation of the heat capacity
-  from the linear law in the intermediate regime must therefore lie in
-  $C_{\rm ex}$ or in the dependence of $\bar\varrho_T(\mu_c)$ on the
-  temperature; the level count does not register the localisation
-  (Section~\ref{sec:disorder}).
-\end{itemize}
+\paragraph{Susceptibility of the localised particles.} A local potential
+$\hfield_i$ couples to $f_i$, which commutes with $\hat{\mathcal H}$, so that
+Eq.~\eqref{eq:filt_G} holds without correction. With
+$\delta f_{\mathbf q}:=\sum_ie^{-i\mathbf q\cdot\mathbf r_i}(f_i-n_f)$, the
+susceptibility at an allowed wave vector $\mathbf q\neq0$ is the structure
+factor,
+\begin{equation}\label{eq:fkm_Sq}
+  T\,\chi^{f}(\mathbf q)=S(\mathbf q):=\frac1V\,\big\langle|\delta f_{\mathbf q}|^{2}\big\rangle .
+\end{equation}
 
-\paragraph{The low-lying levels of the charge liquid.} A heat capacity
-$c_\mu\propto T^{\kappa}$ fixes the exponent $\sigma=\kappa/(\kappa+1)$ of
-the total level count (Proposition~\ref{prop:power}) and nothing else. In
-this model Eq.~\eqref{eq:fkm_C} gives more, because the two terms count
-different levels and are measured separately.
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item \emph{Lower bound.} Both terms of Eq.~\eqref{eq:fkm_C} are
-  non-negative, so that $C_\mu\ge C_{\rm in}$, and
-  $C_{\rm in}/V=\int dE\,\bar\varrho_T(E)\,x^{2}/\cosh^{2}x$ exactly, at
-  every size. If $\bar\varrho_T(E)\ge B\,|E-\mu_c|^{r}$ for
-  $|E-\mu_c|\le2T$, the substitution $E-\mu_c=2T\,x$ gives
-  \[
-    c_\mu\ \ge\ B\,(2T)^{r+1}\int_{-1}^{1}dx\,\frac{|x|^{r}x^{2}}{\cosh^{2}x}
-    \ \propto\ T^{\,r+1} .
-  \]
-  A law $c_\mu\propto T^{\kappa}$ with $\kappa>1$ therefore requires that the
-  averaged density of states vanish at $\mu_c$ at least as
-  $|E-\mu_c|^{\kappa-1}$ for $T\to0$: linearly for $T^{2}$, as the third
-  power for $T^{4}$, or with a gap. A non-zero $\bar\varrho_T(\mu_c)$ at the
-  lowest temperatures, smooth on the scale $T$, whether the states are
-  extended or localised, gives
-  $c_\mu\ge\tfrac{\pi^{2}}{3}\bar\varrho_T(\mu_c)\,T$ and excludes
-  every $\kappa>1$. The bound concerns $C_\mu$; for fixed densities see the
-  last remark of this appendix.
-\item \emph{The two counts.} If $C_{\rm in}\propto T^{\kappa_{\rm in}}$ and
-  $\bar\varrho_T$ does not depend on $T$ at low temperature, then
-  $\bar\varrho(E)\propto|E-\mu_c|^{\kappa_{\rm in}-1}$
-  (Section~\ref{sec:filt_power_mb}). If the itinerant fermions have a gap,
-  or $C_{\rm in}\ll C_{\rm ex}$, then
-  $\Xi_{\mathbf f}\simeq e^{-\beta E_0[\mathbf f]}$ with $E_0[\mathbf f]$ the
-  lowest level of the family, and $C_{\rm ex}$ is the heat capacity of the
-  classical model of the configurations with the energy $E_0[\mathbf f]$.
-  Proposition~\ref{prop:power} then applies to the count of the families,
-  $\#\{\mathbf f:E_0[\mathbf f]\le\enrg\}\asymp e^{Vs_{\rm conf}}$:
-  $C_{\rm ex}\propto T^{\kappa}$ is equivalent to
-  $s_{\rm conf}\propto(\delta\varepsilon)^{\kappa/(\kappa+1)}$, i.e.\
-  $(\delta\varepsilon)^{2/3}$ for $T^{2}$ and $(\delta\varepsilon)^{4/5}$ for
-  $T^{4}$.
-\item \emph{Local rearrangements.} Let the low-lying families differ from a
-  given one by transfers of single localised particles to neighbouring
-  sites, of cost $\Delta=E_0[\mathbf f']-E_0[\mathbf f]\ge0$, and let the
-  costs of distinct transfers add. These are the two-level systems of
-  Section~\ref{sec:disorder}: a density
-  $P(\Delta)=P_\theta\,\Delta^{\theta-1}$ per site gives
-  $C_{\rm ex}\propto T^{\theta}$, Eq.~\eqref{eq:filt_tls}. The simulation
-  evaluates $-T\ln(\Xi_{\mathbf f'}/\Xi_{\mathbf f})$, which tends to
-  $\Delta$ for $T\to0$, for every proposed transfer, so that the histogram of
-  these values gives $\theta$ independently of the heat capacity. Agreement
-  of $\theta$ with the exponent of $C_{\rm ex}$ identifies the low-lying
-  levels as independent local rearrangements; a $C_{\rm ex}$ that exceeds
-  $T^{\theta}$ at low temperature shows levels that no single transfer
-  reaches.
-\end{itemize}
-Whether the single-particle states are extended or localised, and whether
-the fermions propagate coherently, are properties of the eigenvectors, which
-no heat capacity determines (Section~\ref{sec:disorder}).
+\paragraph{Susceptibility of the itinerant fermions.} Let local potentials
+$\hfield_i$ couple to the densities $\hat n_i:=\hat c_i^{\dagger}\hat c_i$,
+which do not commute with $\hat{\mathcal H}$. Within the family $\mathbf f$
+the mean density is $\bar n_i[\mathbf f]=\sum_k\psi_k(i)^{2}\,\bar n_k$, and
+the response is that of independent fermions in the potential $Uf_i$
+(Eq.~\eqref{eq:filt_corr}),
+\[
+  \chi^{\mathbf f}_{ij}:=\frac{\partial\bar n_i[\mathbf f]}{\partial\hfield_j}
+  =-\sum_{k,l}\frac{\bar n_k-\bar n_l}{E_k-E_l}\;
+  \psi_k(i)\,\psi_l(i)\,\psi_l(j)\,\psi_k(j) ,
+\]
+with the terms $E_k=E_l$ replaced by their limit
+$\bar n_k(1-\bar n_k)/T$. Since
+$\partial\ln\Xi_{\mathbf f}/\partial\hfield_i=\beta\,\bar n_i[\mathbf f]$ and
+$\Xi=\sum_{\mathbf f}\Xi_{\mathbf f}$, the second derivative of $\ln\Xi$ in
+Eq.~\eqref{eq:filt_param} consists of two terms,
+\begin{equation}\label{eq:fkm_chic}
+  \chi^{c}_{ij}=\sum_{\mathbf f}P_T(\mathbf f)\,\chi^{\mathbf f}_{ij}
+  +\frac1T\,\Cov_{P_T}\big(\bar n_i[\mathbf f],\bar n_j[\mathbf f]\big) :
+\end{equation}
+the quantum response within the families, and the covariance of the mean
+densities between the families, in the same way as Eq.~\eqref{eq:fkm_C}.
+The response of the itinerant density to a potential that couples to $f_j$
+has the second kind of term alone,
+$\partial\langle\hat n_i\rangle/\partial\hfield^{f}_j
+=\Cov_{P_T}(\bar n_i[\mathbf f],f_j)/T$. The susceptibility of the
+itinerant fermions of Ref.~\cite{NejatiLenk2026}, defined there through the
+expectation values of the density in the sampled configurations, is the
+second term of Eq.~\eqref{eq:fkm_chic}.
 
-\paragraph{The boundary between the charge liquid and the charge-density
-wave.} At a discontinuous transition the heat capacity has no power-law
-singularity; three quantities follow from it.
+A change $\delta f_i$ of the configuration is the local potential
+$\hfield_i=-U\,\delta f_i$. To second order in the changes, the potential
+$Vg_{\mathbf f}$ of the family therefore changes by
+\begin{equation}\label{eq:fkm_pair}
+  \delta(Vg_{\mathbf f})=\sum_i\big(U\,\bar n_i[\mathbf f]-\mu_f\big)\,\delta f_i
+  -\frac{U^{2}}{2}\sum_{i,j}\chi^{\mathbf f}_{ij}\,\delta f_i\,\delta f_j :
+\end{equation}
+$J_{ij}[\mathbf f]:=-U^{2}\chi^{\mathbf f}_{ij}$ ($i\neq j$) is the pair
+interaction between changes at the sites $i$ and $j$ that the itinerant
+fermions mediate in the configuration $\mathbf f$. The expansion is exact to
+this order; for the changes $\delta f_i=\pm1$ of the model it is the leading
+term for $U\ll t$, where $\chi^{\mathbf f}$ is the susceptibility
+$\chi_0(\mathbf q)$ of free fermions at the density $n_c$ and
+$E_0[\mathbf f]={\rm const}-(U^{2}/2V)\sum_{\mathbf q}\chi_0(\mathbf q)\,|\delta f_{\mathbf q}|^{2}+O(U^{3})$.
+The \emph{range} of the mediated interaction in the configuration
+$\mathbf f$ is defined as
+$\xi_\chi^{2}:=\sum_{j}r_{ij}^{2}\,|\chi^{\mathbf f}_{ij}|\big/2d\sum_{j\neq i}|\chi^{\mathbf f}_{ij}|$,
+averaged over $i$ and over the sampled configurations, as in
+Eq.~\eqref{eq:filt_elldef}.
+
+\paragraph{Inverse participation ratio.}
+$I_k[\mathbf f]:=\sum_i\psi_k(i)^{4}$ is the inverse of the number of sites
+that the state $k$ occupies: $I_k=V^{-1}$ for a state of uniform weight, and
+$I_k$ is independent of $V$ for a localised state. It is a property of the
+eigenvectors and enters no level count (Section~\ref{sec:disorder}). Its
+average over the states within $T$ of $\mu_c$ and over the sampled
+configurations is denoted by $I(\mu_c)$, and
+$\xi_I:=I(\mu_c)^{-1/2}$ is the corresponding localisation length on the
+two-dimensional lattice.
+
+\paragraph{Change of the spectrum by one localised particle.} The
+simulation proposes the change of one occupation, $f_i\to f_i'$, and accepts
+it with the probability $\min(1,\Xi_{\mathbf f'}/\Xi_{\mathbf f})$, which
+requires the single-particle energies of the new family. A diagonalisation
+of $h$ costs $O(V^{3})$ operations for every proposal. The new energies
+follow from the old ones in $O(V^{2})$ operations, without approximation,
+because the two matrices differ at one diagonal element (a modification of
+rank one~\cite{BunchNielsenSorensen1978}). Let
+\[
+  h'=h+\varrho_i\,|i\rangle\langle i| ,\qquad
+  \varrho_i:=U\,(f_i'-f_i)=\pm U ,\qquad
+  z_k:=\psi_k(i) ,\qquad \sum_kz_k^{2}=1 ,
+\]
+where $|i\rangle$ is the state at the site $i$ and $z_k$ the amplitude of
+the eigenstate $k$ at that site. An eigenvector $\psi'$ of $h'$ with the
+eigenvalue $\lambda$ satisfies
+$(\lambda-h)\,\psi'=\varrho_i\,|i\rangle\,\psi'(i)$. If $\lambda$ is not an
+eigenvalue of $h$, then
+$\psi'=\varrho_i\,\psi'(i)\,(\lambda-h)^{-1}|i\rangle$, and the component of
+this equation at the site $i$, with $\psi'(i)\neq0$, is
+\begin{equation}\label{eq:fkm_secular}
+  1=\varrho_i\,G_{ii}(\lambda) ,\qquad
+  G_{ii}(\lambda):=\langle i|(\lambda-h)^{-1}|i\rangle=\sum_k\frac{z_k^{2}}{\lambda-E_k} :
+\end{equation}
+the new energies are the roots of one equation in one unknown, the
+\emph{secular equation}, whose only input is the old energies and the row
+$i$ of the matrix of the eigenvectors. It is the equation for the levels of
+a lattice with one impurity of strength $\varrho_i$, with $G_{ii}$ the local
+Green function of the family. Three properties make its solution direct.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{One root between two neighbouring old energies.} Between two
+  poles, $G_{ii}(\lambda)$ decreases monotonically from $+\infty$ to
+  $-\infty$, since $dG_{ii}/d\lambda=-\sum_kz_k^{2}/(\lambda-E_k)^{2}<0$. With
+  the energies in increasing order, the new energies therefore alternate
+  with the old ones: $E_k<\lambda_k<E_{k+1}$ for $\varrho_i>0$, with
+  $E_V<\lambda_V<E_V+\varrho_i$ for the highest, and
+  $E_{k-1}<\lambda_k<E_k$ for $\varrho_i<0$, with
+  $E_1-|\varrho_i|<\lambda_1<E_1$ for the lowest. Each root is found in its
+  interval by a one-dimensional root search, each step of which costs $O(V)$
+  operations: $O(V^{2})$ for all levels.
+\item \emph{Sum rule.} The trace gives
+  $\sum_k(\lambda_k-E_k)=\varrho_i$, a test of the solution. To first order
+  in $\varrho_i$, $\lambda_k-E_k=\varrho_i\,z_k^{2}$, which is
+  Eq.~\eqref{eq:filt_HF}: a level moves by the weight of its eigenstate at
+  the site.
+\item \emph{Levels that do not move.} If $z_k=0$, the level $E_k$ and its
+  eigenvector are unchanged and drop out of Eq.~\eqref{eq:fkm_secular}. In
+  a group of degenerate levels the eigenvectors can be chosen such that
+  only one of them has a non-zero amplitude at the site $i$. Where the
+  states are localised, the levels to be computed are those of the states
+  with a weight at the site above the rounding error.
+\end{itemize}
+The ratio of the weights then follows from Eq.~\eqref{eq:fkm_sum},
+\begin{equation}\label{eq:fkm_ratio}
+  \ln\frac{\Xi_{\mathbf f'}}{\Xi_{\mathbf f}}
+  =\beta\mu_f\,(f_i'-f_i)
+  +\sum_k\ln\frac{1+e^{-\beta(\lambda_k-\mu_c)}}{1+e^{-\beta(E_k-\mu_c)}} ,
+\end{equation}
+without any operation on a matrix. If the change is rejected, nothing is to
+be restored. If it is accepted, the $\lambda_k$ replace the $E_k$, and the
+eigenvectors are replaced by
+\begin{equation}\label{eq:fkm_newvec}
+  \psi_k'=\frac{1}{\mathcal N_k}\sum_l\frac{z_l}{\lambda_k-E_l}\,\psi_l ,
+  \qquad
+  \mathcal N_k^{2}=\sum_l\frac{z_l^{2}}{(\lambda_k-E_l)^{2}}=-\frac{dG_{ii}}{d\lambda}\bigg|_{\lambda_k} ,
+\end{equation}
+which is $(\lambda_k-h)^{-1}|i\rangle$ normalised: one product of two
+$V\times V$ matrices, $O(V^{3})$ operations, for each accepted change only.
+The eigenvalues and the eigenvectors of the current family are thus both
+available at every step, for the next proposal and for the measurement of
+$\bar n_i$, $I_k$ and $\chi^{\mathbf f}_{ij}$. With the acceptance rate
+$p_{\rm acc}$ the cost of a step is $O(V^{2})+p_{\rm acc}\,O(V^{3})$ in the
+place of $O(V^{3})$. The transfer of a localised particle from the site $i$
+to the site $j$ is two successive changes of this kind.
+
+Two precautions are required. The
+eigenvectors~\eqref{eq:fkm_newvec} lose their orthogonality by rounding
+where a root lies close to a pole; the remedy is to replace the $z_l$ in
+Eq.~\eqref{eq:fkm_newvec} by the values
+$\hat z_l^{2}=\prod_k(\lambda_k-E_l)\big/\varrho_i\prod_{k\neq l}(E_k-E_l)$
+for which the computed $\lambda_k$ are the exact roots~\cite{GuEisenstat1994}.
+And the rounding errors of successive changes accumulate, so that the
+spectrum is recomputed by a full diagonalisation at regular intervals, which
+also measures the accumulated error.
+
+\paragraph{Propagators.} The decomposition into families is the partial
+trace over the itinerant fermions at fixed occupations, and it loses no
+part of the interaction. The interaction enters in two ways: the weights
+$P_T(\mathbf f)\propto\Xi_{\mathbf f}$ contain the free energy of the
+itinerant fermions, which is the origin of the order of the occupations, and
+every expectation value is a sum over the families, which is not that of
+independent fermions although each term is.
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item \emph{Latent heat.} At the transition temperature $T_\times$ the
-  equilibrium state is the mixture with equal weights of two classes of
-  families whose energies differ by $V\ell$, with
-  $\ell=\varepsilon_+-\varepsilon_-$ the latent heat per site
-  (Section~\ref{sec:transitions}). The variance of the energy is then
-  $(V\ell/2)^{2}$, and Eq.~\eqref{eq:fkm_C} gives a maximum
-  $C_{\rm ex}/V\simeq V\ell^{2}/4T_\times^{2}$, proportional to the size.
-  At a continuous transition the maximum grows as $V^{\alpha/\nu_*}$
-  (Eq.~\eqref{eq:filt_fss} with $c_\mu\propto|t|^{-\alpha}$ and
-  $|t|\sim V^{-1/\nu_*}$), with $\alpha/\nu_*<1$ under hyperscaling,
-  Eq.~\eqref{eq:filt_hyper}.
-\item \emph{The \lndos{} of each phase.} The parametric relation
-  $\lds(u-\mu n)=S/V$ of Section~\ref{sec:filt_power_mb}, applied to the
-  heat capacity below and above $T_\times$, gives $\lds_{\rm CDW}$ for
-  $\varepsilon<\varepsilon_-$ and $\lds_{\rm CL}$ for $\varepsilon>\varepsilon_+$;
-  Eq.~\eqref{eq:fkm_hist} gives $\lds_V$ in between.
-\item \emph{Slope and shape of the boundary.} Let $g_{\rm CL}$ and
-  $g_{\rm CDW}$ be the potentials of the two classes,
-  Eq.~\eqref{eq:filt_compete}, with $U$ as the parameter. By
-  Eq.~\eqref{eq:filt_HF}, $\partial g/\partial U=n_{cf}$, the density of
-  doubly occupied sites,
-  $n_{cf}:=V^{-1}\langle\sum_if_i\,\hat c_i^{\dagger}\hat c_i\rangle$, and
-  $\partial g/\partial T=-S/V$. Differentiation of
-  $g_{\rm CL}=g_{\rm CDW}$ along the boundary gives
-  \begin{equation}\label{eq:fkm_cc}
-    \frac{dT_\times}{dU}=\frac{n_{cf}^{\rm CL}-n_{cf}^{\rm CDW}}{(S^{\rm CL}-S^{\rm CDW})/V} ,
+\item \emph{Itinerant fermions.} Their propagator is the average of the
+  propagators of independent fermions in the potentials $Uf_i$ of the
+  sampled configurations. The spectral function at the wave vector
+  $\mathbf k$ is
+  $A_c(\mathbf k,\omega)=\sum_{\mathbf f}P_T(\mathbf f)\sum_k|\psi_k(\mathbf k)|^{2}\,
+  \delta(\omega-E_k[\mathbf f]+\mu_c)$, with $\psi_k(\mathbf k)$ the Fourier
+  transform of the eigenvector. In a state with disordered configurations
+  it has a non-zero width at $\mu_c$: there is no quasiparticle, which is
+  the sense in which the itinerant fermions are not a Fermi liquid.
+\item \emph{Localised particles.} Let $\hat f_i$ be the annihilation operator
+  of the localised particle at the site $i$, with
+  $f_i=\hat f_i^{\dagger}\hat f_i$. Since every $f_i$ is conserved, the
+  propagator is local, $\langle\hat f_i(t)\,\hat f_j^{\dagger}(0)\rangle=0$
+  for $i\neq j$. The operator $\hat f_i^{\dagger}$ changes the family: it
+  adds the potential $U$ at the site $i$, so that the itinerant fermions
+  evolve with $h$ before and with $h_i^{+}:=h+U|i\rangle\langle i|$ after.
+  The trace over the itinerant fermions of a product of exponentials of
+  quadratic operators is a determinant of $V\times V$ matrices, and
+  \begin{equation}\label{eq:fkm_Gf}
+  \begin{aligned}
+    G_f^{>}(i,t)&:=-i\,\langle\hat f_i(t)\,\hat f_i^{\dagger}(0)\rangle
+    =-i\,e^{i\mu_ft}\sum_{\mathbf f}P_T(\mathbf f)\,(1-f_i)\,D_i^{+}[\mathbf f](t) ,
+    \\
+    D_i^{+}[\mathbf f](t)&=\det\Big[1-\bar n+\bar n\,e^{iht}\,e^{-ih_i^{+}t}\Big] ,
+    \qquad \bar n:=\big(e^{\beta(h-\mu_c)}+1\big)^{-1} ,
+  \end{aligned}
   \end{equation}
-  in which all four quantities are sampled averages on the two sides: a
-  test of the location of the boundary that uses no derivative of the
-  data. Let the boundary reach $T=0$ at $U_c$ with a non-zero jump
-  $\Delta n_{cf}$, let the heat capacity of the charge-density wave be
-  activated, and let the charge liquid satisfy Assumption~\ref{ass:power}.
-  Then $\delta_1=\Delta n_{cf}\,(U-U_c)$ in Eq.~\eqref{eq:filt_compete}, and
-  $\delta_1=-\omega_{\rm CL}(T_\times)$ with Eq.~\eqref{eq:filt_lowT} gives
+  with $\bar n$ the matrix of the Fermi function of $h$. Likewise
+  $G_f^{<}(i,t):=i\,\langle\hat f_i^{\dagger}(0)\,\hat f_i(t)\rangle
+  =i\,e^{i\mu_ft}\sum_{\mathbf f}P_T(\mathbf f)\,f_i\,
+  \det[1-\bar n+\bar n\,e^{ih_i^{-}t}e^{-iht}]$ with
+  $h_i^{-}:=h-U|i\rangle\langle i|$. In the eigenbasis of $h$ the matrix in
+  Eq.~\eqref{eq:fkm_Gf} has the elements
   \[
-    T_\times=\frac{1}{\sigma\cA}\Big[\frac{\sigma}{1-\sigma}\,\Delta n_{cf}\,(U-U_c)\Big]^{1-\sigma}
-    \propto(U-U_c)^{1/(\kappa+1)} :
+    (1-\bar n_k)\,\delta_{kl}+\bar n_k\,e^{iE_kt}\sum_mW_{km}\,e^{-i\lambda_mt}\,W_{lm} ,
+    \qquad
+    W_{km}:=\langle\psi_k|\psi_m'\rangle=\frac{z_k}{(\lambda_m-E_k)\,\mathcal N_m} ,
   \]
-  the exponent of the heat capacity of the charge liquid fixes the shape of
-  the boundary near $U_c$, $(U-U_c)^{1/3}$ for $c_\mu\propto T^{2}$, and its
-  amplitude fixes the prefactor.
+  with the $\lambda_m$, $z_k$ and $\mathcal N_m$ of
+  Eqs.~\eqref{eq:fkm_secular} and~\eqref{eq:fkm_newvec}: the solution of the
+  secular equation for the site $i$ gives the determinant at every time, at
+  the cost $O(V^{3})$ per site and time. The weights are real and positive,
+  and the determinant is evaluated in real time for each sampled
+  configuration, so that no continuation from imaginary time is needed.
+  $D_i^{+}(t)$ is the overlap of the state of the itinerant fermions evolved
+  with and without the added potential. Its decay in time measures the
+  response of the itinerant fermions to the sudden change, which is the
+  quantum dynamics of the localised particles; it does not change any
+  occupation.
 \end{itemize}
 
-\paragraph{The quantum critical fan.} Let Assumption~\ref{ass:hom0} hold
-about the ground state at $U_{\rm QCP}$, with the parameter
-$\hfield:=U-U_{\rm QCP}$. Proposition~\ref{prop:scaling0} then determines
-the fan and the means to measure it.
+\subsection{Question (i): the charge liquid}
+\label{sec:fkm_liquid}
+
+The charge liquid is the set of the states $(U,T)$ in which no structure
+factor grows with the size: $S(\mathbf q)/V\to0$ for $V\to\infty$ at every
+$\mathbf q\neq0$, with a single component in the sense of
+Section~\ref{sec:fkm_glass}. A heat capacity $c_\mu\propto T^{\kappa}$ fixes
+the exponent $\sigma=\kappa/(\kappa+1)$ of the total level count
+(Proposition~\ref{prop:power}) and nothing else. Eq.~\eqref{eq:fkm_C} gives
+more, because its two terms count different levels and are measured
+separately.
+
+\paragraph{Lower bound (exact).} Both terms of Eq.~\eqref{eq:fkm_C} are
+non-negative, so that $C_\mu\ge C_{\rm in}$ at every size. If
+$\bar\varrho_T(E)\ge B\,|E-\mu_c|^{r}$ for $|E-\mu_c|\le2T$, the
+substitution $E-\mu_c=2T\,x$ in Eq.~\eqref{eq:fkm_Cin} gives
+\begin{equation}\label{eq:fkm_bound}
+  c_\mu\ \ge\ B\,(2T)^{r+1}\int_{-1}^{1}dx\,\frac{|x|^{r}x^{2}}{\cosh^{2}x}
+  \ \propto\ T^{\,r+1} .
+\end{equation}
+Two consequences follow.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item A law $c_\mu\propto T^{\kappa}$ with $\kappa>1$ requires that
+  $\bar\varrho_T(E)$ vanish at $\mu_c$ at least as $|E-\mu_c|^{\kappa-1}$ for
+  $T\to0$: linearly for $T^{2}$, as the third power for $T^{4}$, or with a
+  gap.
+\item Where $\bar\varrho_T(E)$ is finite and smooth on the scale $T$ about
+  $\mu_c$, $C_{\rm in}/V=\tfrac{\pi^{2}}{3}\,\bar\varrho_T(\mu_c)\,T$
+  (Eq.~\eqref{eq:filt_sommerfeld}), with the density of states that the
+  simulation computes. This holds whether the states at $\mu_c$ are
+  extended or localised, and although the itinerant fermions scatter from
+  the configuration and are not quasiparticles of a Fermi liquid. A
+  non-zero $\bar\varrho_T(\mu_c)$ for $T\to0$ therefore excludes every
+  $\kappa>1$, and a deviation from the linear law lies in $C_{\rm ex}$ or
+  in the dependence of $\bar\varrho_T(\mu_c)$ on $T$.
+\end{itemize}
+The bound concerns $C_\mu$; for fixed densities see
+Section~\ref{sec:fkm_summary}.
+
+\paragraph{The entropy for $T\to0$ (open).} The $f_i$ commute with
+$\hat{\mathcal H}$: every eigenstate has a definite configuration, and no
+ground state is a superposition of configurations. A state that remains
+disordered for $T\to0$ therefore has one of two spectra.
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item \emph{Residual entropy:} $\Sigma_0(e)\to\Sigma_0(e_0)>0$ for
+  $e\to e_0$, i.e.\ a number of configurations of the lowest energy that is
+  exponential in the size (Section~\ref{sec:frustration}).
+\item \emph{Vanishing count:} $\Sigma_0(e)\to0$ for $e\to e_0$, with a unique
+  or finitely degenerate lowest configuration. The limit $T\to0$ then
+  selects that configuration, and the charge liquid is a state of $T>0$
+  whose range extends to arbitrarily low temperature.
+\end{enumerate}
+The quantity that decides is the entropy
+$S(T)/V=2\ln2-\int_T^{\infty}dT'\,c_\mu(T')/T'$, evaluated from the
+equilibrium heat capacity at decreasing $T$ and increasing $L$: a plateau
+$S/V\to\Sigma_0(e_0)>0$ in case~(a), and $S/V\propto T^{\kappa}$ with
+$S/C_\mu=1/\kappa$ (Eq.~\eqref{eq:filt_powerT}) in case~(b). A power law of
+the heat capacity down to $T\to0$, as reported, is case~(b).
+
+\paragraph{The two counts (conditional).} \emph{Assumption:}
+$\bar\varrho_T$ does not depend on $T$ at low temperature. Then
+$C_{\rm in}\propto T^{\kappa_{\rm in}}$ is equivalent to
+$\bar\varrho(E)\propto|E-\mu_c|^{\kappa_{\rm in}-1}$
+(Section~\ref{sec:filt_power_mb}). \emph{Assumption:} the itinerant fermions
+have a gap at $\mu_c$, or $C_{\rm in}\ll C_{\rm ex}$. Then
+$\Xi_{\mathbf f}\simeq e^{-\beta E_0[\mathbf f]}$, $C_{\rm ex}$ is the heat
+capacity of the classical model of the configurations with the energy
+$E_0[\mathbf f]$, and Proposition~\ref{prop:power} applies to the count
+$\Sigma_0$: $C_{\rm ex}\propto T^{\kappa}$ is equivalent to
+\begin{equation}\label{eq:fkm_sigma0}
+  \Sigma_0(e)\propto(e-e_0)^{\kappa/(\kappa+1)} ,
+\end{equation}
+i.e.\ $(e-e_0)^{2/3}$ for $T^{2}$ and $(e-e_0)^{4/5}$ for $T^{4}$.
+
+\paragraph{Local rearrangements (conditional).} \emph{Assumption:} the
+low-lying configurations differ from the lowest one by transfers of single
+localised particles to neighbouring sites, of the costs
+$\Delta=E_0[\mathbf f']-E_0[\mathbf f]\ge0$, and the costs of distinct
+transfers add. These are the two-level systems of
+Section~\ref{sec:disorder}: a density
+$P(\Delta)=P_\theta\,\Delta^{\theta-1}$ per site gives
+$C_{\rm ex}\propto T^{\theta}$, Eq.~\eqref{eq:filt_tls}. The simulation
+evaluates $-T\ln(\Xi_{\mathbf f'}/\Xi_{\mathbf f})$, which tends to
+$\Delta$ for $T\to0$, for every proposed transfer, so that the histogram of
+these values gives $\theta$ independently of the heat capacity. Agreement
+of $\theta$ with the exponent of $C_{\rm ex}$ confirms the assumption; a
+$C_{\rm ex}$ that exceeds $T^{\theta}$ at low temperature shows low-lying
+configurations that no single transfer reaches.
+
+\paragraph{Conditions for power laws at all $U<U_c$ (conditional).} A power
+law of the heat capacity over a range of $U$ needs no tuning
+(Section~\ref{sec:soc}): it holds wherever the spectrum above the lowest
+level has neither a gap nor a residual entropy. For the
+levels~\eqref{eq:fkm_levels} this requires the following.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{No term linear in $T$.} By the bound~\eqref{eq:fkm_bound},
+  $\bar\varrho_T(\mu_c)\to0$ for $T\to0$ throughout the range.
+\item \emph{Interactions of unbounded range.} The $f_i$ are discrete. If
+  $E_0[\mathbf f]$ is a sum of interactions of a finite range, the cost
+  $\Delta$ of a transfer takes finitely many values: either the smallest is
+  positive and $C_{\rm ex}$ is activated, Eq.~\eqref{eq:filt_gap}, or
+  transfers of zero cost exist and the entropy is residual. A density
+  $P(\Delta)\propto\Delta^{\theta-1}$ down to $\Delta\to0$ therefore requires
+  that $\Delta$ depend on the configuration at distances that grow without
+  bound as $\Delta\to0$. In terms of Eq.~\eqref{eq:fkm_pair}: the range
+  $\xi_\chi$ of the mediated interaction diverges for $T\to0$ and
+  $V\to\infty$. The itinerant fermions mediate such an interaction only
+  through levels arbitrarily close to $\mu_c$ (the mechanism named in
+  Ref.~\cite{Oliveira2019}).
+\item \emph{Consequence.} Under the assumption of the local rearrangements,
+  the two conditions require single-particle levels arbitrarily close to
+  $\mu_c$ with a density that vanishes there,
+  $\bar\varrho(E)\propto|E-\mu_c|^{r}$ with $r\ge\kappa-1>0$, and
+  $\kappa=\min(r+1,\theta)$. The conditions do not explain why the density
+  of states should have this form at every $U<U_c$.
+\item \emph{Test of the range.} The states near $\mu_c$ mediate the
+  interaction, so that $\xi_\chi$ is expected not to exceed their
+  localisation length $\xi_I$ by more than a numerical factor; both are
+  measured. If $\xi_I$ and $\xi_\chi$ remain finite for $T\to0$ and
+  $L\to\infty$, the power law of $C_{\rm ex}$ ends at a temperature below
+  which $C_{\rm ex}$ is activated or the entropy is residual. If they grow
+  with $L$ at the lowest temperatures, the power law is compatible with
+  the levels of the model.
+\item \emph{Absence of universal exponents.} The exponent $\theta$ is a
+  property of the distribution of the costs and may vary with $U$ and with
+  the densities, as in the random-singlet phases of
+  Section~\ref{sec:disorder}. Power laws that do not satisfy the criteria of
+  universal scaling are then the property of a phase and no evidence of a
+  transition.
+\end{itemize}
+
+\paragraph{The quantum critical fan (conditional).} \emph{Assumption:}
+Assumption~\ref{ass:hom0} holds about the lowest level at $U_{\rm QCP}$, with
+the parameter $\hfield:=U-U_{\rm QCP}$. Proposition~\ref{prop:scaling0} then
+determines the fan and the means to measure it.
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item \emph{Shape.} The fan is the region
   $|\hfield|\lesssim T^{\,b/(1-\sigma)}$. Its two boundaries are
@@ -4786,7 +5107,9 @@ the fan and the means to measure it.
 \item \emph{Exponents.} At $U_{\rm QCP}$ the heat capacity is
   $c_\mu\propto T^{\kappa_c}$ with $\sigma=\kappa_c/(\kappa_c+1)$; the
   amplitude-free ratios of Section~\ref{sec:filt_power_mb} give $\kappa_c$
-  without a fit. Since $\partial\omega/\partial\hfield=n_{cf}$,
+  without a fit. By Eq.~\eqref{eq:filt_HF},
+  $\partial\omega/\partial U=n_{cf}$, the density of doubly occupied sites,
+  $n_{cf}:=V^{-1}\langle\sum_if_i\,\hat c_i^{\dagger}\hat c_i\rangle$, so that
   Proposition~\ref{prop:scaling0} gives
   \[
     n_{cf}(T,U)=n_{cf}^{\rm reg}(U)+T^{(1-b)/(1-\sigma)}\,\Phi'(y) ,
@@ -4821,61 +5144,402 @@ the fan and the means to measure it.
   continuously with the parameter (Section~\ref{sec:soc}). A heat-capacity
   exponent that varies smoothly with $U$ at fixed low $T$ gives no fan; the
   collapse on the variable $y$ distinguishes the two cases.
-\item \emph{Range of temperatures.} The single-particle levels of a family
-  on $V$ sites have the mean spacing $9t/V$ (the band of the triangular
-  lattice has the width $9t$). For $T$ below this spacing $C_{\rm in}$ is
-  activated in every family and imitates a large exponent. The fan can be
-  resolved only at temperatures above the spacing, and only for
-  $|\hfield|$ above the value at which $T_\times$ equals it.
 \end{itemize}
 
-\paragraph{Conditions for a charge liquid with power laws at all
-$U<U_c$.} A power law of the heat capacity over a range of $U$ needs no
-tuning (Section~\ref{sec:soc}): it holds wherever the spectrum above the
-ground state has neither a gap nor a residual entropy. The formulation
-states what this requires of the levels~\eqref{eq:fkm_levels}; it does not
-derive these properties from the Hamiltonian~\eqref{eq:fkm_H}.
+\paragraph{Range of temperatures (exact).} The single-particle levels of a
+family on $V$ sites have the mean spacing $9t/V$ (the band of the triangular
+lattice has the width $9t$). For $T$ below this spacing $C_{\rm in}$ is
+activated in every family and imitates a large exponent. An exponent of
+$C_{\rm in}$, and the fan, can be resolved only for
+$T>9t/L^{2}$: above $0.063\,t$ for $L=12$, $0.016\,t$ for $L=24$ and
+$0.007\,t$ for $L=36$. The first value lies within the range of
+temperatures of Ref.~\cite{NejatiLenk2026}. $C_{\rm ex}$ is affected by the
+spacing only through the weights.
+
+\subsection{Question (ii): the transition to the charge-density wave}
+\label{sec:fkm_transition}
+
+Let $\mathbf Q$ be an ordering wave vector and
+$m_{\mathbf Q}^{2}:=\lim_{V\to\infty}S(\mathbf Q)/V>0$ in the ordered phase.
+The two phases are the sets of families
+$\mathcal S_{\rm CDW}:=\{\mathbf f:\ |\delta f_{\mathbf Q}|^{2}/V^{2}>m_{\mathbf Q}^{2}/2
+\text{ for some }\mathbf Q\}$ and its complement $\mathcal S_{\rm CL}$, with
+the potentials $\omega_{\rm CDW}$ and $\omega_{\rm CL}$ of
+Section~\ref{sec:fkm_exact}, and $\omega=\min(\omega_{\rm CL},\omega_{\rm CDW})$.
+
+\paragraph{Order of the transition (open).} By
+Section~\ref{sec:transitions}, at a continuous transition the curvature of
+$\lds$ vanishes at a single energy, and at a discontinuous one $\lds$ is
+linear on the interval $[\varepsilon_-,\varepsilon_+]$ of width
+$\ell:=\varepsilon_+-\varepsilon_-$, the latent heat per site. At a finite
+size the phase-separated states on the $L\times L$ lattice with periodic
+boundary conditions contain two interfaces of length $L$, which reduce their
+number by the factor $e^{-2\gamma L/T}$, with $\gamma$ the free energy of
+the interface per unit length. Three quantities, all from
+Eq.~\eqref{eq:fkm_hist} and Eq.~\eqref{eq:fkm_C}, decide by their
+dependence on $L$~\cite{LeeKosterlitz1990}.
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item \emph{No term linear in $T$.} By the lower bound above,
-  $\bar\varrho_T(\mu_c)\to0$ for $T\to0$ throughout the phase.
-\item \emph{No gap of the configurations.} The $f_i$ are discrete. If
-  $E_0[\mathbf f]$ is a sum of interactions of a finite range, the cost
-  $\Delta$ of a transfer takes finitely many values: either the smallest is
-  positive and $C_{\rm ex}$ is activated, Eq.~\eqref{eq:filt_gap}, or
-  transfers of zero cost exist and the entropy is residual
-  (Section~\ref{sec:frustration}). A density $P(\Delta)\propto\Delta^{\theta-1}$
-  down to $\Delta\to0$ requires that $\Delta$ depend on the configuration at
-  distances that grow without bound as $\Delta\to0$, i.e.\ interactions among
-  the localised particles of unbounded range. The itinerant fermions mediate
-  such interactions only if they have levels arbitrarily close to $\mu_c$
-  (the mechanism named in Ref.~\cite{Oliveira2019}).
-\item \emph{Consequence.} Together the two conditions require single-particle
-  levels arbitrarily close to $\mu_c$ with a density that vanishes there:
-  $\bar\varrho(E)\propto|E-\mu_c|^{r}$ with $r\ge\kappa-1>0$, and
-  $\kappa=\min(r+1,\theta)$. This is a prediction for the sampled density of
-  states, conditional on the reported power laws and on the additivity of
-  the local rearrangements. It gives no reason why the density of states
-  should have this form at every $U<U_c$.
-\item \emph{No order.} The charge liquid is the ground state where the class
-  of disordered configurations has the lowest $\delta_k$ in
-  Eq.~\eqref{eq:filt_compete}. This is a statement on the energies
-  $E_0[\mathbf f]$, which the level count takes as given. At $T>0$ the
-  disordered class is favoured further by its larger number of low-lying
-  levels, as in the selection by the level count of
-  Section~\ref{sec:frustration}.
-\item \emph{Absence of universal exponents.} In the picture of the local
-  rearrangements the exponent $\theta$ is a property of the distribution of
-  the costs and may vary with $U$ and with the densities, as in the
-  random-singlet phases of Section~\ref{sec:disorder}. Power laws without
-  universal scaling are then the expected behaviour of the phase and no
-  evidence of a transition.
+\item \emph{Distribution of the energy.} At the temperature at which
+  $P_T(\enrg)$ has two maxima of equal height, their distance in
+  $\varepsilon$ tends to $\ell>0$ at a discontinuous transition and to zero
+  at a continuous one, where two maxima can also occur at a finite
+  size~\cite{Behringer2006}.
+\item \emph{Depth of the minimum.} The ratio of the minimum between the
+  maxima to the maxima is $e^{-2\gamma L/T}$: its logarithm is linear in
+  $L$ at a discontinuous transition. Equivalently, $\lds_V$ lies below the
+  common tangent on the interval by at most $2\gamma/TL$, an interval of
+  positive curvature whose depth vanishes as $1/L$ and whose width tends to
+  $\ell$.
+\item \emph{Maximum of the heat capacity.} At $T_\times$ the equilibrium
+  state is the mixture with equal weights of the two phases, whose energies
+  differ by $V\ell$. The variance of the energy is then $(V\ell/2)^{2}$, and
+  Eq.~\eqref{eq:fkm_C} gives the maximum
+  $C_{\rm ex}/V\simeq V\ell^{2}/4T_\times^{2}$, proportional to the size,
+  with a width in temperature $\propto1/V$. At a continuous transition the
+  maximum grows as $V^{\alpha/\nu_*}$ (Eq.~\eqref{eq:filt_fss} with
+  $c_\mu\propto|t|^{-\alpha}$ and $|t|\sim V^{-1/\nu_*}$), with
+  $\alpha/\nu_*<1$ under hyperscaling, Eq.~\eqref{eq:filt_hyper}.
+\end{itemize}
+The sizes must admit the ordering wave vectors. At
+$(n_f,n_c)=(\tfrac13,\tfrac23)$ the orders at $\tfrac12$ and $\tfrac13$ of
+$\mathbf b_1\pm\mathbf b_2$ require $L$ to be a multiple of $2$ and of $3$,
+i.e.\ of $6$, and an ordered configuration of the density $\tfrac13$
+requires $V$ to be a multiple of $3$. Of the sizes $L=8,10,12$ only $L=12$
+satisfies this; the next such sizes are $L=18$, $24$ and $30$. A comparison
+of sizes of which some exclude the order does not test the growth of a
+maximum with $L$.
+
+\paragraph{The \lndos{} of each phase (exact).} The parametric relation
+$\lds(u-\mu n)=S/V$ of Section~\ref{sec:filt_power_mb}, applied to the
+equilibrium heat capacity below and above $T_\times$, gives
+$\lds_{\rm CDW}$ for $\varepsilon<\varepsilon_-$ and $\lds_{\rm CL}$ for
+$\varepsilon>\varepsilon_+$; Eq.~\eqref{eq:fkm_hist} gives $\lds_V$ in
+between.
+
+\paragraph{Slope of the boundary (exact).} With $U$ as the parameter,
+Eq.~\eqref{eq:filt_HF} gives $\partial\omega_{\mathcal S}/\partial U=n_{cf}$
+and Eq.~\eqref{eq:filt_dwdT} gives
+$\partial\omega_{\mathcal S}/\partial T=-S/V$ for each phase. Differentiation
+of $\omega_{\rm CL}=\omega_{\rm CDW}$ along the boundary $T_\times(U)$ gives
+\begin{equation}\label{eq:fkm_cc}
+  \frac{dT_\times}{dU}=\frac{n_{cf}^{\rm CL}-n_{cf}^{\rm CDW}}{(S^{\rm CL}-S^{\rm CDW})/V} ,
+\end{equation}
+in which all four quantities are sampled averages on the two sides of the
+boundary: a test of its location that uses no derivative of the data.
+
+\paragraph{Form of the boundary near $U_c$ (conditional).}
+\emph{Assumptions:} the boundary reaches $T=0$ at $U_c$ with a non-zero jump
+$\Delta n_{cf}:=n_{cf}^{\rm CL}-n_{cf}^{\rm CDW}$; the heat capacity of the
+charge-density wave is activated; and the charge liquid satisfies
+Assumption~\ref{ass:power} with the amplitude $\cA$. Then the lowest levels
+of the two phases differ by $\delta_1=\Delta n_{cf}\,(U-U_c)$ to first order,
+and the condition $\delta_1=-[\omega_{\rm CL}(T_\times)-e_0^{\rm CL}]$ with
+Eq.~\eqref{eq:filt_lowT} gives
+\begin{equation}\label{eq:fkm_boundary}
+  T_\times=\frac{1}{\sigma\cA}\Big[\frac{\sigma}{1-\sigma}\,\Delta n_{cf}\,(U-U_c)\Big]^{1-\sigma}
+  \propto(U-U_c)^{1/(\kappa+1)} :
+\end{equation}
+the exponent of the heat capacity of the charge liquid fixes the form of
+the boundary, $(U-U_c)^{1/3}$ for $c_\mu\propto T^{2}$, and its amplitude
+fixes the prefactor.
+
+\paragraph{Competing wave vectors (open).} For sets of families with
+different ordering wave vectors and nearly equal lowest levels,
+Section~\ref{sec:frustration} gives discontinuous exchanges between the
+sets, with a latent heat $T_\times\Delta s$ set by the difference $\delta_1$
+of the lowest levels. Whether such exchanges account for the failure of the
+criteria of universal scaling below the couplings quoted in
+Section~\ref{sec:fkm_model} is decided by the three quantities above,
+evaluated at each maximum of the heat capacity.
+
+\paragraph{Coexistence at fixed densities (exact).} If the two phases have
+different densities at the same chemical potentials, a discontinuous
+transition is a line in the plane of $U$ and $T$ at fixed $\mu_c$ and
+$\mu_f$, but a region of that plane at fixed $n_c$ and $n_f$: within it the
+equilibrium state is phase-separated, with the fractions of the two phases
+fixed by the densities. On a finite lattice such a state has domains, a
+Bragg peak of reduced weight, and slow changes of the configuration. The
+jump of the densities across the transition at fixed chemical potentials
+gives the extent of the region.
+
+\subsection{Question (iii): a charge glass}
+\label{sec:fkm_glass}
+
+A \emph{charge glass} is a state in which the charges are arrested in one of
+many disordered arrangements although the Hamiltonian contains no quenched
+disorder. It has been proposed for uniformly frustrated
+systems~\cite{SchmalianWolynes2000}, observed in an organic conductor with a
+triangular lattice~\cite{Kagawa2013}, and found in a lattice model with
+long-range Coulomb repulsion on that lattice~\cite{Mahmoudian2015}. The
+Hamiltonian~\eqref{eq:fkm_H} has only the local coupling $U$; the
+interaction among the localised particles is the mediated one,
+$J_{ij}[\mathbf f]$ of Eq.~\eqref{eq:fkm_pair}. The region to be examined
+is that in which Ref.~\cite{NejatiLenk2026} finds competing wave vectors
+without a Bragg peak at $(n_f,n_c)=(\tfrac13,\tfrac23)$: $U\lesssim4.8\,t$,
+up to the boundary of the charge-density wave ($U_c\simeq5.2\,t$ in
+Ref.~\cite{Oliveira2019}), at temperatures below the maximum of the heat
+capacity. Since the densities are fixed, the coexistence of
+Section~\ref{sec:fkm_transition} is to be excluded first.
+
+\paragraph{Definition (exact).} Let the weight of the families be a sum of
+\emph{components},
+\begin{equation}\label{eq:fkm_comp}
+  P_T(\mathbf f)=\sum_{\mathfrak g}w_{\mathfrak g}\,P_{\mathfrak g}(\mathbf f) ,
+  \qquad \sum_{\mathfrak g}w_{\mathfrak g}=1 ,\qquad
+  m_i^{\mathfrak g}:=\langle f_i\rangle_{\mathfrak g}-n_f ,
+\end{equation}
+where a component $P_{\mathfrak g}$ is a distribution in which the
+covariance of $f_i$ and $f_j$ vanishes for $|\mathbf r_i-\mathbf r_j|\to\infty$,
+and $m_i^{\mathfrak g}$ are its site means. With
+$m^{\mathfrak g}_{\mathbf q}:=\sum_ie^{-i\mathbf q\cdot\mathbf r_i}m_i^{\mathfrak g}$,
+the variance in Eq.~\eqref{eq:fkm_Sq} divides, as the energy in
+Eq.~\eqref{eq:fkm_C}, into the mean of the variances within the components
+and the variance of the means,
+\begin{equation}\label{eq:fkm_S}
+\begin{gathered}
+  S(\mathbf q)=S_{\rm in}(\mathbf q)+S_{\rm ex}(\mathbf q) ,\qquad
+  S_{\rm ex}(\mathbf q)=\frac1V\sum_{\mathfrak g}w_{\mathfrak g}\,|m^{\mathfrak g}_{\mathbf q}|^{2} ,
+  \\
+  \frac1V\sum_{\mathbf q}S_{\rm ex}(\mathbf q)
+  =\sum_{\mathfrak g}w_{\mathfrak g}\,\frac1V\sum_i\big(m_i^{\mathfrak g}\big)^{2}=:q_{\rm EA} .
+\end{gathered}
+\end{equation}
+The last relation is Parseval's identity for the sum over the $V$ allowed
+wave vectors; $q_{\rm EA}$ is the Edwards--Anderson
+parameter~\cite{EdwardsAnderson1975}. The three states are defined by the
+limits $V\to\infty$ of two numbers:
+\begin{center}
+\begin{tabular}{lccl}
+\toprule
+State & $q_{\rm EA}$ & $\max_{\mathbf q}S_{\rm ex}(\mathbf q)/V$ & components \\
+\midrule
+charge liquid & $0$ & $0$ & one, $m_i=0$ \\
+charge-density wave & $>0$ & $>0$ & finitely many, $m_i^{\mathfrak g}$ periodic \\
+charge glass & $>0$ & $0$ & $e^{V\Sigma_{\rm G}}$, $m_i^{\mathfrak g}$ not periodic \\
+\bottomrule
+\end{tabular}
+\end{center}
+In a charge glass the frozen part $q_{\rm EA}$ is distributed over a number
+of wave vectors that grows with the size. The charge glass is the first
+case of Eq.~\eqref{eq:filt_complexity}, with the components in the place of
+the families there and $\Sigma_{\rm G}>0$ the logarithm of their number per
+site.
+
+\paragraph{The sense of ``quantum''.} The itinerant fermions are quantum
+throughout: their Fermi sea fixes $E_0[\mathbf f]$ and $J_{ij}[\mathbf f]$,
+and in a disordered configuration their states are localised by
+interference. A charge glass of this model is a classical arrangement of
+the localised particles together with a quantum state of the itinerant
+fermions in the disorder that this arrangement generates, as the moments of
+a metallic spin glass interact through the conduction electrons; here the
+disorder is not quenched but part of the equilibrium state. The model
+excludes a quantum fluctuation of the configuration itself: the analogue of
+a quantum spin liquid, a ground state that is a superposition of
+configurations, requires a term that does not commute with the $f_i$ (a
+hopping or a hybridisation of the localised particles). Precisely: every
+occupation $f_i$ commutes with $\hat{\mathcal H}$, so that
+$\hat{\mathcal H}$ has no matrix element between two configurations, and
+neither has any operator built from the $\hat c_i$ alone; the probability
+of a configuration does not change in time. Within one configuration
+$\hat{\mathcal H}$ is quadratic in the $\hat c_i$, with the many-body levels
+$\sum_k(E_k-\mu_c)\,n_k$ of Eq.~\eqref{eq:fkm_levels}, which have a single
+minimum and no second one separated from it by a barrier. This does not
+make the model one of independent particles: the order of the occupations
+and the absence of quasiparticles arise from the sum over the
+configurations (Section~\ref{sec:fkm_exact}). The quantum dynamics of the
+localised particles is that of their propagator, Eq.~\eqref{eq:fkm_Gf},
+which creates or removes a particle and thereby changes the potential of
+the itinerant fermions suddenly; it does not move the occupations. Whether a
+run of the simulation remains within one component is therefore a property
+of the rule by which the configuration is changed, and the definition above
+uses the weights alone.
+
+\paragraph{Estimators.} Let $R$ independent runs $r=1,\dots,R$ of $n$
+measurements each be given, with the run means
+$m_i^{(r)}:=n^{-1}\sum_\tau f_i(\tau)-n_f$ and their Fourier transforms
+$m^{(r)}_{\mathbf q}$.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Between the components.}
+  $\hat S_{\rm ex}(\mathbf q)=(RV)^{-1}\sum_r{\rm Re}\,
+  \big[m^{(r,1)}_{\mathbf q}\,m^{(r,2)*}_{\mathbf q}\big]$, with the means over
+  the first and the second half of each run. The product of the two halves
+  removes the contribution $S_{\rm in}(\mathbf q)\,O(\tau_{\mathbf q}/n)$ of
+  the fluctuations within the run, with $\tau_{\mathbf q}$ the correlation
+  time of $\delta f_{\mathbf q}$ in units of the interval between
+  measurements. It estimates $S_{\rm ex}$ if each run remains in one
+  component and the runs start in components drawn with the weights
+  $w_{\mathfrak g}$.
+\item \emph{Within the components.}
+  $\hat S_{\rm in}=S-\hat S_{\rm ex}$, with $S$ the average of
+  $|\delta f_{\mathbf q}|^{2}/V$ over all measurements. A sample confined to
+  one component responds with $S_{\rm in}(\mathbf q)/T$, which does not
+  exceed $\chi^{f}(\mathbf q)$.
+\item \emph{Overlap.} For two independent runs,
+  $q^{(12)}:=V^{-1}\sum_im_i^{(1)}m_i^{(2)}$ has the mean $q_{\rm EA}$ if the
+  runs lie in the same component and vanishes for $V\to\infty$ otherwise.
+  Its distribution over pairs of runs has a single maximum at zero in the
+  charge liquid, maxima at the finitely many values allowed by the symmetry
+  in the charge-density wave, and a weight at $q_{\rm EA}>0$ that decreases
+  with the number of components in a charge glass.
+\item \emph{Itinerant fermions.} The mean density $\bar n_i[\mathbf f]$ is a
+  function of the configuration, so that the second term of
+  Eq.~\eqref{eq:fkm_chic} divides in the same way, with an Edwards--Anderson
+  parameter of the itinerant density. The itinerant fermions do not freeze
+  independently: their frozen density is fixed by that of the localised
+  particles. The inverse participation ratio does not distinguish the
+  charge glass from the charge liquid, since the sampled configurations are
+  disordered in both; it distinguishes both from the charge-density wave,
+  whose states are Bloch states with $I_k\propto V^{-1}$.
 \end{itemize}
 
-Eq.~\eqref{eq:fkm_C} holds at fixed chemical potentials. If the densities
-are held fixed instead, the chemical potentials vary with the temperature,
-and the measured heat capacity differs from $C_\mu$; for a single conserved
-particle number,
-$C_N=C_\mu-T(\partial N/\partial T)_\mu^{2}/(\partial N/\partial\mu)_T$.
+\paragraph{Intermediate phase or metastable state (open).} A discontinuous
+transition requires no state between the two phases: at $T_\times$ the
+equilibrium states between $\varepsilon_-$ and $\varepsilon_+$ are the
+phase-separated ones (Section~\ref{sec:transitions}). Let
+$\mathcal S_{\rm G}$ be the set of the families of the components with
+$m_i^{\mathfrak g}\neq0$ that are not periodic, and $\omega_{\rm G}$ its
+potential, in addition to $\omega_{\rm CL}$ and $\omega_{\rm CDW}$. Two cases
+are to be distinguished.
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item \emph{Intermediate phase:} $\omega_{\rm G}$ is the lowest of the three
+  in a region of $U$ and $T$. The charge glass is then an equilibrium state,
+  with the values of the table above in equilibrated runs, bounded by two
+  transitions.
+\item \emph{Metastable state:} $\omega_{\rm CDW}<\omega_{\rm G}$ wherever
+  $\mathcal S_{\rm G}$ is not empty. The charge glass is then the
+  continuation of the charge liquid below $T_\times$, and its weight in
+  equilibrium is $e^{-V(\omega_{\rm G}-\omega_{\rm CDW})/T}$. This is the
+  relation of a structural glass to the crystal, and of the charge glass of
+  Ref.~\cite{Kagawa2013}, which forms when the discontinuous charge
+  ordering is passed by rapid cooling. Case~(b) presupposes a discontinuous
+  transition, so that question~(ii) comes first.
+\end{enumerate}
+The quantity that decides between (a) and (b) is the sign of
+$\omega_{\rm G}-\omega_{\rm CDW}$, obtained from the weights of the two sets
+in runs that pass between them, or from the integration of
+$\partial\omega_{\mathcal S}/\partial T=-S/V$ and
+$\partial\omega_{\mathcal S}/\partial U=n_{cf}$ within each set from a state
+in which the potentials are known.
+
+\paragraph{Stable configurations (exact definition, open count).} A
+statement that refers to no rule of change is the count of the
+configurations that are stable against every transfer of a single localised
+particle to a neighbouring site,
+\begin{equation}\label{eq:fkm_stable}
+  \Sigma_{\rm s}(e):=\frac1V\,\ln\#\big\{\mathbf f:\ E_0[\mathbf f]\le Ve
+  \ \text{and}\ \Delta\ge0\ \text{for every transfer}\big\} .
+\end{equation}
+The Hamiltonian has the configurations of a charge glass, in case~(a)
+or~(b), if $\Sigma_{\rm s}(e)>0$ at energies $e$ between the lowest level of
+the charge-density wave and the mean energy of the charge liquid at
+$T_\times$, for configurations with $\max_{\mathbf q}|\delta f_{\mathbf q}|^{2}/V^{2}\to0$.
+Independent cooling runs end in such configurations. Their number of
+distinct end points among $R$ runs, their energies and their mutual overlaps
+give a lower bound on $\Sigma_{\rm s}$: if all $R$ end points are distinct
+with overlaps that vanish with $V$, then
+$e^{V\Sigma_{\rm s}}\gtrsim R^{2}$. The end points are not drawn with the
+weights $P_T(\mathbf f)$, so that $q_{\rm EA}$, $\Sigma_{\rm G}$ and the
+division~\eqref{eq:fkm_S} cannot be taken from them, and the dependence of
+their energy on the cooling rate is a property of the rule of change.
+
+\paragraph{Configurational entropy (conditional).} \emph{Assumption:} the
+runs remain within one component over their length, and the lowest
+configuration of a component is unique. The entropy within a component is
+then $s_{\rm in}(T)=\int_0^{T}dT'\,c_{\rm run}(T')/T'$, with $c_{\rm run}$ the
+heat capacity from the fluctuation of the energy within a run, and
+\begin{equation}\label{eq:fkm_SigmaG}
+  \Sigma_{\rm G}(T)=\frac{S(T)}{V}-s_{\rm in}(T) ,
+\end{equation}
+with the equilibrium entropy $S$ of Section~\ref{sec:fkm_liquid}. If the
+extrapolation of $\Sigma_{\rm G}(T)$ vanishes at a temperature $T_K>0$, the
+second case of Eq.~\eqref{eq:filt_complexity} applies, with a drop of the
+heat capacity at $T_K$; otherwise the arrest is a property of the rule of
+change alone. Within a component the low-lying levels are the local
+rearrangements of Section~\ref{sec:fkm_liquid}, with
+$c_{\rm run}\propto T^{\theta}$; a flat distribution of the costs,
+$\theta=1$, gives the linear law of the structural glasses
+(Section~\ref{sec:disorder}).
+
+\paragraph{States to be excluded.}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Domains of the charge-density wave.} Domains of linear size $R_d$
+  give a maximum of $\hat S_{\rm ex}$ at $\mathbf Q$ of height
+  $\propto R_d^{2}$ and width $\propto1/R_d$, which sharpens with the length
+  of the run; in a charge glass $\hat S_{\rm ex}(\mathbf q)$ does not change
+  with the length of the run.
+\item \emph{Incommensurate lattices.} A lattice whose allowed wave vectors
+  do not include the competing $\mathbf Q$ suppresses the order through the
+  boundary conditions (Section~\ref{sec:fkm_transition}); only sizes that
+  admit all competing orders are to be compared.
+\item \emph{Coexistence at fixed densities}
+  (Section~\ref{sec:fkm_transition}): to be excluded by runs at fixed
+  chemical potentials across the same region.
+\item \emph{Unequal weights.} With single-site changes the acceptance rate
+  falls steeply near $T\simeq0.01\,t$~\cite{NejatiLenk2026}. An exchange
+  of configurations between runs at neighbouring temperatures is required
+  for the weights $w_{\mathfrak g}$, and with them for $q_{\rm EA}$ and
+  $\Sigma_{\rm G}$.
+\end{itemize}
+
+\subsection{Summary of the tests}
+\label{sec:fkm_summary}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Quantities of the Falicov--Kimball model and the criteria that
+decide the three questions. All quantities are averages over the sampled
+configurations; the criteria refer to sizes $L$ that admit the competing
+wave vectors.}
+\label{tab:fkm}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{p{0.21\linewidth}p{0.30\linewidth}p{0.40\linewidth}}
+\toprule
+Quantity & Definition & Criterion \\
+\midrule
+\multicolumn{3}{l}{\emph{(i) Charge liquid}} \\
+$C_{\rm in}$, $C_{\rm ex}$ & Eq.~\eqref{eq:fkm_C} & which levels carry $c_\mu$; $c_\mu\ge C_{\rm in}/V$ \\
+$\bar\varrho_T(\mu_c)$ & Eq.~\eqref{eq:fkm_Cin} & non-zero for $T\to0$ excludes $\kappa>1$, Eq.~\eqref{eq:fkm_bound} \\
+$S(T)/V$ & $2\ln2-\int_T^\infty c_\mu\,dT'/T'$ & plateau: residual entropy; $\propto T^{\kappa}$ with $S/C_\mu=1/\kappa$: vanishing count \\
+histogram of $\Delta$ & $-T\ln(\Xi_{\mathbf f'}/\Xi_{\mathbf f})$, $T\to0$ & $\theta$ equal to the exponent of $C_{\rm ex}$: local rearrangements \\
+$\xi_\chi$, $\xi_I$ & Section~\ref{sec:fkm_exact} & growth with $L$ at low $T$: power law compatible with the levels \\
+$c_\mu/T^{\kappa_c}$, $n_{cf}$ & functions of $y$ & collapse without a free exponent: fan; Eq.~\eqref{eq:fkm_amp} \\
+\midrule
+\multicolumn{3}{l}{\emph{(ii) Transition}} \\
+$P_T(\enrg)$, $\lds_V$ & Eq.~\eqref{eq:fkm_hist} & distance of the maxima $\to\ell>0$; $\ln$ of the minimum linear in $L$ \\
+$\max C_{\rm ex}/V$ & Eq.~\eqref{eq:fkm_C} & $\propto V$: discontinuous; $\propto V^{\alpha/\nu_*}$: continuous \\
+$dT_\times/dU$ & Eq.~\eqref{eq:fkm_cc} & agreement with the located boundary \\
+$T_\times(U)$ near $U_c$ & Eq.~\eqref{eq:fkm_boundary} & exponent $1/(\kappa+1)$ \\
+\midrule
+\multicolumn{3}{l}{\emph{(iii) Charge glass}} \\
+$q_{\rm EA}$, $\max_{\mathbf q}S_{\rm ex}/V$ & Eq.~\eqref{eq:fkm_S} & $>0$ and $\to0$: glass; $>0$ and $>0$: charge-density wave \\
+$\Sigma_{\rm s}(e)$ & Eq.~\eqref{eq:fkm_stable} & $>0$ between the two phases: configurations of a glass \\
+$\omega_{\rm G}-\omega_{\rm CDW}$ & Section~\ref{sec:fkm_glass} & $<0$: intermediate phase; $>0$: metastable state \\
+$\Sigma_{\rm G}(T)$ & Eq.~\eqref{eq:fkm_SigmaG} & vanishing at $T_K>0$: transition with a drop of $c_\mu$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Fixed chemical potentials and fixed densities.}
+Eqs.~\eqref{eq:fkm_C}, \eqref{eq:fkm_bound} and the relations of
+Section~\ref{sec:fkm_transition} hold at fixed $\mu_c$ and $\mu_f$. If the
+densities are held fixed instead, the chemical potentials vary with the
+temperature, and the heat capacity at fixed particle numbers
+$N_a=(N_c,N_f)$ is
+\begin{equation}\label{eq:fkm_CN}
+  C_N=C_\mu-T\sum_{a,b}\frac{\partial N_a}{\partial T}\bigg|_{\mu}
+  \big(K^{-1}\big)_{ab}\,\frac{\partial N_b}{\partial T}\bigg|_{\mu} ,
+  \qquad
+  K_{ab}:=\frac{\partial N_a}{\partial\mu_b}\bigg|_{T}
+  =\frac{\Cov(N_a,N_b)}{T} ,
+\end{equation}
+which does not exceed $C_\mu$, since the matrix $K$ of the covariances is
+positive definite. A
+simulation that fixes the mean densities by the choice of $\mu_c$ and
+$\mu_f$ at each temperature and evaluates the fluctuation of
+$\hat{\mathcal H}$ measures $C_\mu$ at those chemical potentials; the three
+derivatives in Eq.~\eqref{eq:fkm_CN} are covariances of the sampled
+quantities, $\partial N_a/\partial T|_\mu=\Cov(N_a,\hat{\mathcal H})/T^{2}$.
 %% ---------- END OF THE APPENDIX ON THE FALICOV--KIMBALL MODEL ----------
 
 \bibliographystyle{plain}
