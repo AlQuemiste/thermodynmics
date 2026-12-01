@@ -10,6 +10,14 @@
 \usepackage{booktabs}                        % rules in tables
 \usepackage{tikz}                            % schematic figures
 \usetikzlibrary{arrows.meta,decorations.markings,calc,patterns,positioning,shapes.geometric}
+% colours of the figures: the high-contrast set of P. Tol (blue, red, yellow).
+% The three are distinguishable with a colour-vision deficiency and, by their
+% lightness (dark, medium, light), in a greyscale print. In addition the
+% curves of a figure differ by their line style: blue solid, red dashed,
+% yellow solid; the labels are black
+\definecolor{figblue}{HTML}{004488}
+\definecolor{figred}{HTML}{BB5566}
+\definecolor{figyellow}{HTML}{DDAA33}
 \usepackage{caption}                         % caption formatting
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -1024,13 +1032,16 @@ following sections treat (Fig.~\ref{fig:where}, Table~\ref{tab:where}).
 \tikzset{
   ldsgraph/.style={>=Stealth,font=\small,x=0.95cm,y=1.25cm},
   phasegraph/.style={>=Stealth,font=\small,x=0.95cm,y=1.1cm},
-  lds/.style={very thick,blue!60!black},
-  edge/.style={thick,orange!85!black},
-  guide/.style={thin,dotted,gray!80!black},
-  alt/.style={very thick,red!75!black,dashed},
-  tline/.style={very thick,red!75!black},
-  xover/.style={thick,gray!60!black,dashed},
-  route/.style={->,thick,teal!70!black},
+  lds/.style={very thick,figblue},
+  edge/.style={line width=1pt,figyellow},
+  guide/.style={thin,dotted,black!60},
+  alt/.style={very thick,figred,dashed},
+  third/.style={line width=1pt,figyellow},
+  lbl/.style={font=\scriptsize,text=black},
+  leader/.style={thin,black!60},
+  tline/.style={very thick,figred},
+  xover/.style={thick,black!55,dashed},
+  route/.style={-{Stealth[length=2.4mm,width=2mm]},line width=1.4pt,black!50},
 }
 \makebox[0.5\linewidth]{\small at $\hfield=0$ ($\lds$ even in $\hfield$)}%
 \makebox[0.5\linewidth]{\small at $\hfield_c\neq0$ (to be located)}
@@ -1040,39 +1051,39 @@ following sections treat (Fig.~\ref{fig:where}, Table~\ref{tab:where}).
 % ---------------- upper row: singular point at the lower edge
 \begin{tikzpicture}[ldsgraph]
   % panel (a): gapless phase, power law s = A (delta eps)^sigma with sigma = 1/2 at the edge
-  \node[font=\normalsize] at (-0.4,2.3) {(a)};
+  \node[font=\normalsize] at (-0.5,2.3) {(a)};
   \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
   \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({3.2*\t*\t},{1.1*sqrt(3.2)*\t});
   % tangent at a small excitation energy: a steep slope 1/T, T -> 0
   \draw[edge] (0,0.246) -- (1.3,1.845);
-  \node[orange!85!black,anchor=west,font=\scriptsize] at (1.4,1.7) {slope $1/T$, $T\to0$};
+  \node[lbl,anchor=south west] at (0.75,2.0) {slope $1/T$, $T\to0$};
   \fill (0,0) circle (1.8pt);
-  \node[below,font=\scriptsize] at (0,0) {$\varepsilon_0$};
-  \node[font=\scriptsize,anchor=north west,blue!60!black] at (1.6,0.9) {$\propto(\delta\varepsilon)^{\sigma}$, $\sigma<1$};
+  \node[lbl,below left] at (0,0) {$\varepsilon_0$};
+  \node[lbl,anchor=north west] at (1.6,0.9) {$\propto(\delta\varepsilon)^{\sigma}$, $\sigma<1$};
 \end{tikzpicture}\hspace{1mm}%
 \begin{tikzpicture}[phasegraph]
   % phase diagram (a): the singularity is reached by T -> 0 at every h
   \draw[->] (-1.5,0) -- (1.6,0) node[below left]{$\hfield$};
-  \draw (0,-0.2) -- (0,1.6) node[above]{$T$};
-  \draw[route] (0,1.3) -- (0,0.1);
+  \draw (0,0) -- (0,1.6) node[above]{$T$};
+  \draw[route] (0,1.35) -- (0,0.1);
   \fill (0,0) circle (1.8pt);
-  \node[font=\scriptsize,anchor=west] at (0.08,0.9) {$T\to0$};
-  \node[font=\scriptsize,anchor=north] at (0,-0.05) {$0$};
-  \node[font=\scriptsize,anchor=south west] at (-1.5,1.15) {no tuning};
+  \node[lbl,anchor=west] at (0.12,0.9) {$T\to0$};
+  \node[lbl,below] at (0,0) {$0$};
+  \node[lbl,anchor=south west] at (-1.5,1.15) {no tuning};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
   % panel (b): quantum critical point; at h = h_c a power law at the edge (sigma = 2/3),
   % at h != h_c a gapped spectrum, whose logdos lies below it near the edge
-  \node[font=\normalsize] at (-0.4,2.3) {(b)};
+  \node[font=\normalsize] at (-0.5,2.3) {(b)};
   \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
   \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({3.2*\t*\t*\t},{0.95*(3.2)^(2/3)*\t*\t});
   \draw[alt,domain=0.02:3.2,samples=60,smooth] plot (\x,{0.95*(\x)^(2/3)*sqrt(\x/(\x+0.7))});
   \fill (0,0) circle (1.8pt);
-  \node[below,font=\scriptsize] at (0,0) {$\varepsilon_0(\hfield_c)$};
-  \draw[lds] (1.5,0.55) -- (1.9,0.55) node[right,font=\scriptsize,black]{$\hfield=\hfield_c$};
-  \draw[alt] (1.5,0.25) -- (1.9,0.25) node[right,font=\scriptsize,black]{$\hfield\neq\hfield_c$ (gap)};
+  \node[lbl,below right] at (0,0) {$\varepsilon_0(\hfield_c)$};
+  \draw[lds] (1.5,0.6) -- (2.0,0.6) node[right,lbl]{$\hfield=\hfield_c$};
+  \draw[alt] (1.5,0.3) -- (2.0,0.3) node[right,lbl]{$\hfield\neq\hfield_c$ (gap)};
 \end{tikzpicture}\hspace{1mm}%
 \begin{tikzpicture}[phasegraph]
   % phase diagram (b): the singular point at (h_c, 0), with the crossover lines
@@ -1083,9 +1094,9 @@ following sections treat (Fig.~\ref{fig:where}, Table~\ref{tab:where}).
   \draw[xover,domain=1.4:2.55,samples=30,smooth] plot (\x,{1.3*(\x-1.4)^0.8});
   \draw[route] (1.4,1.3) -- (1.4,0.1);
   \fill (1.4,0) circle (1.8pt);
-  \node[font=\scriptsize,anchor=north] at (1.4,-0.05) {$\hfield_c$};
-  \node[font=\scriptsize,anchor=west,gray!60!black] at (1.75,0.3) {$T\sim|\hfield-\hfield_c|^{(1-\sigma)/b}$};
-  \node[font=\scriptsize,anchor=south] at (1.4,1.33) {$T\to0$};
+  \node[lbl,anchor=north] at (1.4,-0.05) {$\hfield_c$};
+  \node[lbl,anchor=west] at (1.85,0.28) {$T\sim|\hfield-\hfield_c|^{(1-\sigma)/b}$};
+  \node[lbl,anchor=south] at (1.4,1.33) {$T\to0$};
 \end{tikzpicture}
 
 \vspace{2mm}
@@ -1093,43 +1104,43 @@ following sections treat (Fig.~\ref{fig:where}, Table~\ref{tab:where}).
 % ---------------- lower row: singular point in the interior of the spectrum
 \begin{tikzpicture}[ldsgraph]
   % panel (c): thermal critical point at h = 0; s = s_c + du/T_c - B|du|^3 (sigma = 3)
-  \node[font=\normalsize] at (-0.4,2.3) {(c)};
+  \node[font=\normalsize] at (-0.5,2.3) {(c)};
   \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
   \draw[lds,domain=0:3.4,samples=80,smooth] plot (\x,{1.15+0.5*(\x-1.7)-0.05*abs(\x-1.7)^3});
   \draw[edge] (0.1,0.35) -- (3.3,1.95);
-  \node[orange!85!black,anchor=south east,font=\scriptsize] at (2.9,1.95) {slope $1/T_c$};
+  \node[lbl,anchor=south east] at (2.7,1.95) {slope $1/T_c$};
   \fill (1.7,1.15) circle (1.8pt);
   \draw[guide] (1.7,0) -- (1.7,1.15);
-  \node[below,font=\scriptsize] at (1.7,0) {$\varepsilon_c$};
-  \node[below,font=\scriptsize] at (0,0) {$\varepsilon_0$};
+  \node[lbl,below] at (1.7,0) {$\varepsilon_c$};
+  \node[lbl,below left] at (0,0) {$\varepsilon_0$};
 \end{tikzpicture}\hspace{1mm}%
 \begin{tikzpicture}[phasegraph]
   % phase diagram (c): the line h = 0, T < T_c of discontinuous transitions, ending at T_c
   \draw[->] (-1.5,0) -- (1.6,0) node[below left]{$\hfield$};
-  \draw (0,-0.2) -- (0,1.6) node[above]{$T$};
+  \draw (0,0) -- (0,1.6) node[above]{$T$};
   \draw[tline] (0,0) -- (0,1.0);
-  \draw[route] (0,1.5) -- (0,1.08);
+  \draw[route] (0,1.55) -- (0,1.08);
   \fill (0,1.0) circle (1.8pt);
-  \node[font=\scriptsize,anchor=west] at (0.08,1.0) {$T_c$};
-  \node[font=\scriptsize,anchor=east,red!75!black] at (-0.08,0.5) {discontinuous};
-  \node[font=\scriptsize,anchor=north] at (0,-0.05) {$0$};
+  \node[lbl,anchor=west] at (0.1,1.0) {$T_c$};
+  \node[lbl,anchor=east] at (-0.08,0.5) {discontinuous};
+  \node[lbl,below] at (0,0) {$0$};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
   % panel (d): a transition line crossed at a generic point: at h = h_c the logdos
   % is linear between eps_- and eps_+ (discontinuous transition at the given T)
-  \node[font=\normalsize] at (-0.4,2.3) {(d)};
+  \node[font=\normalsize] at (-0.5,2.3) {(d)};
   \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
   \draw[lds,variable=\t,domain=0:1,samples=40,smooth] plot ({0.9*\t*\t},{1.05*sqrt(0.9)*\t});
   \draw[lds] (0.9,1.0) -- (2.0,1.55);
   \draw[lds,domain=2.0:3.4,samples=40,smooth] plot (\x,{1.55+0.5*(\x-2.0)-0.12*(\x-2.0)^2});
   \draw[edge] (0.1,0.6) -- (3.0,2.05);
-  \node[orange!85!black,anchor=south east,font=\scriptsize] at (2.9,2.05) {slope $1/T$};
+  \node[lbl,anchor=south east] at (2.6,2.05) {slope $1/T$};
   \fill (0.9,1.0) circle (1.8pt); \fill (2.0,1.55) circle (1.8pt);
   \draw[guide] (0.9,0) -- (0.9,1.0); \draw[guide] (2.0,0) -- (2.0,1.55);
-  \node[below,font=\scriptsize] at (0.9,0) {$\varepsilon_-$};
-  \node[below,font=\scriptsize] at (2.0,0) {$\varepsilon_+$};
+  \node[lbl,below] at (0.9,0) {$\varepsilon_-$};
+  \node[lbl,below] at (2.0,0) {$\varepsilon_+$};
 \end{tikzpicture}\hspace{1mm}%
 \begin{tikzpicture}[phasegraph]
   % phase diagram (d): a transition line T_c(h) crossed at a generic point (h_c, T)
@@ -1138,14 +1149,14 @@ following sections treat (Fig.~\ref{fig:where}, Table~\ref{tab:where}).
   \draw[->] (-0.2,0) -- (3.0,0) node[below left]{$\hfield$};
   \draw[->] (0,-0.2) -- (0,1.6) node[above]{$T$};
   \draw[tline,domain=0:2.2,samples=40,smooth] plot (\x,{1.45-0.22*(\x)^1.5});
-  \draw[route] (0.5,1.0) -- (2.1,1.0);
+  \draw[route] (0.4,1.0) -- (2.15,1.0);
   \fill (1.61,1.0) circle (1.8pt);
   \draw[fill=white] (2.2,0.732) circle (2pt);
-  \node[font=\scriptsize,anchor=north] at (1.61,-0.05) {$\hfield_c$};
+  \node[lbl,anchor=north] at (1.61,-0.05) {$\hfield_c$};
   \draw[guide] (1.61,0) -- (1.61,1.0);
-  \node[font=\scriptsize,anchor=south west,red!75!black] at (0.9,1.08) {$T_c(\hfield)$};
-  \node[font=\scriptsize,anchor=north west] at (2.0,0.65) {critical point:};
-  \node[font=\scriptsize,anchor=north west] at (2.0,0.42) {two parameters};
+  \node[lbl,anchor=south west] at (0.45,1.42) {$T_c(\hfield)$};
+  \node[lbl,anchor=north west] at (2.0,0.62) {critical point:};
+  \node[lbl,anchor=north west] at (2.0,0.39) {two parameters};
 \end{tikzpicture}
 \caption{The four kinds of singular point of $\lds$ (Table~\ref{tab:where}).
 Rows: the position in the energy, at the lower edge (upper row) or in
@@ -1153,14 +1164,14 @@ the interior of the spectrum (lower row). Columns: the position in the
 parameter, at $\hfield=0$ (left) or at $\hfield_c\neq0$ (right). In each
 panel, the left graph is $\lds$ over the energy axis at the singular
 value of the parameter, the singular point marked by a dot and the
-tangent of slope $1/T$ in orange; the right graph is the $(\hfield,T)$
-plane, with the path (green arrow) along which the singularity is
+tangent of slope $1/T$ in yellow; the right graph is the $(\hfield,T)$
+plane, with the path (grey arrow) along which the singularity is
 reached.
 (a)~Gapless phase: a power law with $\sigma<1$ at the edge, reached by
 $T\to0$ without tuning.
 (b)~Quantum critical point: at $\hfield_c$ a power law at the edge
-(blue), at $\hfield\neq\hfield_c$ a gap (red, dashed); in the plane, the
-point $(\hfield_c,0)$ and the crossover lines (grey) of the scaling
+(blue, solid), at $\hfield\neq\hfield_c$ a gap (red, dashed); in the plane, the
+point $(\hfield_c,0)$ and the crossover lines (grey, dashed) of the scaling
 region, Section~\ref{sec:filt_scaling0}.
 (c)~Thermal critical point at $\hfield=0$: the curvature of
 $\lds$ vanishes at an interior energy $\varepsilon_c$, selected at
@@ -1350,68 +1361,74 @@ exactly where the minimiser is not unique~\cite{Rockafellar,Touchette2009}.}
 
 \begin{figure}[htbp]
 \centering
-% common styles: energy to the right; upper panels show the logdos, lower panels psi_T
+% common styles: energy to the right; upper panels show the logdos, lower panels psi_T.
+% psiL, psiC, psiH: the temperature below, at and above the transition (dark to light)
 \tikzset{
   ldsgraph/.style={>=Stealth,font=\small,x=1.02cm,y=1.5cm},
   psigraph/.style={>=Stealth,font=\small,x=1.02cm,y=0.8cm},
-  lds/.style={very thick,blue!60!black},
-  edge/.style={thick,orange!85!black},
-  guide/.style={thin,dotted,gray!80!black},
-  alt/.style={very thick,red!75!black,dashed},
-  psiL/.style={thick,blue!50},
-  psiC/.style={very thick,orange!85!black},
-  psiH/.style={thick,red!70!black},
+  lds/.style={very thick,figblue},
+  edge/.style={line width=1pt,figyellow},
+  guide/.style={thin,dotted,black!60},
+  alt/.style={very thick,figred,dashed},
+  third/.style={line width=1pt,figyellow},
+  lbl/.style={font=\scriptsize,text=black},
+  leader/.style={thin,black!60},
+  psiL/.style={very thick,figblue},
+  psiC/.style={very thick,figred},
+  psiH/.style={very thick,figyellow},
 }
 % ---------------- upper row: logdos
 \begin{tikzpicture}[ldsgraph]
   % panel (a): discontinuous transition, linear stretch of the concave logdos
-  \node[font=\normalsize] at (-0.4,2.4) {(a)};
+  \node[font=\normalsize] at (-0.5,2.4) {(a)};
   \draw[->] (-0.3,0) -- (4.4,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.2) -- (0,2.4) node[above]{$\lds$};
+  \draw[edge] (-0.2,0.4) -- (3.6,2.3);
   \draw[lds,domain=0:1,samples=40,smooth] plot (\x,{sqrt(\x)});
   \draw[lds] (1,1) -- (2.2,1.6);
   \draw[lds,domain=2.2:4.1,samples=40,smooth] plot (\x,{1.6+0.5*(\x-2.2)-0.08*(\x-2.2)^2});
   % non-concave but non-decreasing alternative (long-range interactions)
   \draw[alt,domain=1:2.2,samples=40,smooth] plot (\x,{1+0.5*(\x-1)-0.17*(sin(deg(pi*(\x-1)/1.2)))^2});
-  \draw[edge] (-0.2,0.4) -- (3.6,2.3);
-  \node[orange!85!black,anchor=south,font=\scriptsize] at (3.5,2.3) {slope $1/T_1$};
+  \node[lbl,anchor=south east] at (3.2,2.25) {slope $1/T_1$};
   \draw[guide] (1,0) -- (1,1); \draw[guide] (2.2,0) -- (2.2,1.6);
   \draw[guide] (0,1) -- (1,1); \draw[guide] (0,1.6) -- (2.2,1.6);
-  \node[below,font=\scriptsize] at (1,0) {$\varepsilon_-$};
-  \node[below,font=\scriptsize] at (2.2,0) {$\varepsilon_+$};
-  \draw[<->,thin] (0.15,1) -- (0.15,1.6) node[midway,right,font=\scriptsize]{$\Delta s$};
+  \node[lbl,below] at (1,0) {$\varepsilon_-$};
+  \node[lbl,below] at (2.2,0) {$\varepsilon_+$};
+  \draw[<->,thin] (0.15,1) -- (0.15,1.6) node[midway,right,lbl]{$\Delta s$};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
   % panel (b): continuous transition, s = s_c + du/T_c - B|du|^3 (sigma = 3, T_c = 2)
-  \node[font=\normalsize] at (-0.4,2.4) {(b)};
+  \node[font=\normalsize] at (-0.5,2.4) {(b)};
   \draw[->] (-0.3,0) -- (4.4,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.2) -- (0,2.4) node[above]{$\lds$};
-  \draw[lds,domain=0:4.1,samples=80,smooth] plot (\x,{1.3+0.5*(\x-2)-0.035*abs(\x-2)^3});
   \draw[edge] (0,0.3) -- (4.1,2.35);
-  \node[orange!85!black,anchor=south east,font=\scriptsize] at (3.3,2.0) {slope $1/T_c$};
+  \draw[lds,domain=0:4.1,samples=80,smooth] plot (\x,{1.3+0.5*(\x-2)-0.035*abs(\x-2)^3});
+  \node[lbl,anchor=south east] at (3.1,2.05) {slope $1/T_c$};
   \draw[guide] (2,0) -- (2,1.3);
-  \node[below,font=\scriptsize] at (2,0) {$\varepsilon_c$};
-  \fill[blue!60!black] (2,1.3) circle (1.5pt);
-  \node[anchor=north west,font=\scriptsize] at (2.05,1.2) {$\lds_{\varepsilon\varepsilon}=0$};
+  \node[lbl,below] at (2,0) {$\varepsilon_c$};
+  \fill (2,1.3) circle (1.5pt);
+  \node[lbl,anchor=north west] at (2.1,1.15) {$\lds_{\varepsilon\varepsilon}=0$};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
   % panel (c): crossover, smooth change of form
-  \node[font=\normalsize] at (-0.4,2.4) {(c)};
+  \node[font=\normalsize] at (-0.5,2.4) {(c)};
   \draw[->] (-0.3,0) -- (4.4,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.2) -- (0,2.4) node[above]{$\lds$};
-  \fill[gray!15] (0.7,0) rectangle (1.3,2.3);
-  \draw[lds,domain=0:1,samples=40,smooth] plot (\x,{\x^0.75});
-  \draw[lds,domain=1:4.1,samples=40,smooth] plot (\x,{1+0.75*(\x-1)-0.12*(\x-1)^2});
+  \fill[black!10] (0.7,0) rectangle (1.3,2.3);
   % tangents at a temperature below and above the crossover temperature
   \draw[edge] (-0.2,0.088) -- (1.5,1.38);          % slope 0.76, tangent at x=0.95
   \draw[edge] (1.2,1.534) -- (4.3,2.37);           % slope 0.27, tangent at x=3
-  \fill[orange!85!black] (0.95,0.962) circle (1.5pt);
-  \fill[orange!85!black] (3,2.02) circle (1.5pt);
-  \node[below,font=\scriptsize] at (1,0) {$\varepsilon_\times$};
-  \node[font=\scriptsize,anchor=north,blue!60!black] at (3.4,1.8) {other form};
-  \node[font=\scriptsize,orange!85!black,anchor=north west] at (1.6,1.35) {$T>T_\times$};
-  \node[font=\scriptsize,orange!85!black,anchor=north west] at (0.5,0.42) {$T<T_\times$};
-  \node[font=\scriptsize,anchor=south west,blue!60!black] at (0.03,0.8) {$\propto (\delta\varepsilon)^{\sigma}$};
+  \draw[lds,domain=0:1,samples=40,smooth] plot (\x,{\x^0.75});
+  \draw[lds,domain=1:4.1,samples=40,smooth] plot (\x,{1+0.75*(\x-1)-0.12*(\x-1)^2});
+  \fill (0.95,0.962) circle (1.5pt);
+  \fill (3,2.02) circle (1.5pt);
+  \node[lbl,below] at (1,0) {$\varepsilon_\times$};
+  \node[lbl,anchor=north] at (3.4,1.75) {other form};
+  \node[lbl,anchor=south east] at (2.55,2.0) {$T>T_\times$};
+  \node[lbl,anchor=west] (tl) at (1.75,0.85) {$T<T_\times$};
+  \draw[leader] (tl.west) -- (1.02,0.95);
+  \node[lbl,anchor=west] (pl) at (1.75,0.4) {$\propto (\delta\varepsilon)^{\sigma}$};
+  \draw[leader] (pl.west) -- (0.52,0.58);
 \end{tikzpicture}
 
 \vspace{1mm}
@@ -1431,13 +1448,13 @@ exactly where the minimiser is not unique~\cite{Rockafellar,Touchette2009}.}
   \draw[psiH,domain=0:1,samples=40,smooth] plot (\x,{\x-2.6*sqrt(\x)});
   \draw[psiH] (1,-1.6) -- (2.2,-1.96);
   \draw[psiH,domain=2.2:4.1,samples=30,smooth] plot (\x,{\x-2.6*(1.6+0.5*(\x-2.2)-0.08*(\x-2.2)^2)});
-  \fill[blue!50] (0.5625,-0.5625) circle (1.5pt);
-  \fill[red!70!black] (2.92,-2.07) circle (1.5pt);
-  \fill[orange!85!black] (1,-1) circle (1.5pt);
-  \fill[orange!85!black] (2.2,-1) circle (1.5pt);
-  \node[font=\scriptsize,blue!50,anchor=south east] at (3.3,0.25) {$T<T_1$};
-  \node[font=\scriptsize,orange!85!black,anchor=south east] at (3.7,-0.7) {$T=T_1$};
-  \node[font=\scriptsize,red!70!black,anchor=south] at (3.6,-1.8) {$T>T_1$};
+  \fill (0.5625,-0.5625) circle (1.5pt);
+  \fill (2.92,-2.07) circle (1.5pt);
+  \fill (1,-1) circle (1.5pt);
+  \fill (2.2,-1) circle (1.5pt);
+  \node[lbl,anchor=south east] at (2.9,0.3) {$T<T_1$};
+  \node[lbl,anchor=south east] at (3.1,-0.76) {$T=T_1$};
+  \node[lbl,anchor=north] at (2.92,-2.15) {$T>T_1$};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[psigraph]
   % (b): T = 1.6, 2 (= T_c), 2.6
@@ -1446,31 +1463,30 @@ exactly where the minimiser is not unique~\cite{Rockafellar,Touchette2009}.}
   \draw[psiL,domain=0:4.1,samples=80,smooth] plot (\x,{\x-1.6*(1.3+0.5*(\x-2)-0.035*abs(\x-2)^3)});
   \draw[psiC,domain=0:4.1,samples=80,smooth] plot (\x,{\x-2*(1.3+0.5*(\x-2)-0.035*abs(\x-2)^3)});
   \draw[psiH,domain=0:4.1,samples=80,smooth] plot (\x,{\x-2.6*(1.3+0.5*(\x-2)-0.035*abs(\x-2)^3)});
-  \fill[blue!50] (0.909,-0.225) circle (1.5pt);
-  \fill[orange!85!black] (2,-0.6) circle (1.5pt);
-  \fill[red!70!black] (3.048,-1.59) circle (1.5pt);
+  \fill (0.909,-0.225) circle (1.5pt);
+  \fill (2,-0.6) circle (1.5pt);
+  \fill (3.048,-1.59) circle (1.5pt);
   \draw[guide] (2,0) -- (2,-0.6);
-  \node[font=\scriptsize,blue!50,anchor=south east] at (3.2,0.3) {$T<T_c$};
-  \node[font=\scriptsize,orange!85!black,anchor=north] at (3.1,-0.68) {$T=T_c$: $\propto|\delta\varepsilon|^{\sigma}$};
-  \node[font=\scriptsize,red!70!black,anchor=north] at (3.0,-1.65) {$T>T_c$};
+  \node[lbl,anchor=south east] at (2.8,0.3) {$T<T_c$};
+  \node[lbl,anchor=north] at (3.0,-0.72) {$T=T_c$: $\propto|\delta\varepsilon|^{\sigma}$};
+  \node[lbl,anchor=north] at (3.05,-1.7) {$T>T_c$};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[psigraph]
   % (c): T = 1.1, 1.6, 2.5  (T_x = 4/3)
-  \draw[->] (-0.3,0) -- (4.4,0) node[above left]{$\varepsilon$};
   \draw[->] (0,-2.5) -- (0,1.1) node[above]{$\Fen$};
-  \fill[gray!15] (0.7,-2.4) rectangle (1.3,1.0);
-  \draw[->] (-0.3,0) -- (4.4,0);
+  \fill[black!10] (0.7,-2.4) rectangle (1.3,1.0);
+  \draw[->] (-0.3,0) -- (4.4,0) node[above left]{$\varepsilon$};
   \draw[psiL,domain=0:1,samples=40,smooth] plot (\x,{\x-1.1*\x^0.75});
   \draw[psiL,domain=1:3.25,samples=40,smooth] plot (\x,{\x-1.1*(1+0.75*(\x-1)-0.12*(\x-1)^2)});
   \draw[psiC,domain=0:1,samples=40,smooth] plot (\x,{\x-1.6*\x^0.75});
   \draw[psiC,domain=1:4.1,samples=40,smooth] plot (\x,{\x-1.6*(1+0.75*(\x-1)-0.12*(\x-1)^2)});
   \draw[psiH,domain=0:1,samples=40,smooth] plot (\x,{\x-2.5*\x^0.75});
   \draw[psiH,domain=1:4.1,samples=40,smooth] plot (\x,{\x-2.5*(1+0.75*(\x-1)-0.12*(\x-1)^2)});
-  \fill[blue!50] (0.463,-0.155) circle (1.5pt);
-  \fill[orange!85!black] (1.52,-0.65) circle (1.5pt);
-  \fill[red!70!black] (2.458,-2.14) circle (1.5pt);
-  \node[font=\scriptsize,blue!50,anchor=south east] at (2.6,0.35) {$T<T_\times$};
-  \node[font=\scriptsize,red!70!black,anchor=south] at (3.7,-1.55) {$T>T_\times$};
+  \fill (0.463,-0.155) circle (1.5pt);
+  \fill (1.52,-0.65) circle (1.5pt);
+  \fill (2.458,-2.14) circle (1.5pt);
+  \node[lbl,anchor=south east] at (2.25,0.55) {$T<T_\times$};
+  \node[lbl,anchor=north west] at (2.9,-2.15) {$T>T_\times$};
 \end{tikzpicture}
 
 \vspace{3mm}
@@ -1479,56 +1495,56 @@ exactly where the minimiser is not unique~\cite{Rockafellar,Touchette2009}.}
 \begin{tikzpicture}[ldsgraph]
   % panel (d): the lower edge of the spectrum as a function of a parameter;
   % two branches of different slopes, 1.1 + 0.25 x and 1.1 - 0.5 x
-  \node[font=\normalsize] at (-2.4,2.4) {(d)};
+  \node[font=\normalsize] at (-2.5,2.5) {(d)};
   \draw[->] (-2.2,1.0) -- (2.3,1.0) node[above left]{$\hfield$};
   \draw[->] (0,-0.2) -- (0,2.4) node[right]{$\varepsilon_0(\hfield)$};
-  % the ground-state energy: lower envelope of the two branches (wide blue band)
-  \draw[line width=5pt,blue!25,line join=round] (-2,0.6) -- (0,1.1) -- (2,0.1);
+  % the ground-state energy: lower envelope of the two branches (wide grey band)
+  \draw[line width=5pt,black!22,line join=round] (-2,0.6) -- (0,1.1) -- (2,0.1);
   % the two branches: lowest levels of two different families of eigenstates
-  \draw[very thick,red!75!black] (-2,0.6) -- (2,1.6);
-  \draw[very thick,teal!70!black] (-2,2.1) -- (2,0.1);
+  \draw[very thick,figred] (-2,0.6) -- (2,1.6);
+  \draw[very thick,figblue,densely dashed] (-2,2.1) -- (2,0.1);
   % the gap per unit volume between the two lowest levels, |eps_0^+ - eps_0^-| = 0.75 |x|,
   % measured from the horizontal axis as in panel (e)
   \draw[edge] (-1.2,1.9) -- (0,1.0) -- (1.2,1.9);
-  \node[anchor=south west,font=\scriptsize] at (0.03,1.25) {$\hfield_c$};
-  \draw[guide] (0,1.0) -- (0,1.1);
-  \node[font=\scriptsize,anchor=south,red!75!black] at (1.3,1.47) {$\varepsilon_0^{-}$};
-  \node[font=\scriptsize,anchor=south west,teal!70!black] at (-1.6,2.0) {$\varepsilon_0^{+}$};
-  \node[font=\scriptsize,anchor=west,orange!85!black] at (1.25,1.95) {gap $\Delta/V$};
-  \node[font=\scriptsize,anchor=west,blue!60!black] at (-2.0,0.35) {$V\to\infty$: kink};
+  \node[lbl,anchor=north east] at (-0.05,0.9) {$\hfield_c$};
+  \node[lbl,anchor=west] at (2.03,1.6) {$\varepsilon_0^{-}$};
+  \node[lbl,anchor=east] at (-2.03,2.1) {$\varepsilon_0^{+}$};
+  \node[lbl,anchor=west] at (1.22,1.95) {gap $\Delta/V$};
+  \node[lbl,anchor=west] at (-2.0,0.3) {$V\to\infty$: kink};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
   % panel (e): continuous quantum transition; the lower edge has a continuous slope,
-  % eps_0 = 0.7 - 0.05 x - 0.1 [x]_+^{5/2}, and the gap above it closes at h_c
-  \node[font=\normalsize] at (-2.4,2.4) {(e)};
+  % eps_0 = 0.4 - 0.05 x - 0.1 [x]_+^{5/2}, and the gap above it closes at h_c
+  \node[font=\normalsize] at (-2.5,2.5) {(e)};
   \draw[->] (-2.2,0.9) -- (2.3,0.9) node[above left]{$\hfield$};
   \draw[->] (0,-0.2) -- (0,2.4);
-  \draw[lds] (-2,0.8) -- (0,0.7);
-  \draw[lds,domain=0:2,samples=50,smooth] plot (\x,{0.7-0.05*\x-0.1*\x^2.5});
+  \draw[lds] (-2,0.5) -- (0,0.4);
+  \draw[lds,domain=0:1.9,samples=50,smooth] plot (\x,{0.4-0.05*\x-0.1*\x^2.5});
   \draw[edge] (-2,1.8) -- (0,0.9);
   \draw[edge,dashed] (0,0.9) -- (2,1.8);
   \fill (0,0.9) circle (1.5pt);
-  \node[anchor=north west,font=\scriptsize] at (0.03,0.9) {$\hfield_c$};
-  \node[font=\scriptsize,anchor=south west,orange!85!black] at (-2.1,1.85) {gap $\Delta(\hfield)$};
-  \node[font=\scriptsize,anchor=north west,blue!60!black] at (-2.1,0.7) {$\varepsilon_0(\hfield)$};
+  \node[lbl,anchor=north west] at (0.03,0.87) {$\hfield_c$};
+  \node[lbl,anchor=south west] at (-1.75,1.85) {gap $\Delta(\hfield)$};
+  \node[lbl,anchor=north west] at (-2.0,0.4) {$\varepsilon_0(\hfield)$};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
   % panel (f): the logdos above the lower edge for three values of the parameter
-  \node[font=\normalsize] at (-0.4,2.4) {(f)};
+  \node[font=\normalsize] at (-0.5,2.5) {(f)};
   \draw[->] (-0.3,0) -- (4.4,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.2) -- (0,2.4) node[above]{$\lds$};
   \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({0.3+3.8*\t*\t},{0.75*sqrt(3.8)*\t});
-  \draw[very thick,teal!80!black,domain=0.95:4.1,samples=60,smooth] plot (\x,{0.55*(\x-0.95)^0.75});
-  \draw[psiC,variable=\t,domain=0:1,samples=60,smooth] plot ({1.7+2.4*\t^2.5},{0.95*(2.4)^0.4*\t});
-  \node[below,font=\scriptsize] at (1.7,0) {$\varepsilon_0(\hfield_c)$};
-  \draw[lds] (2.6,0.75) -- (3.0,0.75) node[right,font=\scriptsize,black]{$\hfield<\hfield_c$};
-  \draw[psiC] (2.6,0.5) -- (3.0,0.5) node[right,font=\scriptsize,black]{$\hfield=\hfield_c$};
-  \draw[very thick,teal!80!black] (2.6,0.25) -- (3.0,0.25) node[right,font=\scriptsize,black]{$\hfield>\hfield_c$};
+  \draw[alt,domain=0.95:4.1,samples=60,smooth] plot (\x,{0.55*(\x-0.95)^0.75});
+  \draw[third,very thick,variable=\t,domain=0:1,samples=60,smooth] plot ({1.7+2.4*\t^2.5},{0.95*(2.4)^0.4*\t});
+  \node[lbl,below] at (1.7,0) {$\varepsilon_0(\hfield_c)$};
+  \draw[lds] (2.7,0.66) -- (3.2,0.66) node[right,lbl]{$\hfield<\hfield_c$};
+  \draw[third,very thick] (2.7,0.42) -- (3.2,0.42) node[right,lbl]{$\hfield=\hfield_c$};
+  \draw[alt] (2.7,0.18) -- (3.2,0.18) node[right,lbl]{$\hfield>\hfield_c$};
 \end{tikzpicture}
 \caption{The \lndos{} and the transitions of Section~\ref{sec:transitions}.
 Upper row: $\lds(\varepsilon)$ (blue) and the tangent of slope $1/T$
-(orange). Middle row:
-$\Fen(\varepsilon)=\varepsilon-T\lds(\varepsilon)$ at three temperatures; the
+(yellow). Middle row:
+$\Fen(\varepsilon)=\varepsilon-T\lds(\varepsilon)$ at three temperatures
+(blue, red and yellow in the order of increasing temperature); the
 dot marks its minimum, at $\varepsilon_*(T)$ with the value $\omega(T)$.
 (a)~Discontinuous transition: $\lds$ is linear between $\varepsilon_-$ and
 $\varepsilon_+$ (short-range interactions) or non-concave there (long-range
@@ -1541,18 +1557,19 @@ Assumption~\ref{ass:crit}).
 (c)~Crossover: $\lds$ changes its form smoothly about $\varepsilon_\times$
 (grey), and $\omega(T)$ is analytic.
 (d)~Discontinuous quantum transition: the lowest levels
-$\varepsilon_0^{-}$ (red) and $\varepsilon_0^{+}$ (green) of two families of
+$\varepsilon_0^{-}$ (red, solid) and $\varepsilon_0^{+}$ (blue, dashed) of two families of
 eigenstates, of different slopes, exchange at $\hfield_c$; the ground-state
-energy $\varepsilon_0(\hfield)$ (blue band) is the lower of the two and has
+energy $\varepsilon_0(\hfield)$ (grey band) is the lower of the two and has
 a kink for $V\to\infty$. The gap between the two lowest levels,
-$\Delta=V|\varepsilon_0^{+}-\varepsilon_0^{-}|$ (orange, per unit volume),
+$\Delta=V|\varepsilon_0^{+}-\varepsilon_0^{-}|$ (yellow, per unit volume),
 closes linearly at $\hfield_c$.
 (e)~Continuous quantum transition: the slope of $\varepsilon_0(\hfield)$
 (blue) is continuous at $\hfield_c$, a higher derivative is singular, and
-the gap $\Delta$ above the ground state (orange) closes at $\hfield_c$; for
+the gap $\Delta$ above the ground state (yellow) closes at $\hfield_c$; for
 $\hfield>\hfield_c$ the spectrum is gapped or gapless (dashed).
 (f)~Continuous quantum transition: the \lndos{} above the lower edge for
-$\hfield<\hfield_c$, $\hfield=\hfield_c$ and $\hfield>\hfield_c$.}
+$\hfield<\hfield_c$ (blue), $\hfield=\hfield_c$ (yellow) and
+$\hfield>\hfield_c$ (red, dashed).}
 \label{fig:transitions}
 \end{figure}
 
@@ -2759,35 +2776,38 @@ treated: a finite number of competing states, and a number of ground states
 that is exponential in the size.
 
 \begin{figure}[htbp]
-  % s_0 in blue, s_1 in teal
+  % s_0 blue and solid, s_1 red and dashed, common tangent yellow
 \centering
 \tikzset{
   ldsgraph/.style={>=Stealth,font=\small,x=1.6cm,y=1.6cm},
-  lds/.style={very thick,blue!60!black},
-  edge/.style={very thick,orange!85!black},
-  guide/.style={thin,dotted,gray!80!black},
-  alt/.style={very thick,red!75!black,dashed},
+  lds/.style={very thick,figblue},
+  edge/.style={line width=1pt,figyellow},
+  guide/.style={thin,dotted,black!60},
+  alt/.style={very thick,figred,dashed},
+  third/.style={line width=1pt,figyellow},
+  lbl/.style={font=\scriptsize,text=black},
+  leader/.style={thin,black!60},
 }
 \begin{tikzpicture}[ldsgraph]
   % two competing families and the common tangent of their logdos
   \draw[->] (-0.15,0) -- (2.5,0) node[below left]{$\delta\varepsilon$};
   \draw[->] (0,-0.1) -- (0,1.5) node[above]{$\lds$};
-  \draw[lds,domain=0:2.3,samples=50,smooth] plot (\x,{0.55*sqrt(\x)});
-  \draw[teal!80!black,very thick,domain=0.5:2.3,samples=50,smooth] plot (\x,{0.95*sqrt(\x-0.5)});
   % common tangent: touches 0.55 sqrt(x) at x1 and 0.95 sqrt(x-0.5) at x2 with equal slope
   \draw[edge] (-0.1,0.083) -- (2.4,1.452);
-  \fill[orange!85!black] (0.252,0.276) circle (1.4pt);
-  \fill[orange!85!black] (1.252,0.824) circle (1.4pt);
-  \draw[guide] (0.5,0) -- (0.5,0.1);
-  \node[below,font=\scriptsize] at (0.5,0) {$\delta_1$};
-  \node[font=\scriptsize,blue!60!black,anchor=north west] at (1.3,0.55) {$\lds_0$};
-  \node[font=\scriptsize,teal!80!black,anchor=north west] at (2.2,1.0) {$\lds_1$};
-  \node[font=\scriptsize,orange!85!black,anchor=south east] at (1.1,0.85) {slope $1/T_\times$};
+  \draw[lds,domain=0:2.3,samples=50,smooth] plot (\x,{0.55*sqrt(\x)});
+  \draw[alt,variable=\t,domain=0:1,samples=60,smooth] plot ({0.5+1.8*\t*\t},{0.95*sqrt(1.8)*\t});
+  \fill (0.252,0.276) circle (1.4pt);
+  \fill (1.252,0.824) circle (1.4pt);
+  \node[lbl,below] at (0.5,0) {$\delta_1$};
+  \node[lbl,anchor=west] at (2.32,0.834) {$\lds_0$};
+  \node[lbl,anchor=west] at (2.32,1.24) {$\lds_1$};
+  \node[lbl,anchor=south east] at (1.05,0.85) {slope $1/T_\times$};
 \end{tikzpicture}
 \caption{Two competing families of levels above the ground state: $\lds_0$
-built on the ground state, and $\lds_1$, of larger amplitude, built on a
-state that lies higher by $\delta_1$. The \lndos{} is the larger of the two.
-The common tangent of slope $1/T_\times$ is a discontinuous transition
+(blue, solid) built on the ground state, and $\lds_1$ (red, dashed), of
+larger amplitude, built on a state that lies higher by $\delta_1$. The
+\lndos{} is the larger of the two. The common tangent of slope
+$1/T_\times$ (yellow) is a discontinuous transition
 between the two orders, Eq.~\eqref{eq:filt_compete}.}
 \label{fig:frustration}
 \end{figure}
@@ -2966,44 +2986,47 @@ couplings~\cite{Ramirez1994}.
 \centering
 \tikzset{
   ldsgraph/.style={>=Stealth,font=\small,x=1.6cm,y=1.6cm},
-  lds/.style={very thick,blue!60!black},
-  edge/.style={very thick,orange!85!black},
-  guide/.style={thin,dotted,gray!80!black},
-  alt/.style={very thick,red!75!black,dashed},
+  lds/.style={very thick,figblue},
+  edge/.style={line width=1pt,figyellow},
+  guide/.style={thin,dotted,black!60},
+  alt/.style={very thick,figred,dashed},
+  third/.style={line width=1pt,figyellow},
+  lbl/.style={font=\scriptsize,text=black},
+  leader/.style={thin,black!60},
 }
 \begin{tikzpicture}[ldsgraph]
   % panel (a): exponentially many ground states, gap above them
-  \node[font=\normalsize] at (-0.45,1.55) {(a)};
+  \node[font=\normalsize] at (-0.55,1.55) {(a)};
   \draw[->] (-0.15,0) -- (2.5,0) node[below left]{$\delta\varepsilon$};
   \draw[->] (0,-0.1) -- (0,1.5) node[above]{$\lds$};
   % s - s_0 = A x ln(1 + B/x): -A x ln x near x = 0 (vertical tangent), saturating at large x;
   % sampled at x = 2.3 t^4 so that the steep start is resolved
-  \draw[edge] (0,0.5) -- (0,1.05);
+  \draw[edge,very thick] (0,0.5) -- (0,1.05);
   \draw[lds,variable=\t,domain=0.1:1,samples=150,smooth]
     plot ({2.3*\t*\t*\t*\t},{0.5+2.84*(2.3*\t*\t*\t*\t)*ln(1+0.3/(2.3*\t*\t*\t*\t))});
   \draw[lds] (0,0.5) -- ({2.3*0.0001},{0.5+2.84*0.00023*ln(1+0.3/0.00023)});
-  \fill[blue!60!black] (0,0.5) circle (1.4pt);
-  \node[left,font=\scriptsize] at (0,0.5) {$\lds_0$};
-  \node[font=\scriptsize,orange!85!black,anchor=west,align=left] at (0.75,0.55) {vertical tangent at $\lds_0$:\\ activated, gap $\Delta$};
-  \draw[thin,orange!85!black] (0.75,0.55) -- (0.03,0.62);
+  \fill (0,0.5) circle (1.4pt);
+  \node[lbl,left] at (0,0.5) {$\lds_0$};
+  \node[lbl,anchor=west,align=left] at (0.75,0.55) {vertical tangent at $\lds_0$:\\ activated, gap $\Delta$};
+  \draw[leader] (0.75,0.55) -- (0.05,0.6);
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
   % panel (b): the degenerate levels spread over a narrow group of width W
-  \node[font=\normalsize] at (-0.45,1.55) {(b)};
+  \node[font=\normalsize] at (-0.55,1.55) {(b)};
   \draw[->] (-0.15,0) -- (2.5,0) node[below left]{$\delta\varepsilon$};
+  \fill[black!12] (0,0) rectangle (0.15,1.4);
   \draw[->] (0,-0.1) -- (0,1.5) node[above]{$\lds$};
-  \fill[gray!15] (0,0) rectangle (0.15,1.4);
   \draw[lds,domain=0:0.15,samples=30,smooth] plot (\x,{0.5*sqrt(\x/0.15)});
   \draw[lds,domain=0.152:2.3,samples=120,smooth] plot (\x,{0.5+0.8*((\x-0.15)/2.15)*(1-ln((\x-0.15)/2.15))});
   \draw[guide] (0,0.5) -- (0.15,0.5);
-  \node[left,font=\scriptsize] at (0,0.5) {$\lds_0$};
-  \node[font=\scriptsize,anchor=west] at (0.2,1.3) {$\sim W$};
-  \node[font=\scriptsize,blue!60!black,anchor=north west,align=left] at (0.9,0.9) {entropy $\lds_0$ released\\ below $T\sim W$};
+  \node[lbl,left] at (0,0.5) {$\lds_0$};
+  \node[lbl,anchor=west] at (0.2,1.3) {$\sim W$};
+  \node[lbl,anchor=north west,align=left] at (0.9,0.9) {entropy $\lds_0$ released\\ below $T\sim W$};
 \end{tikzpicture}
 \caption{The \lndos{} above the ground state.
 (a)~Exponentially many ground states and a gap $\Delta$: $\lds$ starts at the
 residual entropy $\lds_0$ and rises with a logarithmically divergent slope
-(orange; drawn with an enlarged prefactor), $\lds-\lds_0\propto-x\ln x$ with
+(yellow; drawn with an enlarged prefactor), $\lds-\lds_0\propto-x\ln x$ with
 $x\propto\delta\varepsilon/\Delta$, which gives the activated
 law~\eqref{eq:filt_gap}.
 (b)~The same levels spread over a narrow group of width $W$ (grey): $\lds$
@@ -3031,71 +3054,77 @@ consequences follow from its form (Fig.~\ref{fig:disorder}).
 
 \begin{figure}[htbp]
 \centering
+% clean spectra: red, dashed; disordered ones: blue, and yellow for the third curve
 \tikzset{
   ldsgraph/.style={>=Stealth,font=\small,x=1.4cm,y=1.6cm},
-  lds/.style={very thick,blue!60!black},
-  clean/.style={very thick,red!75!black},
-  guide/.style={thin,dotted,gray!80!black},
+  lds/.style={very thick,figblue},
+  edge/.style={line width=1pt,figyellow},
+  guide/.style={thin,dotted,black!60},
+  alt/.style={very thick,figred,dashed},
+  third/.style={line width=1pt,figyellow},
+  lbl/.style={font=\scriptsize,text=black},
+  leader/.style={thin,black!60},
+  clean/.style={very thick,figred,dashed},
 }
 \begin{tikzpicture}[ldsgraph]
   % panel (a): single-particle density of states at a band edge, clean and with a Lifshitz tail
-  \node[font=\normalsize] at (-1.45,1.55) {(a)};
+  \node[font=\normalsize] at (-1.55,1.55) {(a)};
   \draw[->] (-1.1,0) -- (2.2,0) node[below left]{$E$};
   \draw[->] (-1.0,-0.1) -- (-1.0,1.5) node[above]{$\varrho$};
-  \draw[clean] (-1.0,0) -- (0,0);
-  \draw[clean,domain=0:2,samples=50,smooth] plot (\x,{0.9*sqrt(\x)});
+  \draw[guide] (0,0) -- (0,1.0);
   \draw[lds,domain=-0.59:0.2,samples=80,smooth] plot (\x,{0.9*0.68*exp(-0.3/((\x+0.6)^1.5))});
   \draw[lds,domain=0.2:2,samples=50,smooth] plot (\x,{0.9*sqrt(\x+0.0)});
-  \draw[guide] (0,0) -- (0,1.0);
-  \node[below,font=\scriptsize] at (0,0) {$E_0$};
-  \node[below,font=\scriptsize] at (-0.6,0) {$E_0'$};
-  \node[font=\scriptsize,red!75!black,anchor=west,align=left] at (0.9,0.5) {clean: $B|E-E_0|^{r}$};
-  \node[font=\scriptsize,blue!60!black,anchor=south east,align=right] at (0.05,0.35) {Lifshitz\\ tail};
+  \draw[clean,variable=\t,domain=0:1,samples=60,smooth] plot ({2*\t*\t},{0.9*sqrt(2)*\t});
+  \node[lbl,below] at (0,0) {$E_0$};
+  \node[lbl,below] at (-0.6,0) {$E_0'$};
+  \node[lbl,anchor=north west] at (0.75,0.6) {clean: $B|E-E_0|^{r}$};
+  \node[lbl,anchor=south east,align=right] at (-0.12,0.4) {Lifshitz\\ tail};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
   % panel (b): a gap of the clean spectrum filled by the disorder
-  \node[font=\normalsize] at (-0.45,1.55) {(b)};
+  \node[font=\normalsize] at (-0.55,1.55) {(b)};
   \draw[->] (-0.1,0) -- (3.2,0) node[below left]{$E$};
   \draw[->] (0,-0.1) -- (0,1.5) node[above]{$\varrho$};
-  \draw[clean,domain=0:0.8,samples=40,smooth] plot (\x,{0.9*sqrt(0.8-\x)});
-  \draw[clean] (0.8,0) -- (1.8,0);
-  \draw[clean,domain=1.8:3.0,samples=40,smooth] plot (\x,{0.9*sqrt(\x-1.8)});
-  \draw[lds,domain=0:3.0,samples=120,smooth] plot (\x,{0.9*sqrt(max(0.8-\x,0)+0.0)*0+0.9*sqrt(0.5*(0.8-\x+sqrt((0.8-\x)^2+0.03)))*(\x<1.3)+0.9*sqrt(0.5*(\x-1.8+sqrt((\x-1.8)^2+0.03)))*(\x>=1.3)+0.07});
-  \draw[guide] (1.3,0) -- (1.3,0.6);
-  \node[below,font=\scriptsize] at (1.3,0) {$\mu$};
-  \node[font=\scriptsize,blue!60!black,anchor=south] at (1.3,0.62) {$\varrho(\mu)>0$: $c_\mu\propto T$};
-  \node[font=\scriptsize,red!75!black,anchor=north] at (1.3,-0.3) {clean gap: activated};
+  \draw[clean,variable=\t,domain=0:1,samples=50,smooth] plot ({0.8-0.8*\t*\t},{0.9*sqrt(0.8)*\t});
+  \draw[clean,variable=\t,domain=0:1,samples=50,smooth] plot ({1.8+1.2*\t*\t},{0.9*sqrt(1.2)*\t});
+  \draw[lds,domain=0:3.0,samples=120,smooth] plot (\x,{0.9*sqrt(0.5*(0.8-\x+sqrt((0.8-\x)^2+0.03)))*(\x<1.3)+0.9*sqrt(0.5*(\x-1.8+sqrt((\x-1.8)^2+0.03)))*(\x>=1.3)+0.07});
+  \draw[guide] (1.3,0) -- (1.3,0.17);
+  \node[lbl,below] at (1.3,0) {$\mu$};
+  \node[lbl,anchor=south,align=center] at (1.3,0.33) {$\varrho(\mu)>0$:\\ $c_\mu\propto T$};
+  \node[lbl,anchor=north] at (1.3,-0.3) {clean gap: activated};
 \end{tikzpicture}
 
 \vspace{3mm}
 
 \begin{tikzpicture}[ldsgraph]
   % panel (c): distributions of local splittings
-  \node[font=\normalsize] at (-0.45,1.55) {(c)};
+  \node[font=\normalsize] at (-0.9,1.55) {(c)};
+  \fill[black!12] (0,0) rectangle (0.6,1.4);
   \draw[->] (-0.1,0) -- (2.6,0) node[below left]{$\Delta$};
-  \draw[->] (0,-0.1) -- (0,1.5) node[above]{$P(\Delta)$};
-  \fill[gray!15] (0,0) rectangle (0.6,1.4);
-  \node[font=\scriptsize,anchor=south] at (0.3,1.1) {$\Delta<T$};
+  \draw[->] (0,0) -- (0,1.5) node[above]{$P(\Delta)$};
+  \node[lbl,anchor=north] at (0.32,0) {$\Delta<T$};
   \draw[lds] (0,0.6) -- (2.4,0.6);
-  \draw[teal!80!black,domain=0.1:2.4,samples=60,smooth] plot (\x,{0.45/sqrt(\x)});
-  \draw[red!75!black,very thick,dashed] (0,0) -- (2.4,0.5);
-  \node[font=\scriptsize,blue!60!black,anchor=south west] at (0.65,0.65) {$\theta=1$: structural glass};
-  \node[font=\scriptsize,teal!80!black,anchor=south west] at (0.75,1.0) {$\theta<1$: $\chi$ diverges};
-  \node[font=\scriptsize,red!75!black,anchor=north west] at (1.2,0.27) {$\theta=2$: spin glass};
+  \draw[third,domain=0.1:2.4,samples=60,smooth] plot (\x,{0.45/sqrt(\x)});
+  \draw[clean] (0,0) -- (2.4,0.5);
+  \node[lbl,anchor=south west] at (0.65,0.62) {$\theta=1$: structural glass};
+  \node[lbl,anchor=west] (thl) at (0.8,1.1) {$\theta<1$: $\chi$ diverges};
+  \draw[leader] (thl.west) -- (0.2,1.02);
+  \node[lbl,anchor=north west] at (1.45,0.24) {$\theta=2$: spin glass};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
   % panel (d): the resulting logdos above the ground state
-  \node[font=\normalsize] at (-0.45,1.55) {(d)};
+  \node[font=\normalsize] at (-0.55,1.55) {(d)};
   \draw[->] (-0.1,0) -- (2.6,0) node[below left]{$\delta\varepsilon$};
   \draw[->] (0,-0.1) -- (0,1.5) node[above]{$\lds$};
   \draw[clean,domain=0.002:2.4,samples=120,smooth] plot (\x,{0.55*(\x/2.4)*(1-ln(\x/2.4))});
-  \draw[lds,domain=0:2.4,samples=60,smooth] plot (\x,{0.6*sqrt(\x)});
-  \draw[teal!80!black,domain=0:2.4,samples=60,smooth] plot (\x,{0.85*\x^(1/3)});
-  \node[font=\scriptsize,red!75!black,anchor=north west] at (1.3,0.42) {clean gap: $-x\ln x$};
-  \node[font=\scriptsize,blue!60!black,anchor=north west] at (1.75,0.74) {$(\delta\varepsilon)^{1/2}$};
-  \node[font=\scriptsize,teal!80!black,anchor=south west] at (1.5,1.2) {$(\delta\varepsilon)^{\theta/(\theta+1)}$, $\theta<1$};
+  \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({2.4*\t*\t},{0.6*sqrt(2.4)*\t});
+  \draw[third,variable=\t,domain=0:1,samples=60,smooth] plot ({2.4*\t*\t*\t},{0.85*(2.4)^(1/3)*\t});
+  \node[lbl,anchor=west] at (2.45,0.5) {clean gap: $-x\ln x$};
+  \node[lbl,anchor=west] at (2.45,0.93) {$(\delta\varepsilon)^{1/2}$};
+  \node[lbl,anchor=west] at (2.45,1.2) {$(\delta\varepsilon)^{\theta/(\theta+1)}$, $\theta<1$};
 \end{tikzpicture}
-\caption{Disorder: clean spectra in red, disordered ones in blue and green.
+\caption{Disorder: clean spectra red and dashed, disordered ones solid, in
+blue and yellow.
 (a)~Single-particle density of states at a band edge: the clean power law
 $B|E-E_0|^{r}$ and the Lifshitz tail of the disordered system, which
 vanishes with all its derivatives at the new edge $E_0'$.
@@ -3450,49 +3479,55 @@ potential at zero field.
 \centering
 \tikzset{
   ldsgraph/.style={>=Stealth,font=\small,x=1.4cm,y=1.6cm},
-  lds/.style={very thick,blue!60!black},
-  guide/.style={thin,dotted,gray!80!black},
+  lds/.style={very thick,figblue},
+  edge/.style={line width=1pt,figyellow},
+  guide/.style={thin,dotted,black!60},
+  alt/.style={very thick,figred,dashed},
+  third/.style={line width=1pt,figyellow},
+  lbl/.style={font=\scriptsize,text=black},
+  leader/.style={thin,black!60},
 }
 \begin{tikzpicture}[>=Stealth,font=\small,x=0.62cm,y=0.95cm]
   % panel (a): quasiparticle dispersion for g below, at and above the critical coupling
-  \node[font=\normalsize] at (-4.2,2.6) {(a)};
+  \node[font=\normalsize] at (-4.4,2.75) {(a)};
   \draw[->] (-3.6,0) -- (4.9,0) node[below left]{$k$};
   \draw[->] (0,-0.15) -- (0,2.75) node[above]{$\epsilon_k/2J$};
   \draw[guide] (-3.1416,0) -- (-3.1416,0.1);
   \draw[guide] (3.1416,0) -- (3.1416,0.1);
-  \node[below,font=\scriptsize] at (-3.1416,0) {$-\pi$};
-  \node[below,font=\scriptsize] at (3.1416,0) {$\pi$};
-  \draw[very thick,orange!85!black,domain=-3.1416:3.1416,samples=80,smooth]
+  \node[lbl,below] at (-3.1416,0) {$-\pi$};
+  \node[lbl,below] at (3.1416,0) {$\pi$};
+  \draw[third,very thick,domain=-3.1416:3.1416,samples=80,smooth]
     plot (\x,{sqrt(1+2.25-3*cos(\x r))});
   \draw[lds,domain=-3.1416:3.1416,samples=80,smooth]
     plot (\x,{sqrt(2-2*cos(\x r))});
-  \draw[very thick,teal!80!black,domain=-3.1416:3.1416,samples=80,smooth]
+  \draw[alt,domain=-3.1416:3.1416,samples=80,smooth]
     plot (\x,{sqrt(1+0.36-1.2*cos(\x r))});
-  \node[font=\scriptsize,orange!85!black,anchor=west] at (3.25,2.5) {$g=1.5$};
-  \node[font=\scriptsize,blue!60!black,anchor=west] at (3.25,2.0) {$g=1$};
-  \node[font=\scriptsize,teal!80!black,anchor=west] at (3.25,1.55) {$g=0.6$};
-  \draw[guide] (0,0.4) -- (-0.5,0.4);
-  \node[left,font=\scriptsize] at (-0.5,0.4) {$\Delta/2J$};
+  \node[lbl,anchor=west] at (3.25,2.5) {$g=1.5$};
+  \node[lbl,anchor=west] at (3.25,2.0) {$g=1$};
+  \node[lbl,anchor=west] at (3.25,1.58) {$g=0.6$};
+  \draw[leader] (-0.04,0.4) -- (-0.75,0.2);
+  \node[lbl,left] at (-0.7,0.18) {$\Delta/2J$};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
   % panel (b): regimes in the plane of the parameter and the temperature
   \node[font=\normalsize] at (-2.55,1.55) {(b)};
-  \fill[orange!20] (0,0) -- (1.35,1.35) -- (-1.35,1.35) -- cycle;
-  \draw[->] (-2.3,0) -- (2.4,0) node[below left]{$\hfield$};
-  \draw[->] (0,-0.1) -- (0,1.5) node[above]{$T$};
-  \draw[dashed,thick,gray!60!black] (0,0) -- (1.35,1.35);
-  \draw[dashed,thick,gray!60!black] (0,0) -- (-1.35,1.35);
+  \fill[black!10] (0,0) -- (1.35,1.35) -- (-1.35,1.35) -- cycle;
+  \draw[->] (-2.5,0) -- (2.5,0) node[below left]{$\hfield$};
+  \draw[->] (0,0) -- (0,1.55) node[above]{$T$};
+  \draw[dashed,thick,black!55] (0,0) -- (1.35,1.35);
+  \draw[dashed,thick,black!55] (0,0) -- (-1.35,1.35);
   \fill (0,0) circle (1.6pt);
-  \node[below,font=\scriptsize] at (0,-0.02) {$g=1$};
-  \node[font=\scriptsize,align=center] at (-1.5,0.45) {ferromagnet:\\ activated, gap $2J|\hfield|$\\ two ground states};
-  \node[font=\scriptsize,align=center] at (1.5,0.45) {paramagnet:\\ activated, gap $2J|\hfield|$};
-  \node[font=\scriptsize,align=center,fill=orange!20,inner sep=1pt] at (0,1.0) {critical:\\ $c_\mu\propto T$};
-  \node[font=\scriptsize,gray!40!black,anchor=west] at (1.38,1.3) {$T=2J|\hfield|$};
+  \node[lbl,below] at (0,-0.02) {$g=1$};
+  \node[lbl,align=center] at (-1.62,0.4) {ferromagnet:\\ activated, gap $2J|\hfield|$\\ two ground states};
+  \node[lbl,align=center] at (1.62,0.4) {paramagnet:\\ activated, gap $2J|\hfield|$};
+  \node[lbl,anchor=east] at (-0.08,1.15) {critical:};
+  \node[lbl,anchor=west] at (0.08,1.15) {$c_\mu\propto T$};
+  \node[lbl,anchor=west] at (1.38,1.32) {$T=2J|\hfield|$};
 \end{tikzpicture}
 \caption{The transverse-field Ising chain.
 (a)~Quasiparticle dispersion $\epsilon_k$, Eq.~\eqref{eq:tfim_levels}, in
-the ordered phase ($g=0.6$), at the transition ($g=1$) and in the
-disordered phase ($g=1.5$); the gap $\Delta=2J|1-g|$ closes at $k=0$.
+the ordered phase ($g=0.6$; red, dashed), at the transition ($g=1$; blue)
+and in the disordered phase ($g=1.5$; yellow); the gap $\Delta=2J|1-g|$ closes at $k=0$.
 (b)~The regimes of the scaling function $\Phi_{\rm I}(\Delta/T)$,
 Eq.~\eqref{eq:tfim_omega}: the critical regime $\Delta\lesssim T$
 (shaded) is bounded by crossovers (dashed), and the transition (dot) is at

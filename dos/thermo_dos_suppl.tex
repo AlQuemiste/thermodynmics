@@ -10,6 +10,14 @@
 \usepackage{booktabs}                        % rules in tables
 \usepackage{tikz}                            % schematic figures
 \usetikzlibrary{arrows.meta,decorations.markings,calc,patterns,positioning,shapes.geometric}
+% colours of the figures: the high-contrast set of P. Tol (blue, red, yellow).
+% The three are distinguishable with a colour-vision deficiency and, by their
+% lightness (dark, medium, light), in a greyscale print. In addition the
+% curves of a figure differ by their line style: blue solid, red dashed,
+% yellow solid; the labels are black
+\definecolor{figblue}{HTML}{004488}
+\definecolor{figred}{HTML}{BB5566}
+\definecolor{figyellow}{HTML}{DDAA33}
 \usepackage{caption}                         % caption formatting
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -444,27 +452,31 @@ each point of that graph is one line in the plane $(T,y)$.
 \centering
 \tikzset{
   ldsgraph/.style={>=Stealth,font=\small},
-  lds/.style={very thick,blue!60!black},
-  edge/.style={very thick,orange!85!black},
-  guide/.style={thin,dotted,gray!80!black},
-  member/.style={thin,gray!70!black},
+  lds/.style={very thick,figblue},
+  edge/.style={line width=1pt,figyellow},
+  guide/.style={thin,dotted,black!60},
+  alt/.style={very thick,figred,dashed},
+  third/.style={line width=1pt,figyellow},
+  lbl/.style={font=\scriptsize,text=black},
+  leader/.style={thin,black!60},
+  member/.style={thin,black!50},
 }
 \begin{tikzpicture}[ldsgraph,x=3.2cm,y=1.6cm]
   % panel (a): s = 2 sqrt(eps) with the tangent of slope 1/T at eps_* = T^2, drawn for T = 0.8
   \node[font=\normalsize] at (-0.95,2.75) {(a)};
   \draw[->] (-0.8,0) -- (1.75,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.15) -- (0,2.75) node[above]{$\lds$};
-  \draw[lds,domain=0:1.6,samples=120,smooth] plot (\x,{2*sqrt(\x)});
   % tangent at eps = 0.64: s = 1.6 + (eps - 0.64)/0.8, zero at eps = -0.64
   \draw[edge] (-0.74,-0.125) -- (1.45,2.6125);
-  \fill[orange!85!black] (0.64,1.6) circle (1.5pt);
+  \draw[lds,variable=\t,domain=0:1,samples=80,smooth] plot ({1.6*\t*\t},{2*sqrt(1.6)*\t});
+  \fill (0.64,1.6) circle (1.5pt);
   \draw[guide] (0.64,0) -- (0.64,1.6) -- (0,1.6);
-  \node[below,font=\scriptsize] at (0.64,0) {$\varepsilon_*$};
-  \node[left,font=\scriptsize] at (0,1.6) {$S/V$};
+  \node[lbl,below] at (0.64,0) {$\varepsilon_*$};
+  \node[lbl,left] at (0,1.6) {$S/V$};
   \fill (-0.64,0) circle (1.3pt);
-  \node[below,font=\scriptsize] at (-0.64,0) {$\omega(T)$};
-  \node[below,font=\scriptsize] at (0,0) {$\varepsilon_0$};
-  \node[font=\scriptsize,orange!85!black,anchor=north west] at (1.0,1.95) {slope $1/T$};
+  \node[lbl,anchor=south east] at (-0.66,0.02) {$\omega(T)$};
+  \node[lbl,below left] at (0,0) {$\varepsilon_0$};
+  \node[lbl,anchor=north west] at (1.08,1.9) {slope $1/T$};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph,x=4.2cm,y=1.6cm]
   % panel (b): the lines y = eps - 2 sqrt(eps) T and their envelope y = -T^2
@@ -478,28 +490,28 @@ each point of that graph is one line in the plane $(T,y)$.
   \end{scope}
   \draw[->] (0,0) -- (1.42,0) node[below]{$T$};
   \draw[->] (0,-1.75) -- (0,1.75) node[above]{$y$};
-  \fill[orange!85!black] (0.8,-0.64) circle (1.5pt);
+  \fill (0.8,-0.64) circle (1.5pt);
   \fill (0,0.64) circle (1.3pt);
-  \node[left,font=\scriptsize] at (0,0.64) {$\varepsilon_*$};
-  \node[left,font=\scriptsize] at (0,0) {$\varepsilon_0$};
+  \node[lbl,left] at (0,0.64) {$\varepsilon_*$};
+  \node[lbl,left] at (0,0) {$\varepsilon_0$};
   \draw[guide] (0.8,0) -- (0.8,-0.64);
-  \node[above,font=\scriptsize] at (0.8,0) {$T$};
-  \node[font=\scriptsize,orange!85!black,anchor=south west,fill=white,inner sep=1pt] (sl) at (0.9,0.25) {slope $-S/V$};
-  \draw[thin,orange!85!black] (sl.south west) -- (0.42,-0.02);
-  \node[font=\scriptsize,blue!60!black,anchor=north east] at (0.98,-1.15) {$\omega(T)$};
-  \node[font=\scriptsize,gray!40!black,anchor=west] at (0.62,1.15) {lines $\varepsilon-T\lds(\varepsilon)$};
+  \node[lbl,above] at (0.8,0) {$T$};
+  \node[lbl,anchor=south west] (sl) at (0.92,0.28) {slope $-S/V$};
+  \draw[leader] (sl.south west) -- (0.43,-0.03);
+  \node[lbl,anchor=north east] at (0.98,-1.15) {$\omega(T)$};
+  \node[lbl,anchor=west] at (0.62,1.15) {lines $\varepsilon-T\lds(\varepsilon)$};
 \end{tikzpicture}
 \caption{The two readings of Eq.~\eqref{M-eq:filt_legendre}, drawn for
 $\lds=2\sqrt{\varepsilon-\varepsilon_0}$, for which $\varepsilon_*-\varepsilon_0=T^{2}$
 and $\omega-\varepsilon_0=-T^{2}$.
 (a)~Plane of the energy and the \lndos{}: the tangent of slope $1/T$
-(orange) touches the graph of $\lds$ (blue) at the thermal energy
+(yellow) touches the graph of $\lds$ (blue) at the thermal energy
 $\varepsilon_*$, where $\lds=S/V$, and crosses the energy axis at
 $\omega(T)$.
 (b)~Plane of the temperature and the potential: each energy $\varepsilon$
 is a straight line (grey) that starts at $\varepsilon$ with the slope
 $-\lds(\varepsilon)$. The potential $\omega(T)$ (blue) is the envelope of
-the lines and their lower boundary. The line of the thermal energy (orange)
+the lines and their lower boundary. The line of the thermal energy (yellow)
 touches it at the temperature $T$; its slope is $-S/V$ and its value at
 $T=0$ is $\varepsilon_*$. A point of one graph is a tangent of the other.}
 \label{fig:envelope}
@@ -646,18 +658,23 @@ this fails.
 \centering
 \tikzset{
   ldsgraph/.style={>=Stealth,font=\small},
-  lds/.style={very thick,blue!60!black},
-  edge/.style={very thick,orange!85!black},
-  guide/.style={thin,dotted,gray!80!black},
-  meta/.style={very thick,blue!60!black,dashed},
-  alt/.style={very thick,red!75!black},
-  member/.style={thin,gray!70!black},
+  lds/.style={very thick,figblue},
+  edge/.style={line width=1pt,figyellow},
+  guide/.style={thin,dotted,black!60},
+  alt/.style={very thick,figred,dashed},
+  third/.style={line width=1pt,figyellow},
+  lbl/.style={font=\scriptsize,text=black},
+  leader/.style={thin,black!60},
+  meta/.style={very thick,figblue,densely dashed},
+  alt/.style={very thick,figred,dash pattern=on 5pt off 2pt on 1pt off 2pt},
+  member/.style={thin,black!50},
 }
 \begin{tikzpicture}[ldsgraph,x=2.3cm,y=1.6cm]
   % panel (a): s = 1.15 + e + 0.45 e^2 - 0.4 e^4, e = eps - 1; common tangent of slope 1 at e = -0.75, 0.75
   \node[font=\normalsize] at (-0.35,2.55) {(a)};
   \draw[->] (-0.1,0) -- (2.15,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.1) -- (0,2.55) node[above]{$\lds$};
+  \draw[edge] (0.25,0.5266) -- (1.75,2.0266);
   \draw[lds,domain=-1:-0.75,samples=40,smooth,variable=\e]
     plot ({1+\e},{1.15+\e+0.45*\e*\e-0.4*\e*\e*\e*\e});
   \draw[meta,domain=-0.75:-0.433,samples=30,smooth,variable=\e]
@@ -668,18 +685,17 @@ this fails.
     plot ({1+\e},{1.15+\e+0.45*\e*\e-0.4*\e*\e*\e*\e});
   \draw[lds,domain=0.75:0.93,samples=40,smooth,variable=\e]
     plot ({1+\e},{1.15+\e+0.45*\e*\e-0.4*\e*\e*\e*\e});
-  \draw[edge] (0.25,0.5266) -- (1.75,2.0266);
-  \fill[orange!85!black] (0.25,0.5266) circle (1.4pt);
-  \fill[orange!85!black] (1.75,2.0266) circle (1.4pt);
+  \fill (0.25,0.5266) circle (1.4pt);
+  \fill (1.75,2.0266) circle (1.4pt);
   \draw[guide] (0.25,0) -- (0.25,0.5266);
   \draw[guide] (1.75,0) -- (1.75,2.0266);
-  \node[below,font=\scriptsize] at (0.25,0) {$\varepsilon_-$};
-  \node[below,font=\scriptsize] at (1.75,0) {$\varepsilon_+$};
-  \node[font=\scriptsize,orange!85!black,anchor=south east] at (0.95,1.3) {slope $1/T_1$};
+  \node[lbl,below] at (0.25,0) {$\varepsilon_-$};
+  \node[lbl,below] at (1.75,0) {$\varepsilon_+$};
+  \node[lbl,anchor=south east] at (0.9,1.3) {slope $1/T_1$};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph,x=4.3cm,y=2.3cm]
   % panel (b): the envelope T = 1/s', y = eps - s/s' for the logdos of panel (a)
-  \node[font=\normalsize] at (0.47,0.3) {(b)};
+  \node[font=\normalsize] at (0.45,0.3) {(b)};
   \draw[->] (0.55,-1.5) -- (1.65,-1.5) node[below left]{$T$};
   \draw[->] (0.55,-1.5) -- (0.55,0.3) node[above]{$y$};
   \draw[lds,domain=-1:-0.75,samples=40,smooth,variable=\e]
@@ -692,16 +708,16 @@ this fails.
     plot ({1/(1+0.9*\e-1.6*\e*\e*\e)},{1+\e-(1.15+\e+0.45*\e*\e-0.4*\e*\e*\e*\e)/(1+0.9*\e-1.6*\e*\e*\e)});
   \draw[lds,domain=0.75:0.9,samples=40,smooth,variable=\e]
     plot ({1/(1+0.9*\e-1.6*\e*\e*\e)},{1+\e-(1.15+\e+0.45*\e*\e-0.4*\e*\e*\e*\e)/(1+0.9*\e-1.6*\e*\e*\e)});
-  \fill[orange!85!black] (1,-0.2766) circle (1.5pt);
+  \fill (1,-0.2766) circle (1.5pt);
   \draw[guide] (1,-1.5) -- (1,-0.2766);
-  \node[below,font=\scriptsize] at (1,-1.5) {$T_1$};
-  \node[font=\scriptsize,blue!60!black,anchor=north east] at (1.22,-0.85) {$\omega(T)$};
-  \node[font=\scriptsize,red!75!black,anchor=south west] at (1.08,-0.15) {maxima};
-  \node[font=\scriptsize,blue!60!black,anchor=north west] at (1.28,-0.52) {metastable};
+  \node[lbl,below] at (1,-1.5) {$T_1$};
+  \node[lbl,anchor=north east] at (1.22,-0.9) {$\omega(T)$};
+  \node[lbl,anchor=south west] at (1.1,-0.12) {maxima};
+  \node[lbl,anchor=north west] at (1.3,-0.56) {metastable};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph,x=4.3cm,y=2.3cm]
   % panel (c): concave logdos with a straight segment: the lines of the segment pass through the kink
-  \node[font=\normalsize] at (0.47,0.3) {(c)};
+  \node[font=\normalsize] at (0.45,0.3) {(c)};
   \draw[->] (0.55,-1.5) -- (1.65,-1.5) node[below left]{$T$};
   \draw[->] (0.55,-1.5) -- (0.55,0.3) node[above]{$y$};
   \begin{scope}
@@ -713,17 +729,17 @@ this fails.
     plot ({1/(1+0.9*\e-1.6*\e*\e*\e)},{1+\e-(1.15+\e+0.45*\e*\e-0.4*\e*\e*\e*\e)/(1+0.9*\e-1.6*\e*\e*\e)});
   \draw[lds,domain=0.75:0.9,samples=40,smooth,variable=\e]
     plot ({1/(1+0.9*\e-1.6*\e*\e*\e)},{1+\e-(1.15+\e+0.45*\e*\e-0.4*\e*\e*\e*\e)/(1+0.9*\e-1.6*\e*\e*\e)});
-  \fill[orange!85!black] (1,-0.2766) circle (1.5pt);
+  \fill (1,-0.2766) circle (1.5pt);
   \draw[guide] (1,-1.5) -- (1,-0.2766);
-  \node[below,font=\scriptsize] at (1,-1.5) {$T_1$};
-  \node[font=\scriptsize,blue!60!black,anchor=north east] at (1.22,-0.85) {$\omega(T)$};
+  \node[lbl,below] at (1,-1.5) {$T_1$};
+  \node[lbl,anchor=north east] at (1.22,-0.9) {$\omega(T)$};
 \end{tikzpicture}
 \caption{Discontinuous transition in the plane $(T,y)$.
 (a)~A \lndos{} that is not concave between $\varepsilon_-$ and
-$\varepsilon_+$, with the common tangent of slope $1/T_1$ (orange). Solid
-blue: energies that are minimisers at some temperature; dashed: local
-minima of $\varepsilon-T\lds(\varepsilon)$ that are not the lowest; red:
-local maxima ($\lds_{\varepsilon\varepsilon}>0$).
+$\varepsilon_+$, with the common tangent of slope $1/T_1$ (yellow). Solid
+blue: energies that are minimisers at some temperature; dashed blue: local
+minima of $\varepsilon-T\lds(\varepsilon)$ that are not the lowest; red,
+dash-dotted: local maxima ($\lds_{\varepsilon\varepsilon}>0$).
 (b)~The envelope~\eqref{eq:env_param} of the same \lndos{}, with the same
 marking. The curve turns back at the two energies at which
 $\lds_{\varepsilon\varepsilon}=0$ and crosses itself at $T_1$. The potential
@@ -1734,6 +1750,8 @@ $ c = (2\pi^{2}/5)\,(T/v)^{3} $ with $ s = c/3 $: the Debye $ T^{3} $ law.
 
 \begin{figure}[htbp]
 \centering
+% curves: window black; heat capacity red, dashed; compressibility yellow;
+% entropy blue; the odd amplitude A_{N,T} blue, dash-dotted
 \begin{tikzpicture}[>=Stealth,font=\small,x=1.30cm,y=0.80cm]
   % panel (a): the common window and the observable-specific amplitudes
   \node[font=\normalsize] at (-4.0,4.3) {(a)};
@@ -1741,27 +1759,28 @@ $ c = (2\pi^{2}/5)\,(T/v)^{3} $ with $ s = c/3 $: the Debye $ T^{3} $ law.
   \draw[->] (0,-3.3) -- (0,4.6);
   \foreach \t in {-4,-3,-2,-1,1,2,3,4}
     \draw (\t,0) -- (\t,-0.07) node[below,font=\scriptsize]{$\t$};
-  \foreach \t in {-3,-2,-1,1,2,3,4}
+  \foreach \t in {-3,-2,-1,2,3,4}
     \draw (0,\t) -- (-0.06,\t) node[left,font=\scriptsize]{$\t$};
+  \draw (0,1) -- (-0.06,1);
   \begin{scope}
     \clip (-4.3,-3.3) rectangle (4.3,4.4);
+    \draw[very thick,figyellow] (-4.3,1) -- (4.3,1);
+    \draw[very thick,figblue,dash pattern=on 5pt off 2pt on 1pt off 2pt,domain=-3.3:3.3,samples=2,variable=\x]
+         plot ({\x},{\x});
+    \draw[very thick,figred,dashed,domain=-2.1:2.1,samples=120,smooth,variable=\x]
+         plot ({\x},{\x*\x});
     \draw[very thick,black,domain=-4.3:4.3,samples=180,smooth,variable=\x]
          plot ({\x},{1/(cosh(\x)*cosh(\x))});
-    \draw[very thick,red!75!black,domain=-2.1:2.1,samples=120,smooth,variable=\x]
-         plot ({\x},{\x*\x});
-    \draw[very thick,green!45!black,dashed] (-4.3,1) -- (4.3,1);
-    \draw[very thick,orange!85!black,domain=-3.3:3.3,samples=2,variable=\x]
-         plot ({\x},{\x});
   \end{scope}
-  \node[anchor=west,font=\scriptsize,red!75!black] at (2.15,4.1)
+  \node[anchor=west,font=\scriptsize] at (2.2,4.1)
        {$A_c/4T = x^{2}$};
-  \node[anchor=west,font=\scriptsize,orange!85!black] at (3.0,3.4)
+  \node[anchor=west,font=\scriptsize] at (3.38,3.3)
        {$A_{N,T}/2 = x$};
-  \node[anchor=west,font=\scriptsize,green!45!black] at (2.6,1.35)
+  \node[anchor=west,font=\scriptsize] at (2.6,1.4)
        {$A_\chi = 1$};
-  \node[anchor=west,font=\scriptsize,black] at (1.6,-0.8)
+  \node[anchor=west,font=\scriptsize] (wl) at (1.6,-0.9)
        {$4T\,\delta_T = \operatorname{sech}^{2}x$};
-  \draw[black,thin] (1.62,-0.7) -- (0.75,0.55);
+  \draw[thin,black!60] (1.62,-0.75) -- (1.3,0.24);
 \end{tikzpicture}
 
 \vspace{4mm}
@@ -1773,31 +1792,29 @@ $ c = (2\pi^{2}/5)\,(T/v)^{3} $ with $ s = c/3 $: the Debye $ T^{3} $ law.
   \draw[->] (0,0) -- (0,0.58) node[left]{$\hat w_o$};
   \foreach \t in {-4,-3,-2,-1,1,2,3,4}
     \draw (\t,0) -- (\t,-0.008) node[below,font=\scriptsize]{$\t$};
-  \draw[dotted,gray] (-4.3,0.5) -- (4.3,0.5);
+  \draw[dotted,black!60] (-4.3,0.5) -- (4.3,0.5);
   \node[anchor=east,font=\scriptsize,inner sep=1.5pt] at (-4.32,0.5) {$0.5$};
-  \draw[dotted,gray] (-4.3,0.4214) -- (4.3,0.4214);
+  \draw[dotted,black!60] (-4.3,0.4214) -- (4.3,0.4214);
   \node[anchor=east,font=\scriptsize,inner sep=1.5pt] at (-4.32,0.4214) {$0.4214$};
-  \draw[dotted,gray] (-4.3,0.2670) -- (4.3,0.2670);
+  \draw[dotted,black!60] (-4.3,0.2670) -- (4.3,0.2670);
   \node[anchor=west,font=\scriptsize,inner sep=1.5pt] at (4.32,0.2670) {$0.2670$};
-  \draw[very thick,green!45!black,dashed,domain=-4.3:4.3,samples=180,smooth,variable=\x]
+  \draw[very thick,figyellow,domain=-4.3:4.3,samples=180,smooth,variable=\x]
        plot ({\x},{0.5/(cosh(\x)*cosh(\x))});
-  \draw[very thick,blue!60!black,domain=-4.3:4.3,samples=180,smooth,variable=\x]
+  \draw[very thick,figblue,domain=-4.3:4.3,samples=180,smooth,variable=\x]
        plot ({\x},{0.607927*(ln(2*cosh(\x))-\x*tanh(\x))});
-  \draw[very thick,red!75!black,domain=-4.3:4.3,samples=180,smooth,variable=\x]
+  \draw[very thick,figred,dashed,domain=-4.3:4.3,samples=180,smooth,variable=\x]
        plot ({\x},{0.607927*\x*\x/(cosh(\x)*cosh(\x))});
-  \draw[dotted,gray!80] (1.1997,0) -- (1.1997,0.2670);
-  \draw[dotted,gray!80] (-1.1997,0) -- (-1.1997,0.2670);
-  \fill[red!75!black] (1.1997,0.2670) circle (1.4pt);
-  \fill[red!75!black] (-1.1997,0.2670) circle (1.4pt);
-  \node[anchor=south west,font=\scriptsize,blue!60!black,inner sep=2pt]
-       at (1.25,0.40) {$\hat w_S$: entropy};
-  \draw[blue!60!black,thin] (1.23,0.41) -- (0.55,0.36);
-  \node[anchor=south west,font=\scriptsize,red!75!black,inner sep=2pt]
-       at (2.10,0.17) {$\hat w_c$: heat capacity};
-  \draw[red!75!black,thin] (2.08,0.19) -- (1.55,0.24);
-  \node[anchor=south west,font=\scriptsize,green!45!black,inner sep=2pt]
-       at (-4.25,0.35) {$\hat w_\chi$: compressibility};
-  \draw[green!45!black,thin] (-2.6,0.365) -- (-0.64,0.35);
+  \draw[dotted,black!60] (1.1997,0) -- (1.1997,0.2670);
+  \draw[dotted,black!60] (-1.1997,0) -- (-1.1997,0.2670);
+  \fill (1.1997,0.2670) circle (1.4pt);
+  \fill (-1.1997,0.2670) circle (1.4pt);
+  % legend, in the empty region between the dotted lines
+  \draw[very thick,figyellow] (-4.2,0.461) -- (-3.75,0.461)
+       node[right,font=\scriptsize,black]{$\hat w_\chi$: compressibility};
+  \draw[very thick,figblue] (-4.2,0.382) -- (-3.75,0.382)
+       node[right,font=\scriptsize,black]{$\hat w_S$: entropy};
+  \draw[very thick,figred,dashed] (-4.2,0.33) -- (-3.75,0.33)
+       node[right,font=\scriptsize,black]{$\hat w_c$: heat capacity};
 \end{tikzpicture}
 
 \vspace{4mm}
@@ -1809,15 +1826,15 @@ $ c = (2\pi^{2}/5)\,(T/v)^{3} $ with $ s = c/3 $: the Debye $ T^{3} $ law.
   \draw[->] (0,0) -- (0,0.62) node[left]{$T_0\,w_c$};
   \foreach \t in {-6,-4,-2,2,4,6}
     \draw (\t,0) -- (\t,-0.009) node[below,font=\scriptsize]{$\t$};
-  \draw[very thick,red!30,domain=-6.5:6.5,samples=200,smooth,variable=\e]
+  \draw[very thick,figyellow,domain=-6.5:6.5,samples=200,smooth,variable=\e]
        plot ({\e},{0.303964*(\e/2)^2/(cosh(\e/2)^2)});
-  \draw[very thick,red!55!black,domain=-4.3:4.3,samples=200,smooth,variable=\e]
+  \draw[very thick,figred,dashed,domain=-4.3:4.3,samples=200,smooth,variable=\e]
        plot ({\e},{0.607927*(\e)^2/(cosh(\e)^2)});
-  \draw[very thick,red!85!black,domain=-2.15:2.15,samples=200,smooth,variable=\e]
+  \draw[very thick,figblue,domain=-2.15:2.15,samples=200,smooth,variable=\e]
        plot ({\e},{1.215854*(2*\e)^2/(cosh(2*\e)^2)});
-  \node[anchor=west,font=\scriptsize,red!85!black] at (0.75,0.55) {$T = T_0/4$};
-  \node[anchor=west,font=\scriptsize,red!55!black] at (1.45,0.29) {$T = T_0/2$};
-  \node[anchor=west,font=\scriptsize,red!40] at (3.1,0.15) {$T = T_0$};
+  \node[anchor=west,font=\scriptsize] at (0.9,0.55) {$T = T_0/4$};
+  \node[anchor=west,font=\scriptsize] at (1.5,0.295) {$T = T_0/2$};
+  \node[anchor=west,font=\scriptsize] at (3.1,0.165) {$T = T_0$};
 \end{tikzpicture}
 \caption{The filter of Eq.~\eqref{eq:filt_integrals} taken apart, against the
 symmetric variable $x=(\varepsilon-\mu)/2T$.
@@ -1825,15 +1842,17 @@ symmetric variable $x=(\varepsilon-\mu)/2T$.
 $ \delta_T = \operatorname{sech}^{2}x/4T = -\partial f/\partial\varepsilon $
 (black) is common to every observable: even, non-negative, single-peaked at $\mu$,
 of unit area and of width set by $T$ alone. The amplitudes,
-Eq.~\eqref{eq:filt_amplitudes}, are shown in dimensionless form: $ A_\chi $ is
+Eq.~\eqref{eq:filt_amplitudes}, are shown in dimensionless form: $ A_\chi $ (yellow) is
 constant (a unit change of an occupation moves one particle), $ A_c \propto x^{2} $
-(the energy it moves, squared), and $ A_{N,T} \propto x $ is odd, so that
+(red, dashed; the energy it moves, squared), and $ A_{N,T} \propto x $
+(blue, dash-dotted) is odd, so that
 $ (\partial N/\partial T)_\mu $ has no normalised weight of its own.
 (b)~The normalised weights of Eq.~\eqref{eq:filt_kernels}, $ \hat w_o = 2T\,w_o $,
 each of unit area. The entropy weight peaks at $\mu$ ($ \sigma(0) = \ln2 $: an
 orbital with $ n = \tfrac12 $ carries one bit). The heat-capacity weight \emph{vanishes} at
 $\mu$, where the amplitude does, and peaks at $|\varepsilon-\mu|=2.3994\,T$.
-(c)~The delta limit: $ w_c $ at $ T_0 $, $ T_0/2 $ and $ T_0/4 $, on a fixed energy
+(c)~The delta limit: $ w_c $ at $ T_0 $ (yellow), $ T_0/2 $ (red, dashed) and
+$ T_0/4 $ (blue), on a fixed energy
 axis. The area stays one while the width shrinks $ \propto T $, so
 $ w_c \to \delta(\varepsilon - \mu) $; $ w_\chi $ and $ w_S $ do the same.}
 \label{fig:filt_kernels}
@@ -2422,40 +2441,46 @@ states at the band edge, which makes the many-body level count homogeneous.
 \centering
 \tikzset{
   ldsgraph/.style={>=Stealth,font=\small,x=1.4cm,y=1.6cm},
-  lds/.style={very thick,blue!60!black},
-  guide/.style={thin,dotted,gray!80!black},
+  lds/.style={very thick,figblue},
+  edge/.style={line width=1pt,figyellow},
+  guide/.style={thin,dotted,black!60},
+  alt/.style={very thick,figred,dashed},
+  third/.style={line width=1pt,figyellow},
+  lbl/.style={font=\scriptsize,text=black},
+  leader/.style={thin,black!60},
 }
 \begin{tikzpicture}[ldsgraph]
   % panel (a): single-particle density of states at the band edge
-  \node[font=\normalsize] at (-1.45,1.55) {(a)};
-  \fill[orange!25] (0,0) -- plot[domain=0:1.2,samples=40,smooth] (\x,{0.9*sqrt(\x)}) -- (1.2,0) -- cycle;
+  \node[font=\normalsize] at (-1.55,1.55) {(a)};
+  \fill[black!12] (0,0) -- plot[domain=0:1.2,samples=40,smooth] (\x,{0.9*sqrt(\x)}) -- (1.2,0) -- cycle;
   \draw[->] (-1.1,0) -- (2.5,0) node[below left]{$E$};
   \draw[->] (-1.0,-0.1) -- (-1.0,1.5) node[above]{$\varrho$};
   \draw[lds] (-1.0,0) -- (0,0);
-  \draw[lds,domain=0:2.3,samples=60,smooth] plot (\x,{0.9*sqrt(\x)});
+  \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({2.3*\t*\t},{0.9*sqrt(2.3)*\t});
   \draw[guide] (-0.5,0) -- (-0.5,1.15);
   \draw[guide] (1.2,0) -- (1.2,1.15);
-  \node[below,font=\scriptsize] at (0,0) {$E_0$};
-  \node[below,font=\scriptsize] at (-0.5,0) {$\mu$};
-  \node[below,font=\scriptsize] at (1.2,0) {$\mu$};
-  \node[above,font=\scriptsize] at (-0.5,1.15) {$\hfield<0$};
-  \node[above,font=\scriptsize] at (1.2,1.15) {$\hfield>0$};
-  \node[font=\scriptsize,blue!60!black,anchor=east] at (2.45,0.85) {$B\,(E-E_0)^{r}$};
+  \node[lbl,below] at (0,0) {$E_0$};
+  \node[lbl,below] at (-0.5,0) {$\mu$};
+  \node[lbl,below] at (1.2,0) {$\mu$};
+  \node[lbl,above] at (-0.5,1.15) {$\hfield<0$};
+  \node[lbl,above] at (1.2,1.15) {$\hfield>0$};
+  \node[lbl,anchor=north west] at (1.45,0.9) {$B\,(E-E_0)^{r}$};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
   % panel (b): regimes in the plane of the parameter and the temperature
   \node[font=\normalsize] at (-2.55,1.55) {(b)};
-  \fill[orange!20] (0,0) -- (1.35,1.35) -- (-1.35,1.35) -- cycle;
-  \draw[->] (-2.3,0) -- (2.4,0) node[below left]{$\hfield$};
-  \draw[->] (0,-0.1) -- (0,1.5) node[above]{$T$};
-  \draw[dashed,thick,gray!60!black] (0,0) -- (1.35,1.35);
-  \draw[dashed,thick,gray!60!black] (0,0) -- (-1.35,1.35);
+  \fill[black!10] (0,0) -- (1.35,1.35) -- (-1.35,1.35) -- cycle;
+  \draw[->] (-2.5,0) -- (2.5,0) node[below left]{$\hfield$};
+  \draw[->] (0,0) -- (0,1.55) node[above]{$T$};
+  \draw[dashed,thick,black!55] (0,0) -- (1.35,1.35);
+  \draw[dashed,thick,black!55] (0,0) -- (-1.35,1.35);
   \fill (0,0) circle (1.6pt);
-  \node[below,font=\scriptsize] at (0,-0.02) {$\hfield=0$};
-  \node[font=\scriptsize,align=center] at (-1.55,0.45) {empty band:\\ activated, gap $|\hfield|$};
-  \node[font=\scriptsize,align=center] at (1.6,0.45) {Fermi liquid:\\ $c_\mu\propto\varrho(\mu)\,T$};
-  \node[font=\scriptsize,align=center,fill=orange!20,inner sep=1pt] at (0,1.0) {critical:\\ $c_\mu\propto T^{\,r+1}$};
-  \node[font=\scriptsize,gray!40!black,anchor=west] at (1.38,1.3) {$T=\hfield$};
+  \node[lbl,below] at (0,-0.02) {$\hfield=0$};
+  \node[lbl,align=center] at (-1.6,0.4) {empty band:\\ activated, gap $|\hfield|$};
+  \node[lbl,align=center] at (1.6,0.4) {Fermi liquid:\\ $c_\mu\propto\varrho(\mu)\,T$};
+  \node[lbl,anchor=east] at (-0.08,1.15) {critical:};
+  \node[lbl,anchor=west] at (0.08,1.15) {$c_\mu\propto T^{\,r+1}$};
+  \node[lbl,anchor=west] at (1.38,1.32) {$T=\hfield$};
 \end{tikzpicture}
 \caption{The Lifshitz transition.
 (a)~Single-particle density of states at a band edge $E_0$; the chemical
@@ -2928,26 +2953,31 @@ of degenerate wave vectors, $d_m=d-1$, $c_\mu\sim T^{1/z}$ in any dimension.
 \centering
 \tikzset{
   ldsgraph/.style={>=Stealth,font=\small,x=1.6cm,y=1.6cm},
-  lds/.style={very thick,blue!60!black},
-  edge/.style={very thick,orange!85!black},
-  guide/.style={thin,dotted,gray!80!black},
-  alt/.style={very thick,red!75!black,dashed},
+  lds/.style={very thick,figblue},
+  edge/.style={line width=1pt,figyellow},
+  guide/.style={thin,dotted,black!60},
+  alt/.style={very thick,figred,dashed},
+  third/.style={line width=1pt,figyellow},
+  lbl/.style={font=\scriptsize,text=black},
+  leader/.style={thin,black!60},
 }
 \begin{tikzpicture}[ldsgraph]
   \draw[->] (-0.15,0) -- (2.5,0) node[below left]{$\delta\varepsilon$};
   \draw[->] (0,-0.1) -- (0,1.5) node[above]{$\lds$};
+  \draw[third,very thick,variable=\t,domain=0:1,samples=60,smooth] plot ({2.3*\t*\t},{sqrt(2.3)*\t});
   \draw[lds,domain=0:2.3,samples=60,smooth] plot (\x,{0.8*\x^0.75});
-  \draw[teal!80!black,very thick,domain=0:2.3,samples=60,smooth] plot (\x,{sqrt(\x)});
   \draw[alt,domain=0.001:2.3,samples=80,smooth] plot (\x,{sqrt(\x)*(\x/(\x+0.3))^(1/6)});
   \draw[guide] (0.3,0) -- (0.3,0.5);
-  \node[below,font=\scriptsize] at (0.3,0) {$\sim\delta$};
-  \node[font=\scriptsize,blue!60!black,anchor=north west] at (1.5,0.95) {$d_m=0$: $\sigma=\frac{d}{d+z}$};
-  \node[font=\scriptsize,teal!80!black,anchor=south west] at (0.5,1.22) {$d_m>0$: $\sigma=\frac{d-d_m}{d-d_m+z}$};
-  \node[font=\scriptsize,red!75!black,anchor=north west] at (0.35,0.35) {lifted by $\delta$};
+  \node[lbl,below] at (0.3,0) {$\sim\delta$};
+  % legend
+  \draw[third,very thick] (0.75,0.48) -- (1.05,0.48) node[right,lbl]{$d_m>0$: $\sigma=(d-d_m)/(d-d_m+z)$};
+  \draw[lds] (0.75,0.3) -- (1.05,0.3) node[right,lbl]{$d_m=0$: $\sigma=d/(d+z)$};
+  \draw[alt] (0.75,0.12) -- (1.05,0.12) node[right,lbl]{lifted by $\delta$};
 \end{tikzpicture}
 \caption{The \lndos{} above the ground state,
 $\lds\propto(\delta\varepsilon)^{\sigma}$, for gapless modes on a degenerate
-manifold of wave vectors of dimension $d_m$; $d_m=0$ is the Goldstone case.
+manifold of wave vectors of dimension $d_m$ (yellow); $d_m=0$ (blue) is the
+Goldstone case.
 When the degeneracy is lifted by an energy $\delta$ (red, dashed), the law
 of the degenerate manifold holds for $\delta\varepsilon$ above a scale set
 by $\delta$, and that of the selected order below,
