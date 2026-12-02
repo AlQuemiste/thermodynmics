@@ -1932,15 +1932,23 @@ edge, so that by Eq.~\eqref{eq:filt_stat} $\delta\varepsilon_*\to0$ is
 equivalent to $T\to0$.
 
 \begin{assumption}[Power law above the ground state]\label{ass:power}
-With $\delta\varepsilon:=\varepsilon-\varepsilon_0$ the excitation energy, for $\delta\varepsilon\to0^{+}$,
+With $\delta\varepsilon:=\varepsilon-\varepsilon_0$ the excitation energy, for
+small $\delta\varepsilon>0$ the \lndos{} is the sum of a regular part, the
+constant $\lds_0\ge0$ (the residual entropy), and a singular part without an
+intrinsic scale, $\lds=\lds_0+\lds_{\rm sing}(\delta\varepsilon)$: for all
+$\lambda>0$,
 \begin{equation}\label{eq:filt_stretched}
-  \lds(\varepsilon)=\lds_0+\cA\,(\delta\varepsilon)^{\sigma} ,
-  \quad \lds_0\ge0 ,\quad \cA>0 ,\quad 0<\sigma<1 ,
+  \lds_{\rm sing}(\lambda\,\delta\varepsilon)=\lambda^{\sigma}\lds_{\rm sing}(\delta\varepsilon) ,
+  \quad 0<\sigma<1 ,
   \qquad\text{i.e.}\qquad
-  \cN(\enrg)\asymp\exp\left[V\lds_0+V\cA\Big(\frac{\enrg-\enrg_0}{V}\Big)^{\sigma}\right]
+  \lds(\varepsilon)=\lds_0+\cA\,(\delta\varepsilon)^{\sigma} ,
+  \quad \cA:=\lds_{\rm sing}(1)>0 ,
 \end{equation}
-to leading order in $\delta\varepsilon$: the level count grows above the ground state
-as a stretched exponential of the energy.\footnote{Precisely,
+to leading order in $\delta\varepsilon$ (Eq.~\eqref{eq:tools_hom1}). In terms
+of the level count,
+$\cN(\enrg)\asymp\exp[V\lds_0+V\cA\,((\enrg-\enrg_0)/V)^{\sigma}]$: it grows
+above the ground state as a stretched exponential of the
+energy.\footnote{Precisely,
 $\lds(\varepsilon)-\lds_0=\cA\,(\delta\varepsilon)^{\sigma}\,[1+o(1)]$. Then for
 every $\eta>0$,
 $\cA(1-\eta)(\delta\varepsilon)^{\sigma}\le\lds-\lds_0\le\cA(1+\eta)(\delta\varepsilon)^{\sigma}$
@@ -1953,11 +1961,9 @@ leading order for $T\to0$.}
 The amplitude and the exponent are positive because $\cN$ is non-decreasing.
 The constant $\lds_0=\lim_{\delta\varepsilon\to0}\lds$ is the residual
 entropy per unit volume (Section~\ref{sec:large_ext}); it is zero unless the
-number of ground states is exponential in the size. It does not depend on
-the energy, so that it does not enter the stationarity
-condition~\eqref{eq:filt_stat}: the thermal energy and the heat capacity
-are the same for every $\lds_0$, and the entropy and the potential are
-displaced by $\lds_0$ and $-T\lds_0$.
+number of ground states is exponential in the size. The homogeneity is a
+property of the singular part: the regular part $\lds_0$ does not take part
+in the rescaling.
 
 The condition $0< \sigma < 1$ follows from Eq.~\eqref{eq:filt_stat}, which
 for the power law reads
@@ -1974,18 +1980,21 @@ for $T\to0$.
 For short-range interactions, $\sigma>1$ is excluded by the concavity of $\lds$.
 
 \begin{proposition}[Low-temperature power laws]\label{prop:power}
-Under Assumption~\ref{ass:power}, to leading order for $T\to0$,
+Under Assumption~\ref{ass:power}, to leading order for $T\to0$ and with
+$\kappa=\sigma/(1-\sigma)$, the thermal excitation energy, the entropy and
+the heat capacity are
 \begin{equation}\label{eq:filt_lowT}
-\begin{gathered}
-  \delta\varepsilon_*(T) = (\sigma\cA\,T)^{1/(1-\sigma)} ,\qquad
-  \omega-\varepsilon_0+T\lds_0 = -\frac{1-\sigma}{\sigma}\,\delta\varepsilon_* ,\qquad
-  u-\mu n-\varepsilon_0=\delta\varepsilon_* ,
-  \\
-  \frac{S}{V}-\lds_0 = \cA\,(\delta\varepsilon_*)^{\sigma}=\frac{\delta\varepsilon_*}{\sigma T} ,\qquad
-  c_\mu = \frac{\delta\varepsilon_*}{(1-\sigma)\,T} ~.
-\end{gathered}
+  \delta\varepsilon_*=T^{1/(1-\sigma)}\,\mathcal E_0 ,\qquad
+  \frac{S}{V}-\lds_0=T^{\kappa}\,\frac{\mathcal E_0}{\sigma} ,\qquad
+  c_\mu=T^{\kappa}\,\frac{\mathcal E_0}{1-\sigma} ,
 \end{equation}
-All are powers of $T$:
+where $\mathcal E_0:=\delta\varepsilon_*(T=1)=(\sigma\cA)^{1/(1-\sigma)}$ is
+the thermal excitation energy at unit temperature. Consequently
+$\delta\omega:=\omega-\varepsilon_0+T\lds_0$ is
+\begin{equation}\label{eq:filt_lowTw}
+  \delta\omega(T)=-T^{1/(1-\sigma)}\,\frac{1-\sigma}{\sigma}\,\mathcal E_0 ,
+\end{equation}
+and
 \begin{equation}\label{eq:filt_powerT}
   c_\mu \propto T^{\kappa} , \qquad
   \kappa = \frac{\sigma}{1-\sigma}
@@ -1996,18 +2005,40 @@ All are powers of $T$:
 \end{equation}
 \end{proposition}
 \begin{proof}
-The function
-$\Fen(\varepsilon)=\varepsilon_0-T\lds_0+\delta\varepsilon-T\cA\,(\delta\varepsilon)^{\sigma}$
-is, up to a term independent of the energy, that of Lemma~\ref{lem:balance}, Eq.~\eqref{eq:tools_edge}: it has its
-minimum where $\sigma\cA\,(\delta\varepsilon_*)^{\sigma-1}=1/T$, which is
-Eq.~\eqref{eq:filt_stat}; there
-$T\cA\,(\delta\varepsilon_*)^{\sigma}=\delta\varepsilon_*/\sigma$, which gives
-$\omega=\Fen(\varepsilon_*)$ and $S/V=\lds(\varepsilon_*)$.
-Finally $u-\mu n$ and $c_\mu$ follow
-from Eq.~\eqref{eq:filt_SI}, with
-$\partial(\delta\varepsilon_*)/\partial T=\delta\varepsilon_*/(1-\sigma)T$
-from the first relation of Eq.~\eqref{eq:filt_lowT}.
+One derivative of Eq.~\eqref{eq:filt_stretched} with respect to
+$\delta\varepsilon$ gives
+$\lds_{{\rm sing},\varepsilon}(\lambda\,\delta\varepsilon)=\lambda^{\sigma-1}\lds_{{\rm sing},\varepsilon}(\delta\varepsilon)$,
+with the subscript denoting the derivative.
+
+\emph{Thermal energy.} The constant $\lds_0$ does not depend on the energy,
+and the stationarity condition~\eqref{eq:filt_stat} is
+$\lds_{{\rm sing},\varepsilon}(\delta\varepsilon_*(T))=1/T$. Hence
+$\lds_{{\rm sing},\varepsilon}(\lambda\,\delta\varepsilon_*(T))=\lambda^{\sigma-1}/T$:
+the energy $\lambda\,\delta\varepsilon_*(T)$ satisfies the stationarity
+condition at the temperature $\lambda^{1-\sigma}T$. The minimiser being
+unique,
+$\delta\varepsilon_*(\lambda^{1-\sigma}T)=\lambda\,\delta\varepsilon_*(T)$
+(Lemma~\ref{lem:rescale}), and the choice $\lambda=T^{-1/(1-\sigma)}$ gives
+the first relation of Eq.~\eqref{eq:filt_lowT}. At $T=1$ the condition is
+$\sigma\cA\,\mathcal E_0^{\,\sigma-1}=1$, which gives $\mathcal E_0$.
+
+\emph{Entropy.} By Eq.~\eqref{eq:filt_SI},
+$S/V-\lds_0=\lds_{\rm sing}(\delta\varepsilon_*)
+=T^{\sigma/(1-\sigma)}\,\lds_{\rm sing}(\mathcal E_0)$ by
+Eq.~\eqref{eq:filt_stretched} with $\lambda=T^{1/(1-\sigma)}$, and
+$\lds_{\rm sing}(\mathcal E_0)=\cA\,\mathcal E_0^{\,\sigma}=\mathcal E_0/\sigma$.
+
+\emph{Heat capacity.} By Eq.~\eqref{eq:filt_SI},
+$u-\mu n-\varepsilon_0=\delta\varepsilon_*$ and
+$c_\mu=\partial\varepsilon_*/\partial T$, which is the derivative of the
+first relation of Eq.~\eqref{eq:filt_lowT}.
+
+\emph{Potential.} By Eq.~\eqref{eq:filt_legendre},
+$\delta\omega=\delta\varepsilon_*-T\,\lds_{\rm sing}(\delta\varepsilon_*)
+=T^{1/(1-\sigma)}\,[\mathcal E_0-\mathcal E_0/\sigma]$.
 \end{proof}
+The thermal energy and the heat capacity do not depend on $\lds_0$; the
+entropy and the potential are displaced by $\lds_0$ and $-T\lds_0$.
 A stretched-exponential level count with exponent $\sigma$ is thus equivalent
 to a power-law heat capacity with exponent $\kappa=\sigma/(1-\sigma)$, for
 any Hamiltonian that satisfies the assumption, interacting or not, and
@@ -2035,7 +2066,7 @@ $\ln\Xi+\beta\enrg_0\propto T^{\kappa}$ is Kohlbecker's Tauberian
 theorem\footnote{A \emph{Tauberian theorem} infers the asymptotic form of a
 function from that of its Laplace transform.}~\cite[Sec.~4.12]{BGT}.
 
-As a test of the assumption, we notice that by Eq.~\eqref{eq:filt_lowT} the ratios
+As a test of the assumption, we notice that by Eqs.~\eqref{eq:filt_lowT} and~\eqref{eq:filt_lowTw} the ratios
 \[
   \frac{S-V\lds_0}{C_\mu}=\frac1\kappa ,\qquad
   \frac{u-\mu n-\varepsilon_0}{T\,c_\mu}=\frac{1}{\kappa+1} ,\qquad
@@ -2126,13 +2157,15 @@ of the \emph{lower} edge of the spectrum by the parameter ($\varepsilon_{\rm reg
 there is none).
 
 \begin{assumption}[Homogeneity above the ground state]\label{ass:hom0}
-For small $\delta\varepsilon$ and $\hfield$ the \lndos{} has no intrinsic
-scale: for all $\lambda>0$,
+For small $\delta\varepsilon$ and $\hfield$ the \lndos{} is the sum of a
+regular part, the constant $\lds_0\ge0$ (the residual entropy), and a
+singular part without an intrinsic scale,
+$\lds=\lds_0+\lds_{\rm sing}(\delta\varepsilon;\hfield)$: for all $\lambda>0$,
 \begin{equation}\label{eq:filt_shom0}
-  \lds(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)=\lambda^{\sigma}\lds(\delta\varepsilon;\hfield) ,
+  \lds_{\rm sing}(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)=\lambda^{\sigma}\lds_{\rm sing}(\delta\varepsilon;\hfield) ,
   \qquad 0<\sigma<1 ,\quad b>0 ,
 \end{equation}
-i.e.\ $\ln\cN$ is a generalised homogeneous function\footnote{A function
+i.e.\ the singular part of $\ln\cN$ is a generalised homogeneous function\footnote{A function
 $F(x_1,\dots,x_n)$ is \emph{generalised homogeneous} if
 $F(\lambda^{a_1}x_1,\dots,\lambda^{a_n}x_n)=\lambda^{a_F}F(x_1,\dots,x_n)$ for
 all $\lambda>0$, with fixed exponents $a_i$ and $a_F$. The choice
@@ -2140,23 +2173,23 @@ $\lambda=|x_1|^{-1/a_1}$ shows that $F$ is a power of $|x_1|$ times a
 function of the ratios $x_i/|x_1|^{a_i/a_1}$.} of the energy and
 the parameter.
 \end{assumption}
-At $ \hfield=0 $ this is Assumption~\ref{ass:power} with $\lds_0=0$ and $ \cA = \lds(1;0) $; with a residual entropy, the homogeneity is that of $\lds-\lds_0$.
-With $\lambda=|\hfield|^{-1/b}$, the parameter enters $\lds$ only through the
+At $ \hfield=0 $ this is Assumption~\ref{ass:power} with $ \cA = \lds_{\rm sing}(1;0) $. The homogeneity is a property of the singular part: a regular part of $\lds$, of which the constant $\lds_0$ is the simplest instance, does not take part in the rescaling.
+With $\lambda=|\hfield|^{-1/b}$, the parameter enters $\lds_{\rm sing}$ only through the
 ratio $x:=\delta\varepsilon/|\hfield|^{1/b}$: in terms of the level count,
 \begin{equation}\label{eq:filt_Nhom0}
-  \cN(\enrg;\hfield)\asymp\exp\Big[V\,|\hfield|^{\sigma/b}\,
+  \cN(\enrg;\hfield)\asymp\exp\Big[V\lds_0+V\,|\hfield|^{\sigma/b}\,
   \Psi_\pm\Big(\frac{\delta\varepsilon}{|\hfield|^{1/b}}\Big)\Big] ,
-  \qquad \Psi_\pm(x):=\lds(x;\pm1) ,
+  \qquad \Psi_\pm(x):=\lds_{\rm sing}(x;\pm1) ,
 \end{equation}
 with the sign of $\hfield$ and
 $\delta\varepsilon=\enrg/V-\varepsilon_0-\varepsilon_{\rm reg}(\hfield)$.
-The ratio of the \lndos{} at the parameter $\hfield$ to that at
+The ratio of the singular part at the parameter $\hfield$ to that at
 $\hfield=0$, at the same $\delta\varepsilon$, is
-$\lds(\delta\varepsilon;\hfield)/\lds(\delta\varepsilon;0)=\Psi_\pm(x)/\cA\,x^{\sigma}$,
+$\lds_{\rm sing}(\delta\varepsilon;\hfield)/\lds_{\rm sing}(\delta\varepsilon;0)=\Psi_\pm(x)/\cA\,x^{\sigma}$,
 a function of $x$ alone. Since the count at $\hfield=0$ is recovered for
 $\delta\varepsilon\gg|\hfield|^{1/b}$, the ratio tends to $1$ for
 $x\to\infty$; for $x\lesssim1$ it differs from $1$ by an amount that does
-not vanish with $\hfield$. The parameter thus changes the \lndos{} within
+not vanish with $\hfield$. The parameter thus changes the singular part of the \lndos{} within
 the excitation energy $|\hfield|^{1/b}$ above the ground state and leaves it
 unchanged, to leading order, above that energy.
 
@@ -2168,7 +2201,7 @@ are
 \begin{equation}\label{eq:filt_scalingobs}
 \begin{gathered}
   \delta\varepsilon_*=T^{1/(1-\sigma)}\,\mathcal E(y) ,\qquad
-  \frac{S}{V}=T^{\kappa}\,\Phi_S(y) ,
+  \frac{S}{V}-\lds_0=T^{\kappa}\,\Phi_S(y) ,
   \\
   a+\frac{d\varepsilon_{\rm reg}}{d\hfield}=T^{(1-b)/(1-\sigma)}\,\Phi_a(y) ,\qquad
   c_\mu=T^{\kappa}\,\Phi_c(y) ,
@@ -2176,13 +2209,13 @@ are
 \end{equation}
 where $\mathcal E(y):=\delta\varepsilon_*(T=1,\hfield=y)$ is the thermal
 excitation energy at unit temperature, and the scaling functions are the
-\lndos{} and its derivative at that energy,
+singular part of the \lndos{} and its derivative at that energy,
 \[
-  \Phi_S(y):=\lds\big(\mathcal E(y);y\big) ,\qquad
-  \Phi_a(y):=\frac{\partial\lds}{\partial\hfield}\big(\mathcal E(y);y\big) ,\qquad
+  \Phi_S(y):=\lds_{\rm sing}\big(\mathcal E(y);y\big) ,\qquad
+  \Phi_a(y):=\frac{\partial\lds_{\rm sing}}{\partial\hfield}\big(\mathcal E(y);y\big) ,\qquad
   \Phi_c(y):=\frac{\mathcal E(y)-b\,y\,\mathcal E'(y)}{1-\sigma} .
 \]
-Consequently $\delta\omega:=\omega-\varepsilon_0-\varepsilon_{\rm reg}(\hfield)$
+Consequently $\delta\omega:=\omega-\varepsilon_0-\varepsilon_{\rm reg}(\hfield)+T\lds_0$
 has the scaling form
 \begin{equation}\label{eq:filt_scalingform}
   \delta\omega(T,\hfield)=T^{1/(1-\sigma)}\,\Phi\left(\frac{\hfield}{T^{\,b/(1-\sigma)}}\right) ,
@@ -2194,20 +2227,20 @@ has the scaling form
 One derivative of Eq.~\eqref{eq:filt_shom0} with respect to
 $\delta\varepsilon$, and one with respect to $\hfield$, give
 \begin{equation}\label{eq:filt_shom0d}
-  \lds_\varepsilon(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
-  =\lambda^{\sigma-1}\lds_\varepsilon(\delta\varepsilon;\hfield) ,
+  \lds_{{\rm sing},\varepsilon}(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
+  =\lambda^{\sigma-1}\lds_{{\rm sing},\varepsilon}(\delta\varepsilon;\hfield) ,
   \qquad
-  \lds_\hfield(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
-  =\lambda^{\sigma-b}\lds_\hfield(\delta\varepsilon;\hfield) ,
+  \lds_{{\rm sing},\hfield}(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
+  =\lambda^{\sigma-b}\lds_{{\rm sing},\hfield}(\delta\varepsilon;\hfield) ,
 \end{equation}
 with subscripts denoting the partial derivatives of
-$\lds(\delta\varepsilon;\hfield)$ with respect to its first and second
+$\lds_{\rm sing}(\delta\varepsilon;\hfield)$ with respect to its first and second
 argument.
 
-\emph{Thermal energy.} The stationarity condition~\eqref{eq:filt_stat} is
-$\lds_\varepsilon(\delta\varepsilon_*(T,\hfield);\hfield)=1/T$. By the first
+\emph{Thermal energy.} The constant $\lds_0$ does not depend on the energy, and the stationarity condition~\eqref{eq:filt_stat} is
+$\lds_{{\rm sing},\varepsilon}(\delta\varepsilon_*(T,\hfield);\hfield)=1/T$. By the first
 relation of Eq.~\eqref{eq:filt_shom0d},
-$\lds_\varepsilon(\lambda\,\delta\varepsilon_*(T,\hfield);\lambda^{b}\hfield)=\lambda^{\sigma-1}/T$:
+$\lds_{{\rm sing},\varepsilon}(\lambda\,\delta\varepsilon_*(T,\hfield);\lambda^{b}\hfield)=\lambda^{\sigma-1}/T$:
 the energy $\lambda\,\delta\varepsilon_*(T,\hfield)$ satisfies the
 stationarity condition at the temperature $\lambda^{1-\sigma}T$ and the
 parameter $\lambda^{b}\hfield$. The minimiser being unique,
@@ -2216,21 +2249,21 @@ $\delta\varepsilon_*(\lambda^{1-\sigma}T,\lambda^{b}\hfield)=\lambda\,\delta\var
 the first relation of Eq.~\eqref{eq:filt_scalingobs}.
 
 \emph{Entropy.} By Eq.~\eqref{eq:filt_SI},
-$S/V=\lds(\delta\varepsilon_*;\hfield)
-=\lds\big(T^{1/(1-\sigma)}\mathcal E(y);T^{\,b/(1-\sigma)}y\big)$, which is
-$T^{\sigma/(1-\sigma)}\,\lds(\mathcal E(y);y)$ by
+$S/V-\lds_0=\lds_{\rm sing}(\delta\varepsilon_*;\hfield)
+=\lds_{\rm sing}\big(T^{1/(1-\sigma)}\mathcal E(y);T^{\,b/(1-\sigma)}y\big)$, which is
+$T^{\sigma/(1-\sigma)}\,\lds_{\rm sing}(\mathcal E(y);y)$ by
 Eq.~\eqref{eq:filt_shom0} with $\lambda=T^{1/(1-\sigma)}$.
 
 \emph{Conjugate density.} By Eq.~\eqref{eq:filt_dwdh},
 $a=T\,\partial\lds/\partial\hfield|_{\varepsilon}$ at the thermal energy. At a
 fixed $\varepsilon$ the argument $\delta\varepsilon$ changes with the
 parameter at the rate $-d\varepsilon_{\rm reg}/d\hfield$, so that
-$\partial\lds/\partial\hfield|_{\varepsilon}=\lds_\hfield-(d\varepsilon_{\rm reg}/d\hfield)\,\lds_\varepsilon$.
-With $\lds_\varepsilon=1/T$ at the thermal energy,
-$a+d\varepsilon_{\rm reg}/d\hfield=T\,\lds_\hfield(\delta\varepsilon_*;\hfield)$,
+$\partial\lds/\partial\hfield|_{\varepsilon}=\lds_{{\rm sing},\hfield}-(d\varepsilon_{\rm reg}/d\hfield)\,\lds_{{\rm sing},\varepsilon}$.
+With $\lds_{{\rm sing},\varepsilon}=1/T$ at the thermal energy,
+$a+d\varepsilon_{\rm reg}/d\hfield=T\,\lds_{{\rm sing},\hfield}(\delta\varepsilon_*;\hfield)$,
 and the second relation of Eq.~\eqref{eq:filt_shom0d} with
 $\lambda=T^{1/(1-\sigma)}$ gives
-$T\cdot T^{(\sigma-b)/(1-\sigma)}\,\lds_\hfield(\mathcal E(y);y)$.
+$T\cdot T^{(\sigma-b)/(1-\sigma)}\,\lds_{{\rm sing},\hfield}(\mathcal E(y);y)$.
 
 \emph{Heat capacity.} By Eq.~\eqref{eq:filt_SI},
 $c_\mu=\partial\varepsilon_*/\partial T|_{\hfield}$. With
@@ -2239,19 +2272,19 @@ relation of Eq.~\eqref{eq:filt_scalingobs} is
 $T^{\kappa}\,[\mathcal E(y)-b\,y\,\mathcal E'(y)]/(1-\sigma)$.
 
 \emph{Potential.} By Eq.~\eqref{eq:filt_legendre},
-$\delta\omega=\delta\varepsilon_*-T\,\lds(\delta\varepsilon_*;\hfield)
+$\delta\omega=\delta\varepsilon_*-T\,\lds_{\rm sing}(\delta\varepsilon_*;\hfield)
 =T^{1/(1-\sigma)}[\mathcal E(y)-\Phi_S(y)]$. Its derivative with respect to
 $\hfield$ at a fixed $T$ is $T^{(1-b)/(1-\sigma)}\,\Phi'(y)$, and it equals
 $-(a+d\varepsilon_{\rm reg}/d\hfield)$ by Eq.~\eqref{eq:filt_dwdh}; hence
 $\Phi'=-\Phi_a$.
 \end{proof}
-At $y=0$ these relations are Eq.~\eqref{eq:filt_lowT}, with
-$\mathcal E(0)=(\sigma\cA)^{1/(1-\sigma)}$. The susceptibility follows by
+At $y=0$ these relations are Eqs.~\eqref{eq:filt_lowT} and~\eqref{eq:filt_lowTw}, with
+$\mathcal E(0)=\mathcal E_0$. The susceptibility follows by
 one more derivative,
 $\chi=\partial a/\partial\hfield|_{T}=T^{(1-2b)/(1-\sigma)}\,\Phi_a'(y)-d^{2}\varepsilon_{\rm reg}/d\hfield^{2}$.
 No property of the Hamiltonian is used beyond Eq.~\eqref{eq:filt_shom0}:
-the scaling functions of the observables are the \lndos{} and its
-derivatives, evaluated at the thermal energy of unit temperature.
+the scaling functions of the observables are the singular part of the
+\lndos{} and its derivatives, evaluated at the thermal energy of unit temperature.
 
 \paragraph{Quantum critical point.} At a continuous quantum transition
 (Section~\ref{sec:transitions}), let Assumption~\ref{ass:hom0} hold about
@@ -2916,7 +2949,7 @@ in the fields, which shift the levels of the family $k$ by $-Vm_k\hfield_k$,
 \end{gathered}
 \end{equation}
 For $\lds_k=\mathcal{A}_k\,(\delta\varepsilon)^{\sigma_k}$,
-Eq.~\eqref{eq:filt_lowT} gives
+Eq.~\eqref{eq:filt_lowTw} gives
 $\omega_k=-\tfrac{1-\sigma_k}{\sigma_k}(\sigma_k \mathcal{A}_k T)^{1/(1-\sigma_k)}$.
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \emph{Selection by the level count.} For exactly degenerate states,
@@ -5439,7 +5472,7 @@ charge-density wave is activated; and the charge liquid satisfies
 Assumption~\ref{ass:power} with the amplitude $\cA$. Then the lowest levels
 of the two phases differ by $\delta_1=\Delta n_{cf}\,(U-U_c)$ to first order,
 and the condition $\delta_1=-[\omega_{\rm CL}(T_\times)-e_0^{\rm CL}]$ with
-Eq.~\eqref{eq:filt_lowT} gives
+Eq.~\eqref{eq:filt_lowTw} gives
 \begin{equation}\label{eq:fkm_boundary}
   T_\times=\frac{1}{\sigma\cA}\Big[\frac{\sigma}{1-\sigma}\,\Delta n_{cf}\,(U-U_c)\Big]^{1-\sigma}
   \propto(U-U_c)^{1/(\kappa+1)} :
