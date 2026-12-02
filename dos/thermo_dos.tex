@@ -1902,8 +1902,7 @@ as $\delta\varepsilon\to0$ and its slope diverges at $\varepsilon^{\star}$;
 since the slope of a \emph{concave} function does not increase, a vertical
 tangent occurs only at the lower edge of the spectrum. Then
 $\varepsilon^{\star}=\varepsilon_0$, $T^{\star}=0$, the linear term is absent,
-$\lds^{\star}=\lds_0$ is the residual entropy (zero in
-Assumption~\ref{ass:power}), and the levels concerned are those above the
+$\lds^{\star}=\lds_0$ is the residual entropy, and the levels concerned are those above the
 ground state: Assumptions~\ref{ass:power} and~\ref{ass:hom0}, with
 $T\to0$ as the limit in which $\varepsilon_*\to\varepsilon^{\star}$. For
 $\sigma>1$ the singular term is subleading, the slope at
@@ -1926,51 +1925,63 @@ The simplest case of Eq.~\eqref{eq:filt_onehom} is a homogeneity in the
 energy alone, at $\varepsilon^{\star}=\varepsilon_0$ and without a parameter:
 $\lds(\varepsilon_0+\lambda\,\delta\varepsilon)=\lambda^{\sigma}\lds(\varepsilon_0+\delta\varepsilon)$,
 i.e.\ a power of the excitation energy (Eq.~\eqref{eq:tools_hom1}). The
-assumption concerns a range of energies above the ground state; it places no
-separate restriction on the temperature. The results hold at the
-temperatures whose thermal energy lies in that range, and these are the low
-temperatures: for $\sigma<1$ the slope of $\lds$ diverges at the lower
+assumption concerns a range of energies above the ground state.
+The results hold at the temperatures whose thermal energy lies in that range, and these are the low temperatures:
+for $\sigma<1$ the slope of $\lds$ diverges at the lower
 edge, so that by Eq.~\eqref{eq:filt_stat} $\delta\varepsilon_*\to0$ is
 equivalent to $T\to0$.
 
 \begin{assumption}[Power law above the ground state]\label{ass:power}
-With $\delta\varepsilon:=\varepsilon-\varepsilon_0$ the excitation energy per
-unit volume, for $\delta\varepsilon\to0^{+}$,
+With $\delta\varepsilon:=\varepsilon-\varepsilon_0$ the excitation energy, for $\delta\varepsilon\to0^{+}$,
 \begin{equation}\label{eq:filt_stretched}
-  \lds(\varepsilon)=\cA\,(\delta\varepsilon)^{\sigma} ,
-  \quad \cA>0 ,\quad 0<\sigma<1 ,
+  \lds(\varepsilon)=\lds_0+\cA\,(\delta\varepsilon)^{\sigma} ,
+  \quad \lds_0\ge0 ,\quad \cA>0 ,\quad 0<\sigma<1 ,
   \qquad\text{i.e.}\qquad
-  \cN(\enrg)\asymp\exp\left[V\cA\Big(\frac{\enrg-\enrg_0}{V}\Big)^{\sigma}\right]
+  \cN(\enrg)\asymp\exp\left[V\lds_0+V\cA\Big(\frac{\enrg-\enrg_0}{V}\Big)^{\sigma}\right]
 \end{equation}
 to leading order in $\delta\varepsilon$: the level count grows above the ground state
-as a stretched exponential of the excitation energy.\footnote{Precisely,
-$\lds(\varepsilon)=\cA\,(\delta\varepsilon)^{\sigma}\,[1+o(1)]$. Then for
+as a stretched exponential of the energy.\footnote{Precisely,
+$\lds(\varepsilon)-\lds_0=\cA\,(\delta\varepsilon)^{\sigma}\,[1+o(1)]$. Then for
 every $\eta>0$,
-$\cA(1-\eta)(\delta\varepsilon)^{\sigma}\le\lds\le\cA(1+\eta)(\delta\varepsilon)^{\sigma}$
+$\cA(1-\eta)(\delta\varepsilon)^{\sigma}\le\lds-\lds_0\le\cA(1+\eta)(\delta\varepsilon)^{\sigma}$
 at sufficiently small $\delta\varepsilon$. Since
 $\min_\varepsilon[\varepsilon-T\lds(\varepsilon)]$ decreases when $\lds$ is
 increased, $\omega$ lies between the values obtained with the amplitudes
 $\cA(1\pm\eta)$, and the results of Proposition~\ref{prop:power} hold to
 leading order for $T\to0$.}
 \end{assumption}
-The amplitude and the exponent are positive because $\cN$ is non-decreasing,
-and $\lds\to0$ for $\delta\varepsilon\to0$ excludes a residual entropy. The
-condition $\sigma<1$ is required for the thermal excitation energy
-$\delta\varepsilon_*:=\varepsilon_*-\varepsilon_0$ to be positive at every
-$T>0$ and to vanish for $T\to0$: for $\sigma\ge1$ the minimum of
-$\Fen=\varepsilon_0+\delta\varepsilon-T\cA\,(\delta\varepsilon)^{\sigma}$ at
-small $\delta\varepsilon$ and small $T$ stays at $\delta\varepsilon=0$. For
-short-range interactions, $\sigma>1$ is excluded by the concavity of $\lds$.
+The amplitude and the exponent are positive because $\cN$ is non-decreasing.
+The constant $\lds_0=\lim_{\delta\varepsilon\to0}\lds$ is the residual
+entropy per unit volume (Section~\ref{sec:large_ext}); it is zero unless the
+number of ground states is exponential in the size. It does not depend on
+the energy, so that it does not enter the stationarity
+condition~\eqref{eq:filt_stat}: the thermal energy and the heat capacity
+are the same for every $\lds_0$, and the entropy and the potential are
+displaced by $\lds_0$ and $-T\lds_0$.
+
+The condition $0< \sigma < 1$ follows from Eq.~\eqref{eq:filt_stat}, which
+for the power law reads
+$\sigma\cA\,(\delta\varepsilon_*)^{\sigma-1}=1/T$ with
+$\delta\varepsilon_*:=\varepsilon_*-\varepsilon_0$ the thermal excitation
+energy, i.e.\ $T=(\delta\varepsilon_*)^{1-\sigma}/\sigma\cA$. For
+$\sigma<1$ the temperature vanishes with $\delta\varepsilon_*$: the levels
+just above the ground state are those selected at low temperature. For
+$\sigma=1$ the slope is constant, and a single temperature $1/\cA$
+corresponds to the whole range of energies. For $\sigma>1$ the temperature
+diverges for $\delta\varepsilon_*\to0$, whereas the thermal energy
+increases with the temperature ($c_\mu\ge0$) and reaches the ground state
+for $T\to0$.
+For short-range interactions, $\sigma>1$ is excluded by the concavity of $\lds$.
 
 \begin{proposition}[Low-temperature power laws]\label{prop:power}
 Under Assumption~\ref{ass:power}, to leading order for $T\to0$,
 \begin{equation}\label{eq:filt_lowT}
 \begin{gathered}
   \delta\varepsilon_*(T) = (\sigma\cA\,T)^{1/(1-\sigma)} ,\qquad
-  \omega-\varepsilon_0 = -\frac{1-\sigma}{\sigma}\,\delta\varepsilon_* ,\qquad
+  \omega-\varepsilon_0+T\lds_0 = -\frac{1-\sigma}{\sigma}\,\delta\varepsilon_* ,\qquad
   u-\mu n-\varepsilon_0=\delta\varepsilon_* ,
   \\
-  \frac{S}{V} = \cA\,(\delta\varepsilon_*)^{\sigma}=\frac{\delta\varepsilon_*}{\sigma T} ,\qquad
+  \frac{S}{V}-\lds_0 = \cA\,(\delta\varepsilon_*)^{\sigma}=\frac{\delta\varepsilon_*}{\sigma T} ,\qquad
   c_\mu = \frac{\delta\varepsilon_*}{(1-\sigma)\,T} ~.
 \end{gathered}
 \end{equation}
@@ -1981,25 +1992,18 @@ All are powers of $T$:
   \;\Longleftrightarrow\;
   \sigma = \frac{\kappa}{\kappa+1} ,
   \qquad
-  \frac{S}{C_\mu} = \frac{1}{\kappa} .
+  \frac{S-V\lds_0}{C_\mu} = \frac{1}{\kappa} .
 \end{equation}
 \end{proposition}
 \begin{proof}
 The function
-$\Fen(\varepsilon)=\varepsilon_0+\delta\varepsilon-T\cA\,(\delta\varepsilon)^{\sigma}$
-is that of Lemma~\ref{lem:balance}, Eq.~\eqref{eq:tools_edge}: it has its
+$\Fen(\varepsilon)=\varepsilon_0-T\lds_0+\delta\varepsilon-T\cA\,(\delta\varepsilon)^{\sigma}$
+is, up to a term independent of the energy, that of Lemma~\ref{lem:balance}, Eq.~\eqref{eq:tools_edge}: it has its
 minimum where $\sigma\cA\,(\delta\varepsilon_*)^{\sigma-1}=1/T$, which is
 Eq.~\eqref{eq:filt_stat}; there
 $T\cA\,(\delta\varepsilon_*)^{\sigma}=\delta\varepsilon_*/\sigma$, which gives
-$\omega=\Fen(\varepsilon_*)$ and $S/V=\lds(\varepsilon_*)$. Let the power
-law hold, to the stated accuracy, for $\delta\varepsilon<\varepsilon_1$.
-Since $\delta\varepsilon_*\to0$ for $T\to0$, this minimum lies in that range
-at sufficiently low temperature. It is the
-global minimum: for $\delta\varepsilon\ge\varepsilon_1$ the
-bound~\eqref{eq:filt_linbound} gives
-$\Fen-\varepsilon_0\ge\varepsilon_1(1-T/\Tmax)-(c_0+\varepsilon_0/\Tmax)\,T$,
-which is positive at small $T$, whereas
-$\Fen(\varepsilon_*)-\varepsilon_0<0$. Finally $u-\mu n$ and $c_\mu$ follow
+$\omega=\Fen(\varepsilon_*)$ and $S/V=\lds(\varepsilon_*)$.
+Finally $u-\mu n$ and $c_\mu$ follow
 from Eq.~\eqref{eq:filt_SI}, with
 $\partial(\delta\varepsilon_*)/\partial T=\delta\varepsilon_*/(1-\sigma)T$
 from the first relation of Eq.~\eqref{eq:filt_lowT}.
@@ -2010,17 +2014,17 @@ any Hamiltonian that satisfies the assumption, interacting or not, and
 whatever its symmetries.
 
 \paragraph{Inverse relation.} Conversely, let the heat capacity be
-$ c_\mu = \mathcal C_0\,T^{\kappa} $ at low temperature, with $S(T=0)=0$.
+$ c_\mu = \mathcal C_0\,T^{\kappa} $ at low temperature, with $S(T=0)=V\lds_0$.
 Then, by $C_\mu=T\,\partial S/\partial T$ and
 $C_\mu=\partial\langle\hat{\mathcal H}\rangle/\partial T$
 (Eq.~\eqref{eq:filt_mb} and Appendix~\ref{sec:filt_mb}), with
 $u-\mu n\to\varepsilon_0$ for $T\to0$,
-$S/V = \int_0^{T}c_\mu\,dT'/T' = \mathcal C_0T^{\kappa}/\kappa$ and
+$S/V-\lds_0 = \int_0^{T}c_\mu\,dT'/T' = \mathcal C_0T^{\kappa}/\kappa$ and
 $u-\mu n-\varepsilon_0 = \int_0^{T}c_\mu\,dT' = \mathcal C_0T^{\kappa+1}/(\kappa+1)$.
-By Eq.~\eqref{eq:filt_SI} these are $\lds(\varepsilon_*)$ and
+By Eq.~\eqref{eq:filt_SI} these are $\lds(\varepsilon_*)-\lds_0$ and
 $\delta\varepsilon_*$; eliminating $T$,
 \begin{equation}\label{eq:filt_sinv}
-  \lds(\varepsilon) = \frac{\mathcal C_0}{\kappa}
+  \lds(\varepsilon)-\lds_0 = \frac{\mathcal C_0}{\kappa}
   \left(\frac{(\kappa+1)\,\delta\varepsilon}{\mathcal C_0}\right)^{\kappa/(\kappa+1)} ,
 \end{equation}
 which is Eq.~\eqref{eq:filt_stretched}. The parametric relation
@@ -2033,9 +2037,9 @@ function from that of its Laplace transform.}~\cite[Sec.~4.12]{BGT}.
 
 As a test of the assumption, we notice that by Eq.~\eqref{eq:filt_lowT} the ratios
 \[
-  \frac{S}{C_\mu}=\frac1\kappa ,\qquad
+  \frac{S-V\lds_0}{C_\mu}=\frac1\kappa ,\qquad
   \frac{u-\mu n-\varepsilon_0}{T\,c_\mu}=\frac{1}{\kappa+1} ,\qquad
-  \frac{\varepsilon_0-\omega}{T\,c_\mu}=\frac{1}{\kappa(\kappa+1)}
+  \frac{\varepsilon_0-T\lds_0-\omega}{T\,c_\mu}=\frac{1}{\kappa(\kappa+1)}
 \]
 do not depend on the amplitude $\cA$ and give $\kappa$ at each temperature
 without a fit. Their constancy in $T$ and their mutual consistency confirm
@@ -2085,11 +2089,7 @@ corresponding \lndos{} is
 $\lds-\lds_0=n_1[-x\ln x-(1-x)\ln(1-x)]$ with
 $x=\delta\varepsilon/n_1\Delta$, which rises from $\delta\varepsilon=0$ with a
 logarithmically divergent slope (Fig.~\ref{fig:residual}a).
-\emph{(iii)~Residual entropy.} If the number of ground states is exponential
-in the size, $d_0=e^{V\lds_0}$, then $\lds\to\lds_0>0$ for
-$\delta\varepsilon\to0$ and $S\to V\lds_0$ for $T\to0$
-(Section~\ref{sec:frustration}).
-\emph{(iv)~Level counts that are not proportional to the size.} The
+\emph{(iii)~Level counts that are not proportional to the size.} The
 proportionality of $\ln\cN$ to $V$ (Section~\ref{sec:large_ext}), on which
 the definition of $\lds$ rests, is not essential for the exponent. If
 $\ln\cN(\enrg)=B\,(\enrg-\enrg_0)^{\sigma}[1+o(1)]$ in a range of
@@ -2140,7 +2140,7 @@ $\lambda=|x_1|^{-1/a_1}$ shows that $F$ is a power of $|x_1|$ times a
 function of the ratios $x_i/|x_1|^{a_i/a_1}$.} of the energy and
 the parameter.
 \end{assumption}
-At $ \hfield=0 $ this is Assumption~\ref{ass:power} with $ \cA = \lds(1;0) $.
+At $ \hfield=0 $ this is Assumption~\ref{ass:power} with $\lds_0=0$ and $ \cA = \lds(1;0) $; with a residual entropy, the homogeneity is that of $\lds-\lds_0$.
 With $\lambda=|\hfield|^{-1/b}$, the parameter enters $\lds$ only through the
 ratio $x:=\delta\varepsilon/|\hfield|^{1/b}$: in terms of the level count,
 \begin{equation}\label{eq:filt_Nhom0}
@@ -3032,7 +3032,8 @@ Appendix~\ref{app:fkm} for the heat capacity).
 \paragraph{Exponentially many ground states.} If the number of ground
 states is exponential in the size, $d_0=e^{V\lds_0}$, the Boltzmann
 weights tend to $1/d_0$ on the ground states for $T\to0$, and
-$S\to \ln d_0=V\lds_0$. Assumption~\ref{ass:power} fails, and the entropy
+$S\to \ln d_0=V\lds_0$: this is the constant $\lds_0$ of
+Assumption~\ref{ass:power}. The entropy
 sum rule $\int_0^\infty C_\mu\,dT/T=S(\infty)-S(0)$ is reduced by $V\lds_0$.
 For the triangular Ising antiferromagnet $\lds_0=0.323$ per
 spin~\cite{Wannier1950}, for spin ice
@@ -3902,8 +3903,8 @@ Eqs.~\eqref{eq:filt_mb}, \eqref{eq:filt_param} \\[2pt]
 extensive $\ln\cN$ (Section~\ref{sec:large}) &
 $\omega=\min_\varepsilon[\varepsilon-T\lds]$, $S/V=\lds(\varepsilon_*)$,
 Eqs.~\eqref{eq:filt_legendre}, \eqref{eq:filt_SI} \\[2pt]
-\ref{ass:power}: $\lds=\cA\,(\delta\varepsilon)^{\sigma}$ above the ground state &
-$c_\mu\propto T^{\sigma/(1-\sigma)}$, $S/C_\mu=(1-\sigma)/\sigma$,
+\ref{ass:power}: $\lds=\lds_0+\cA\,(\delta\varepsilon)^{\sigma}$ above the ground state &
+$c_\mu\propto T^{\sigma/(1-\sigma)}$, $(S-V\lds_0)/C_\mu=(1-\sigma)/\sigma$,
 Eq.~\eqref{eq:filt_powerT} \\[2pt]
 \ref{ass:hom0}: homogeneous in $(\delta\varepsilon,\hfield)$ above the ground state &
 scaling function, quantum critical fan, Eq.~\eqref{eq:filt_scalingform} \\[2pt]
@@ -4044,8 +4045,7 @@ instances cover the applications.
 The lemma locates the minimum of the local form~\eqref{eq:tools_local},
 which is valid for small $x$ only. It is the global minimum if, as
 $\lambda\to0$, the full function stays positive for $|x|\ge x_1$, while the
-local minimum value is negative; this is how the proof of
-Proposition~\ref{prop:power} uses the bound~\eqref{eq:filt_linbound}. When
+local minimum value is negative. When
 the condition fails, two separate minima can exchange their roles: a
 discontinuous transition.
 
