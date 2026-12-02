@@ -138,8 +138,9 @@ The essay is organised as follows.
   not due to a broken symmetry: competing orders, residual entropy,
   disorder, non-Fermi liquids, and power laws that require no tuning.
 \item \emph{Examples} (Section~\ref{sec:examples}): ideal quantum gases,
-  the transverse-field Ising chain, the Lifshitz transition, the
-  Curie--Weiss model and the Sherrington--Kirkpatrick spin glass, in which
+  the Ising model in the mean-field approximation, the
+  Sherrington--Kirkpatrick spin glass, the Lifshitz transition and the
+  transverse-field Ising chain, in which
   the \lndos{} is known.
 \end{enumerate}
 
@@ -922,7 +923,7 @@ the following questions in turn: at which points of the graph the thermodynamics
 is singular (Section~\ref{sec:forms_regular}); in which variable the
 singularity lies, and where (Section~\ref{sec:forms_classes}); and which
 phenomenon each form of the graph produces
-(Table~\ref{tab:forms}). The
+(Table~\ref{tab:where}). The
 following sections work out the instances: phase transitions and
 crossovers (Section~\ref{sec:transitions}), power laws and exponents
 (Section~\ref{sec:filt_lowenergy}), and the spectra of frustrated,
@@ -963,7 +964,7 @@ in particular, a \emph{crossover} is the image of a regular stretch of the graph
 
 The thermodynamic phenomena can be listed systematically by the ways in
 which $\lds$ can fail to be analytic, or to be strictly concave, in its
-two arguments (Table~\ref{tab:forms}). Two distinctions organise the
+two arguments. Two distinctions organise the
 list: the variable in which $\lds$ is non-analytic, and the position of
 the singular point in that variable.
 
@@ -987,8 +988,8 @@ possibly with a slowly varying factor (Eq.~\eqref{eq:tools_local}).
   on $\hfield$ at a fixed temperature, including $T=0$.
 \end{enumerate}
 A homogeneity of $\lds$ in both arguments combines the two: the
-non-analytic point in the energy carries a field exponent $b$. Each row of
-Table~\ref{tab:forms} is a property of the graph of $\lds$ alone, defined
+non-analytic point in the energy carries a field exponent $b$. Each of these
+non-analyticities is a property of the graph of $\lds$ alone, defined
 for every Hamiltonian, and its image in $\omega$ follows from
 Eq.~\eqref{eq:filt_legendre} by the rules of Appendix~\ref{sec:tools}.
 
@@ -1184,6 +1185,7 @@ the line ends at a critical point (open circle) that is reached only by
 tuning $T$ and $\hfield$ together.}
 \label{fig:where}
 \end{figure}
+
 \begin{table}[htbp]
 \centering
 \small
@@ -1208,86 +1210,6 @@ $\hfield=0$, $T<T_c$, of discontinuous transitions ending at it
 transition line $T_c(\hfield)$ crossed at a generic point; discontinuous
 transition in a parameter at fixed $T$; critical points at $\hfield_c\neq0$,
 located by tuning two parameters (Section~\ref{sec:transitions}) \\
-\bottomrule
-\end{tabular}
-\end{table}
-\begin{table}[htbp]
-\centering
-\small
-\caption{The forms of the \lndos{} and the thermodynamic phenomena they
-produce, by the variable in which $\lds$ is non-analytic.
-$\delta\varepsilon=\varepsilon-\varepsilon_*$, and $t$ is the
-relative distance of $T$ from the temperature that selects
-$\varepsilon_*$.}
-\label{tab:forms}
-\begin{tabular}{p{0.36\linewidth}p{0.30\linewidth}p{0.26\linewidth}}
-\toprule
-Form of $\lds$ & Image in $\omega(T,\hfield)$ & Phenomenon \\
-\midrule
-\multicolumn{3}{l}{\emph{(1) Non-analyticity in the energy, at $\varepsilon_*$ and fixed $\hfield$}} \\[2pt]
-analytic, $\lds_{\varepsilon\varepsilon}<0$; the form changes between two
-energies &
-$\omega$ analytic; the observables change between the two temperatures &
-crossover (Section~\ref{sec:transitions}) \\[2pt]
-kink: the slope drops from $1/T_a$ to $1/T_b$ &
-$\varepsilon_*$ pinned for $T_a\le T\le T_b$: $\omega$ linear in $T$,
-$c_\mu=0$ & edge of a band of levels (Section~\ref{sec:ex_cw}) \\[2pt]
-linear on $[\varepsilon_-,\varepsilon_+]$, concave &
-kink of $\omega$ at $T_1$; $\varepsilon_*$ jumps & discontinuous
-transition, latent heat (Section~\ref{sec:transitions}) \\[2pt]
-non-concave on an interval &
-two minima of $\Fen$ exchange at $T_1$ & discontinuous transition with
-metastable states (Section~\ref{sec:transitions}) \\[2pt]
-$\lds_{\rm sing}\propto-|\delta\varepsilon|^{\sigma}$ leading, $\sigma>2$:
-$\lds_{\varepsilon\varepsilon}(\varepsilon_*)=0$ &
-$c_\mu\propto|t|^{-\alpha}$, $\alpha=(\sigma-2)/(\sigma-1)$ & continuous
-transition, divergent $c_\mu$ (Section~\ref{sec:filt_critical}) \\[2pt]
-$\lds_{\rm sing}\propto-|\delta\varepsilon|^{\sigma}$ subleading to a
-quadratic term, $\sigma>2$ &
-$c_\mu$ finite with a cusp $|t|^{\sigma-2}$, $\alpha=2-\sigma$ &
-continuous transition, finite $c_\mu$ (Section~\ref{sec:filt_critical}) \\[2pt]
-$\lds_{\varepsilon\varepsilon}$ jumps ($\sigma=2$, $B_+\neq B_-$) &
-$c_\mu$ jumps at $T_c$, $\alpha=0$ & mean-field-like transition
-(Sections~\ref{sec:filt_critical}, \ref{sec:ex_cw}) \\[2pt]
-quadratic term with a logarithm &
-$c_\mu\propto\ln(1/|t|)$ & two-dimensional Ising class
-(Section~\ref{sec:filt_nonpower}) \\[2pt]
-essential singularity &
-essential singularity of $\omega$ & Kosterlitz--Thouless transition
-(Section~\ref{sec:filt_nonpower}) \\[2pt]
-power law $\cA(\delta\varepsilon)^{\sigma}$, $\sigma<1$, at the lower edge &
-$c_\mu\propto T^{\sigma/(1-\sigma)}$ & low-temperature power laws, gapless
-phases, Fermi and non-Fermi liquids, two-level systems
-(Sections~\ref{sec:filt_power_mb}, \ref{sec:disorder}--\ref{sec:soc}) \\[2pt]
-$\lds-\lds_0\propto-x\ln x$ at the lower edge, $x\propto\delta\varepsilon/\Delta$ &
-$c_\mu\propto(\Delta/T)^{2}e^{-\Delta/T}$ & gap above the ground
-state (Section~\ref{sec:filt_power_mb}) \\[2pt]
-$\lds\to\lds_0>0$ at the lower edge &
-$S\to V\lds_0$ for $T\to0$ & residual entropy, frustration
-(Section~\ref{sec:frustration}) \\[2pt]
-rise of $\lds$ to $\lds_0$ within a width $W$ above the edge &
-maximum of $c_\mu$ at $T\sim W$ with a $T^{-2}$ tail & narrow group of
-levels, frustration (Section~\ref{sec:frustration}) \\[2pt]
-several families of levels, $\lds=\max_k\lds_k$ &
-$\omega=\min_k\omega_k$; exchanges of the minimum & competing orders,
-order by disorder (Section~\ref{sec:frustration}) \\[2pt]
-essential singularity at the lower edge &
-transition rounded, no exponent & Lifshitz tail, disorder
-(Section~\ref{sec:disorder}) \\[2pt]
-\midrule
-\multicolumn{3}{l}{\emph{(1) and (2) combined: homogeneity in both arguments}} \\[2pt]
-homogeneous in $(\delta\varepsilon,\hfield)$ about $\varepsilon_*$ &
-$\omega_{\rm sing}$ a scaling function of $\hfield/|t|^{\Delta_\hfield}$ &
-scaling, exponents (Sections~\ref{sec:filt_scaling0}, \ref{sec:filt_critical}) \\[2pt]
-\midrule
-\multicolumn{3}{l}{\emph{(2) Non-analyticity in the parameter, at $\hfield_c$ and fixed $T$}} \\[2pt]
-$\lds=\max(\lds_+,\lds_-)$ of two families: kink in $\hfield$ at fixed
-$\varepsilon$ &
-kink of $\omega$ in $\hfield$; $a$ jumps & discontinuous transition in a
-parameter (Section~\ref{sec:transitions}) \\[2pt]
-lower edge $\varepsilon_0(\hfield)$ non-analytic &
-$\omega(0,\hfield)=\varepsilon_0(\hfield)$ non-analytic & quantum transition
-(Sections~\ref{sec:transitions}, \ref{sec:filt_scaling0}) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1619,8 +1541,7 @@ the thermodynamic consequences.
   $T_1\Delta s\,\delta(T-T_1)$: the latent heat is the weight of a delta
   function in the heat capacity.
 \end{itemize}
-The singularity of $\omega$ lies in the selection of the energy and \emph{not in
-the form of $\lds$}: the slope and the curvature of $\lds$ are finite at
+The singularity of $\omega$ lies in the selection of the energy and a specific form of $\lds$: the slope and the curvature of $\lds$ are finite at
 $\varepsilon_-$ from below and at $\varepsilon_+$ from above, and no exponent
 is associated with the transition. The forms of $\lds$ below
 $\varepsilon_-$ and above $\varepsilon_+$ are those of the two phases: each
@@ -1643,7 +1564,7 @@ its curvature $\lds_{\varepsilon\varepsilon}$ vanishes on the whole interval.
 The levels in this interval include the phase-separated states: a fraction
 $x$ of the sample has the energy density $\varepsilon_+$ and the fraction
 $1-x$ has $\varepsilon_-$, the interface between them costing an energy that
-is \emph{not extensive}. In this region, the energies of the two parts add, as independent subsystems,
+is \emph{not extensive}. In this region, the energies of the two parts add, as quasi-independent subsystems,
 $\varepsilon=(1-x)\,\varepsilon_-+x\,\varepsilon_+$, and every pair of levels
 of the two parts is a level of the sample, so that the level counts multiply:
 with $\cN_V(V\varepsilon)\asymp e^{V\lds(\varepsilon)}$
@@ -1659,27 +1580,10 @@ right-hand side is linear in $\varepsilon$ and agrees with $\lds$ at
 $\varepsilon_-$ and $\varepsilon_+$, i.e.\ it is the common tangent. Since
 the graph of $\lds$ also lies on or below its tangent of slope $1/T_1$
 (Section~\ref{sec:large_laplace}), $\lds$ coincides with the common tangent
-on the interval. Then
-$\Fen[T_1]$ is constant on the interval: at $T_1$, and only at $T_1$, every
-energy of the interval is a minimiser. At $T\neq T_1$ the function $\Fen$,
-which is convex because $\lds$ is concave, has a single local minimum, the
-global one: a metastable state would be a second local minimum, separated
-from the first by a maximum of $\Fen$, which a convex function does not
-have, and an interval of minimisers would be a second linear stretch of
-$\lds$ with the slope $1/T\neq1/T_1$, i.e.\ another discontinuous transition.
-There is therefore no metastable state for $V\to\infty$.\footnote{At a
-finite size the interface between the two phases, whose free energy grows
-as its area $V^{(d-1)/d}$, reduces the number of phase-separated levels by
-a factor that is exponential in the area, so that $\lds_V$ lies below the
-common tangent on the interval by $O(V^{-1/d})$ and $\Fen$ has two separate
-minima near $T_1$. This is the metastability of a finite system; it
-disappears in the limit.}
-
+on the interval.
 \emph{(ii)~Non-concave \lndos{}} (possible for \emph{long-range} interactions). The
 common tangent lies strictly above the graph of $\lds$ between the two
-points of contact. Since the minimiser lies outside this interval at
-$T\neq T_1$, $\Fen(\varepsilon)>\omega(T)$ on the interval at every
-temperature: no temperature selects these levels. For $T$ near $T_1$,
+points of contact. For $T$ near $T_1$,
 $\Fen$ has two separate local minima, at
 $\varepsilon_-(T)<\varepsilon_+(T)$, with the values
 $\omega_\mp(T):=\Fen(\varepsilon_\mp(T))$, which are equal only at $T_1$, and
@@ -1692,69 +1596,117 @@ Eq.~\eqref{eq:filt_laplace_log} its weight in $\Xi$ relative to that of the
 global minimum is $e^{-V|\omega_+-\omega_-|/T}$, which vanishes for
 $V\to\infty$; it therefore does not contribute to $\omega$.
 
-\paragraph{Discontinuous transition in a parameter.} The same exchange
+\paragraph{Discontinuous transition in a parameter.} The same scenario
 occurs as a function of a parameter $\hfield$ at a fixed temperature,
-including $T=0$. Let the levels consist of two families, i.e.\ two disjoint
-sets of eigenstates, with the level counts $\cN_\pm$, the \lndos{}
-$\lds_\pm(\varepsilon;\hfield)$ and the conjugate densities $a_+>a_-$. The
-level counts add, $\cN=\cN_++\cN_-$, and since $\Xi$ is linear in $\rho$
-(Section~\ref{sec:filt_dist}), $\Xi=\Xi_++\Xi_-$. Since both terms are
-positive and neither exceeds the larger of the two,
-$\max(\Xi_+,\Xi_-)\le\Xi\le2\max(\Xi_+,\Xi_-)$; taking $-(T/V)\ln$ of
-the three members encloses $\omega$ between $\min(\omega_+,\omega_-)$ and
-$\min(\omega_+,\omega_-)-T\ln2/V$, so that for $V\to\infty$
+including $T=0$. Let the eigenstates of $\hat{\mathcal H}(\hfield)$ be
+divided into two families, i.e.\ two \emph{disjoint} sets whose union is the
+set of all eigenstates (e.g.\ the states of positive and of negative
+magnetisation), with the level counts $\cN_\pm(\enrg;\hfield)$. Every
+eigenstate is counted in exactly one family, so that $\cN=\cN_++\cN_-$ at
+every energy and every size: this relation is exact. The assumption is that
+each family has a \lndos{},
+$\lds_\pm(\varepsilon;\hfield):=\lim_{V\to\infty}V^{-1}\ln\cN_\pm(V\varepsilon;\hfield)$.
+Both counts being positive,
+$\max(\cN_+,\cN_-)\le\cN\le2\max(\cN_+,\cN_-)$; the logarithm of the three
+members, divided by $V$, gives for $V\to\infty$
+\begin{equation}\label{eq:filt_smax}
+  \lds(\varepsilon;\hfield)
+  =\max\big[\lds_+(\varepsilon;\hfield),\,\lds_-(\varepsilon;\hfield)\big] ,
+\end{equation}
+since the factor $2$ contributes $\ln2/V\to0$: at each energy the \lndos{} is
+that of the family with the larger number of levels. Inserted in
+Eq.~\eqref{eq:filt_legendre}, with
+$\varepsilon-T\max(\lds_+,\lds_-)=\min_\pm[\varepsilon-T\lds_\pm]$,
+Eq.~\eqref{eq:filt_smax} gives
 \begin{equation}\label{eq:filt_two}
   \omega=\min(\omega_+,\omega_-) ,\qquad
-  \omega_\pm(T,\hfield):=\min_\varepsilon\big[\varepsilon-T\,\lds_\pm(\varepsilon;\hfield)\big] ,
-  \qquad
-  \frac{\partial\omega_\pm}{\partial\hfield}\bigg|_{T}=-a_\pm .
+  \omega_\pm(T,\hfield):=\min_\varepsilon\big[\varepsilon-T\,\lds_\pm(\varepsilon;\hfield)\big]
+  =\varepsilon_*^{\pm}-T\,\lds_\pm(\varepsilon_*^{\pm};\hfield) ,
 \end{equation}
-The last relation is Eq.~\eqref{eq:filt_dwdh} for each family; it is due to
-the explicit dependence of $\lds_\pm$ on the field at a fixed energy. If
-$\omega_+=\omega_-$ at $\hfield_c(T)$, then to first order in
-$\hfield-\hfield_c$
+with $\varepsilon_*^{\pm}(T,\hfield)$ the thermal energy of each family, at
+which $\partial\lds_\pm/\partial\varepsilon=1/T$
+(Eq.~\eqref{eq:filt_stat}).
+
+In the graph of the \lndos{}, the tangent of slope $1/T$ to $\lds_\pm$ is the
+line $\varepsilon\mapsto(\varepsilon-\omega_\pm)/T$, which meets the energy
+axis at $\omega_\pm$. The family whose tangent lies higher has the smaller
+$\omega_\pm$ and is the one selected by Eq.~\eqref{eq:filt_two}. The
+parameter displaces the two graphs: by Eq.~\eqref{eq:filt_gibbs} for each
+family,
 \[
-  \omega(T,\hfield)=\omega(T,\hfield_c)-a_\pm\,(\hfield-\hfield_c)
-  \qquad(\hfield\gtrless\hfield_c) :
+  \frac{\partial\lds_\pm}{\partial\hfield}\bigg|_{\varepsilon_*^{\pm}}=\frac{a_\pm}{T} ,
+  \qquad\text{equivalently}\qquad
+  \frac{\partial\omega_\pm}{\partial\hfield}\bigg|_{T}=-a_\pm
 \]
-the family with the larger conjugate density is selected at the larger
-field. The potential has a kink at $\hfield_c$, the conjugate density
-$a=-\partial\omega/\partial\hfield$ jumps from $a_-$ to $a_+$, and
+(Eq.~\eqref{eq:filt_dwdh}), with $a_\pm$ the conjugate density of each
+family. Let $a_+>a_-$. If the two tangents coincide at
+$\hfield^\star(T)$, i.e.\ if the two graphs have a common tangent of slope
+$1/T$ there, the tangent of the family $+$ lies higher for
+$\hfield>\hfield^\star$ and that of the family $-$ for
+$\hfield<\hfield^\star$. At $\hfield^\star$ the thermal energy therefore
+jumps from $\varepsilon_*^{-}$ to $\varepsilon_*^{+}$, the entropy per unit
+volume from $\lds_-(\varepsilon_*^{-})$ to $\lds_+(\varepsilon_*^{+})$, and
+the conjugate density $a=T\,\partial\lds/\partial\hfield|_{\varepsilon_*}$ from
+$a_-$ to $a_+$. Correspondingly, to first order in $\hfield-\hfield^\star$,
+\[
+  \omega(T,\hfield)=\omega(T,\hfield^\star)-a_\pm\,(\hfield-\hfield^\star)
+  \qquad(\hfield\gtrless\hfield^\star) :
+\]
+the potential has a kink at $\hfield^\star$, and
 $\chi=\partial a/\partial\hfield$ contains the term
-$(a_+-a_-)\,\delta(\hfield-\hfield_c)$. This is the exchange of the two
-minima of $\Fen$ at $T_1$ with the parameter in the place of the
-temperature: the two families play the part of the two phases, and the
-equality $\omega_+=\omega_-$ at $\hfield_c$ that of Eq.~\eqref{eq:filt_equal}.
-With short-range interactions the phase-separated levels exist here as
-well: a state in which a fraction $x$ of the sample belongs to the family
-$+$ has the conjugate density $(1-x)a_-+xa_+$ and the potential
-$(1-x)\omega_-+x\omega_+$, up to the non-extensive energy of the interface.
-These levels add to the level count without changing the minimum, since
-their potential equals $\omega$ only at $\hfield_c$, where every $x$ is
-selected, exactly as the phase-separated levels of case~(i) are minimisers
-only at $T_1$; the two-family description, which omits them, gives the same
-$\omega$. Two cases are distinguished.
+$(a_+-a_-)\,\delta(\hfield-\hfield^\star)$. This is the common-tangent
+construction of the transition at $T_1$, with the parameter in the place of
+the temperature: the two families take the part of the two phases, and the
+condition $\omega_+=\omega_-$ at $\hfield^\star$ that of
+Eq.~\eqref{eq:filt_equal}.
+
+Where the graphs of $\lds_+$ and $\lds_-$ cross with different slopes, the
+maximum~\eqref{eq:filt_smax} has a kink at which its slope increases, and it
+is not concave there. With short-range interactions $\lds$ is concave: the
+phase-separated levels of case~(i), in which a fraction $x$ of the sample is
+in a state of one family and the fraction $1-x$ in a state of the other, are
+part of the level count and replace the kink by the linear piece of the
+common tangent. Since the minimum in Eq.~\eqref{eq:filt_legendre} is the same
+for a function and for its concave hull (Section~\ref{sec:large_laplace}),
+Eq.~\eqref{eq:filt_two} holds in both cases; the phase-separated levels are
+selected only at $\hfield^\star$, where every fraction $x$ gives the same
+potential.
+
+Two cases are distinguished.
 \begin{itemize}\setlength{\itemsep}{0pt}
-\item \emph{Spontaneous order.} If the levels of one family at $\hfield$
-  are those of the other at $-\hfield$,
-  $\lds_+(\varepsilon;\hfield)=\lds_-(\varepsilon;-\hfield)$, then
-  $\omega_+(T,\hfield)=\omega_-(T,-\hfield)$ by Eq.~\eqref{eq:filt_two}.
-  The two potentials are equal at $\hfield_c=0$, and their derivatives
-  there are opposite, $a_\pm=\pm m$ with $m\ge0$, at every temperature.
-  Hence, where $m\neq0$,
-  $\omega(T,\hfield)=\omega(T,0)-m|\hfield|+O(\hfield^{2})$, and the conjugate
-  density jumps from $-m$ to $m$ upon $\hfield$ changing from $0^-$ to $0^+$.
-  This is a discontinuous transition in the field at every temperature at
-  which $m(T)\neq0$. The onset of the order itself with decreasing $T$ at
-  $\hfield=0$, where $m(T)$ vanishes continuously at $T_c$ (as in the Ising
-  model), is the continuous transition of the next paragraph: the line
-  $\hfield_c=0$, $T<T_c$, of discontinuous transitions ends at the critical
-  point.
-\item \emph{Zero temperature.} For $T\to0$, $\omega_\pm(T,\hfield)$ tends to
-  $\varepsilon_0^{\pm}(\hfield)$, the lowest level of each family, and Eq.~\eqref{eq:filt_two} becomes
-  $\varepsilon_0=\min(\varepsilon_0^{+},\varepsilon_0^{-})$. This is the
-  discontinuous quantum transition described below: it is the end point at
-  $T=0$ of the line $\hfield_c(T)$ of discontinuous transitions.
+\item \emph{Spontaneous order.} Let the levels of one family at the field
+  $\hfield$ be those of the other at $-\hfield$, so that at every energy
+  $\lds_+(\varepsilon;\hfield)=\lds_-(\varepsilon;-\hfield)$. This is a
+  relation between the two \lndos{} at the same energy and opposite fields;
+  the temperature does not appear in it. The two graphs coincide at
+  $\hfield=0$, and by Eq.~\eqref{eq:filt_smax}
+  $\lds(\varepsilon;\hfield)=\lds_+(\varepsilon;|\hfield|)$ where $\lds_+$
+  increases with the field, i.e.
+  \[
+    \lds(\varepsilon;\hfield)=\lds(\varepsilon;0)
+    +|\hfield|\,\frac{\partial\lds_+}{\partial\hfield}\bigg|_{\varepsilon,\,\hfield=0}+O(\hfield^{2}) :
+  \]
+  the \lndos{} has a kink in the field at $\hfield^\star=0$, at every energy
+  at which $\partial\lds_+/\partial\hfield\neq0$. This is case~(d) with a
+  curve of non-analytic points parallel to the energy axis. By
+  Eq.~\eqref{eq:filt_dwdh} the conjugate density is $a=\pm m$ for
+  $\hfield\to0^{\pm}$, with the spontaneous value
+  $m(T):=T\,\partial\lds_+/\partial\hfield|_{\varepsilon_*(T),\,\hfield=0}\ge0$,
+  and $\omega(T,\hfield)=\omega(T,0)-m|\hfield|+O(\hfield^{2})$. The
+  transition in the field is discontinuous at every temperature whose
+  thermal energy lies in the range of energies with the kink. The onset of
+  the order with decreasing $T$ at $\hfield=0$, where $m(T)$ vanishes
+  continuously at $T_c$, is the continuous transition of the next paragraph:
+  the line $\hfield^\star=0$, $T<T_c$, of discontinuous transitions ends at
+  the critical point. The Ising model in the mean-field approximation is
+  worked out in Section~\ref{sec:ex_mf}.
+\item \emph{Zero temperature.} The lower edge of the
+  maximum~\eqref{eq:filt_smax} is the lower of the two edges
+  $\varepsilon_0^{\pm}(\hfield)$, the lowest levels of the two families:
+  $\varepsilon_0=\min(\varepsilon_0^{+},\varepsilon_0^{-})$, which is
+  Eq.~\eqref{eq:filt_two} for $T\to0$. This is the discontinuous quantum
+  transition described below, the end point at $T=0$ of the line
+  $\hfield^\star(T)$.
 \end{itemize}
 
 \paragraph{Continuous transition.} The curvature of the \lndos{} vanishes at
@@ -1800,62 +1752,32 @@ $V\to\infty$ the distribution of the energy per unit volume has the width
 $(T^{2}c_\mu/V)^{1/2}\to0$ (Eq.~\eqref{eq:filt_gauss}): the Boltzmann factor
 probes the single energy $\varepsilon_*(T)$, and a non-analytic point of
 $\lds$ at $\varepsilon_\times$ makes $\omega$ non-analytic at $T_\times$,
-which is a transition, case~(b). The sharp change of the spectrum that
-underlies a crossover lies in one of two other places.
-\begin{enumerate}[label=(\roman*),itemsep=0pt]
-\item \emph{In the spectrum of the single excitations}, i.e.\ of the
-  excitations of which the many-body levels are sums, as in
-  Eq.~\eqref{eq:tfim_levels}; their energies are of order $T$, not of
-  order $V$. Examples of a sharp point of this spectrum, at an energy
-  $E_\times$, are a gap, a band edge and the upper edge of the phonon
-  spectrum. The thermal occupation of an
-  excitation varies with its energy on the scale $T$
-  (Section~\ref{sec:filt_dist}), so that the point enters $\omega(T)$
-  through an integral over an interval of width $T$, as in
-  Eq.~\eqref{eq:tfim_omega}. The integral is analytic in $T$, and so is $\lds$;
-  the observables change over the range $T\sim E_\times$. A measurement
-  with a resolution finer than $T$ locates the point: the spectroscopy of
-  the single excitations, or the thermodynamics for $T\to0$ as a function of
-  a parameter $\hfield$ on which $E_\times$ depends. If $E_\times(\hfield)$
-  vanishes at some $\hfield_c$, the crossover line
-  $T_\times\sim E_\times(\hfield)$ ends at $T=0$ in a quantum transition,
-  discontinuous or continuous as described below; the transverse-field
-  Ising chain of Section~\ref{sec:ex_tfim}, whose quasiparticle gap
-  vanishes at the critical coupling, is an example.
-\item \emph{In the spectrum at a neighbouring value of a parameter.} A
-  transition that exists for $V=\infty$ or at $\hfield=0$ appears at a finite
-  size or in a non-zero field as a crossover, which extends over
-  $|t|\lesssim V^{-1/\nu_*}$ (Eq.~\eqref{eq:filt_fss}) or
-  $|t|\lesssim|\hfield|^{1/\Delta_\hfield}$ (Eq.~\eqref{eq:filt_crit}), with
-  $t$ the relative distance of the temperature from the transition. In the
-  limit $V\to\infty$ or $\hfield\to0$ the range shrinks to a point, and the
-  crossover becomes the discontinuous or the continuous transition.
-\end{enumerate}
+which is a transition, case~(b).
 
 \paragraph{Quantum transition.} At $T=0$ the thermal energy is the
 ground-state energy per unit volume $\varepsilon_0(\hfield)$, the lower edge
-of the spectrum, and a transition as a function of a parameter $\hfield$ is
-a non-analyticity of $\varepsilon_0(\hfield)$ at some $\hfield_c$. At a finite
-size the eigenvalues of $\hat{\mathcal H}(\hfield)$ can be followed as
-analytic functions of $\hfield$, and the lowest eigenvalue
-$\enrg_0(\hfield)$ is non-analytic only where two of them cross. Two
-eigenvalues that approach each other as $\hfield$ varies cross only if the
-two eigenstates belong to different sectors of a symmetry of
-$\hat{\mathcal H}(\hfield)$; otherwise they repel each other (an
+of the \lndos{} $\lds(\varepsilon;\hfield)$, and a transition as a function
+of a parameter $\hfield$ is a non-analyticity of $\varepsilon_0(\hfield)$ at
+some $\hfield_c$ (case~(c)). At a finite size the eigenvalues of
+$\hat{\mathcal H}(\hfield)$ can be followed as analytic functions of
+$\hfield$, and the lowest eigenvalue $\enrg_0(\hfield)$ is non-analytic only
+where two of them become degenerate. Near such a point the two eigenvalues
+either cross or approach each other to a smallest distance $2|W|$ (an
 \emph{avoided crossing})\footnote{\label{fn:crossing}In the subspace of the
 two eigenstates $|1\rangle$ and $|2\rangle$ at a nearby value of the
 parameter, $\hat{\mathcal H}(\hfield)$ is a $2\times2$ matrix with the
 diagonal elements $\enrg_1(\hfield)$, $\enrg_2(\hfield)$ and the
 off-diagonal element $W(\hfield)$. Its eigenvalues are
 $\tfrac12(\enrg_1+\enrg_2)\pm[\tfrac14(\enrg_1-\enrg_2)^{2}+|W|^{2}]^{1/2}$.
-They coincide only if $\enrg_1=\enrg_2$ and $W=0$ at the same $\hfield$,
-which the variation of the single parameter $\hfield$ does not achieve in
-general; their smallest distance, the gap, is $2|W|$. The element $W$
-vanishes at every $\hfield$ if an operator $\hat Q$ commutes with
-$\hat{\mathcal H}(\hfield)$ at every $\hfield$ and the two states are
-eigenstates of $\hat Q$ with different eigenvalues $Q_1\neq Q_2$: then
-$0=\langle1|[\hat Q,\hat{\mathcal H}]|2\rangle=(Q_1-Q_2)\,W$. This is the
-non-crossing rule~\cite{vonNeumannWigner1929}, \cite[\S79]{LandauLifshitz3}.}.
+They coincide only if $\enrg_1=\enrg_2$ and $W=0$ at the same $\hfield$;
+otherwise their smallest distance, the gap, is $2|W|$. A sufficient
+condition for $W=0$ is that the two states are eigenstates, with different
+eigenvalues, of an operator that commutes with $\hat{\mathcal H}(\hfield)$
+(non-crossing rule~\cite{vonNeumannWigner1929},
+\cite[\S79]{LandauLifshitz3}).}. The reason for the degeneracy, a symmetry
+or an accidental coincidence, does not enter the following: for
+$V\to\infty$ the two cases have the same $\varepsilon_0(\hfield)$ if the gap
+is $o(V)$.
 
 (i)~\emph{Discontinuous.} This is the case $T=0$ of
 Eq.~\eqref{eq:filt_two}. Let $\enrg_\pm(\hfield)$ be the lowest eigenvalues of
@@ -1863,8 +1785,7 @@ two families of eigenstates whose conjugate densities
 $a_\pm=-V^{-1}\partial\enrg_\pm/\partial\hfield$ (Eq.~\eqref{eq:filt_HF})
 differ, so that the slopes of the two eigenvalues differ by an amount of
 order $V$. Where they exchange, the lowest eigenvalue is
-$\enrg_0=\tfrac12(\enrg_++\enrg_-)-[\tfrac14(\enrg_+-\enrg_-)^{2}+|W|^{2}]^{1/2}$
-(footnote~\ref{fn:crossing}), which is a crossing for $W=0$ and an avoided
+$\enrg_0=\tfrac12(\enrg_++\enrg_-)-[\tfrac14(\enrg_+-\enrg_-)^{2}+|W|^{2}]^{1/2}$, which is a crossing for $W=0$ and an avoided
 crossing otherwise. If the gap $2|W|$ is $o(V)$, the limit
 $\varepsilon_0=\lim_{V\to\infty}\enrg_0/V$ is
 $\min(\varepsilon_0^{+},\varepsilon_0^{-})$ in both cases. Then
@@ -1887,27 +1808,16 @@ every $\hfield$ but changes its form between $\hfield_1$ and $\hfield_2$,
 the ground state changes its character gradually in that interval, and
 so do the conjugate density $a=-\partial\varepsilon_0/\partial\hfield$ and
 the form of $\lds$ above the edge: a \emph{quantum crossover}, with
-nothing singular. The sharp feature that underlies it lies in the same
-two places as for the thermal crossover. (i)~In the spectrum of the single
-excitations: if the gap $E_\times(\hfield)$ has a minimum $E_{\min}>0$ at
-some $\hfield_\times$ instead of vanishing, the crossover line
-$T_\times\sim E_\times(\hfield)$ does not reach $T=0$, and the
-observables at $T>0$ change gradually across $\hfield_\times$; at $T=0$
-nothing happens at all. (ii)~In the spectrum at a neighbouring value of a
-second parameter: a quantum transition that exists at $\hfield'=0$ appears
-at $\hfield'\neq0$ as a crossover, extending over an interval of $\hfield$
-about $\hfield_c$ whose width vanishes as a power of $\hfield'$ (as
-$|t|\lesssim|\hfield|^{1/\Delta_\hfield}$ in case~(ii) above); an example is
-the transverse-field Ising chain in an additional longitudinal field, which
-mixes the two sectors of the symmetry and turns the crossing of the two
-lowest levels into an avoided one. Likewise, at every finite size the
-lowest eigenvalue $\enrg_0(\hfield)$ is analytic through an avoided
-crossing (footnote~\ref{fn:crossing}), and a quantum transition appears as
-a crossover extending over the interval
-$|\hfield-\hfield_c|\lesssim2|W|/V|a_+-a_-|$ of the parameter in which the
-two lowest levels are closer than the gap $2|W|$; the kink of
-$\varepsilon_0$ appears in the limit $V\to\infty$ exactly as the kink of
-$\omega(T)$ in Section~\ref{sec:filt_size}.
+nothing singular.
+
+At a finite size this is always the case: the lowest eigenvalue
+$\enrg_0(\hfield)$ is analytic through an avoided crossing
+(footnote~\ref{fn:crossing}), and a quantum transition appears as a
+crossover in the interval
+$|\hfield-\hfield_c|\lesssim2|W|/V|a_+-a_-|$ of the parameter, in which the
+two lowest levels are closer than the gap $2|W|$. The kink of
+$\varepsilon_0$ appears in the limit $V\to\infty$, as the kink of
+$\omega(T)$ does in Section~\ref{sec:filt_size}.
 
 \section{Power laws and exponents from the spectrum}
 \label{sec:filt_lowenergy}
@@ -1915,6 +1825,16 @@ $\omega(T)$ in Section~\ref{sec:filt_size}.
 Eq.~\eqref{eq:filt_legendre} turns an assumption on the form of
 $\lds$, i.e.\ on the many-body level count on the
 logarithmic scale, into a statement on the observables (see Table~\ref{tab:tools}).
+In the homogeneity assumptions of this section the arguments of $\lds$ are
+dimensionless numbers: the energy per unit volume is measured in units of a
+coupling $J$ of the Hamiltonian, and the size $V$ is the number of
+components.\footnote{Lengths are measured in units of the lattice spacing
+$a_0$, wave vectors in units of $1/a_0$, and a parameter $\hfield$ in the
+units in which it enters the Hamiltonian, divided by $J$ where it is an
+energy. A homogeneity relation compares the level counts of one Hamiltonian,
+with $J$ and $a_0$ fixed, at different values of these numbers. It is a
+property of the spectrum and not a consequence of dimensional analysis; the
+exponents have to be obtained from the Hamiltonian.}
 
 The assumptions of this section are instances of a single statement about a reference energy
 $\varepsilon^{\star}$: near it, $\lds$ is the sum of its tangent and of a
@@ -1927,11 +1847,11 @@ singular part without an intrinsic scale,
   =\lambda^{\sigma}\lds_{\rm sing}(\delta\varepsilon;\hfield) ,
 \end{equation}
 with $1/T^{\star}$ the slope of $\lds$ at $\varepsilon^{\star}$, i.e.\
-$T^{\star}$ the temperature that selects $\varepsilon^{\star}$
+$T^{\star}$ the temperature corresponding to $\varepsilon^{\star}$
 (Eq.~\eqref{eq:filt_stat}). The exponent decides where the reference
 energy can lie. For $\sigma<1$ the singular term dominates the linear one
 as $\delta\varepsilon\to0$ and its slope diverges at $\varepsilon^{\star}$;
-since the slope of a concave function does not increase, a vertical
+since the slope of a \emph{concave} function does not increase, a vertical
 tangent occurs only at the lower edge of the spectrum. Then
 $\varepsilon^{\star}=\varepsilon_0$, $T^{\star}=0$, the linear term is absent,
 $\lds^{\star}=\lds_0$ is the residual entropy (zero in
@@ -1947,12 +1867,24 @@ as the limit. The minimisation is the same in both cases
 competing terms), and so is the status of the results: they hold to
 leading order as $T\to T^{\star}$, which is $T\to0$ at the lower edge and
 $T\to T_c$ in the interior. A singular term with $\sigma<1$ at an interior
-energy is possible only for a non-concave $\lds$ (long-range
+energy is possible only for a \emph{non-concave} $\lds$ (long-range
 interactions); it is then a point across which the thermal energy jumps
 (Section~\ref{sec:transitions}, case~(ii)), not a critical point.
 
-\subsection{Low-temperature power laws}
+\subsection{Power law in the energy above the ground state}
 \label{sec:filt_power_mb}
+
+The simplest case of Eq.~\eqref{eq:filt_onehom} is a homogeneity in the
+energy alone, at $\varepsilon^{\star}=\varepsilon_0$ and without a parameter:
+$\lds(\varepsilon_0+\lambda\,\delta\varepsilon)=\lambda^{\sigma}\lds(\varepsilon_0+\delta\varepsilon)$,
+i.e.\ a power of the excitation energy (Eq.~\eqref{eq:tools_hom1}). The
+assumption concerns a range of energies above the ground state; it places no
+separate restriction on the temperature. The results hold at the
+temperatures whose thermal energy lies in that range, and these are the low
+temperatures: for $\sigma<1$ the slope of $\lds$ diverges at the lower
+edge, so that by Eq.~\eqref{eq:filt_stat} $\delta\varepsilon_*\to0$ is
+equivalent to $T\to0$.
+
 \begin{assumption}[Power law above the ground state]\label{ass:power}
 With $\delta\varepsilon:=\varepsilon-\varepsilon_0$ the excitation energy per
 unit volume, for $\delta\varepsilon\to0^{+}$,
@@ -1980,7 +1912,7 @@ $\delta\varepsilon_*:=\varepsilon_*-\varepsilon_0$ to be positive at every
 $T>0$ and to vanish for $T\to0$: for $\sigma\ge1$ the minimum of
 $\Fen=\varepsilon_0+\delta\varepsilon-T\cA\,(\delta\varepsilon)^{\sigma}$ at
 small $\delta\varepsilon$ and small $T$ stays at $\delta\varepsilon=0$. For
-short-range interactions $\sigma>1$ is excluded by the concavity of $\lds$.
+short-range interactions, $\sigma>1$ is excluded by the concavity of $\lds$.
 
 \begin{proposition}[Low-temperature power laws]\label{prop:power}
 Under Assumption~\ref{ass:power}, to leading order for $T\to0$,
@@ -2064,13 +1996,17 @@ e.g.\ a logarithm (Section~\ref{sec:filt_nonpower}).
 
 \paragraph{Spectra that violate the assumption.}
 \emph{(i)~Power-law level count.} If the level count itself is a power,
-$\cN(\enrg)\propto(\enrg-\enrg_0)^{p}$, Eq.~\eqref{eq:filt_laplace} gives
+$\cN(\enrg)\propto(\enrg-\enrg_0)^{p}$ with $p>0$ (the count is
+non-decreasing, which excludes $p<0$, and $p=0$ is a single level),
+Eq.~\eqref{eq:filt_laplace} gives
 $e^{\beta\enrg_0}\Xi\propto\Gamma(p+1)\,T^{p}$ and $C_\mu=p$,
-independent of $T$: equipartition (the classical ideal gas of $N$ particles
-has $\cN\propto E^{3N/2}$).
+independent of $T$ and of the size: equipartition (the classical ideal gas
+of $N$ particles has $\cN\propto E^{3N/2}$).
 A heat capacity proportional to the size, $C_\mu=Vc_\mu$ with a $c_\mu$
-that vanishes as a power of $T$, requires a level count that grows faster
-than any power of the energy, as in Eq.~\eqref{eq:filt_stretched}.
+that vanishes as a power of $T$, requires by Eq.~\eqref{eq:filt_sinv} that
+$\ln\cN$ itself be a power of the excitation energy,
+Eq.~\eqref{eq:filt_stretched}; the level count then grows faster than
+$(\enrg-\enrg_0)^{p}$ for every finite $p>0$.
 \emph{(ii)~Gap.} Let the lowest level, of degeneracy $d_0$, be separated by
 a gap $\Delta$ from the next one, of degeneracy $d_1$. For $T$ small
 compared with the distance to the following level,
@@ -2085,10 +2021,18 @@ to leading order in $q$,
   C_\mu \;\simeq\; \left(\frac{\Delta}{T}\right)^{2}\frac{d_1}{d_0}\,e^{-\Delta/T} ~,
 \end{equation}
 the heat capacity has an `activated exponential' form, with the many-body gap of
-$ \hat{\mathcal{H}} $. For $n_1V$ independent local excitations of energy
-$\Delta$, $d_1/d_0=n_1V$, and the heat capacity of Eq.~\eqref{eq:filt_gap}
-is proportional to the size,
-$c_\mu\simeq n_1(\Delta/T)^{2}e^{-\Delta/T}$. The
+$ \hat{\mathcal{H}} $. Eq.~\eqref{eq:filt_gap} requires $q\ll1$ and involves
+the two lowest levels only. A heat capacity proportional to the size
+requires the levels above them. Assume that the spectrum above the ground
+state consists of the levels $\enrg_0+k\Delta$, $k=0,1,\dots,M$, with the
+degeneracies $d_0\binom{M}{k}$ and $M=n_1V$: the level $k$ contains $k$
+excitations of energy $\Delta$, placed on $k$ of $M$ positions, and their
+energies add. The assumption omits the interaction energy between the
+excitations, whose contribution is of higher order in their density
+$k/M\sim e^{-\Delta/T}$. Then $e^{\beta\enrg_0}\Xi=d_0(1+e^{-\beta\Delta})^{M}$,
+and Eqs.~\eqref{eq:filt_moments} and~\eqref{eq:filt_mb} give
+$c_\mu=n_1(\Delta/T)^{2}e^{-\Delta/T}/(1+e^{-\Delta/T})^{2}
+\simeq n_1(\Delta/T)^{2}e^{-\Delta/T}$ for $T\ll\Delta$. The
 corresponding \lndos{} is
 $\lds-\lds_0=n_1[-x\ln x-(1-x)\ln(1-x)]$ with
 $x=\delta\varepsilon/n_1\Delta$, which rises from $\delta\varepsilon=0$ with a
@@ -2116,32 +2060,22 @@ $\ln\Xi+\beta\enrg_0\gg1$. The extensive case is $B=\cA V^{1-\sigma}$.
 Ideal quantum gases, for which both sides of Eq.~\eqref{eq:filt_powerT}
 are known independently, are worked out in Section~\ref{sec:ex_gases}.
 
-\paragraph{Units.} In the homogeneity assumptions of this and the following
-sections the arguments of $\lds$ are dimensionless numbers: the energy per
-unit volume $\varepsilon$ is measured in units of a coupling $J$ of the
-Hamiltonian, the size $V$ is the number of components
-(Section~\ref{sec:large_ext}), lengths are measured in units of the lattice
-spacing $a_0$ and wave vectors in units of $1/a_0$, and a parameter
-$\hfield$ in the units in which it enters the Hamiltonian, divided by $J$
-where it is an energy. A homogeneity relation such as
-Eq.~\eqref{eq:filt_shom0} below compares the level counts of one
-Hamiltonian, with $J$ and $a_0$ fixed, at different values of these
-numbers. It is a property of the spectrum and not a consequence of
-dimensional analysis, which relates no two exponents; the exponents are
-inputs that have to be obtained from the Hamiltonian.
-
-\subsection{Scaling above the ground state and quantum criticality}
+\subsection{Scaling in the energy and a parameter above the ground state}
 \label{sec:filt_scaling0}
+
+Assumption~\ref{ass:power} is a homogeneity of the \lndos{} in the energy
+alone. This section extends it to a \lndos{} that depends on a parameter: the
+homogeneity holds in the energy and the parameter jointly. The results of
+Section~\ref{sec:filt_power_mb} are the case $\hfield=0$ and are not
+repeated; what is added is the dependence of the observables on $\hfield$.
 
 Let the Hamiltonian depend on a parameter $ \hfield $, measured from a
 reference value $\hfield=0$, and let
 $\delta\varepsilon:=\varepsilon-\varepsilon_0-\varepsilon_{\rm reg}(\hfield)$, where
 $\varepsilon_0$ is the ground-state energy at $\hfield=0$ and
-$\varepsilon_{\rm reg}(\hfield)$, with $\varepsilon_{\rm reg}(0)=0$, is an analytic displacement
+$\varepsilon_{\rm reg}(\hfield)$, with $\varepsilon_{\rm reg}(\hfield = 0)=0$, is an analytic displacement
 of the \emph{lower} edge of the spectrum by the parameter ($\varepsilon_{\rm reg}=0$ if
-there is none). In the homogeneity assumptions of this section the
-\lndos{} of Eq.~\eqref{eq:filt_sdefh} is written as a function of the
-excitation energy, $\lds(\delta\varepsilon;\hfield)$.
+there is none).
 
 \begin{assumption}[Homogeneity above the ground state]\label{ass:hom0}
 For small $\delta\varepsilon$ and $\hfield$ the \lndos{} has no intrinsic
@@ -2155,12 +2089,12 @@ $F(x_1,\dots,x_n)$ is \emph{generalised homogeneous} if
 $F(\lambda^{a_1}x_1,\dots,\lambda^{a_n}x_n)=\lambda^{a_F}F(x_1,\dots,x_n)$ for
 all $\lambda>0$, with fixed exponents $a_i$ and $a_F$. The choice
 $\lambda=|x_1|^{-1/a_1}$ shows that $F$ is a power of $|x_1|$ times a
-function of the ratios $x_i/|x_1|^{a_i/a_1}$.} of the excitation energy and
+function of the ratios $x_i/|x_1|^{a_i/a_1}$.} of the energy and
 the parameter.
 \end{assumption}
 At $ \hfield=0 $ this is Assumption~\ref{ass:power} with $ \cA = \lds(1;0) $.
 With $\lambda=|\hfield|^{-1/b}$, the parameter enters $\lds$ only through the
-ratio $\delta\varepsilon/|\hfield|^{1/b}$: in terms of the level count,
+ratio $x:=\delta\varepsilon/|\hfield|^{1/b}$: in terms of the level count,
 \begin{equation}\label{eq:filt_Nhom0}
   \cN(\enrg;\hfield)\asymp\exp\Big[V\,|\hfield|^{\sigma/b}\,
   \Psi_\pm\Big(\frac{\delta\varepsilon}{|\hfield|^{1/b}}\Big)\Big] ,
@@ -2168,73 +2102,122 @@ ratio $\delta\varepsilon/|\hfield|^{1/b}$: in terms of the level count,
 \end{equation}
 with the sign of $\hfield$ and
 $\delta\varepsilon=\enrg/V-\varepsilon_0-\varepsilon_{\rm reg}(\hfield)$.
-Since the count at $\hfield=0$ is recovered for
-$\delta\varepsilon\gg|\hfield|^{1/b}$, $\Psi_\pm(x)\simeq\cA\,x^{\sigma}$ for
-$x\to\infty$; for $\delta\varepsilon\lesssim|\hfield|^{1/b}$ the parameter
-changes the level count to order one. The parameter thus acts on the levels
-within the energy $|\hfield|^{1/b}$ per unit volume above the ground state.
+The ratio of the \lndos{} at the parameter $\hfield$ to that at
+$\hfield=0$, at the same $\delta\varepsilon$, is
+$\lds(\delta\varepsilon;\hfield)/\lds(\delta\varepsilon;0)=\Psi_\pm(x)/\cA\,x^{\sigma}$,
+a function of $x$ alone. Since the count at $\hfield=0$ is recovered for
+$\delta\varepsilon\gg|\hfield|^{1/b}$, the ratio tends to $1$ for
+$x\to\infty$; for $x\lesssim1$ it differs from $1$ by an amount that does
+not vanish with $\hfield$. The parameter thus changes the \lndos{} within
+the excitation energy $|\hfield|^{1/b}$ above the ground state and leaves it
+unchanged, to leading order, above that energy.
 
-\begin{proposition}[Scaling form]\label{prop:scaling0}
+\begin{proposition}[Scaling of the observables]\label{prop:scaling0}
 Under Assumption~\ref{ass:hom0}, with
-$\delta\omega:=\omega-\varepsilon_0-\varepsilon_{\rm reg}(\hfield)$,
-\begin{equation}\label{eq:filt_scalingform}
-\begin{gathered}
-  \delta\omega(\lambda^{1-\sigma}T,\lambda^{b}\hfield)=\lambda\,\delta\omega(T,\hfield)
-  \quad\text{for all }\lambda>0 ,\qquad\text{hence}
-  \\
-  \delta\omega(T,\hfield)=T^{1/(1-\sigma)}\,\Phi\left(\frac{\hfield}{T^{\,b/(1-\sigma)}}\right),
-\end{gathered}
-\end{equation}
-with $\Phi(y):=\delta\omega(1,y)$.
-\end{proposition}
-\begin{proof}
-In $\delta\omega(\lambda^{1-\sigma}T,\lambda^{b}\hfield)
-=\min_{\delta\varepsilon}[\delta\varepsilon-\lambda^{1-\sigma}T\,\lds(\delta\varepsilon;\lambda^{b}\hfield)]$
-substitute $\delta\varepsilon=\lambda\,\delta\varepsilon'$ and use
-Eq.~\eqref{eq:filt_shom0} (Lemma~\ref{lem:rescale}): the minimised function
-becomes $\lambda[\delta\varepsilon'-T\,\lds(\delta\varepsilon';\hfield)]$, whose
-minimum is $\lambda\,\delta\omega(T,\hfield)$. The choice
-$\lambda=T^{-1/(1-\sigma)}$ makes the first argument equal to $1$.
-\end{proof}
-The observables follow by differentiation of Eq.~\eqref{eq:filt_scalingform}.
-With $ y:=\hfield/T^{\,b/(1-\sigma)} $, so that
-$\partial y/\partial T=-by/(1-\sigma)T$ and
-$\partial y/\partial\hfield=T^{-b/(1-\sigma)}$, and with
-$\kappa=\sigma/(1-\sigma)$, the entropy $S/V=-\partial\omega/\partial T$,
-the heat capacity $c_\mu=T\,\partial(S/V)/\partial T$
-(Eq.~\eqref{eq:filt_exactV}) and the conjugate density
-$a=-\partial\omega/\partial\hfield$ (Eq.~\eqref{eq:filt_dwdh}) are
+$y:=\hfield/T^{\,b/(1-\sigma)}$ and $\kappa=\sigma/(1-\sigma)$, the thermal
+excitation energy, the entropy, the conjugate density and the heat capacity
+are
 \begin{equation}\label{eq:filt_scalingobs}
 \begin{gathered}
-  \frac{S}{V}=T^{\kappa}\,\Phi_S(y) ,\qquad
-  \Phi_S(y):=\frac{b\,y\,\Phi'(y)-\Phi(y)}{1-\sigma} ,\qquad
-  a+\frac{d\varepsilon_{\rm reg}}{d\hfield}=-T^{(1-b)/(1-\sigma)}\,\Phi'(y) ,
+  \delta\varepsilon_*=T^{1/(1-\sigma)}\,\mathcal E(y) ,\qquad
+  \frac{S}{V}=T^{\kappa}\,\Phi_S(y) ,
   \\
-  c_\mu=T^{\kappa}\,\Phi_c(y) ,\qquad
-  \Phi_c(y):=\kappa\,\Phi_S(y)-\frac{b\,y\,\Phi_S'(y)}{1-\sigma} ,
+  a+\frac{d\varepsilon_{\rm reg}}{d\hfield}=T^{(1-b)/(1-\sigma)}\,\Phi_a(y) ,\qquad
+  c_\mu=T^{\kappa}\,\Phi_c(y) ,
 \end{gathered}
 \end{equation}
-the last because
-$\partial\,\delta\omega/\partial\hfield=T^{1/(1-\sigma)}\,\Phi'(y)\,T^{-b/(1-\sigma)}$
-and $\varepsilon_0$ does not depend on the field. No property of the
-Hamiltonian is used beyond
-Eq.~\eqref{eq:filt_shom0}: the scaling form of the thermodynamic potential
-is the homogeneity of the level count, carried through the Laplace
-transform.
+where $\mathcal E(y):=\delta\varepsilon_*(T=1,\hfield=y)$ is the thermal
+excitation energy at unit temperature, and the scaling functions are the
+\lndos{} and its derivative at that energy,
+\[
+  \Phi_S(y):=\lds\big(\mathcal E(y);y\big) ,\qquad
+  \Phi_a(y):=\frac{\partial\lds}{\partial\hfield}\big(\mathcal E(y);y\big) ,\qquad
+  \Phi_c(y):=\frac{\mathcal E(y)-b\,y\,\mathcal E'(y)}{1-\sigma} .
+\]
+Consequently $\delta\omega:=\omega-\varepsilon_0-\varepsilon_{\rm reg}(\hfield)$
+has the scaling form
+\begin{equation}\label{eq:filt_scalingform}
+  \delta\omega(T,\hfield)=T^{1/(1-\sigma)}\,\Phi\left(\frac{\hfield}{T^{\,b/(1-\sigma)}}\right) ,
+  \qquad
+  \Phi(y):=\mathcal E(y)-\Phi_S(y) ,\qquad \Phi'(y)=-\Phi_a(y) .
+\end{equation}
+\end{proposition}
+\begin{proof}
+One derivative of Eq.~\eqref{eq:filt_shom0} with respect to
+$\delta\varepsilon$, and one with respect to $\hfield$, give
+\begin{equation}\label{eq:filt_shom0d}
+  \lds_\varepsilon(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
+  =\lambda^{\sigma-1}\lds_\varepsilon(\delta\varepsilon;\hfield) ,
+  \qquad
+  \lds_\hfield(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
+  =\lambda^{\sigma-b}\lds_\hfield(\delta\varepsilon;\hfield) ,
+\end{equation}
+with subscripts denoting the partial derivatives of
+$\lds(\delta\varepsilon;\hfield)$ with respect to its first and second
+argument.
+
+\emph{Thermal energy.} The stationarity condition~\eqref{eq:filt_stat} is
+$\lds_\varepsilon(\delta\varepsilon_*(T,\hfield);\hfield)=1/T$. By the first
+relation of Eq.~\eqref{eq:filt_shom0d},
+$\lds_\varepsilon(\lambda\,\delta\varepsilon_*(T,\hfield);\lambda^{b}\hfield)=\lambda^{\sigma-1}/T$:
+the energy $\lambda\,\delta\varepsilon_*(T,\hfield)$ satisfies the
+stationarity condition at the temperature $\lambda^{1-\sigma}T$ and the
+parameter $\lambda^{b}\hfield$. The minimiser being unique,
+$\delta\varepsilon_*(\lambda^{1-\sigma}T,\lambda^{b}\hfield)=\lambda\,\delta\varepsilon_*(T,\hfield)$
+(Lemma~\ref{lem:rescale}), and the choice $\lambda=T^{-1/(1-\sigma)}$ gives
+the first relation of Eq.~\eqref{eq:filt_scalingobs}.
+
+\emph{Entropy.} By Eq.~\eqref{eq:filt_SI},
+$S/V=\lds(\delta\varepsilon_*;\hfield)
+=\lds\big(T^{1/(1-\sigma)}\mathcal E(y);T^{\,b/(1-\sigma)}y\big)$, which is
+$T^{\sigma/(1-\sigma)}\,\lds(\mathcal E(y);y)$ by
+Eq.~\eqref{eq:filt_shom0} with $\lambda=T^{1/(1-\sigma)}$.
+
+\emph{Conjugate density.} By Eq.~\eqref{eq:filt_dwdh},
+$a=T\,\partial\lds/\partial\hfield|_{\varepsilon}$ at the thermal energy. At a
+fixed $\varepsilon$ the argument $\delta\varepsilon$ changes with the
+parameter at the rate $-d\varepsilon_{\rm reg}/d\hfield$, so that
+$\partial\lds/\partial\hfield|_{\varepsilon}=\lds_\hfield-(d\varepsilon_{\rm reg}/d\hfield)\,\lds_\varepsilon$.
+With $\lds_\varepsilon=1/T$ at the thermal energy,
+$a+d\varepsilon_{\rm reg}/d\hfield=T\,\lds_\hfield(\delta\varepsilon_*;\hfield)$,
+and the second relation of Eq.~\eqref{eq:filt_shom0d} with
+$\lambda=T^{1/(1-\sigma)}$ gives
+$T\cdot T^{(\sigma-b)/(1-\sigma)}\,\lds_\hfield(\mathcal E(y);y)$.
+
+\emph{Heat capacity.} By Eq.~\eqref{eq:filt_SI},
+$c_\mu=\partial\varepsilon_*/\partial T|_{\hfield}$. With
+$\partial y/\partial T=-b\,y/(1-\sigma)T$, the derivative of the first
+relation of Eq.~\eqref{eq:filt_scalingobs} is
+$T^{\kappa}\,[\mathcal E(y)-b\,y\,\mathcal E'(y)]/(1-\sigma)$.
+
+\emph{Potential.} By Eq.~\eqref{eq:filt_legendre},
+$\delta\omega=\delta\varepsilon_*-T\,\lds(\delta\varepsilon_*;\hfield)
+=T^{1/(1-\sigma)}[\mathcal E(y)-\Phi_S(y)]$. Its derivative with respect to
+$\hfield$ at a fixed $T$ is $T^{(1-b)/(1-\sigma)}\,\Phi'(y)$, and it equals
+$-(a+d\varepsilon_{\rm reg}/d\hfield)$ by Eq.~\eqref{eq:filt_dwdh}; hence
+$\Phi'=-\Phi_a$.
+\end{proof}
+At $y=0$ these relations are Eq.~\eqref{eq:filt_lowT}, with
+$\mathcal E(0)=(\sigma\cA)^{1/(1-\sigma)}$. The susceptibility follows by
+one more derivative,
+$\chi=\partial a/\partial\hfield|_{T}=T^{(1-2b)/(1-\sigma)}\,\Phi_a'(y)-d^{2}\varepsilon_{\rm reg}/d\hfield^{2}$.
+No property of the Hamiltonian is used beyond Eq.~\eqref{eq:filt_shom0}:
+the scaling functions of the observables are the \lndos{} and its
+derivatives, evaluated at the thermal energy of unit temperature.
 
 \paragraph{Quantum critical point.} At a continuous quantum transition
 (Section~\ref{sec:transitions}), let Assumption~\ref{ass:hom0} hold about
 the ground state at $\hfield_c$, with $\hfield$ measured from $\hfield_c$.
-The observables depend on $\hfield$ only through $y$. For $|y|\ll1$ they have
+The observables depend on $\hfield$ only through $y$. For $|y|\ll1$, they have
 the temperature dependence of the critical point,
-$c_\mu\propto T^{\sigma/(1-\sigma)}$; for $|y|\gg1$ they have that of the
+$c_\mu\propto T^{\sigma/(1-\sigma)}$; for $|y|\gg1$, they have that of the
 phase at $\hfield\gtrless0$. The two regimes are those of the level
 count~\eqref{eq:filt_Nhom0}: the thermal excitation energy
 $\delta\varepsilon_*\propto T^{1/(1-\sigma)}$ (Eq.~\eqref{eq:filt_lowT})
 equals the energy $|\hfield|^{1/b}$ within which the parameter acts
-precisely at $|y|\sim1$, so that for $|y|\ll1$ the levels selected by the
+precisely at $|y|\sim1$, so that for $|y|\ll1$, the levels selected by the
 temperature have the count of the critical point, $\hfield=0$, and for
-$|y|\gg1$ the count of the phase at the given $\hfield$ (activated, if that
+$|y|\gg1$, the count of the phase at the given $\hfield$ (activated, if that
 phase is gapped). The region $|\hfield|\lesssim T^{\,b/(1-\sigma)}$
 is the \emph{quantum critical fan}. Unless $\Phi$ is singular at a finite
 $y$, its boundaries are crossovers, and the transition is confined to $T=0$.
@@ -2311,21 +2294,28 @@ The slope fixes the critical temperature: by Eq.~\eqref{eq:filt_stat} the
 thermal energy reaches $\varepsilon_c$ at $T=T_c$. The condition $\sigma>1$
 makes $\lds_{\rm sing}$ subleading to the linear term. The simplest instance
 is $\lds_{\rm sing}(\delta\varepsilon;0)=-B_\pm|\delta\varepsilon|^{\sigma}$
-with amplitudes $B_\pm>0$ for $\delta\varepsilon\gtrless0$. In terms of the
+with amplitudes $B_\pm>0$ for $\delta\varepsilon\gtrless0$. The sign is
+fixed: the graph of $\lds$ lies on or below its tangent at the thermal
+energy (Section~\ref{sec:large_laplace}), so that the deviation from the
+tangent at $\varepsilon_c$ is negative on both sides, and the minus sign
+makes the amplitudes positive. In terms of the
 level count,
 \[
   \cN(\enrg)\asymp e^{V\lds_c}\;e^{(\enrg-\enrg_c)/T_c}\;
   \exp\Big[V\,\lds_{\rm sing}\Big(\frac{\enrg-\enrg_c}{V};\hfield\Big)\Big] :
 \]
 an exponential growth with the energy, $\partial\ln\cN/\partial\enrg=1/T_c$,
-times a deviation whose logarithm is extensive. For $\sigma>2$ the deviation
-has no quadratic term: the curvature of the \lndos{} vanishes at
-$\varepsilon_c$, whereas at a non-critical energy it is finite and negative
-(Eq.~\eqref{eq:filt_curvmain}). A range of energies about $\varepsilon_c$
+times a deviation whose logarithm is extensive.
+The second derivative of $-B_\pm|\delta\varepsilon|^{\sigma}$ is
+$-\sigma(\sigma-1)B_\pm|\delta\varepsilon|^{\sigma-2}$, which for $\sigma>2$
+vanishes for $\delta\varepsilon\to0$. If $\lds_{\rm sing}$ is the leading
+deviation from the tangent, the curvature of the \lndos{} therefore
+vanishes at $\varepsilon_c$, whereas at a non-critical energy it is finite
+and negative (Eq.~\eqref{eq:filt_curvmain}). A range of energies about $\varepsilon_c$
 then has almost the same slope $1/T_c$, and a small change of $T$ moves
 $\varepsilon_*$ by a large amount. Correspondingly, the distribution of the
 energy at $T_c$, in which the linear terms cancel, is
-$P_{T_c}(V\varepsilon)\propto\exp[-VB_\pm|\delta\varepsilon|^{\sigma}]$.
+$P_{T_c}(\varepsilon)\propto\exp[-VB_\pm|\delta\varepsilon|^{\sigma}]$.
 Its width in the total energy is $V^{1-1/\sigma}$, which for $\sigma>2$
 exceeds the width $V^{1/2}$ of a non-critical point.
 
@@ -2334,32 +2324,95 @@ level count. With $\lambda=|\delta\varepsilon|^{-1}$,
 Eq.~\eqref{eq:filt_shom} gives
 $\lds_{\rm sing}(\delta\varepsilon;\hfield)
 =|\delta\varepsilon|^{\sigma}\,\lds_{\rm sing}(\pm1;\hfield/|\delta\varepsilon|^{b})$:
-for $|\delta\varepsilon|\gg|\hfield|^{1/b}$ the singular part has its form at
-$\hfield=0$, and for $|\delta\varepsilon|\lesssim|\hfield|^{1/b}$ it is changed
-by the field to order one.
+the ratio
+$\lds_{\rm sing}(\delta\varepsilon;\hfield)/\lds_{\rm sing}(\delta\varepsilon;0)$
+is a function of $\hfield/|\delta\varepsilon|^{b}$ alone. For
+$|\delta\varepsilon|\gg|\hfield|^{1/b}$ it tends to $1$, and the singular
+part has its form at $\hfield=0$; for
+$|\delta\varepsilon|\lesssim|\hfield|^{1/b}$ it differs from $1$ by an
+amount that does not vanish with $\hfield$.
 
 \begin{proposition}[Scaling at a critical point]\label{prop:crit}
 Under Assumption~\ref{ass:crit}, if $\lds_{\rm sing}$ is the leading
-deviation of $\lds$ from its tangent at $\varepsilon_c$, the thermodynamic
-potential is $\omega=\varepsilon_c-T\lds_c+\omega_{\rm sing}$ with
+deviation of $\lds$ from its tangent at $\varepsilon_c$, then to leading
+order in $t$, with $z:=\hfield/|t|^{\,b/(\sigma-1)}$, the thermal energy
+$\delta\varepsilon_*:=\varepsilon_*-\varepsilon_c$ and the density of the
+order parameter are
+\begin{equation}\label{eq:filt_critobs}
+  \delta\varepsilon_*=|t|^{1/(\sigma-1)}\,\mathcal E_\pm(z) ,\qquad
+  m=|t|^{(\sigma-b)/(\sigma-1)}\,\mathcal M_\pm(z) ,
+\end{equation}
+for $t\gtrless0$, where $\mathcal E_\pm(z):=\delta\varepsilon_*(t=\pm1,\hfield=z)$
+and
+$\mathcal M_\pm(z):=T_c\,\partial\lds_{\rm sing}/\partial\hfield\,(\mathcal E_\pm(z);z)$.
+The exponents of Eq.~\eqref{eq:exponents} are
+\begin{equation}\label{eq:filt_critexp}
+  \alpha=\frac{\sigma-2}{\sigma-1} ,\qquad
+  \tilde\beta=\frac{\sigma-b}{\sigma-1} ,\qquad
+  \gamma=\frac{2b-\sigma}{\sigma-1} ,\qquad
+  \delta=\frac{b}{\sigma-b} ,
+\end{equation}
+and satisfy the scaling relations~\eqref{eq:rushbrooke} identically. The
+thermodynamic potential is $\omega=\varepsilon_c-T\lds_c+\omega_{\rm sing}$
+with
 \begin{equation}\label{eq:filt_crit}
   \omega_{\rm sing}(t,\hfield)=|t|^{\sigma/(\sigma-1)}\,
   \Phi_\pm\left(\frac{\hfield}{|t|^{\,b/(\sigma-1)}}\right),
   \qquad
   2-\alpha=\frac{\sigma}{\sigma-1} ,\quad \Delta_\hfield=\frac{b}{\sigma-1} ,
 \end{equation}
-to leading order in $t$, and the exponents of Eq.~\eqref{eq:exponents} are
-\begin{equation}\label{eq:filt_critexp}
-  \alpha=\frac{\sigma-2}{\sigma-1} ,\qquad
-  \tilde\beta=\frac{\sigma-b}{\sigma-1} ,\qquad
-  \gamma=\frac{2b-\sigma}{\sigma-1} ,\qquad
-  \delta=\frac{b}{\sigma-b} .
-\end{equation}
-They satisfy the scaling relations~\eqref{eq:rushbrooke} identically.
+which is the scaling hypothesis~\eqref{eq:scaling}.
 \end{proposition}
 \begin{proof}
-Insert Eq.~\eqref{eq:filt_gcrit} in Eq.~\eqref{eq:filt_legendre}. Since
-$1-T/T_c=-t$,
+One derivative of Eq.~\eqref{eq:filt_shom} with respect to
+$\delta\varepsilon$, and one with respect to $\hfield$, give
+\begin{equation}\label{eq:filt_shomd}
+  \frac{\partial\lds_{\rm sing}}{\partial\varepsilon}(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
+  =\lambda^{\sigma-1}\frac{\partial\lds_{\rm sing}}{\partial\varepsilon}(\delta\varepsilon;\hfield) ,
+  \qquad
+  \frac{\partial\lds_{\rm sing}}{\partial\hfield}(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
+  =\lambda^{\sigma-b}\frac{\partial\lds_{\rm sing}}{\partial\hfield}(\delta\varepsilon;\hfield) .
+\end{equation}
+
+\emph{Thermal energy.} With Eq.~\eqref{eq:filt_gcrit}, the stationarity
+condition~\eqref{eq:filt_stat} is
+$1/T_c+\partial\lds_{\rm sing}/\partial\varepsilon=1/T$ at
+$\delta\varepsilon_*$. Since $1/T-1/T_c=-t/T$, to leading order in $t$
+\begin{equation}\label{eq:filt_critstat}
+  \frac{\partial\lds_{\rm sing}}{\partial\varepsilon}\big(\delta\varepsilon_*(t,\hfield);\hfield\big)=-\frac{t}{T_c} :
+\end{equation}
+the reduced temperature is the variable conjugate to the energy. By the
+first relation of Eq.~\eqref{eq:filt_shomd}, the energy
+$\lambda\,\delta\varepsilon_*(t,\hfield)$ satisfies
+Eq.~\eqref{eq:filt_critstat} at the reduced temperature $\lambda^{\sigma-1}t$
+and the field $\lambda^{b}\hfield$. The minimiser being unique,
+$\delta\varepsilon_*(\lambda^{\sigma-1}t,\lambda^{b}\hfield)=\lambda\,\delta\varepsilon_*(t,\hfield)$
+(Lemma~\ref{lem:rescale}), and the choice $\lambda=|t|^{-1/(\sigma-1)}$ gives
+the first relation of Eq.~\eqref{eq:filt_critobs}.
+
+\emph{Heat capacity.} By Eq.~\eqref{eq:filt_SI},
+$c_\mu=\partial\varepsilon_*/\partial T=T_c^{-1}\,\partial\delta\varepsilon_*/\partial t$,
+which at $\hfield=0$ is $\propto|t|^{1/(\sigma-1)-1}=|t|^{-(\sigma-2)/(\sigma-1)}$:
+this is $\alpha$.
+
+\emph{Order parameter and susceptibility.} By Eq.~\eqref{eq:filt_dwdh},
+$m=T\,\partial\lds/\partial\hfield|_{\varepsilon_*}$. The first two terms of
+Eq.~\eqref{eq:filt_gcrit} do not depend on the field, so that to leading
+order $m=T_c\,\partial\lds_{\rm sing}/\partial\hfield\,(\delta\varepsilon_*;\hfield)$,
+and the second relation of Eq.~\eqref{eq:filt_shomd} with
+$\lambda=|t|^{1/(\sigma-1)}$ gives the second relation of
+Eq.~\eqref{eq:filt_critobs}. For $\hfield\to0^{+}$ at $t<0$ this is
+$m\propto|t|^{\tilde\beta}$ with $\tilde\beta=(\sigma-b)/(\sigma-1)$. One
+derivative with respect to $\hfield$ gives
+$\chi=|t|^{(\sigma-2b)/(\sigma-1)}\,\mathcal M_\pm'(z)$, i.e.\
+$\gamma=(2b-\sigma)/(\sigma-1)$. At $t=0$ and $\hfield\neq0$, $m$ is finite
+and non-zero, which requires
+$\mathcal M_\pm(z)\propto|z|^{(\sigma-b)/b}$ for $|z|\to\infty$
+(Eq.~\eqref{eq:tools_match}); hence $m\propto|\hfield|^{(\sigma-b)/b}$ and
+$\delta=b/(\sigma-b)$.
+
+\emph{Potential.} Insert Eq.~\eqref{eq:filt_gcrit} in
+Eq.~\eqref{eq:filt_legendre}. Since $1-T/T_c=-t$,
 \[
   \varepsilon-T\,\lds(\varepsilon;\hfield)
   =\varepsilon_c-T\,\lds_c-t\,\delta\varepsilon-T\,\lds_{\rm sing}(\delta\varepsilon;\hfield) .
@@ -2368,26 +2421,16 @@ The first two terms are analytic in $T$. To leading order in $t$ (with $T$
 replaced by $T_c$ in the factor of $\lds_{\rm sing}$) the other two define
 \begin{equation}\label{eq:filt_omsing}
   \omega_{\rm sing}(t,\hfield):=\min_{\delta\varepsilon}
-  \big[-t\,\delta\varepsilon-T_c\,\lds_{\rm sing}(\delta\varepsilon;\hfield)\big] :
+  \big[-t\,\delta\varepsilon-T_c\,\lds_{\rm sing}(\delta\varepsilon;\hfield)\big]
+  =-t\,\delta\varepsilon_*-T_c\,\lds_{\rm sing}(\delta\varepsilon_*;\hfield) ,
 \end{equation}
-the reduced temperature is the variable conjugate to the energy.
-Substituting $\delta\varepsilon=\lambda\,\delta\varepsilon'$ and using
-Eq.~\eqref{eq:filt_shom} (Lemma~\ref{lem:rescale}),
-\[
-  \omega_{\rm sing}(\lambda^{\sigma-1}t,\lambda^{b}\hfield)
-  =\min_{\delta\varepsilon'}\lambda^{\sigma}
-  \big[-t\,\delta\varepsilon'-T_c\,\lds_{\rm sing}(\delta\varepsilon';\hfield)\big]
-  =\lambda^{\sigma}\,\omega_{\rm sing}(t,\hfield) ,
-\]
-and the choice $\lambda=|t|^{-1/(\sigma-1)}$ gives Eq.~\eqref{eq:filt_crit}
-with $\Phi_\pm(z):=\omega_{\rm sing}(\pm1,z)$. The singular part of the heat
-capacity is
-$-T_c^{-1}\partial^{2}\omega_{\rm sing}/\partial t^{2}\propto|t|^{-\alpha}$,
-and $m=-\partial\omega_{\rm sing}/\partial \hfield\propto|t|^{2-\alpha-\Delta_\hfield}$,
-$\chi=\partial m/\partial \hfield\propto|t|^{2-\alpha-2\Delta_\hfield}$
-(Eq.~\eqref{eq:tools_expo}), which gives Eq.~\eqref{eq:filt_critexp};
-$\delta=\Delta_\hfield/\tilde\beta$ follows from the requirement that $m$ be
-finite at $t=0$, $\hfield\neq0$ (Eq.~\eqref{eq:tools_match}).
+whose stationarity condition is Eq.~\eqref{eq:filt_critstat}. With the first
+relation of Eq.~\eqref{eq:filt_critobs} and Eq.~\eqref{eq:filt_shom} at
+$\lambda=|t|^{1/(\sigma-1)}$, both terms are proportional to
+$|t|^{\sigma/(\sigma-1)}$, which gives Eq.~\eqref{eq:filt_crit} with
+$\Phi_\pm(z):=\mp\mathcal E_\pm(z)-T_c\,\lds_{\rm sing}(\mathcal E_\pm(z);z)$;
+equivalently,
+$\omega_{\rm sing}(\lambda^{\sigma-1}t,\lambda^{b}\hfield)=\lambda^{\sigma}\,\omega_{\rm sing}(t,\hfield)$.
 \end{proof}
 
 For $\lds_{\rm sing}=-B_\pm|\delta\varepsilon|^{\sigma}$ at $\hfield=0$ the
@@ -2455,9 +2498,10 @@ from the tangent if the heat capacity diverges, and it is subleading to a
 regular quadratic term if the heat capacity remains finite. The formulas of
 Sections~\ref{sec:filt_length}--\ref{sec:filt_rg} are written for the
 first case; in the second, $\sigma-1$ is replaced by $1$ in the denominators
-of the exponents. A critical point at the upper edge of the spectrum, where
-Assumption~\ref{ass:crit} does not apply, is worked out for the
-Curie--Weiss model in Section~\ref{sec:ex_cw}.
+of the exponents.
+
+The Ising model in the mean-field approximation, for which $\sigma=2$ and
+$b=\tfrac32$, is worked out in Section~\ref{sec:ex_mf}.
 
 \subsection{Wave vector and correlation length}
 \label{sec:filt_length}\label{sec:filt_corrq}
@@ -2476,24 +2520,12 @@ order gives
 \]
 The term linear in $\mathbf q$ vanishes because
 $\chi(\mathbf r)=\chi(-\mathbf r)$. This follows from $\chi_{ij}=\chi_{ji}$
-(Appendix~\ref{sec:filt_corr}) and does not require an inversion symmetry of
-the lattice. For an isotropic system, or a lattice of cubic symmetry,
-$\sum_{\mathbf r}(\mathbf q\cdot\mathbf r)^{2}\chi(\mathbf r)
-=(q^{2}/d)\sum_{\mathbf r}r^{2}\chi(\mathbf r)$ in $d$ dimensions,\footnote{The
-sum is $\sum_{\alpha\beta}q_\alpha q_\beta M_{\alpha\beta}$ with the tensor
-$M_{\alpha\beta}:=\sum_{\mathbf r}r_\alpha r_\beta\,\chi(\mathbf r)$. If
-$\chi(\mathbf r)$ is invariant under the reflection $r_\alpha\to-r_\alpha$
-of a single axis, $M_{\alpha\beta}=0$ for $\alpha\neq\beta$, and if it is
-invariant under the permutations of the axes, all $M_{\alpha\alpha}$ are
-equal; both hold for the cubic point group and for an isotropic system.
-Hence $M_{\alpha\beta}=M\delta_{\alpha\beta}$ with
-$dM=\sum_\alpha M_{\alpha\alpha}=\sum_{\mathbf r}r^{2}\chi(\mathbf r)$.} and with
+(Appendix~\ref{sec:filt_corr}). With
 the zero mode $\chi:=\chi(\mathbf q=0)=\sum_{\mathbf r}\chi(\mathbf r)$
 \begin{equation}\label{eq:filt_elldef}
   \chi(\mathbf q)=\chi\,\big[1-q^{2}\ell_c^{2}+O(q^{4})\big] ,
   \qquad
-  \ell_c^{2}:=-\frac{1}{\chi}\,\frac{\partial\chi(\mathbf q)}{\partial q^{2}}\bigg|_{q=0}
-  =\frac{\sum_{\mathbf r}r^{2}\,\chi(\mathbf r)}{2d\,\sum_{\mathbf r}\chi(\mathbf r)} .
+  \ell_c^{2}:=-\frac{1}{\chi}\,\frac{\partial\chi(\mathbf q)}{\partial q^{2}}\bigg|_{q=0} ~.
 \end{equation}
 This defines the \emph{correlation length} $\ell_c$ as the second moment of
 the correlation function $G(\mathbf r)=T\chi(\mathbf r)$
@@ -2749,18 +2781,19 @@ Propositions~\ref{prop:power}--\ref{prop:crit} use none of these notions.
 Their input is the \lndos{} and its dependence on the parameters of the
 Hamiltonian. A symmetry, where there is one, is a reason for a
 particular form of the \lndos{} and for its robustness; the thermodynamics
-depends on the form. The power laws are thereby disentangled from symmetry
-and its breaking: a power law of the observables in $T$ is a homogeneity
-of $\lds$ at the lower edge (Proposition~\ref{prop:power}), whatever
+depends only on the form. The power laws are thereby disentangled from symmetry
+and its fate: a power law of the observables in $T$ is a homogeneity
+of $\lds$, whatever
 produces it, and the Goldstone modes of a broken symmetry are one source
 of such a homogeneity among others, a Fermi surface, a critical point,
 frustration or disorder. The formulation therefore applies without change to
 transitions without a change of symmetry (the Lifshitz transition,
 Section~\ref{sec:ex_lifshitz}) or without a local order parameter (the
-Kosterlitz--Thouless transition, Section~\ref{sec:filt_nonpower}), to
-gapless phases whose power laws are not due to a broken symmetry (Fermi and
-non-Fermi liquids, glasses), and to frustrated systems, in which several
-orders compete.
+Kosterlitz--Thouless transition, Section~\ref{sec:filt_nonpower}), to frustrated systems, in which several
+orders compete, and to gapless phases whose power laws are not due to a
+broken symmetry: Fermi and non-Fermi liquids, and glasses, whose heat
+capacity is linear in $T$ at low
+temperature~\cite{Anderson1972,Phillips1972} (Section~\ref{sec:disorder}).
 
 \subsection{Frustration}
 \label{sec:frustration}
@@ -2768,7 +2801,7 @@ orders compete.
 In a frustrated system\footnote{Couplings that cannot all be satisfied at
 once: antiferromagnetic bonds on a triangle, or first- and second-neighbour
 couplings that favour different ordering wave vectors.} several ordering
-tendencies compete, and the candidate ordered states are nearly degenerate.
+tendencies compete, and the candidate ordered states are quasi degenerate.
 In the spectrum this is a definite statement: an unusually large number of
 many-body levels lies just above the ground state, and the thermodynamics
 is decided by the form of $\ln\cN$ in this group of levels. Two cases are
@@ -3358,6 +3391,216 @@ acoustic phonons & $c=\tfrac{2\pi^{2}}{5}\,(T/v)^{3}$ & $3$ & $\tfrac34$ & Eq.~(
   (Debye's law).
 \end{itemize}
 
+\subsection{The Ising model in the mean-field approximation}
+\label{sec:ex_mf}
+
+This example illustrates the discontinuous transition in a parameter
+(Section~\ref{sec:transitions}) and the critical point at a finite
+temperature (Section~\ref{sec:filt_critical}). The Ising model,
+$\hat H=-J\sum_{\langle ij\rangle}x_ix_j-\hfield\sum_ix_i$ with $x_i=\pm1$
+and $J>0$, on a lattice of $V$ sites with $z$ nearest neighbours ($z=6$ for
+the simple cubic lattice), is treated in the mean-field (Bragg--Williams)
+approximation~\cite[Sec.~3.2]{Plischke}: in the energy of a configuration
+each product $x_ix_j$ is replaced by $y^{2}$, with $y:=V^{-1}\sum_ix_i$ the
+magnetisation per site. The lattice has $zV/2$ bonds, so that the energy per
+site is a function of $y$ alone,
+\begin{equation}\label{eq:mf_energy}
+  \varepsilon(y;\hfield)=-\tfrac12J_0\,y^{2}-\hfield\,y ,\qquad J_0:=zJ .
+\end{equation}
+The approximation neglects the correlations between neighbouring spins
+other than those due to the magnetisation. It is exact for the model in
+which every pair of sites is coupled with the strength $J_0/V$ (the
+Curie--Weiss model~\cite[Sec.~4.5.1]{Honerkamp}).
+
+\paragraph{Level count.} A configuration with the magnetisation $y$ has
+$V(1\pm y)/2$ sites with $x_i=\pm1$, and the number of such configurations
+is the binomial coefficient $V!/[V(1+y)/2]!\,[V(1-y)/2]!$. By Stirling's
+formula, $\ln n!=n\ln n-n+O(\ln n)$, it equals $\exp[V(\ln2-\mathcal S(y))]$
+to logarithmic accuracy, with
+\[
+  \mathcal S(y)=\tfrac{1+y}{2}\ln(1+y)+\tfrac{1-y}{2}\ln(1-y)
+  =\tfrac12y^{2}+\tfrac1{12}y^{4}+\dots ,
+  \qquad \mathcal S'(y)=\operatorname{artanh}y ,
+\]
+which increases with $|y|$. For $\varepsilon\le0$,
+Eq.~\eqref{eq:mf_energy} is satisfied by two magnetisations,
+\begin{equation}\label{eq:mf_y}
+  y_\pm(\varepsilon;\hfield)=\frac{-\hfield\pm\sqrt{\hfield^{2}-2J_0\,\varepsilon}}{J_0} ,
+  \qquad y_+\ge0\ge y_- ,
+\end{equation}
+and the configurations of energy at most $\varepsilon$ are those with
+$y\ge y_+$ (the family $+$) and those with $y\le y_-$ (the family $-$). In
+each family the number of configurations decreases with $|y|$, so that the
+level count is that at $y_\pm$, to logarithmic accuracy:
+\begin{equation}\label{eq:mf_s}
+  \lds_\pm(\varepsilon;\hfield)=\ln2-\mathcal S\big(y_\pm(\varepsilon;\hfield)\big) ,
+  \qquad
+  \lds_+(\varepsilon;\hfield)=\lds_-(\varepsilon;-\hfield) ,
+  \qquad
+  \lds(\varepsilon;\hfield)=\lds_+(\varepsilon;|\hfield|) .
+\end{equation}
+The second relation holds because $y_-(\varepsilon;\hfield)=-y_+(\varepsilon;-\hfield)$
+and $\mathcal S$ is even; the third is Eq.~\eqref{eq:filt_smax}, since
+$|y_+|<|y_-|$ for $\hfield>0$.
+
+\paragraph{Equation of state.} By Eq.~\eqref{eq:mf_energy},
+$\partial y_\pm/\partial\varepsilon|_{\hfield}=-1/(J_0y_\pm+\hfield)$ and
+$\partial y_\pm/\partial\hfield|_{\varepsilon}=-y_\pm/(J_0y_\pm+\hfield)$.
+The two partial derivatives of Eq.~\eqref{eq:mf_s} are therefore
+\[
+  \frac{\partial\lds_\pm}{\partial\varepsilon}\bigg|_{\hfield}
+  =\frac{\operatorname{artanh}y_\pm}{J_0y_\pm+\hfield} ,
+  \qquad
+  \frac{\partial\lds_\pm}{\partial\hfield}\bigg|_{\varepsilon}
+  =y_\pm\,\frac{\operatorname{artanh}y_\pm}{J_0y_\pm+\hfield} .
+\]
+By Eq.~\eqref{eq:filt_gibbs} the first equals $1/T$ at the thermal energy
+and the second $a/T$. Hence $a=y$, the conjugate density is the
+magnetisation, and
+\begin{equation}\label{eq:mf_state}
+  \operatorname{artanh}y=\frac{J_0\,y+\hfield}{T} ,
+  \qquad\text{i.e.}\qquad
+  \hfield=(T-J_0)\,y+\tfrac13T\,y^{3}+O(y^{5}) ,
+\end{equation}
+the mean-field equation of state $y=\tanh[(J_0y+\hfield)/T]$, obtained from
+the slope of the \lndos.
+
+\paragraph{Discontinuous transition in the field.} At $\hfield=0$ the two
+families have the same \lndos{},
+$\lds(\varepsilon;0)=\ln2-\mathcal S(y_0)$ with
+$y_0(\varepsilon):=\sqrt{-2\varepsilon/J_0}$, whose slope
+$\operatorname{artanh}(y_0)/J_0y_0$ decreases from infinity at the lower
+edge $\varepsilon=-J_0/2$ to $1/J_0$ at $\varepsilon=0$. For
+$T<T_c:=J_0$ the stationarity condition~\eqref{eq:filt_stat} has the
+solution $y_0=m(T)>0$ with $m=\tanh(J_0m/T)$, at the thermal energy
+$\varepsilon_*=-J_0m^{2}/2$. To first order in the field,
+Eq.~\eqref{eq:mf_s} and the derivative above give
+\[
+  \lds(\varepsilon;\hfield)=\lds(\varepsilon;0)
+  +|\hfield|\,\frac{\operatorname{artanh}y_0(\varepsilon)}{J_0}+O(\hfield^{2}) :
+\]
+the \lndos{} has a kink in the field at $\hfield=0$ at every energy
+$-J_0/2<\varepsilon<0$. By Eq.~\eqref{eq:filt_dwdh},
+$a=T\,\partial\lds/\partial\hfield|_{\varepsilon_*}=\pm T\operatorname{artanh}(m)/J_0=\pm m$
+for $\hfield\to0^{\pm}$: the magnetisation jumps from $-m$ to $m$, and
+$\omega(T,\hfield)=\omega(T,0)-m|\hfield|+O(\hfield^{2})$. For $T>T_c$ no
+energy $\varepsilon<0$ has the slope $1/T$; the thermal energy is
+$\varepsilon_*=0$, where $y_0=0$ and the coefficient of $|\hfield|$
+vanishes, and there is no jump.
+
+\paragraph{Critical point.} The line of discontinuous transitions ends at
+$T_c=J_0$, $\hfield=0$, where the thermal energy is $\varepsilon_c=0$. For
+small $\delta\varepsilon=\varepsilon\le0$ and $\hfield$, the relation
+$y_\pm^{2}=-2(\varepsilon+\hfield\,y_\pm)/J_0$ (Eq.~\eqref{eq:mf_energy}) and
+the expansion of $\mathcal S$ give
+$\lds_\pm=\ln2+(\varepsilon+\hfield\,y_\pm)/J_0-(\varepsilon+\hfield\,y_\pm)^{2}/3J_0^{2}+\dots$.
+With $y_\pm=\pm y_0+O(\hfield/J_0)$, the larger of the two is, to leading
+order,
+\begin{equation}\label{eq:mf_sing}
+  \lds(\varepsilon;\hfield)=\ln2+\frac{\delta\varepsilon}{T_c}
+  +\lds_{\rm sing}(\delta\varepsilon;\hfield) ,
+  \qquad
+  \lds_{\rm sing}(\delta\varepsilon;\hfield)
+  =-\frac{(\delta\varepsilon)^{2}}{3J_0^{2}}
+  +\frac{|\hfield|}{J_0}\sqrt{\frac{2|\delta\varepsilon|}{J_0}}
+  \qquad(\delta\varepsilon\le0) .
+\end{equation}
+This is Eq.~\eqref{eq:filt_gcrit}, and
+$\lds_{\rm sing}(\lambda\,\delta\varepsilon;\lambda^{3/2}\hfield)=\lambda^{2}\lds_{\rm sing}(\delta\varepsilon;\hfield)$:
+the homogeneity~\eqref{eq:filt_shom} holds with
+\[
+  \sigma=2 ,\qquad b=\tfrac32 ,
+\]
+the neglected terms being of the order $\lambda^{3}$. Eq.~\eqref{eq:filt_critexp}
+then gives $\alpha=0$, $\tilde\beta=\tfrac12$, $\gamma=1$ and $\delta=3$, the
+mean-field exponents. They are verified directly from
+Eq.~\eqref{eq:mf_state} with $T-J_0=J_0\,t$: at $\hfield=0$ and $t<0$,
+$m^{2}=3|t|$; at $t>0$, $y=\hfield/J_0t$, i.e.\ $\chi=1/J_0t$; at $t=0$,
+$y^{3}=3\hfield/J_0$. The thermal energy at $\hfield=0$ and $t<0$ is
+$\delta\varepsilon_*=-J_0m^{2}/2=\tfrac32J_0\,t$, linear in $t$ as required
+by Eq.~\eqref{eq:filt_critobs} for $\sigma=2$, and
+$c_\mu=T_c^{-1}\partial\delta\varepsilon_*/\partial t=\tfrac32$. This is the
+marginal case of Section~\ref{sec:filt_critical}: the singular term
+$-B_-(\delta\varepsilon)^{2}$ with $B_-=1/3J_0^{2}$ is a finite curvature of
+$\lds$ below $\varepsilon_c$, and $c_\mu=1/2T_c^{2}B_-$ by
+Eq.~\eqref{eq:filt_curvmain}.
+
+At $\hfield=0$ the mean-field level count has no levels at
+$\delta\varepsilon>0$: all configurations with $y=0$ are assigned the energy
+$\varepsilon_c=0$, because Eq.~\eqref{eq:mf_energy} omits the correlations
+between neighbouring spins, which lower the energy of the disordered phase
+of the lattice model. The thermal energy therefore remains at
+$\varepsilon_c$ for $T>T_c$, with $S/V=\ln2$ and $c_\mu=0$, and the heat
+capacity jumps by $\tfrac32$ at $T_c$. In the three-dimensional model the
+levels extend to both sides of $\varepsilon_c$, the critical temperature of
+the simple cubic lattice is $T_c\simeq4.51\,J$ instead of
+$6J$~\cite{PelissettoVicari2002}, and the exponents of the spectrum are
+$(\sigma,b)\simeq(2.12,1.76)$ (Section~\ref{sec:filt_critical}) instead of
+$(2,\tfrac32)$.
+
+\subsection{The Sherrington--Kirkpatrick spin glass}
+\label{sec:ex_sk}
+
+This example illustrates Section~\ref{sec:disorder}. In the Sherrington--Kirkpatrick
+model~\cite{SherringtonKirkpatrick1975}, \cite[Sec.~13.4.3]{Plischke},
+$\hat H=-\sum_{i<j}J_{ij}\,x_ix_j$ with $x_i=\pm1$ on $V$ sites, every pair
+of sites is coupled by an independent Gaussian random variable $J_{ij}$ of
+zero mean and variance $J^{2}/V$. The energy of a given configuration is
+then a Gaussian random variable of zero mean and variance
+$\sum_{i<j}J^{2}/V\simeq VJ^{2}/2$, and the number of levels per unit
+energy, averaged over the couplings, is that of the $2^{V}$ configurations
+times this Gaussian, $2^{V}(\pi VJ^{2})^{-1/2}\,e^{-\enrg^{2}/VJ^{2}}$. To
+logarithmic accuracy, and with Eqs.~\eqref{eq:filt_stat}
+and~\eqref{eq:filt_curvmain},
+\begin{equation}\label{eq:filt_sk}
+  \lds(\varepsilon)=\Big[\ln2-\frac{\varepsilon^{2}}{J^{2}}\Big] ,
+  \qquad
+  \varepsilon_*=-\frac{J^{2}}{2T} ,\qquad
+  c_\mu=\frac{J^{2}}{2T^{2}} :
+\end{equation}
+a \lndos{} of constant curvature. This is the thermodynamics of the model
+above the freezing temperature
+$T_f=J$~\cite{SherringtonKirkpatrick1975}, i.e.\ Eq.~\eqref{eq:filt_sk}
+is the \lndos{} of almost every sample for
+$\varepsilon_c\le\varepsilon\le0$, with
+$\varepsilon_c:=\varepsilon_*(T_f)=-J/2$. Below $\varepsilon_c$ the level
+count of a sample is smaller than the average count. Three
+properties of the spectrum below $\varepsilon_c$ follow from the known
+solution. First, the heat capacity is continuous at $T_f$ and its slope
+jumps; this is a non-analytic term of third order on one side of
+$\varepsilon_c$, subleading to the curvature of Eq.~\eqref{eq:filt_sk}:
+$2-\alpha=\sigma=3$ in Eq.~\eqref{eq:filt_critexp2}. Second, the lower
+edge lies at
+$\varepsilon_0\simeq-0.763\,J$~\cite{Parisi1979,CrisantiRizzo2002}, above
+the energy $-J\sqrt{\ln2}\simeq-0.833\,J$ at which Eq.~\eqref{eq:filt_sk}
+vanishes: the low-lying levels are fewer than the average count. Third,
+at low temperature the distribution of the local fields
+$\sum_jJ_{ij}x_j$, whose magnitude is half the energy required to reverse
+the spin at the site $i$, vanishes linearly at zero
+field~\cite{TAP1977}. In the terms of Eq.~\eqref{eq:filt_tls} this is
+$\theta=2$, i.e.\ $c_\mu\propto T^{2}$ and
+$\lds\propto(\delta\varepsilon)^{2/3}$, without a residual
+entropy~\cite{CrisantiRizzo2002}. The non-negativity of $\lds$
+(Section~\ref{sec:large_ext}) is a criterion for approximate solutions:
+the replica-symmetric solution has $S/V<0$ at
+$T=0$~\cite{SherringtonKirkpatrick1975}, \cite[Sec.~13.4.3]{Plischke}, and
+therefore corresponds to no spectrum.
+
+\subsection{The Lifshitz transition: a quantum transition without a change of symmetry}
+\label{sec:ex_lifshitz}
+
+This example illustrates Sections~\ref{sec:transitions}
+and~\ref{sec:filt_scaling0}. The passage of the chemical potential
+of independent fermions through a band edge $E_0$ with
+$\varrho(E)=B\,(E-E_0)^{r}$~\cite{Lifshitz1960} is a quantum transition at
+which no symmetry changes and no order parameter exists. The argument of
+Appendix~\ref{app:tfim} for the Ising chain makes its level count homogeneous, with $\sigma=(r+1)/(r+2)$ and
+$b=1/(r+2)$ ($z=2$, $\nu=\tfrac12$ for a parabolic band), the ground-state
+energy has the singular part $\propto|\mu-E_0|^{r+2}$ on the side of the
+band, and the regimes of the empty band (activated), of the critical fan
+($c_\mu\propto T^{r+1}$) and of the Fermi liquid ($c_\mu\propto T$) are
+separated by crossovers at $T\sim|\mu-E_0|$.
+
 \subsection{The transverse-field Ising chain: a quantum critical point}
 \label{sec:ex_tfim}
 
@@ -3536,105 +3779,6 @@ duality~\eqref{eq:tfim_duality}.}
 \label{fig:tfim}
 \end{figure}
 
-\subsection{The Lifshitz transition: a quantum transition without a change of symmetry}
-\label{sec:ex_lifshitz}
-
-This example illustrates Sections~\ref{sec:transitions}
-and~\ref{sec:filt_scaling0}. The passage of the chemical potential
-of independent fermions through a band edge $E_0$ with
-$\varrho(E)=B\,(E-E_0)^{r}$~\cite{Lifshitz1960} is a quantum transition at
-which no symmetry changes and no order parameter exists. The argument of
-Appendix~\ref{app:tfim} for the Ising chain makes its level count homogeneous, with $\sigma=(r+1)/(r+2)$ and
-$b=1/(r+2)$ ($z=2$, $\nu=\tfrac12$ for a parabolic band), the ground-state
-energy has the singular part $\propto|\mu-E_0|^{r+2}$ on the side of the
-band, and the regimes of the empty band (activated), of the critical fan
-($c_\mu\propto T^{r+1}$) and of the Fermi liquid ($c_\mu\propto T$) are
-separated by crossovers at $T\sim|\mu-E_0|$.
-
-\subsection{The Curie--Weiss model: a critical point at the edge of the spectrum}
-\label{sec:ex_cw}
-
-This example illustrates Section~\ref{sec:filt_critical}, whose
-Assumption~\ref{ass:crit} places $\varepsilon_c$ in the interior of the
-spectrum. In the ferromagnetic mean-field (Curie--Weiss) model,
-$\hat H=-(J_0/2V)\big(\sum_ix_i\big)^{2}$ with $x_i=\pm1$ and $J_0 > 0$ on $V$
-sites~\cite[Sec.~4.5.1]{Honerkamp}, it lies at the upper edge. The energy is
-$\varepsilon=-J_0y^{2}/2$ with $y:=V^{-1}\sum_ix_i$ the magnetisation per
-site. A configuration with the magnetisation $y$ has $V_\pm=V(1\pm y)/2$
-sites with $x_i=\pm1$, and the number of such configurations is the binomial
-coefficient $V!/(V_+!\,V_-!)$. By Stirling's formula,
-$\ln n!=n\ln n-n+O(\ln n)$, it equals $\exp[V(\ln2-\mathcal S(y))]$ to
-logarithmic accuracy~\cite[Sec.~3.2]{Plischke}, with
-$\mathcal S(y)=\tfrac{1+y}{2}\ln(1+y)+\tfrac{1-y}{2}\ln(1-y)=\tfrac12y^{2}+\tfrac1{12}y^{4}+\dots$,
-so that
-\[
-  \lds(\varepsilon)=\ln2-\mathcal S\Big(\sqrt{-2\varepsilon/J_0}\Big)
-  =\ln2+\frac{\varepsilon}{J_0}-\frac{\varepsilon^{2}}{3J_0^{2}}+\dots ,
-  \qquad -\tfrac12J_0\le\varepsilon\le0 ,
-\]
-and $\lds$ is constant above $\varepsilon=0$, where there are no levels. The
-slope of $\lds$ at the upper edge is $1/T_c$ with $T_c=J_0$, and it is
-larger everywhere below the edge. For $T>T_c$ no energy satisfies
-Eq.~\eqref{eq:filt_stat}: $\Fen$ decreases up to the edge and increases
-beyond it, so that $\varepsilon_*=0$, with $S/V=\ln2$ and $c_\mu=0$
-(Eq.~\eqref{eq:filt_SI}). For $T<T_c$ Eq.~\eqref{eq:filt_stat} with the
-expansion above, $[1/J_0-2\varepsilon_*/3J_0^{2}]=1/T$, places the minimum
-inside the spectrum, at $\varepsilon_*=-\tfrac32J_0(T_c-T)/T$ to leading
-order, and $c_\mu=\partial\varepsilon_*/\partial T\to\tfrac32$ at
-$T_c^{-}$: the mean-field jump, $\alpha=0$. The
-singularity is the arrival of the thermal energy at the upper edge of the
-spectrum; it is the thermal counterpart of the quantum transition, at which
-the edge is the ground state. With short-range couplings the spectrum
-continues above $\varepsilon_c$, and Assumption~\ref{ass:crit} applies.
-
-\subsection{The Sherrington--Kirkpatrick spin glass}
-\label{sec:ex_sk}
-
-This example illustrates Section~\ref{sec:disorder}. In the Sherrington--Kirkpatrick
-model~\cite{SherringtonKirkpatrick1975}, \cite[Sec.~13.4.3]{Plischke},
-$\hat H=-\sum_{i<j}J_{ij}\,x_ix_j$ with $x_i=\pm1$ on $V$ sites, every pair
-of sites is coupled by an independent Gaussian random variable $J_{ij}$ of
-zero mean and variance $J^{2}/V$. The energy of a given configuration is
-then a Gaussian random variable of zero mean and variance
-$\sum_{i<j}J^{2}/V\simeq VJ^{2}/2$, and the number of levels per unit
-energy, averaged over the couplings, is that of the $2^{V}$ configurations
-times this Gaussian, $2^{V}(\pi VJ^{2})^{-1/2}\,e^{-\enrg^{2}/VJ^{2}}$. To
-logarithmic accuracy, and with Eqs.~\eqref{eq:filt_stat}
-and~\eqref{eq:filt_curvmain},
-\begin{equation}\label{eq:filt_sk}
-  \lds(\varepsilon)=\Big[\ln2-\frac{\varepsilon^{2}}{J^{2}}\Big] ,
-  \qquad
-  \varepsilon_*=-\frac{J^{2}}{2T} ,\qquad
-  c_\mu=\frac{J^{2}}{2T^{2}} :
-\end{equation}
-a \lndos{} of constant curvature. This is the thermodynamics of the model
-above the freezing temperature
-$T_f=J$~\cite{SherringtonKirkpatrick1975}, i.e.\ Eq.~\eqref{eq:filt_sk}
-is the \lndos{} of almost every sample for
-$\varepsilon_c\le\varepsilon\le0$, with
-$\varepsilon_c:=\varepsilon_*(T_f)=-J/2$. Below $\varepsilon_c$ the level
-count of a sample is smaller than the average count. Three
-properties of the spectrum below $\varepsilon_c$ follow from the known
-solution. First, the heat capacity is continuous at $T_f$ and its slope
-jumps; this is a non-analytic term of third order on one side of
-$\varepsilon_c$, subleading to the curvature of Eq.~\eqref{eq:filt_sk}:
-$2-\alpha=\sigma=3$ in Eq.~\eqref{eq:filt_critexp2}. Second, the lower
-edge lies at
-$\varepsilon_0\simeq-0.763\,J$~\cite{Parisi1979,CrisantiRizzo2002}, above
-the energy $-J\sqrt{\ln2}\simeq-0.833\,J$ at which Eq.~\eqref{eq:filt_sk}
-vanishes: the low-lying levels are fewer than the average count. Third,
-at low temperature the distribution of the local fields
-$\sum_jJ_{ij}x_j$, whose magnitude is half the energy required to reverse
-the spin at the site $i$, vanishes linearly at zero
-field~\cite{TAP1977}. In the terms of Eq.~\eqref{eq:filt_tls} this is
-$\theta=2$, i.e.\ $c_\mu\propto T^{2}$ and
-$\lds\propto(\delta\varepsilon)^{2/3}$, without a residual
-entropy~\cite{CrisantiRizzo2002}. The non-negativity of $\lds$
-(Section~\ref{sec:large_ext}) is a criterion for approximate solutions:
-the replica-symmetric solution has $S/V<0$ at
-$T=0$~\cite{SherringtonKirkpatrick1975}, \cite[Sec.~13.4.3]{Plischke}, and
-therefore corresponds to no spectrum.
-
 \section{Conclusion}
 \label{sec:principle}\label{sec:summary}
 
@@ -3741,30 +3885,6 @@ is not exponential in the size (topological order), and all dynamical
 quantities. Fourth, the thermodynamic potential determines only the concave hull of
 $\lds$; where $\lds$ is not concave (long-range interactions) the
 microcanonical and the canonical descriptions differ~\cite{Campa2009}.
-
-\paragraph{Outlook.} The assumptions are statements about a microscopic
-object that can be computed directly, by exact diagonalisation or by
-sampling methods that estimate the density of states~\cite{WangLandau2001}.
-Three tests on spectra of finite lattice models follow from the text: the
-vanishing of the curvature of $\lds_V$ at $\varepsilon_c$ with increasing
-size; the dependence of the singular part of $\ln\cN_V$ on the combinations
-$\delta\varepsilon\,V^{1/\sigma}$ and $\hfield\,V^{b/\sigma}$ alone
-(Section~\ref{sec:filt_size}), which tests hyperscaling without a
-correlation length; and the determination of $b_q$ from the level count in
-a modulated field. On the experimental side the \lndos{} is obtained from
-calorimetry through the parametric relation $\lds(u-\mu n)=S/V$, and the
-amplitude-free ratios of Section~\ref{sec:filt_power_mb} test a power law
-without a fit; in frustrated magnets the width $W$ of the low-lying group of
-levels follows from the $T^{-2}$ tail of the heat capacity. Three extensions are
-open: the joint density of states in the energy and a conserved density,
-which gives the ensemble of fixed particle number and the distribution of
-the order parameter; the derivation of the form of $\lds$ from the
-Hamiltonian where the spectrum is known (integrable models, conformal field
-theories); and the inclusion of the eigenvectors, through the dependence of
-the weighted density of states $\rho_A$ on the energy
-(Eq.~\eqref{eq:filt_gA}) and through the off-diagonal matrix elements
-$A_{ab}$ (Eq.~\eqref{eq:filt_mb_kubo}), which the response to a
-time-dependent field requires.
 
 \clearpage
 \appendix
