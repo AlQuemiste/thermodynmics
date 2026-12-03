@@ -910,13 +910,13 @@ or a discontinuity of the thermal energy. Section~\ref{sec:forms} states
 this principle in general, and the following sections make it precise.
 
 
-\section{The form of the logarithmic density of states}
+\section{The geometry of the logarithmic density of states}
 \label{sec:forms}
 
 Every thermodynamic quantity at $(T,\hfield)$ is a function of $\lds$ and
 of its derivatives at the single point $(\varepsilon_*,\hfield)$
 (Section~\ref{sec:large_laplace}, Table~\ref{tab:relations}). The
-thermodynamics of a Hamiltonian is therefore decided by the \emph{form}
+thermodynamics of a Hamiltonian is therefore decided by the \emph{geometry}
 of the graph of $\lds$ over the energy axis, and by the way this graph
 depends on the parameters: its slope and its curvature, its lower edge,
 the intervals on which it is linear, and the points at which it is not
@@ -947,17 +947,10 @@ analytic at $\varepsilon_*$ with $\lds_{\varepsilon\varepsilon}<0$, and
 analytic in $\hfield$ there, the stationarity
 condition~\eqref{eq:filt_stat} can be solved for an analytic
 $\varepsilon_*(T,\hfield)$ by the implicit-function
-theorem\footnote{\label{fn:implicit}\emph{Implicit-function theorem}: let
-$F(x,p)$ be analytic near $(x_0,p_0)$, with $F(x_0,p_0)=0$ and
-$\partial F/\partial x\neq0$ there. Then the equation $F(x,p)=0$ has, for
-$p$ near $p_0$, exactly one solution $x(p)$ near $x_0$; it is analytic, and
-$dx/dp=-(\partial F/\partial p)/(\partial F/\partial x)$. Here
-$F=\partial\lds/\partial\varepsilon-1/T$, $x=\varepsilon$, the parameters
-$p$ are $T$ and $\hfield$, and
-$\partial F/\partial x=\lds_{\varepsilon\varepsilon}\neq0$.}, and $\omega$
-is analytic (Appendix~\ref{sec:tools_power}). Such a point is
+theorem (Appendix~\ref{sec:tools_power}), and $\omega$
+is analytic. Such a point is
 \emph{regular}. In particular, where $\lds$ changes its form between two
-energies but is analytic throughout, $\omega$ is analytic and the
+energies but is analytic throughout, the thermodynamic potential $\omega$ is analytic and the
 observables change gradually between the two corresponding temperatures:
 in particular, a \emph{crossover} is the image of a regular stretch of the graph.
 
@@ -1001,26 +994,22 @@ across both classes: where the singular point lies in each variable
 
 In the energy, the singularity lies either at the lower edge,
 $\delta\varepsilon=\varepsilon-\varepsilon_0=0$, or in the interior of the
-spectrum, $\delta\varepsilon\neq0$. The two positions differ in the following
-respects:
-\begin{itemize}[itemsep=0pt]
-\item \emph{Exponent.} At the edge the slope of $\lds$ may diverge, so
-  that the exponent of a power law is $\sigma<1$ and the singular term is
-  leading; in the interior the slope is finite, $\sigma>1$, and the
-  singular term is subleading to the tangent
-  (Section~\ref{sec:filt_lowenergy}).
-\item \emph{Sides.} The edge is one-sided, the levels lying above it,
-  whereas an interior point has levels on both sides, with independent
-  amplitudes $B_\pm$.
-\end{itemize}
-In terms of the parameter $\hfield$, the singularity lies either at the reference value
-$\hfield=0$ or at some $\hfield_c\neq0$. A singular point lies at
-$\hfield=0$ if the set of levels is the same at $\hfield$ and at
-$-\hfield$, as for the field conjugate to an order parameter: the level
-count, and with it $\lds$, is then even in $\hfield$,
-$\lds(\varepsilon;-\hfield)=\lds(\varepsilon;\hfield)$, the non-analyticity
-is a kink $\propto|\hfield|$ or a scaling in $|\hfield|$, and the position
-needs no tuning of $(T,\hfield)$.
+spectrum, $\delta\varepsilon\neq0$.
+At the edge the slope of $\lds$ may diverge, so
+that the exponent of a power law is $\sigma<1$ and the singular term is
+leading; in the interior, the slope is finite, $\sigma>1$, and the
+singular term is subleading to the tangent (Section~\ref{sec:filt_lowenergy}).
+
+In terms of the parameter $\hfield$, the singularity lies either at
+$\hfield=0$ or at some $\hfield \neq 0$.
+The value $\hfield=0$ is distinguished if the Hamiltonians
+$\hat{\mathcal H}(\hfield)$ and $\hat{\mathcal H}(-\hfield)$ have the same
+eigenvalues with the same degeneracies, as for the field conjugate to an
+order parameter. The level count is then even in the parameter,
+$\cN(\enrg;-\hfield)=\cN(\enrg;\hfield)$, and so is
+$\lds(\varepsilon;-\hfield)=\lds(\varepsilon;\hfield)$: a non-analyticity at
+$\hfield=0$ is a kink $\propto|\hfield|$ or a scaling in $|\hfield|$.
+Without this property the singular value $\hfield^\star$ has to be located.
 
 The four combinations are the four kinds of singular point that the
 following sections treat (Fig.~\ref{fig:where}).
@@ -1029,7 +1018,7 @@ following sections treat (Fig.~\ref{fig:where}).
 \centering
 % the four kinds of singular point. rows: position in the
 % energy (lower edge, interior); columns: position in the parameter (h = 0,
-% h_c != 0). in each panel, left: the logdos over the energy axis at the
+% h^\star != 0). in each panel, left: the logdos over the energy axis at the
 % singular value of the parameter, the singular point marked by a dot;
 % right: the (h, T) plane with the locus of the singularity of omega
 \tikzset{
@@ -1047,7 +1036,7 @@ following sections treat (Fig.~\ref{fig:where}).
   route/.style={-{Stealth[length=2.4mm,width=2mm]},line width=1.4pt,black!50},
 }
 \makebox[0.5\linewidth]{\small at $\hfield=0$ ($\lds$ even in $\hfield$)}%
-\makebox[0.5\linewidth]{\small at $\hfield_c\neq0$ (to be located)}
+\makebox[0.5\linewidth]{\small at $\hfield^\star\neq0$ (to be located)}
 
 \vspace{1mm}
 
@@ -1073,32 +1062,31 @@ following sections treat (Fig.~\ref{fig:where}).
   \fill (0,0) circle (1.8pt);
   \node[lbl,anchor=west] at (0.12,0.9) {$T\to0$};
   \node[lbl,below] at (0,0) {$0$};
-  \node[lbl,anchor=south west] at (-1.5,1.15) {no tuning};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
-  % panel (b): quantum critical point; at h = h_c a power law at the edge (sigma = 2/3),
-  % at h != h_c a gapped spectrum, whose logdos lies below it near the edge
+  % panel (b): quantum critical point; at h = h^\star a power law at the edge (sigma = 2/3),
+  % at h != h^\star a gapped spectrum, whose logdos lies below it near the edge
   \node[font=\normalsize] at (-0.5,2.3) {(b)};
   \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
   \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({3.2*\t*\t*\t},{0.95*(3.2)^(2/3)*\t*\t});
   \draw[alt,domain=0.02:3.2,samples=60,smooth] plot (\x,{0.95*(\x)^(2/3)*sqrt(\x/(\x+0.7))});
   \fill (0,0) circle (1.8pt);
-  \node[lbl,below right] at (0,0) {$\varepsilon_0(\hfield_c)$};
-  \draw[lds] (1.5,0.6) -- (2.0,0.6) node[right,lbl]{$\hfield=\hfield_c$};
-  \draw[alt] (1.5,0.3) -- (2.0,0.3) node[right,lbl]{$\hfield\neq\hfield_c$ (gap)};
+  \node[lbl,below right] at (0,0) {$\varepsilon_0(\hfield^\star)$};
+  \draw[lds] (1.5,0.6) -- (2.0,0.6) node[right,lbl]{$\hfield=\hfield^\star$};
+  \draw[alt] (1.5,0.3) -- (2.0,0.3) node[right,lbl]{$\hfield\neq\hfield^\star$};
 \end{tikzpicture}\hspace{1mm}%
 \begin{tikzpicture}[phasegraph]
-  % phase diagram (b): the singular point at (h_c, 0), with the crossover lines
-  % T ~ |h - h_c|^{(1-sigma)/b} of the quantum critical fan
+  % phase diagram (b): the singular point at (h^\star, 0), with the crossover lines
+  % T ~ |h - h^\star|^{(1-sigma)/b} of the quantum critical fan
   \draw[->] (-0.2,0) -- (3.0,0) node[below left]{$\hfield$};
   \draw[->] (0,-0.2) -- (0,1.6) node[above]{$T$};
   \draw[xover,domain=0.25:1.4,samples=30,smooth] plot (\x,{1.3*(1.4-\x)^0.8});
   \draw[xover,domain=1.4:2.55,samples=30,smooth] plot (\x,{1.3*(\x-1.4)^0.8});
   \draw[route] (1.4,1.3) -- (1.4,0.1);
   \fill (1.4,0) circle (1.8pt);
-  \node[lbl,anchor=north] at (1.4,-0.05) {$\hfield_c$};
-  \node[lbl,anchor=west] at (1.85,0.28) {$T\sim|\hfield-\hfield_c|^{(1-\sigma)/b}$};
+  \node[lbl,anchor=north] at (1.4,-0.05) {$\hfield^\star$};
+  \node[lbl,anchor=west] at (1.85,0.28) {$T\sim|\hfield-\hfield^\star|^{(1-\sigma)/b}$};
   \node[lbl,anchor=south] at (1.4,1.33) {$T\to0$};
 \end{tikzpicture}
 
@@ -1106,31 +1094,31 @@ following sections treat (Fig.~\ref{fig:where}).
 
 % ---------------- lower row: singular point in the interior of the spectrum
 \begin{tikzpicture}[ldsgraph]
-  % panel (c): thermal critical point at h = 0; s = s_c + du/T_c - B|du|^3 (sigma = 3)
+  % panel (c): thermal critical point at h = 0; s = s^\star + du/T^\star - B|du|^3 (sigma = 3)
   \node[font=\normalsize] at (-0.5,2.3) {(c)};
   \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
   \draw[lds,domain=0:3.4,samples=80,smooth] plot (\x,{1.15+0.5*(\x-1.7)-0.05*abs(\x-1.7)^3});
   \draw[edge] (0.1,0.35) -- (3.3,1.95);
-  \node[lbl,anchor=south east] at (2.7,1.95) {slope $1/T_c$};
+  \node[lbl,anchor=south east] at (2.7,1.95) {slope $1/T^\star$};
   \fill (1.7,1.15) circle (1.8pt);
   \draw[guide] (1.7,0) -- (1.7,1.15);
-  \node[lbl,below] at (1.7,0) {$\varepsilon_c$};
+  \node[lbl,below] at (1.7,0) {$\varepsilon^\star$};
   \node[lbl,below left] at (0,0) {$\varepsilon_0$};
 \end{tikzpicture}\hspace{1mm}%
 \begin{tikzpicture}[phasegraph]
-  % phase diagram (c): the line h = 0, T < T_c of discontinuous transitions, ending at T_c
+  % phase diagram (c): the line h = 0, T < T^\star of discontinuous transitions, ending at T^\star
   \draw[->] (-1.5,0) -- (1.6,0) node[below left]{$\hfield$};
   \draw (0,0) -- (0,1.6) node[above]{$T$};
   \draw[tline] (0,0) -- (0,1.0);
   \draw[route] (0,1.55) -- (0,1.08);
   \fill (0,1.0) circle (1.8pt);
-  \node[lbl,anchor=west] at (0.1,1.0) {$T_c$};
-  \node[lbl,anchor=east] at (-0.08,0.5) {discontinuous};
+  \node[lbl,anchor=west] at (0.1,1.0) {$T^\star$};
+  \node[lbl,anchor=east] at (-0.08,0.5) {$a$ jumps};
   \node[lbl,below] at (0,0) {$0$};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
-  % panel (d): a transition line crossed at a generic point: at h = h_c the logdos
+  % panel (d): a transition line crossed at a generic point: at h = h^\star the logdos
   % is linear between eps_- and eps_+ (discontinuous transition at the given T)
   \node[font=\normalsize] at (-0.5,2.3) {(d)};
   \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
@@ -1146,7 +1134,7 @@ following sections treat (Fig.~\ref{fig:where}).
   \node[lbl,below] at (2.0,0) {$\varepsilon_+$};
 \end{tikzpicture}\hspace{1mm}%
 \begin{tikzpicture}[phasegraph]
-  % phase diagram (d): a transition line T_c(h) crossed at a generic point (h_c, T)
+  % phase diagram (d): a transition line T^\star(h) crossed at a generic point (h^\star, T)
   % by varying h at fixed T; the line ends at a critical point, reached only by
   % tuning both T and h
   \draw[->] (-0.2,0) -- (3.0,0) node[below left]{$\hfield$};
@@ -1155,33 +1143,36 @@ following sections treat (Fig.~\ref{fig:where}).
   \draw[route] (0.4,1.0) -- (2.15,1.0);
   \fill (1.61,1.0) circle (1.8pt);
   \draw[fill=white] (2.2,0.732) circle (2pt);
-  \node[lbl,anchor=north] at (1.61,-0.05) {$\hfield_c$};
+  \node[lbl,anchor=north] at (1.61,-0.05) {$\hfield^\star$};
   \draw[guide] (1.61,0) -- (1.61,1.0);
-  \node[lbl,anchor=south west] at (0.45,1.42) {$T_c(\hfield)$};
+  \node[lbl,anchor=south west] at (0.45,1.42) {$T^\star(\hfield)$};
   \node[lbl,anchor=north west] at (2.0,0.62) {critical point:};
   \node[lbl,anchor=north west] at (2.0,0.39) {two parameters};
 \end{tikzpicture}
 \caption{The four kinds of singular point of $\lds$.
 Rows: the position in the energy, at the lower edge (upper row) or in
 the interior of the spectrum (lower row). Columns: the position in the
-parameter, at $\hfield=0$ (left) or at $\hfield_c\neq0$ (right). In each
+parameter, at $\hfield=0$ (left) or at $\hfield^\star\neq0$ (right). In each
 panel, the left graph is $\lds$ over the energy axis at the singular
 value of the parameter, the singular point marked by a dot and the
 tangent of slope $1/T$ in yellow; the right graph is the $(\hfield,T)$
 plane, with the path (grey arrow) along which the singularity is
 reached.
 (a)~Gapless phase: a power law with $\sigma<1$ at the edge, reached by
-$T\to0$ without tuning.
-(b)~Quantum critical point: at $\hfield_c$ a power law at the edge
-(blue, solid), at $\hfield\neq\hfield_c$ a gap (red, dashed); in the plane, the
-point $(\hfield_c,0)$ and the crossover lines (grey, dashed) of the scaling
+$T\to0$.
+(b)~Quantum critical point: at $\hfield^\star$ a power law at the edge
+(blue, solid), at $\hfield\neq\hfield^\star$ a different form, here a gap
+(red, dashed; a gapless form with another exponent is equally possible); in the plane, the
+point $(\hfield^\star,0)$ and the crossover lines (grey, dashed) of the scaling
 region, Section~\ref{sec:filt_scaling0}.
 (c)~Thermal critical point at $\hfield=0$: the curvature of
-$\lds$ vanishes at an interior energy $\varepsilon_c$, selected at
-$T_c$; in the plane, the line $\hfield=0$, $T<T_c$ of discontinuous
-transitions (red) ending at $T_c$.
-(d)~A transition line $T_c(\hfield)$ crossed at a generic point: at
-$(\hfield_c,T)$ the graph of $\lds$ is linear between $\varepsilon_-$ and
+$\lds$ vanishes at an interior energy $\varepsilon^\star$, selected at
+$T^\star$; in the plane, the line $\hfield=0$, $T<T^\star$ (red), across
+which the conjugate density $a$ jumps from $-m(T)$ to $+m(T)$ when $\hfield$
+changes sign (discontinuous transition in the parameter,
+Section~\ref{sec:transitions}), ending at $T^\star$.
+(d)~A transition line $T^\star(\hfield)$ crossed at a generic point: at
+$(\hfield^\star,T)$ the graph of $\lds$ is linear between $\varepsilon_-$ and
 $\varepsilon_+$ (discontinuous transition, Section~\ref{sec:transitions});
 the line ends at a critical point (open circle) that is reached only by
 tuning $T$ and $\hfield$ together.}
@@ -1200,7 +1191,7 @@ minimum value of a function can depend non-analytically on a parameter
 (Appendix~\ref{sec:tools_power}) are the kinds of transition.
 If $\Fen$ is analytic at its minimiser, with a non-zero second derivative, and the
 minimiser is unique, the stationarity condition~\eqref{eq:filt_stat} can be
-solved for an analytic $\varepsilon_*(T,\hfield)$, and $\omega$ is analytic
+solved for an analytic $\varepsilon_*(T,\hfield)$, and the potential $\omega$ is analytic
 (Appendix~\ref{sec:tools_power}). The thermodynamic potential is therefore
 non-analytic in the following cases:
 \begin{enumerate}[label=(\alph*),itemsep=0pt]
@@ -1221,29 +1212,31 @@ Cases~(a)--(c) are the discontinuous, the continuous and the quantum
 transition (Fig.~\ref{fig:transitions}). Case~(d) is a transition in the
 parameter at a finite temperature.
 Notice that the classification is by the relocation
-of the thermal energy $\varepsilon_\ast$ through the spectrum, not by a symmetry.
+of the thermal energy $\varepsilon_\ast$ through the spectrum, not by any symmetry.
 
-The points at which $\lds(\varepsilon;\hfield)$ is non-analytic form certian curves
-$\varepsilon_c(\hfield)$ in the plane of its two arguments. The thermal
+The points at which $\lds(\varepsilon;\hfield)$ is non-analytic need not
+form a curve in the plane of its two arguments. A non-analyticity defined by
+one condition, e.g.\ $\lds_{\varepsilon\varepsilon}=0$, persists under a
+small change of $\hfield$ and lies on a curve $\varepsilon^\star(\hfield)$;
+one that requires two conditions is an isolated point
+$(\varepsilon^\star,\hfield^\star)$, e.g.\ the end point of such a curve, and
+is reached only by tuning $T$ and $\hfield$ together
+(Fig.~\ref{fig:where}d). In the case of a curve, the thermal
 energy $\varepsilon_*(T,\hfield)$ reaches such a curve by a change of $T$ at
 a fixed $\hfield$, which is case~(b), or by a change of $\hfield$ at a fixed
-$T$, which is case~(d): the two are the same line $T_c(\hfield)$, or
-$\hfield_c(T)$, of the $(\hfield,T)$ plane, crossed in two directions.
-Only case~(d) occurs where the curve is parallel to the energy axis, i.e.\ where
-$\lds$ is non-analytic at the same $\hfield_c$ for a range of energies. The
+$T$, which is case~(d): the two are the same line $T^\star(\hfield)$, or
+$\hfield^\star(T)$, of the $(\hfield,T)$ plane, crossed in two directions.
+Only case~(d) occurs where the curve is \emph{parallel to the energy axis}, i.e.\ where
+$\lds$ is non-analytic at the same $\hfield^\star$ for a range of energies. The
 consequence of case~(d) for the observables follows from
 Eq.~\eqref{eq:filt_dwdh}, $a=T\,\partial\lds/\partial\hfield|_{\varepsilon_*}$:
 a kink of $\lds$ in $\hfield$ is a jump of the conjugate density $a$, a
-discontinuous transition in the parameter (treated below with two families
-of levels, Eq.~\eqref{eq:filt_smax}), and a weaker non-analyticity of $\lds$
+discontinuous transition in the parameter, and a weaker non-analyticity of $\lds$
 in $\hfield$ is a continuous one, with a singular susceptibility
-$\chi=\partial a/\partial\hfield$ (Section~\ref{sec:filt_critical}). The weaker the non-analyticity, the higher the
+$\chi=\partial a/\partial\hfield$. The weaker the non-analyticity, the higher the
 order\footnote{In Ehrenfest's classification a transition is of order $k$ if
 the $k$th is the lowest derivative of the thermodynamic potential that is
-discontinuous or divergent.} of the transition. In case~(a) $\omega$ has a
-kink: first order. In case~(b) a non-analytic term
-$\propto|\varepsilon-\varepsilon_c|^{\sigma}$ of $\lds$ gives a non-analytic
-term $\propto|T-T_c|^{p}$ of $\omega$ (Eqs.~\eqref{eq:filt_crit} and~\eqref{eq:filt_critexp2}).
+discontinuous or divergent.} of the transition.
 
 \begin{figure}[htbp]
 \centering
@@ -1460,21 +1453,19 @@ $\hfield>\hfield_c$ (red, dashed).}
 \end{figure}
 
 \subsubsection{Discontinuous transition in temperature}
-The minimiser jumps at a temperature $T_1$ from $\varepsilon_-$ to $\varepsilon_+>\varepsilon_-$
+The minimisation (Eq.~\eqref{eq:filt_legendre}) has multiple solutions and
+the minimiser jumps at a temperature $T_1$ from $\varepsilon_-$ to $\varepsilon_+>\varepsilon_-$
 (Fig.~\ref{fig:transitions}a). At $T_1$ both energies are minimisers of
 $\Fen[T_1]$, with the same value,
 \begin{equation}\label{eq:filt_equal}
   \varepsilon_--T_1\,\lds(\varepsilon_-)=\varepsilon_+-T_1\,\lds(\varepsilon_+)=\omega(T_1) ,
 \end{equation}
-i.e.\ the tangents of slope $1/T_1$ at the two energies are a single straight
-line, the common tangent.
+i.e.\ the common tangents of slope $1/T_1$ at the two energies are a single straight line.
 Eqs.~\eqref{eq:filt_SI} and~\eqref{eq:filt_equal} give the thermodynamic consequences. The potential $\omega$ is continuous at $T_1$ and has a
-kink\footnote{A \emph{kink} of a function is a point at which it is continuous and its first derivative jumps.}: its derivative
-$-\partial\omega/\partial T=S/V=\lds(\varepsilon_*)$ jumps by
+kink\footnote{A \emph{kink} of a function is a point at which it is continuous and its first derivative jumps.}; $\lds(\varepsilon_*) = S/V$ jumps by
 $\Delta s:=\lds(\varepsilon_+)-\lds(\varepsilon_-)>0$.
 
-The singularity of $\omega$ lies in the selection of the energy and a specific form of $\lds$: the slope and the curvature of $\lds$ are finite at
-$\varepsilon_-$ from below and at $\varepsilon_+$ from above. The forms of $\lds$ below
+The singularity of $\omega$ lies in a specific form of $\lds$. The forms of $\lds$ below
 $\varepsilon_-$ and above $\varepsilon_+$ are those of the two phases: each
 has its own heat capacity at $T_1$,
 $c_\mp=-1/T_1^{2}\lds_{\varepsilon\varepsilon}(\varepsilon_\mp)$,\footnote{%
@@ -1488,12 +1479,12 @@ $T_1\Delta s\,\delta(T-T_1)$: the latent heat is the weight of a delta
 function in the heat capacity.
 }
 and may carry power laws, crossovers or further transitions of its own, to which the
-following sections apply. A discontinuous transition and a crossover
+following sections apply. For a concave $\lds$, a discontinuous transition and a crossover
 (Fig.~\ref{fig:transitions}a and~c) are both a change of the form of $\lds$
 between two energies; they differ in the connecting piece. At a crossover
-it is strictly concave, the thermal energy moves through it continuously,
+$\lds$ is \emph{strictly concave}, the thermal energy moves through it continuously,
 and every energy in it is selected by some temperature. At a discontinuous
-transition it is exactly linear, no temperature other than $T_1$ probes an
+transition $\lds$ is \emph{exactly linear}, no temperature other than $T_1$ probes an
 energy inside it, and the thermal energy jumps across it.
 
 Between $\varepsilon_-$ and $\varepsilon_+$ two forms of $\lds$ occur.
@@ -1524,8 +1515,14 @@ Between $\varepsilon_-$ and $\varepsilon_+$ two forms of $\lds$ occur.
 \item \emph{Non-concave \lndos{}} (possible for \emph{long-range}
   interactions). The common tangent lies strictly above the graph of $\lds$
   between the two points of contact. The minimiser jumps from
-  $\varepsilon_-$ to $\varepsilon_+$ at $T_1$ as in case~(i), and no
-  temperature selects an energy between them.
+  $\varepsilon_-$ to $\varepsilon_+$ at $T_1$ as in case~(i), and
+  no temperature selects an energy between them as the thermal energy. The
+  stationarity condition~\eqref{eq:filt_stat} does have solutions there, since
+  the graph has tangents of slope $1/T$ inside the non-concave stretch. Such
+  a tangent does not lie above the whole graph, so that its point of contact
+  is not the global minimiser of $\Fen$: it is a local minimum where
+  $\lds_{\varepsilon\varepsilon}<0$ (a metastable state) and a maximum where
+  $\lds_{\varepsilon\varepsilon}>0$.
 \end{enumerate}
 
 \subsubsection{Discontinuous transition in a parameter}
@@ -1539,10 +1536,10 @@ value of the magnetisation per site, which includes the value zero.
 The number $K$ may grow with the size, but more slowly than exponentially,
 $\ln K/V\to0$. Every eigenstate is counted in exactly one family, so that
 $\cN=\sum_k\cN_k$.
-The counts being non-negative, $\max_k\cN_k\le\cN\le K\max_k\cN_k$;
+The counts being non-negative, $\max_k\cN_k\le\cN\le K\max_k\cN_k$.
 We define for each family a \lndos{},
 $\lds_k(\varepsilon;\hfield):=\lim_{V\to\infty}V^{-1}\ln\cN_k(V\varepsilon;\hfield)$.
-The logarithm of the members, divided by $V$, gives for $V\to\infty$
+The logarithm of the three members, divided by $V$, gives for $V\to\infty$
 \begin{equation}\label{eq:filt_smax}
   \lds(\varepsilon;\hfield)
   =\max_k\,\lds_k(\varepsilon;\hfield) ,
@@ -1552,81 +1549,74 @@ that of the family with the \emph{largest} number of levels.
 Notice that Eq.~\eqref{eq:filt_smax} is the principle of maximum
 entropy~\cite[Ch.~1]{Callen} as a property of the level count. A family is
 the set of levels compatible with a constraint, e.g.\ a prescribed value of
-the magnetisation, and $\lds_k$ is the entropy under that
-constraint. The \lndos{} without the constraint is the largest of the
+the magnetisation, and $\lds_k$ corresponds to the entropy under that constraint.
+The \lndos{} without the constraint is the largest of the
 $\lds_k$, so that $\lds\ge\lds_k$ for every $k$: the removal of a constraint
 does not lower the entropy at a given energy, and the equilibrium value of
 the constrained quantity is the one whose family has the most levels. This
-is the restatement of the second law for the comparison of two equilibrium
+is a restatement of the second law for the comparison of two equilibrium
 states. It is a statement about the counting of levels, not about the
 evolution in time by which the unconstrained equilibrium is reached.
 
-The division into families is, for the level count, what the constrained
-free energy of Landau theory is for the partition function. With $\hat\phi$
-the operator whose value is the order parameter, e.g.\ the magnetisation
-per site, the constrained free energy is the partial trace
-$F(T;\phi):=-T\ln\Tr[\delta(\hat\phi-\phi)\,e^{-\beta\hat{\mathcal H}}]$,
-the Boltzmann weight summed over the microstates with the prescribed value
-$\phi$ only; $e^{-\beta F(T;\phi)}/\Xi$ is the probability of the value
-$\phi$ in the unconstrained ensemble, so that $F(T;\phi)$ is measured, up
-to a constant, as $-T$ times the logarithm of the histogram of $\phi$ in a
-Monte Carlo run. If $\hat\phi$ commutes with $\hat{\mathcal H}$, the
-microstates with the value $\phi$ are the eigenstates of one family,
-$k=\phi$, and the partial trace is Eq.~\eqref{eq:filt_laplace} with the
-count $\cN_k$ of that family in place of $\cN$. The same partition of the
-states is applied here to the level count instead of the partition
-function, with the energy in the place of the temperature:
-Eq.~\eqref{eq:filt_smax} selects at each energy the family with the most
-levels, as $F(T;\phi)$ selects at each temperature the value $\phi$ of
-lowest constrained free energy.\footnote{If $\hat\phi$ does not commute
-with $\hat{\mathcal H}$, an eigenstate $|n\rangle$ is spread over the values
-of $\phi$ with the weights $\langle n|\delta(\hat\phi-\phi)|n\rangle$, which
-integrate to one. The families are then not disjoint sets of eigenstates,
-but their counts
-$\cN_\phi(\enrg):=\sum_{\enrg_n\le\enrg}\langle n|\delta(\hat\phi-\phi)|n\rangle$
-still add up to $\cN$, which is all that Eq.~\eqref{eq:filt_smax} uses.}
-
-A transition in the parameter involves the two families with the largest
-level counts near the thermal energy. They are labelled $k=\pm$ in the
-following, and the other families are omitted, so that
-$\lds=\max(\lds_-,\lds_+)$. The thermal energy at the temperature $T$ is
-the point of contact of the tangent of slope $1/T$ to the graph of $\lds$,
-below which the graph lies (Section~\ref{sec:large_laplace}). Since $\lds$
-is the larger of $\lds_\pm$, a line of slope $1/T$ above the graph of
-$\lds$ lies above both graphs, and the tangent to $\lds$ is the higher of
-the two tangents of slope $1/T$ to $\lds_-$ and $\lds_+$. These touch the
-two graphs at the energies $\varepsilon_*^{\pm}$ at which
-$\partial\lds_\pm/\partial\varepsilon=1/T$ (Eq.~\eqref{eq:filt_stat}) and
-meet the energy axis at
-$\omega_\pm=\varepsilon_*^{\pm}-T\lds_\pm(\varepsilon_*^{\pm})$
-(Fig.~\ref{fig:families}a). The thermal energy is therefore the point of
-contact of the family whose tangent lies higher. The parameter displaces
-the two graphs: by Eq.~\eqref{eq:filt_gibbs} for each family,
-\[
-  \frac{\partial\lds_\pm}{\partial\hfield}\bigg|_{\varepsilon_*^{\pm}}=\frac{a_\pm}{T} ,
-\]
-(Eq.~\eqref{eq:filt_dwdh}), with $a_\pm$ the conjugate density of each
-family. Let $a_+>a_-$. If the two tangents coincide at
-$\hfield^\star(T)$, i.e.\ if the two graphs have a common tangent of slope
-$1/T$ there (Fig.~\ref{fig:families}b), the tangent of the family $+$ lies higher for
-$\hfield>\hfield^\star$ and that of the family $-$ for
-$\hfield<\hfield^\star$. At $\hfield^\star$ the thermal energy therefore
-jumps from $\varepsilon_*^{-}$ to $\varepsilon_*^{+}$, the \lndos{} from $\lds_-(\varepsilon_*^{-})$ to $\lds_+(\varepsilon_*^{+})$, and
-the conjugate density $a=T\,\partial\lds/\partial\hfield|_{\varepsilon_*}$ from
-$a_-$ to $a_+$. The two jumps are related by the common tangent,
-$\lds_+(\varepsilon_*^{+})-\lds_-(\varepsilon_*^{-})=(\varepsilon_*^{+}-\varepsilon_*^{-})/T$,
-a latent heat, and the susceptibility $\chi=\partial a/\partial\hfield$
-contains the term $(a_+-a_-)\,\delta(\hfield-\hfield^\star)$. This is the
-common-tangent construction of the transition at $T_1$, with the parameter
-in the place of the temperature: the two families take the part of the two
-phases, and the coincidence of the two tangents at $\hfield^\star$ that of
-Eq.~\eqref{eq:filt_equal}.
+A transition in the parameter is a change of the family that attains the
+maximum in Eq.~\eqref{eq:filt_smax} at the thermal energy. Let two families,
+labelled $k=\pm$, have the largest level counts there, so that
+$\lds=\max(\lds_-,\lds_+)$. At the temperature $T$ each family has its own
+thermal energy $\varepsilon_*^{\pm}(T,\hfield)$ and its own conjugate density
+$a_\pm(T,\hfield)$, defined by Eq.~\eqref{eq:filt_gibbs} for $\lds_\pm$:
+\begin{equation}\label{eq:filt_gibbs_k}
+  \frac{\partial\lds_\pm}{\partial\varepsilon}\bigg|_{\varepsilon_*^{\pm}}=\frac1T ,
+  \qquad
+  \frac{\partial\lds_\pm}{\partial\hfield}\bigg|_{\varepsilon_*^{\pm}}=\frac{a_\pm}{T} .
+\end{equation}
+Eq.~\eqref{eq:filt_legendre}, divided by $-T$, and Eq.~\eqref{eq:filt_smax}
+give, the order of the two maximisations being immaterial,
+\begin{equation}\label{eq:filt_select}
+  -\frac{\omega}{T}
+  =\max_{\varepsilon}\Big[\max_{k}\,\lds_k(\varepsilon;\hfield)-\frac{\varepsilon}{T}\Big]
+  =\max_{k}\,\phi_k(T,\hfield) ,
+  \qquad
+  \phi_\pm(T,\hfield):=\lds_\pm(\varepsilon_*^{\pm};\hfield)-\frac{\varepsilon_*^{\pm}}{T} :
+\end{equation}
+the thermal energy of the system is that of the family with the larger
+$\phi$. The slope $1/T$ is the same for both families; the parameter decides
+which of them is selected. At a constant temperature, by
+Eq.~\eqref{eq:filt_gibbs_k},
+\begin{equation}\label{eq:filt_phih}
+  \frac{\partial\phi_\pm}{\partial\hfield}\bigg|_{T}
+  =\frac{\partial\lds_\pm}{\partial\hfield}\bigg|_{\varepsilon_*^{\pm}}
+  +\left(\frac{\partial\lds_\pm}{\partial\varepsilon}\bigg|_{\varepsilon_*^{\pm}}-\frac1T\right)
+  \frac{\partial\varepsilon_*^{\pm}}{\partial\hfield}\bigg|_{T}
+  =\frac{a_\pm}{T} ,
+\end{equation}
+so that the difference $\phi_+-\phi_-$ changes with the parameter at the rate
+$(a_+-a_-)/T$. The selected family changes at the value $\hfield^\star(T)$ at
+which the difference changes sign (Fig.~\ref{fig:families}a). The transition
+is discontinuous or continuous according to the values of the two families
+at $\hfield^\star$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Discontinuous.} Let $a_+>a_-$ at $\hfield^\star$. The family $-$
+  is selected for $\hfield<\hfield^\star$ and the family $+$ for
+  $\hfield>\hfield^\star$. At $\hfield^\star$ the thermal energy jumps from
+  $\varepsilon_*^{-}$ to $\varepsilon_*^{+}$, the \lndos{} from
+  $\lds_-(\varepsilon_*^{-})$ to $\lds_+(\varepsilon_*^{+})$, and the conjugate
+  density from $a_-$ to $a_+$. The equality $\phi_+=\phi_-$ relates the first
+  two jumps,
+  $\lds_+(\varepsilon_*^{+})-\lds_-(\varepsilon_*^{-})=(\varepsilon_*^{+}-\varepsilon_*^{-})/T$,
+  a latent heat, and the susceptibility $\chi=\partial a/\partial\hfield$
+  contains the term $(a_+-a_-)\,\delta(\hfield-\hfield^\star)$. This is
+  Eq.~\eqref{eq:filt_equal} with the parameter in the place of the
+  temperature and the two families in the place of the two phases.
+\item \emph{Continuous.} Let $\varepsilon_*^{+}=\varepsilon_*^{-}$ and
+  $a_+=a_-$ at $\hfield^\star$. The thermal energy, the \lndos{} and the
+  conjugate density are then continuous, and the non-analyticity appears in
+  a higher derivative, e.g.\ in $\chi$.
+\end{itemize}
 
 \begin{figure}[htbp]
 \centering
-% s_- blue and solid, s_+ red and dashed, tangents of slope 1/T yellow;
-% the grey band is the maximum of the two, Eq. (filt_smax).
-% s_- = sqrt(x); s_+ = 1.35 sqrt(x - e0), e0 = 1.1 in (a) and 0.8 in (b); slope 1/T = 0.507
+% phi_- blue and solid, phi_+ red and dashed; the grey band is the maximum of the two.
+% (a): phi_- = 1.0+0.15h+0.02h^2, phi_+ = 0.4+0.45h+0.02h^2, crossing at h = 2
 \tikzset{
   famgraph/.style={>=Stealth,font=\small,x=0.92cm,y=1.6cm},
   lds/.style={very thick,figblue},
@@ -1636,53 +1626,25 @@ Eq.~\eqref{eq:filt_equal}.
   band/.style={line width=5pt,black!22,line join=round,line cap=round},
   lbl/.style={font=\scriptsize,text=black},
 }
-\begin{tikzpicture}[famgraph]
-  % panel (a): h < h*, the tangent of the family - lies higher
-  \node[font=\normalsize] at (-1.5,2.5) {(a)};
-  \draw[->] (-1.4,0) -- (4.5,0) node[below left]{$\varepsilon$};
-  \draw[->] (0,-0.2) -- (0,2.5) node[above]{$\lds_\pm$};
-  \draw[edge] (-0.9726,0) -- (3.4,2.217);
-  \draw[edge] (-0.6726,0) -- (3.9,2.318);
-  \draw[lds,domain=0:4.2,samples=80,smooth] plot (\x,{sqrt(\x)});
-  \draw[alt,domain=1.1:4.2,samples=80,smooth] plot (\x,{1.35*sqrt(\x-1.1)});
-  \fill (0.9727,0.9863) circle (1.6pt);
-  \draw[fill=white] (2.8728,1.7975) circle (1.6pt);
-  \draw (-0.9726,0.05) -- (-0.9726,-0.05) node[lbl,below]{$\omega_-$};
-  \draw (-0.6726,0.05) -- (-0.6726,-0.05);
-  \node[lbl,below] at (-0.35,-0.05) {$\omega_+$};
-  \draw[guide] (0.9727,0) -- (0.9727,0.9863);
-  \node[lbl,below] at (0.9727,0) {$\varepsilon_*^{-}$};
-  \node[lbl,anchor=west] at (4.25,2.05) {$\lds_-$};
-  \node[lbl,anchor=west] at (4.25,2.38) {$\lds_+$};
-  \node[lbl,anchor=south east] at (2.3,1.8) {slope $1/T$};
-  \node[lbl] at (2.2,2.45) {$\hfield<\hfield^\star$};
-\end{tikzpicture}\hfill
-\begin{tikzpicture}[famgraph]
-  % panel (b): h = h*, common tangent; contact points 0.9727 and 2.5728, crossing at 1.7726
-  \node[font=\normalsize] at (-1.5,2.5) {(b)};
-  \draw[->] (-1.4,0) -- (4.5,0) node[below left]{$\varepsilon$};
-  \draw[->] (0,-0.2) -- (0,2.5) node[above]{$\lds_\pm$};
-  \draw[band] plot[domain=0:1.7726,samples=60,smooth] (\x,{sqrt(\x)})
-    -- plot[domain=1.7726:4.2,samples=60,smooth] (\x,{1.35*sqrt(\x-0.8)});
-  \draw[edge] (-0.9726,0) -- (3.6,2.318);
-  \draw[lds,domain=0:4.2,samples=80,smooth] plot (\x,{sqrt(\x)});
-  \draw[alt,domain=0.8:4.2,samples=80,smooth] plot (\x,{1.35*sqrt(\x-0.8)});
-  \fill (0.9727,0.9863) circle (1.6pt);
-  \fill (2.5728,1.7975) circle (1.6pt);
-  \draw (-0.9726,0.05) -- (-0.9726,-0.05) node[lbl,below]{$\omega$};
-  \draw[guide] (0.9727,0) -- (0.9727,0.9863);
-  \draw[guide] (2.5728,0) -- (2.5728,1.7975);
-  \draw[guide] (1.7726,0) -- (1.7726,1.3314);
-  \node[lbl,below] at (0.9727,0) {$\varepsilon_*^{-}$};
-  \node[lbl,below] at (2.5728,0) {$\varepsilon_*^{+}$};
-  \node[lbl,below] at (1.7726,0) {$\varepsilon_\times$};
-  \node[lbl,anchor=west] at (4.25,2.05) {$\lds_-$};
-  \node[lbl,anchor=west] at (4.25,2.49) {$\lds_+$};
-  \node[lbl] at (1.4,2.45) {$\hfield=\hfield^\star$};
+\begin{tikzpicture}[>=Stealth,font=\small,x=1.0cm,y=1.6cm]
+  % panel (a): the functions phi_pm(T,h) of the two families at a fixed temperature
+  \node[font=\normalsize] at (-0.7,2.5) {(a)};
+  \draw[->] (-0.2,0) -- (4.6,0) node[below left]{$\hfield$};
+  \draw[->] (0,-0.2) -- (0,2.5) node[above]{$\phi_\pm(T,\hfield)$};
+  \draw[band] plot[domain=0.2:2,samples=30,smooth] (\x,{1.0+0.15*\x+0.02*\x*\x})
+    -- plot[domain=2:4,samples=30,smooth] (\x,{0.4+0.45*\x+0.02*\x*\x});
+  \draw[lds,domain=0.2:4,samples=40,smooth] plot (\x,{1.0+0.15*\x+0.02*\x*\x});
+  \draw[alt,domain=0.2:4,samples=40,smooth] plot (\x,{0.4+0.45*\x+0.02*\x*\x});
+  \draw[guide] (2,0) -- (2,1.38);
+  \node[lbl,below] at (2,0) {$\hfield^\star(T)$};
+  \node[lbl,anchor=west] at (4.05,1.92) {$\phi_-$};
+  \node[lbl,anchor=west] at (4.05,2.52) {$\phi_+$};
+  \node[lbl,anchor=south] at (0.9,1.32) {slope $a_-/T$};
+  \node[lbl,anchor=north west] at (0.75,0.6) {slope $a_+/T$};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[>=Stealth,font=\small,x=0.85cm,y=1.6cm]
-  % panel (c): spontaneous order; s_+(eps;h) and s_-(eps;h) = s_+(eps;-h) at a fixed energy
-  \node[font=\normalsize] at (-2.3,2.5) {(c)};
+  % panel (b): spontaneous order; s_+(eps;h) and s_-(eps;h) = s_+(eps;-h) at a fixed energy
+  \node[font=\normalsize] at (-2.3,2.5) {(b)};
   \draw[->] (-2.1,0) -- (2.4,0) node[below left]{$\hfield$};
   \draw[->] (0,-0.2) -- (0,2.5) node[above]{$\lds_\pm(\varepsilon;\hfield)$};
   \draw[band] (-1.9,1.86) -- (0,1.1) -- (1.9,1.86);
@@ -1692,44 +1654,32 @@ Eq.~\eqref{eq:filt_equal}.
   \node[lbl,anchor=west] at (1.95,0.34) {$\lds_-$};
   \node[lbl,anchor=north] at (0,-0.02) {$\hfield^\star=0$};
 \end{tikzpicture}
-\caption{Two families of levels and the transition in a parameter. The
-\lndos{} $\lds_-$ (blue, solid) and $\lds_+$ (red, dashed) of the two
-families, their tangents of slope $1/T$ (yellow), which meet the energy axis
-at $\omega_\pm$, and the maximum of the two, Eq.~\eqref{eq:filt_smax} (grey
-band).
-(a)~$\hfield<\hfield^\star$: the tangent to $\lds_-$ lies higher,
-$\omega_-<\omega_+$, and the thermal energy is $\varepsilon_*^{-}$ (dot); the
-open circle is the point of contact of the other family.
-(b)~$\hfield=\hfield^\star$: the parameter has raised $\lds_+$, the two
-tangents coincide, and the thermal energy jumps from $\varepsilon_*^{-}$ to
-$\varepsilon_*^{+}$. The maximum has a kink at the crossing
-$\varepsilon_\times$, at which its slope increases; with short-range
-interactions the common tangent replaces it between the two dots.
-(c)~Spontaneous order: at a fixed energy the two \lndos{} as functions of
-the field are mirror images, and their maximum has a kink at
-$\hfield^\star=0$, of slope $\pm m/T$ at the thermal energy.}
+\caption{Two families of levels and the transition in a parameter.
+(a)~The functions $\phi_-$ (blue, solid) and $\phi_+$ (red, dashed) of
+Eq.~\eqref{eq:filt_select} at a fixed temperature; their slopes are
+$a_\pm/T$ (Eq.~\eqref{eq:filt_phih}). The family with the larger $\phi$ is
+selected (grey band); at $\hfield^\star(T)$ the selected family changes and
+the conjugate density jumps from $a_-$ to $a_+$.
+(b)~Spontaneous order: at a fixed energy the \lndos{} $\lds_\pm$ of the two
+families are mirror images as functions of the field, and their maximum
+(grey band) has a kink at $\hfield^\star=0$, of slope $\pm m/T$ at the
+thermal energy.}
 \label{fig:families}
 \end{figure}
 
-Let the graphs of $\lds_-$ and $\lds_+$ cross at an energy
-$\varepsilon_\times$, with $\lds_->\lds_+$ below it and $\lds_+>\lds_-$
-above it. The difference $\lds_+-\lds_-$ then increases through zero at
-$\varepsilon_\times$, i.e.\ the slope of $\lds_+$ exceeds that of $\lds_-$
-there. The maximum~\eqref{eq:filt_smax} is $\lds_-$ below
-$\varepsilon_\times$ and $\lds_+$ above it, so that its slope jumps upwards
-at $\varepsilon_\times$ (Fig.~\ref{fig:families}b). The slope of a concave
-function does not increase; the maximum is therefore not concave at
-$\varepsilon_\times$. With short-range interactions $\lds$ is concave: the
-phase-separated levels of case~(i), in which a fraction $x$ of the sample is
-in a state of one family and the fraction $1-x$ in a state of the other, are
-part of the level count and replace the kink by the linear piece of the
-common tangent. Since the tangent of slope $1/T$ is the same for a function
-and for its concave hull (Section~\ref{sec:large_laplace}), the thermal
-energy and its jump at $\hfield^\star$ are the same in both cases; the
-phase-separated levels are selected only at $\hfield^\star$, where the
-common tangent touches $\lds$ along the whole segment.
+The maximum~\eqref{eq:filt_smax} of two concave functions is in general not
+concave: at an energy at which the graphs of $\lds_-$ and $\lds_+$ cross, the
+slope of the maximum increases. With short-range interactions $\lds$ is
+concave: the phase-separated levels of case~(i), in which a fraction $x$ of
+the sample is in a state of one family and the fraction $1-x$ in a state of
+the other, are part of the level count and replace the kink by the linear
+piece of the common tangent. Since Eq.~\eqref{eq:filt_legendre} gives the
+same $\omega$ for a function and for its concave hull
+(Section~\ref{sec:large_laplace}), Eq.~\eqref{eq:filt_select} and the jumps at
+$\hfield^\star$ are the same in both cases; the phase-separated levels are
+selected only at $\hfield^\star$.
 
-Two cases are distinguished.
+Two instances are the following.
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \emph{Spontaneous order.} Let the levels of one family at the field
   $\hfield$ be those of the other at $-\hfield$, so that at every energy
@@ -1742,7 +1692,7 @@ Two cases are distinguished.
     +|\hfield|\,\frac{\partial\lds_+}{\partial\hfield}\bigg|_{\varepsilon,\,\hfield=0}+O(\hfield^{2}) :
   \]
   the \lndos{} has a kink in the field at $\hfield^\star=0$, at every energy
-  at which $\partial\lds_+/\partial\hfield\neq0$ (Fig.~\ref{fig:families}c). This is case~(d) with a
+  at which $\partial\lds_+/\partial\hfield\neq0$ (Fig.~\ref{fig:families}b). This is case~(d) with a
   curve of non-analytic points parallel to the energy axis. By
   Eq.~\eqref{eq:filt_dwdh} the conjugate density is $a=\pm m$ for
   $\hfield\to0^{\pm}$, with the spontaneous value
@@ -1768,7 +1718,7 @@ Two cases are distinguished.
 \end{itemize}
 
 \subsubsection{Continuous transition at finite temperature}
-The curvature of the \lndos{} vanishes at a single energy $\varepsilon_c$,
+The curvature of the \lndos{} vanishes at a \emph{single} energy $\varepsilon_c$,
 $\lds_{\varepsilon\varepsilon}(\varepsilon_c)=0$, while the minimiser remains
 unique (Fig.~\ref{fig:transitions}b). The slope at this energy defines the
 critical temperature,
@@ -1787,6 +1737,8 @@ minimiser remains unique; if the curvature there is finite, $c_\mu$ is
 finite and non-analytic at $T_c$. In both cases the singularity is a
 property of $\lds$ at $\varepsilon_c$, and it carries the exponents and the
 scaling functions of Section~\ref{sec:filt_critical}.
+
+% DO: Can a function be analytic while some of its derivative (nth-order derivative) is non-analytic?
 
 \subsubsection{Crossover}
 If $\lds$ has two different forms below and above an
@@ -1811,7 +1763,7 @@ A crossover does not correspond to a non-analytic point of $\lds$.
 At $T=0$ the thermal energy is the ground-state energy $\varepsilon_0(\hfield)$,
 the lower edge of the \lndos{} $\lds(\varepsilon;\hfield)$, and a transition as a function
 of a parameter $\hfield$ is a non-analyticity of $\varepsilon_0(\hfield)$ at
-some $\hfield_c$ (case~(c)). At a finite size the eigenvalues of
+some $\hfield^\star$ (case~(c)). At a \emph{finite} size the eigenvalues of
 $\hat{\mathcal H}(\hfield)$ can be followed as analytic functions of
 $\hfield$, and the lowest eigenvalue $\enrg_0(\hfield)$ is non-analytic only
 where two (or more) of them become degenerate. Near such a point the two eigenvalues
@@ -1846,7 +1798,7 @@ $\varepsilon_0(\hfield)$ has a kink at $\hfield_c$, and the conjugate density
 $a=-\partial\varepsilon_0/\partial\hfield$ jumps from $a_-$ to $a_+$
 (Fig.~\ref{fig:transitions}d).
 \item \emph{Continuous.} The conjugate density $a$ is continuous at
-$\hfield_c$ and a higher derivative of $\varepsilon_0$ is singular
+$\hfield^\star = \hfield_c$ and a higher derivative of $\varepsilon_0$ is singular
 (Fig.~\ref{fig:transitions}e). The gap above the ground state closes at
 $\hfield_c$ for $V\to\infty$, and the form of the \lndos{} above the lower
 edge $\varepsilon_0(\hfield)$ changes there (Fig.~\ref{fig:transitions}f). If this form is
@@ -1893,7 +1845,8 @@ singular part without an intrinsic scale,
   =\lambda^{\sigma}\lds_{\rm sing}(\delta\varepsilon;\hfield) ,
 \end{equation}
 with $1/T^{\star}$ the slope of $\lds$ at $\varepsilon^{\star}$ (Eq.~\eqref{eq:filt_stat}).
-The exponent decides where the reference energy can lie for a power-law form of $\lds_{\rm sing}$.
+The exponent decides where the reference energy can lie for a power-law form of $\lds_{\rm sing}$
+(Appendix~\ref{sec:tools_power}, Eq.~\eqref{eq:tools_local}).
 For $\sigma<1$ the singular term dominates the linear one
 as $\delta\varepsilon\to0$ and its slope diverges at $\varepsilon^{\star}$;
 since the slope of a \emph{concave} function does not increase, a vertical
@@ -1922,8 +1875,7 @@ The simplest case of Eq.~\eqref{eq:filt_onehom} is a homogeneity in the
 energy alone, at $\varepsilon^{\star}=\varepsilon_0$ and without a parameter:
 $\lds(\varepsilon_0+\lambda\,\delta\varepsilon)=\lambda^{\sigma}\lds(\varepsilon_0+\delta\varepsilon)$,
 i.e.\ a power of the excitation energy (Eq.~\eqref{eq:tools_hom1}). The
-assumption concerns a range of energies above the ground state.
-The results hold at the temperatures whose thermal energy lies in that range, and these are the low temperatures:
+assumption concerns a range of energies above the ground state, results hold at the temperatures whose thermal energy lies in that range, and these are the low temperatures:
 for $\sigma<1$ the slope of $\lds$ diverges at the lower
 edge, so that by Eq.~\eqref{eq:filt_stat} $\delta\varepsilon_*\to0$ is
 equivalent to $T\to0$.
@@ -1940,22 +1892,15 @@ $\lambda>0$,
   &\quad& 0<\sigma<1 , \\
   \text{i.e.}\qquad
   \lds(\varepsilon)&=\lds_0+\cA\,(\delta\varepsilon)^{\sigma} ,
-  && \cA:=\lds_{\rm sing}(1)>0 ,
+  && \cA > 0 ,
 \end{aligned}
 \end{equation}
 to leading order in $\delta\varepsilon$ (Eq.~\eqref{eq:tools_hom1}). In terms
 of the level count,
 $\cN(\enrg)\asymp\exp[V\lds_0+V\cA\,((\enrg-\enrg_0)/V)^{\sigma}]$: it grows
 above the ground state as a stretched exponential of the
-energy.\footnote{Precisely,
-$\lds(\varepsilon)-\lds_0=\cA\,(\delta\varepsilon)^{\sigma}\,[1+o(1)]$. Then for
-every $\eta>0$,
-$\cA(1-\eta)(\delta\varepsilon)^{\sigma}\le\lds-\lds_0\le\cA(1+\eta)(\delta\varepsilon)^{\sigma}$
-at sufficiently small $\delta\varepsilon$. Since
-$\min_\varepsilon[\varepsilon-T\lds(\varepsilon)]$ decreases when $\lds$ is
-increased, $\omega$ lies between the values obtained with the amplitudes
-$\cA(1\pm\eta)$, and the results of Proposition~\ref{prop:power} hold to
-leading order for $T\to0$.}
+energy. The meaning of ``to leading order'' is made precise in
+Appendix~\ref{sec:tools_power}.
 \end{assumption}
 The amplitude and the exponent are positive because $\cN$ is non-decreasing.
 The homogeneity is a property of the singular part: the regular part $\lds_0$
@@ -1974,7 +1919,7 @@ $\cA$, the common tangent of a discontinuous transition at $T_1=1/\cA$
 (Eq.~\eqref{eq:filt_equal}, Fig.~\ref{fig:transitions}a), whose
 low-temperature phase is the ground state with its residual entropy
 $\lds_0$. For $T<T_1$ the thermal energy stays at $\varepsilon_0$, at $T_1$
-it jumps across the range, and no other temperature probes its interior.
+it jumps across the range.
 For $\sigma>1$ the temperature
 diverges for $\delta\varepsilon_*\to0$, whereas the thermal energy
 increases with the temperature ($c_\mu\ge0$) and reaches the ground state
@@ -1986,15 +1931,15 @@ Under Assumption~\ref{ass:power}, to leading order for $T\to0$ and with
 $\kappa=\sigma/(1-\sigma)$, the thermal excitation energy, the entropy and
 the heat capacity are
 \begin{equation}\label{eq:filt_lowT}
-  \delta\varepsilon_*=T^{1/(1-\sigma)}\,\mathcal E_0 ,\qquad
-  \frac{S}{V}-\lds_0=T^{\kappa}\,\frac{\mathcal E_0}{\sigma} ,\qquad
-  c_\mu=T^{\kappa}\,\frac{\mathcal E_0}{1-\sigma} ,
+  \delta\varepsilon_*=T^{1/(1-\sigma)}\,\mathcal E_1 ,\qquad
+  \frac{S}{V}-\lds_0=T^{\kappa}\,\frac{\mathcal E_1}{\sigma} ,\qquad
+  c_\mu=T^{\kappa}\,\frac{\mathcal E_1}{1-\sigma} ,
 \end{equation}
-where $\mathcal E_0:=\delta\varepsilon_*(T=1)=(\sigma\cA)^{1/(1-\sigma)}$ is
-the thermal excitation energy at unit temperature. Consequently
-$\delta\omega:=\omega-\varepsilon_0+T\lds_0$ is
+where $\mathcal E_1:=\delta\varepsilon_*(T=1)=(\sigma\cA)^{1/(1-\sigma)}$ is
+the thermal excitation energy at $T = 1$.
+Consequently $\delta\omega:=\omega-\varepsilon_0+T\lds_0$ is
 \begin{equation}\label{eq:filt_lowTw}
-  \delta\omega(T)=-T^{1/(1-\sigma)}\,\frac{1-\sigma}{\sigma}\,\mathcal E_0 ,
+  \delta\omega(T)=-T^{1/(1-\sigma)}\,\frac{1-\sigma}{\sigma}\,\mathcal E_1 ,
 \end{equation}
 and
 \begin{equation}\label{eq:filt_powerT}
@@ -2022,13 +1967,13 @@ unique,
 $\delta\varepsilon_*(\lambda^{1-\sigma}T)=\lambda\,\delta\varepsilon_*(T)$
 (Lemma~\ref{lem:rescale}), and the choice $\lambda=T^{-1/(1-\sigma)}$ gives
 the first relation of Eq.~\eqref{eq:filt_lowT}. At $T=1$ the condition is
-$\sigma\cA\,\mathcal E_0^{\,\sigma-1}=1$, which gives $\mathcal E_0$.
+$\sigma\cA\,\mathcal E_1^{\,\sigma-1}=1$, which yields $\mathcal E_1$.
 
 \emph{Entropy.} By Eq.~\eqref{eq:filt_SI},
 $S/V-\lds_0=\lds_{\rm sing}(\delta\varepsilon_*)
-=T^{\sigma/(1-\sigma)}\,\lds_{\rm sing}(\mathcal E_0)$ by
+=T^{\sigma/(1-\sigma)}\,\lds_{\rm sing}(\mathcal E_1)$ by
 Eq.~\eqref{eq:filt_stretched} with $\lambda=T^{1/(1-\sigma)}$, and
-$\lds_{\rm sing}(\mathcal E_0)=\cA\,\mathcal E_0^{\,\sigma}=\mathcal E_0/\sigma$.
+$\lds_{\rm sing}(\mathcal E_1)=\cA\,\mathcal E_1^{\,\sigma}=\mathcal E_1/\sigma$.
 
 \emph{Heat capacity.} By Eq.~\eqref{eq:filt_SI},
 $u-\mu n-\varepsilon_0=\delta\varepsilon_*$ and
@@ -2037,10 +1982,9 @@ first relation of Eq.~\eqref{eq:filt_lowT}.
 
 \emph{Potential.} By Eq.~\eqref{eq:filt_legendre},
 $\delta\omega=\delta\varepsilon_*-T\,\lds_{\rm sing}(\delta\varepsilon_*)
-=T^{1/(1-\sigma)}\,[\mathcal E_0-\mathcal E_0/\sigma]$.
+=T^{1/(1-\sigma)}\,[\mathcal E_1-\mathcal E_1/\sigma]$.
 \end{proof}
-The thermal energy and the heat capacity do not depend on $\lds_0$; the
-entropy and the potential are displaced by $\lds_0$ and $-T\lds_0$.
+
 A stretched-exponential level count with exponent $\sigma$ is thus equivalent
 to a power-law heat capacity with exponent $\kappa=\sigma/(1-\sigma)$, for
 any Hamiltonian that satisfies the assumption, interacting or not, and
@@ -2111,7 +2055,12 @@ requires the levels above them. Assume that the spectrum above the ground
 state consists of the levels $\enrg_0+k\Delta$, $k=0,1,\dots,M$, with the
 degeneracies $d_0\binom{M}{k}$ and $M=n_1V$: the level $k$ contains $k$
 excitations of energy $\Delta$, placed on $k$ of $M$ positions, and their
-energies add. The assumption omits the interaction energy between the
+energies add. This is the spectrum of $M$ two-level systems (Schottky
+anomaly). Dispersionless optical phonons (Einstein model) differ in that a
+position holds any number of quanta, with the degeneracies
+$d_0\binom{M+k-1}{k}$ and $e^{\beta\enrg_0}\Xi=d_0(1-e^{-\beta\Delta})^{-M}$;
+the heat capacity is the same to leading order for $T\ll\Delta$.
+The assumption omits the interaction energy between the
 excitations, whose contribution is of higher order in their density
 $k/M\sim e^{-\Delta/T}$. Then $e^{\beta\enrg_0}\Xi=d_0(1+e^{-\beta\Delta})^{M}$,
 and Eqs.~\eqref{eq:filt_moments} and~\eqref{eq:filt_mb} give
@@ -2266,7 +2215,7 @@ $-(a+d\varepsilon_{\rm reg}/d\hfield)$ by Eq.~\eqref{eq:filt_dwdh}; hence
 $\Phi'=-\Phi_a$.
 \end{proof}
 At $y=0$ these relations are Eqs.~\eqref{eq:filt_lowT} and~\eqref{eq:filt_lowTw}, with
-$\mathcal E(0)=\mathcal E_0$. The susceptibility follows by
+$\mathcal E(0)=\mathcal E_1$. The susceptibility follows by
 one more derivative,
 $\chi=\partial a/\partial\hfield|_{T}=T^{(1-2b)/(1-\sigma)}\,\Phi_a'(y)-d^{2}\varepsilon_{\rm reg}/d\hfield^{2}$.
 No property of the Hamiltonian is used beyond Eq.~\eqref{eq:filt_shom0}:
@@ -2403,16 +2352,16 @@ amount that does not vanish with $\hfield$.
 \begin{proposition}[Scaling at a critical point]\label{prop:crit}
 Under Assumption~\ref{ass:crit}, if $\lds_{\rm sing}$ is the leading
 deviation of $\lds$ from its tangent at $\varepsilon_c$, then to leading
-order in $t$, with $z:=\hfield/|t|^{\,b/(\sigma-1)}$, the thermal energy
+order in $t$, with $y:=\hfield/|t|^{\,b/(\sigma-1)}$, the thermal energy
 $\delta\varepsilon_*:=\varepsilon_*-\varepsilon_c$ and the density of the
 order parameter are
 \begin{equation}\label{eq:filt_critobs}
-  \delta\varepsilon_*=|t|^{1/(\sigma-1)}\,\mathcal E_\pm(z) ,\qquad
-  m=|t|^{(\sigma-b)/(\sigma-1)}\,\mathcal M_\pm(z) ,
+  \delta\varepsilon_*=|t|^{1/(\sigma-1)}\,\mathcal E_\pm(y) ,\qquad
+  m=|t|^{(\sigma-b)/(\sigma-1)}\,\mathcal M_\pm(y) ,
 \end{equation}
-for $t\gtrless0$, where $\mathcal E_\pm(z):=\delta\varepsilon_*(t=\pm1,\hfield=z)$
+for $t\gtrless0$, where $\mathcal E_\pm(y):=\delta\varepsilon_*(t=\pm1,\hfield=y)$
 and
-$\mathcal M_\pm(z):=T_c\,\partial\lds_{\rm sing}/\partial\hfield\,(\mathcal E_\pm(z);z)$.
+$\mathcal M_\pm(y):=T_c\,\partial\lds_{\rm sing}/\partial\hfield\,(\mathcal E_\pm(y);y)$.
 The exponents of Eq.~\eqref{eq:exponents} are
 \begin{equation}\label{eq:filt_critexp}
   \alpha=\frac{\sigma-2}{\sigma-1} ,\qquad
@@ -2472,10 +2421,10 @@ $\lambda=|t|^{1/(\sigma-1)}$ gives the second relation of
 Eq.~\eqref{eq:filt_critobs}. For $\hfield\to0^{+}$ at $t<0$ this is
 $m\propto|t|^{\tilde\beta}$ with $\tilde\beta=(\sigma-b)/(\sigma-1)$. One
 derivative with respect to $\hfield$ gives
-$\chi=|t|^{(\sigma-2b)/(\sigma-1)}\,\mathcal M_\pm'(z)$, i.e.\
+$\chi=|t|^{(\sigma-2b)/(\sigma-1)}\,\mathcal M_\pm'(y)$, i.e.\
 $\gamma=(2b-\sigma)/(\sigma-1)$. At $t=0$ and $\hfield\neq0$, $m$ is finite
 and non-zero, which requires
-$\mathcal M_\pm(z)\propto|z|^{(\sigma-b)/b}$ for $|z|\to\infty$
+$\mathcal M_\pm(y)\propto|y|^{(\sigma-b)/b}$ for $|y|\to\infty$
 (Eq.~\eqref{eq:tools_match}); hence $m\propto|\hfield|^{(\sigma-b)/b}$ and
 $\delta=b/(\sigma-b)$.
 
@@ -2496,7 +2445,7 @@ whose stationarity condition is Eq.~\eqref{eq:filt_critstat}. With the first
 relation of Eq.~\eqref{eq:filt_critobs} and Eq.~\eqref{eq:filt_shom} at
 $\lambda=|t|^{1/(\sigma-1)}$, both terms are proportional to
 $|t|^{\sigma/(\sigma-1)}$, which gives Eq.~\eqref{eq:filt_crit} with
-$\Phi_\pm(z):=\mp\mathcal E_\pm(z)-T_c\,\lds_{\rm sing}(\mathcal E_\pm(z);z)$;
+$\Phi_\pm(y):=\mp\mathcal E_\pm(y)-T_c\,\lds_{\rm sing}(\mathcal E_\pm(y);y)$;
 equivalently,
 $\omega_{\rm sing}(\lambda^{\sigma-1}t,\lambda^{b}\hfield)=\lambda^{\sigma}\,\omega_{\rm sing}(t,\hfield)$.
 \end{proof}
@@ -3958,300 +3907,6 @@ microcanonical and the canonical descriptions differ~\cite{Campa2009}.
 \clearpage
 \appendix
 
-\section{The minimum of a function near a singular point}
-\label{sec:tools}
-
-Every result of Sections~\ref{sec:transitions} and~\ref{sec:filt_lowenergy}
-is obtained by one operation: the function
-$\Fen(\varepsilon)=\varepsilon-T\,\lds(\varepsilon)$ is minimised over the
-energy, and the minimum value $\omega$ and the minimiser $\varepsilon_*$ are
-differentiated with respect to $T$ and to the parameters of the
-Hamiltonian. This appendix collects, in a form that does not refer to
-thermodynamics, the elementary facts about such minima that the main text
-uses. Throughout, $x$ is the distance from the singular point, $\tau$ the
-small parameter that drives the minimiser towards it, $g(x;\tau)$ the
-function to be minimised, $x_*(\tau)$ its minimiser and
-\begin{equation}\label{eq:tools_m}
-  m(\tau):=\min_{x}g(x;\tau)=g\big(x_*(\tau);\tau\big)
-\end{equation}
-its minimum value. Subscripts denote partial derivatives. The correspondence
-with the quantities of the main text is given in Table~\ref{tab:tools}.
-
-\subsection{Power laws and analyticity}
-\label{sec:tools_power}
-
-For two functions of $x\to0$, $f\simeq g$ means $f/g\to1$ (\emph{equality to
-leading order}). A statement ``$\lds=\cA\,x^{\sigma}$ for $x\to0^{+}$'' is
-meant to leading order, $\lds=\cA\,x^{\sigma}\,[1+o(1)]$; two functions that
-agree to leading order give observables that agree to leading order
-(footnote to Assumption~\ref{ass:power}).
-
-The function $f(x)=x^{\sigma}$, $x>0$, is up to a constant factor the only
-one that satisfies
-\begin{equation}\label{eq:tools_hom1}
-  f(\lambda x)=\lambda^{\sigma}f(x)\qquad\text{for all }\lambda>0
-\end{equation}
-(set $x=1$): a power law is the statement that the function has no intrinsic
-scale. For $x$ of either sign the same holds for $B_\pm|x|^{\sigma}$, with
-independent amplitudes for $x>0$ and $x<0$. The $k$th derivative of
-$x^{\sigma}$ is $\propto x^{\sigma-k}$; for $x\to0^{+}$ it vanishes if
-$k<\sigma$ and diverges if $k>\sigma$, unless $\sigma$ is an integer. Hence
-$x^{\sigma}$ is analytic at $x=0$ only if $\sigma$ is a non-negative
-integer, and $|x|^{\sigma}$ only if $\sigma$ is an even integer. Near a point
-$x=0$ at which it is not analytic, every function considered in this note
-has the local form
-\begin{equation}\label{eq:tools_local}
-  f(x)=\underbrace{f_0+f_1x+\tfrac12f_2x^{2}+\dots}_{\text{regular part}}
-  +\underbrace{B_\pm|x|^{\sigma}\,[1+o(1)]}_{\text{singular part}} ,
-\end{equation}
-with $\sigma$ not an even integer (or $\sigma=2$ with $B_+\neq B_-$). The
-singular term is \emph{subleading} to the regular term $f_kx^{k}$ if
-$\sigma>k$ and $f_k\neq0$, and \emph{leading} otherwise.
-
-If $g$ is analytic in $(x,\tau)$ near $(x_*,\tau)$ and
-$g_{xx}(x_*;\tau)\neq0$, the stationarity condition $g_x(x_*;\tau)=0$ can be
-solved for an analytic $x_*(\tau)$ by the implicit-function theorem, and
-$m(\tau)$ is analytic. A non-analytic dependence of the minimum value on the
-parameter therefore requires that $g$ be non-analytic at $x_*$, that
-$g_{xx}=0$ at $x_*$, or that the minimiser be not unique. These are the
-cases of Section~\ref{sec:transitions}.
-
-\subsection{The minimum of two competing powers}
-\label{sec:tools_min}
-
-\begin{lemma}[Balance of two powers]\label{lem:balance}
-Let $\lambda,\Lambda>0$ and $0<p<q$. The function
-\begin{equation}\label{eq:tools_g2}
-  g(x)=-\lambda\,x^{p}+\Lambda\,x^{q} , \qquad x\ge0 ,
-\end{equation}
-has a unique minimum, at
-\begin{equation}\label{eq:tools_xstar}
-  x_*=\left(\frac{p\,\lambda}{q\,\Lambda}\right)^{1/(q-p)} ,
-  \qquad
-  m=g(x_*)=-\frac{q-p}{q}\,\lambda\,x_*^{\,p}
-  \propto-\lambda^{\,q/(q-p)} .
-\end{equation}
-\end{lemma}
-\begin{proof}
-$g'(x)=x^{p-1}\big(-p\lambda+q\Lambda x^{q-p}\big)$ vanishes for $x>0$ only at
-$x_*$, and is negative below and positive above. There
-$\Lambda x_*^{q}=(p/q)\lambda x_*^{p}$, which gives $m$.
-\end{proof}
-As $\lambda\to0$ the minimiser moves to the singular point as
-$\lambda^{1/(q-p)}$, and the minimum value vanishes as $\lambda^{q/(q-p)}$;
-both exponents are fixed by the difference of the two exponents of $g$. Two
-instances cover the applications.
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item \emph{Power against a linear term} ($p=\sigma<1$, $q=1$, $\Lambda=1$):
-  $g=x-\lambda x^{\sigma}$, with
-  \begin{equation}\label{eq:tools_edge}
-    x_*=(\sigma\lambda)^{1/(1-\sigma)} ,\qquad
-    m=-\frac{1-\sigma}{\sigma}\,x_*\propto-\lambda^{1/(1-\sigma)} .
-  \end{equation}
-  This is the low-temperature case, $\lambda=T\cA$. For $\sigma\ge1$ the
-  minimum stays at $x=0$ for small $\lambda$.
-\item \emph{Linear term against a power} ($p=1$, $q=\sigma>1$): for $x$ of
-  either sign, $g=-\lambda x+\Lambda_\pm|x|^{\sigma}$ has its minimum on the
-  side of the sign of $\lambda$, with the amplitude of that side,
-  \begin{equation}\label{eq:tools_crit}
-    x_*=\pm\left(\frac{|\lambda|}{\sigma\Lambda_\pm}\right)^{1/(\sigma-1)} ,\qquad
-    m=-\frac{\sigma-1}{\sigma}\,|\lambda|\,|x_*|\propto-|\lambda|^{\sigma/(\sigma-1)} .
-  \end{equation}
-  This is the critical case, $\lambda=t$. The exponents $\sigma$ of $g$ and
-  $\sigma'=\sigma/(\sigma-1)$ of $m$ are conjugate,
-  $1/\sigma+1/\sigma'=1$: the Legendre transform of $|x|^{\sigma}/\sigma$ is
-  $|\lambda|^{\sigma'}/\sigma'$.
-\end{itemize}
-The lemma locates the minimum of the local form~\eqref{eq:tools_local},
-which is valid for small $x$ only. It is the global minimum if, as
-$\lambda\to0$, the full function stays positive for $|x|\ge x_1$, while the
-local minimum value is negative. When
-the condition fails, two separate minima can exchange their roles: a
-discontinuous transition.
-
-\subsection{Derivatives of a minimum value}
-\label{sec:tools_env}
-
-\begin{lemma}[Envelope theorem]\label{lem:envelope}
-Let $g(x;\tau)$ be twice differentiable, and let $x_*(\tau)$ be a minimiser
-in the interior of the range of $x$, with $g_{xx}(x_*;\tau)>0$. Then
-\begin{equation}\label{eq:tools_env}
-  \frac{dm}{d\tau}=g_\tau\Big|_{x_*} ,\qquad
-  \frac{dx_*}{d\tau}=-\frac{g_{x\tau}}{g_{xx}}\Big|_{x_*} ,\qquad
-  \frac{d^{2}m}{d\tau^{2}}=\left[g_{\tau\tau}-\frac{g_{x\tau}^{2}}{g_{xx}}\right]_{x_*} ,
-\end{equation}
-and likewise for a second parameter.
-\end{lemma}
-\begin{proof}
-$dm/d\tau=g_x\,dx_*/d\tau+g_\tau$, and $g_x=0$ at $x_*$. Differentiating
-$g_x(x_*(\tau);\tau)=0$ gives $g_{xx}\,dx_*/d\tau+g_{x\tau}=0$, and
-differentiating $dm/d\tau=g_\tau(x_*(\tau);\tau)$ once more gives
-$d^{2}m/d\tau^{2}=g_{\tau x}\,dx_*/d\tau+g_{\tau\tau}$.
-\end{proof}
-A parameter enters the first derivative of the minimum value only through
-its explicit presence in $g$; the minimiser responds to the parameter in
-inverse proportion to the curvature of $g$ at the minimum. With $g=\Fen$ the
-lemma gives Eqs.~\eqref{eq:filt_SI}, \eqref{eq:filt_curvmain},
-\eqref{eq:filt_dwdh} and~\eqref{eq:filt_chis}. Applied to a small term,
-$g=g_0+\eta\,g_1$ with $x_0$ the minimiser of $g_0$, it gives
-\begin{equation}\label{eq:tools_pert}
-  m=m_0+\eta\,g_1(x_0)+O(\eta^{2}) :
-\end{equation}
-to first order the minimum value changes by the perturbation evaluated at
-the unperturbed minimiser.
-
-\begin{lemma}[Subleading singular term]\label{lem:sublead}
-Let $\Lambda_2>0$, $\sigma>2$ and
-\begin{equation}\label{eq:tools_gsub}
-  g(x;\tau)=-\tau\,x+\Lambda_2\,x^{2}+\Lambda_\pm|x|^{\sigma} .
-\end{equation}
-Then, for $\tau\to0$,
-\begin{equation}\label{eq:tools_msub}
-  x_*=\frac{\tau}{2\Lambda_2}\,\big[1+O(|\tau|^{\sigma-2})\big] ,\qquad
-  m(\tau)=-\frac{\tau^{2}}{4\Lambda_2}
-  +\Lambda_\pm\Big|\frac{\tau}{2\Lambda_2}\Big|^{\sigma}\big[1+O(|\tau|^{\sigma-2})\big] .
-\end{equation}
-\end{lemma}
-\begin{proof}
-Eq.~\eqref{eq:tools_pert} with $g_0=-\tau x+\Lambda_2x^{2}$,
-$x_0=\tau/2\Lambda_2$, $m_0=-\tau^{2}/4\Lambda_2$ and
-$\eta\,g_1=\Lambda_\pm|x|^{\sigma}$; the term of second order in
-$\Lambda_\pm$ is smaller than the first-order one by a factor
-$O(|x_0|^{\sigma-2})$.
-\end{proof}
-When the singular term is leading, Eq.~\eqref{eq:tools_crit}, the minimiser
-scales as $|\tau|^{1/(\sigma-1)}$ and the minimum value as
-$|\tau|^{\sigma/(\sigma-1)}$: the exponent is transformed. When it is
-subleading to a quadratic term, the minimiser is fixed by the quadratic
-term and the singular part of the minimum value is the singular term itself
-at $x_*$: the exponent is transmitted unchanged. Both cases occur at
-critical points (Section~\ref{sec:filt_critical}). The regimes are collected
-in Table~\ref{tab:tools_regimes}.
-\begin{table}[htbp]
-\centering
-\small
-\caption{The minimum of $g(x;\tau)$ near a singular term
-$\Lambda|x|^{\sigma}$ of $g$ at $x=0$, for $\tau\to0$. The last column is the
-second derivative of the minimum value, which gives the heat capacity in the
-applications.}
-\label{tab:tools_regimes}
-\begin{tabular}{lllll}
-\toprule
-exponent & $g(x;\tau)$ & $x_*$ & singular part of $m$ & $d^{2}m/d\tau^{2}$ \\
-\midrule
-$0<\sigma<1$ & $x-\tau\Lambda x^{\sigma}$ & $\propto\tau^{1/(1-\sigma)}$ & $\propto-\tau^{1/(1-\sigma)}$ & $\propto\tau^{(2\sigma-1)/(1-\sigma)}$ \\[2pt]
-$1<\sigma<2$ & $-\tau x+\Lambda|x|^{\sigma}$ & $\propto|\tau|^{1/(\sigma-1)}$ & $\propto-|\tau|^{\sigma/(\sigma-1)}$ & vanishes as $|\tau|^{(2-\sigma)/(\sigma-1)}$ \\[2pt]
-$\sigma>2$ & $-\tau x+\Lambda|x|^{\sigma}$ & $\propto|\tau|^{1/(\sigma-1)}$ & $\propto-|\tau|^{\sigma/(\sigma-1)}$ & diverges as $|\tau|^{-(\sigma-2)/(\sigma-1)}$ \\[2pt]
-$\sigma>2$ & $-\tau x+\Lambda_2x^{2}+\Lambda|x|^{\sigma}$ & $\simeq\tau/2\Lambda_2$ & $\simeq\Lambda|\tau/2\Lambda_2|^{\sigma}$ & finite; singular part $\propto|\tau|^{\sigma-2}$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Scaling functions}
-\label{sec:tools_scaling}
-
-\begin{lemma}[Minimisation and rescaling]\label{lem:rescale}
-Let $g$ depend on a second parameter $h$ and satisfy, for all $\lambda>0$
-and fixed exponents $a$, $b$, $c$,
-\begin{equation}\label{eq:tools_ghom}
-  g(\lambda x;\lambda^{a}\tau,\lambda^{b}h)=\lambda^{c}\,g(x;\tau,h) .
-\end{equation}
-Then the minimum value and the minimiser satisfy
-\begin{equation}\label{eq:tools_mhom}
-  m(\lambda^{a}\tau,\lambda^{b}h)=\lambda^{c}\,m(\tau,h) ,\qquad
-  x_*(\lambda^{a}\tau,\lambda^{b}h)=\lambda\,x_*(\tau,h) .
-\end{equation}
-\end{lemma}
-\begin{proof}
-Substitute $x=\lambda x'$ in the minimisation:
-$m(\lambda^{a}\tau,\lambda^{b}h)=\min_{x'}g(\lambda x';\lambda^{a}\tau,\lambda^{b}h)
-=\lambda^{c}\min_{x'}g(x';\tau,h)$, and the minimiser of the right-hand side
-is $x'=x_*(\tau,h)$.
-\end{proof}
-The homogeneity of $g$ is inherited by the minimum value, with the same
-degree $c$ and the same exponents of the parameters; further parameters are
-treated in the same way. The function $g=x-\tau\,\lds(x;h)$ with $\lds$ as in
-Eq.~\eqref{eq:filt_shom0} satisfies Eq.~\eqref{eq:tools_ghom} with
-$a=1-\sigma$, $c=1$, and $g=-\tau x-T_c\lds_{\rm sing}(x;h)$ with
-Eq.~\eqref{eq:filt_shom} satisfies it with $a=\sigma-1$, $c=\sigma$.
-
-\paragraph{Scaling form.} The choice $\lambda=|\tau|^{-1/a}$ in
-Eq.~\eqref{eq:tools_mhom} gives
-\begin{equation}\label{eq:tools_scalingform}
-  m(\tau,h)=|\tau|^{c/a}\,\Phi_\pm(z) ,\qquad
-  z:=\frac{h}{|\tau|^{b/a}} ,\qquad
-  \Phi_\pm(z):=m(\pm1,z) ,
-\end{equation}
-with one function for $\tau>0$ and one for $\tau<0$: the function of two
-variables reduces to a power of $\tau$ times a function of one ratio.
-
-\paragraph{Exponents by differentiation.} Each derivative of
-Eq.~\eqref{eq:tools_mhom} with respect to $\tau$ or $h$ lowers the degree by
-the exponent of that variable. Hence
-\begin{equation}\label{eq:tools_expo}
-  \frac{\partial^{\,j+k}m}{\partial\tau^{j}\,\partial h^{k}}\bigg|_{h=0}
-  \propto|\tau|^{(c-ja-kb)/a} ,
-  \qquad
-  \frac{\partial^{k}m}{\partial h^{k}}\bigg|_{\tau=0}
-  \propto|h|^{(c-kb)/b} ,
-\end{equation}
-provided that the corresponding derivative of the scaling function is finite
-and non-zero. Every exponent of a derivative of $m$ is a linear function of
-the two ratios $c/a$ and $b/a$. Four exponents therefore satisfy two linear
-relations identically, whatever the values of $\sigma$ and $b$: the scaling
-relations~\eqref{eq:rushbrooke} test the homogeneity, not the values of its
-exponents.
-
-\paragraph{Scaling function at large argument.} If $m(0,h)$ is finite and
-non-zero for $h\neq0$, the factor $|\tau|^{c/a}=|h|^{c/b}\,|z|^{-c/b}$ in
-Eq.~\eqref{eq:tools_scalingform} must be compensated:
-\begin{equation}\label{eq:tools_match}
-  \Phi_\pm(z)\simeq\Phi_\infty\,|z|^{c/b}\quad(|z|\to\infty) ,
-  \qquad m(0,h)=\Phi_\infty|h|^{c/b} .
-\end{equation}
-This argument gives $\delta$ in Proposition~\ref{prop:crit}, the Fisher
-relation in Section~\ref{sec:filt_length} (with $q$ in the role of $h$) and
-the finite-size behaviour of the susceptibility in
-Section~\ref{sec:filt_size} (with $V^{-1}$ in the role of $h$).
-
-\subsection{Logarithmic corrections}
-\label{sec:tools_logs}
-
-A singular term $\Lambda|x|^{\sigma}L(x)$ with a \emph{slowly varying}
-factor, $L(\lambda x)/L(x)\to1$ for $x\to0$ at every fixed $\lambda$ (a power
-of $\ln(1/x)$, for instance), satisfies Eq.~\eqref{eq:tools_hom1} only in the
-limit. Lemma~\ref{lem:balance} then holds with $\Lambda$ replaced by
-$\Lambda L(x_*)$, and in $L(x_*)$ the argument may be replaced by its
-power-law estimate. For $L=\ln^{\theta}(1/x)$ this gives
-$|x_*|\propto\big[|\lambda|/\ln^{\theta}(1/|\lambda|)\big]^{1/(\sigma-1)}$ and
-$m\propto-|\lambda|\,|x_*|$. The case $\sigma=2$, $L=1/\ln(1/x)$ gives
-$x_*\propto\lambda\ln(1/|\lambda|)$ and a second derivative of $m$ that
-diverges as $\ln(1/|\lambda|)$: the logarithmic heat capacity of
-Section~\ref{sec:filt_nonpower}. An essential singularity,
-$e^{-1/|x|^{\theta}}$, has no exponent, and the minimum value inherits an
-essential singularity.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{The variables of Appendix~\ref{sec:tools} in the applications. In
-each case $g$ is $\Fen=\varepsilon-T\lds$ and $m$ is $\omega$, up to terms
-independent of $\varepsilon$.}
-\label{tab:tools}
-\begin{tabular}{lllll}
-\toprule
-Application & $x$ & $\tau$ & $g(x;\tau,h)$ & Lemma \\
-\midrule
-low $T$ (Sec.~\ref{sec:filt_power_mb}) & $\varepsilon-\varepsilon_0$ & $T$ & $x-T\cA x^{\sigma}$ & \ref{lem:balance} \\[2pt]
-scaling at low $T$ (Sec.~\ref{sec:filt_scaling0}) & $\varepsilon-\varepsilon_0$ & $T$ & $x-T\lds(x;\hfield)$ & \ref{lem:rescale} \\[2pt]
-critical, $\alpha>0$ (Sec.~\ref{sec:filt_critical}) & $\varepsilon-\varepsilon_c$ & $t$ & $-tx-T_c\lds_{\rm sing}(x;\hfield)$ & \ref{lem:balance}, \ref{lem:rescale} \\[2pt]
-critical, $\alpha<0$ (Sec.~\ref{sec:filt_critical}) & $\varepsilon-\varepsilon_c$ & $t$ & $-tx+\dfrac{x^{2}}{2T_cc_{\rm reg}}-T_c\lds_{\rm sing}$ & \ref{lem:sublead} \\[4pt]
-wave vector, size (Secs.~\ref{sec:filt_length}, \ref{sec:filt_size}) & $\varepsilon-\varepsilon_c$ & $t$ & as above, $q$ or $V^{-1}$ a further parameter & \ref{lem:rescale} \\[2pt]
-responses (Sec.~\ref{sec:large_laplace}) & $\varepsilon$ & $T$, $\hfield$ & $\varepsilon-T\lds(\varepsilon;\hfield)$ & \ref{lem:envelope} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \section{Thermodynamic quantities as derivatives of the partition function}
 \label{app:derivatives}
 
@@ -4657,6 +4312,305 @@ $ \delta\hat A = \hat A - \langle\hat A\rangle $,
 with equality on the right if and only if $ \hat A $ connects only states
 of equal energy, i.e.\ is conserved. A conserved quantity responds exactly
 as much as it fluctuates; a non-conserved one responds less.
+
+\section{The minimum of a function near a singular point}
+\label{sec:tools}
+
+Every result of Sections~\ref{sec:transitions} and~\ref{sec:filt_lowenergy}
+is obtained by one operation: the function
+$\Fen(\varepsilon)=\varepsilon-T\,\lds(\varepsilon)$ is minimised over the
+energy, and the minimum value $\omega$ and the minimiser $\varepsilon_*$ are
+differentiated with respect to $T$ and to the parameters of the
+Hamiltonian. This appendix collects, in a form that does not refer to
+thermodynamics, the elementary facts about such minima. Throughout, $x$ is the distance from the singular point, $\tau$ the
+small parameter that drives the minimiser towards it, $g(x;\tau)$ the
+function to be minimised, $x_*(\tau)$ its minimiser and
+\begin{equation}\label{eq:tools_m}
+  m(\tau):=\min_{x}g(x;\tau)=g\big(x_*(\tau);\tau\big)
+\end{equation}
+its minimum value. Subscripts denote partial derivatives. The correspondence
+with the quantities of the main text is given in Table~\ref{tab:tools}.
+
+\subsection{Power laws and analyticity}
+\label{sec:tools_power}
+
+For two functions of $x\to0$, $f\simeq g$ means $f/g\to1$ (\emph{equality to
+leading order}). A statement ``$\lds=\cA\,x^{\sigma}$ for $x\to0^{+}$'' is
+meant to leading order, $\lds=\cA\,x^{\sigma}\,[1+o(1)]$; two functions that
+agree to leading order give observables that agree to leading order.
+For Assumption~\ref{ass:power}, for instance,
+$\lds(\varepsilon)-\lds_0=\cA\,(\delta\varepsilon)^{\sigma}\,[1+o(1)]$ means
+that for every $\eta>0$,
+$\cA(1-\eta)(\delta\varepsilon)^{\sigma}\le\lds-\lds_0\le\cA(1+\eta)(\delta\varepsilon)^{\sigma}$
+at sufficiently small $\delta\varepsilon$. Since
+$\min_\varepsilon[\varepsilon-T\lds(\varepsilon)]$ decreases when $\lds$ is
+increased, $\omega$ lies between the values obtained with the amplitudes
+$\cA(1\pm\eta)$, and the results of Proposition~\ref{prop:power} hold to
+leading order for $T\to0$.
+
+The function $f(x)=x^{\sigma}$, $x>0$, is up to a constant factor the only
+one that satisfies
+\begin{equation}\label{eq:tools_hom1}
+  f(\lambda x)=\lambda^{\sigma}f(x)\qquad\text{for all }\lambda>0
+\end{equation}
+(set $x=1$): a power law is the statement that the function has no intrinsic
+scale.
+The $k$th derivative of
+$x^{\sigma}$ is $\propto x^{\sigma-k}$; for $x\to0^{+}$ it vanishes if
+$k<\sigma$ and diverges if $k>\sigma$, unless $\sigma$ is an integer. Hence
+$x^{\sigma}$ is analytic at $x=0$ only if $\sigma$ is a non-negative
+integer, and $|x|^{\sigma}$ only if $\sigma$ is an even integer. Near a point
+$x=0$ at which it is not analytic, every function considered in this note
+has the local form\footnote{Two classical expansions about a singular
+point are special cases. A \emph{Laurent series} is a series in integer
+powers $x^{k}$ that includes negative $k$; it describes an isolated
+singularity of a single-valued analytic function, e.g.\ a pole. A
+\emph{Puiseux series} is a series in the fractional powers $x^{k/n}$ with a
+fixed integer $n$; it describes the solutions of polynomial equations, and
+therefore the minimum of a polynomial $g$, which is why the exponents of
+mean-field theories are rational. Eq.~\eqref{eq:tools_local} with a rational
+$\sigma$ is the beginning of a Puiseux series. An irrational exponent or a
+logarithmic factor (Section~\ref{sec:tools_logs}) belongs to neither class;
+Eq.~\eqref{eq:tools_local} assumes only the leading singular term.}
+\begin{equation}\label{eq:tools_local}
+  f(x)=\underbrace{f_0+f_1x+\tfrac12f_2x^{2}+\dots}_{\text{regular part}}
+  +\underbrace{B_\pm|x|^{\sigma}\,[1+o(1)]}_{\text{singular part}} ,
+\end{equation}
+with $\sigma$ not an even integer (or $\sigma=2$ with $B_+\neq B_-$). The
+singular term is \emph{subleading} to the regular term $f_kx^{k}$ if
+$\sigma>k$ and $f_k\neq0$, and \emph{leading} otherwise.
+
+If $g$ is analytic in $(x,\tau)$ near $(x_*,\tau)$ and
+$g_{xx}(x_*;\tau)\neq0$, the stationarity condition $g_x(x_*;\tau)=0$ can be
+solved for an analytic $x_*(\tau)$ by the implicit-function theorem, and
+the minimum $m(\tau)$ is analytic. The theorem states: let $F(x,p)$ be
+analytic near $(x_0,p_0)$, with $F(x_0,p_0)=0$ and
+$\partial F/\partial x\neq0$ there. Then the equation $F(x,p)=0$ has, for
+$p$ near $p_0$, exactly one solution $x(p)$ near $x_0$; it is analytic, and
+$dx/dp=-(\partial F/\partial p)/(\partial F/\partial x)$. Here $F=g_x$ and
+$p=\tau$; in the main text $F=\partial\lds/\partial\varepsilon-1/T$,
+$x=\varepsilon$, the parameters $p$ are $T$ and $\hfield$, and
+$\partial F/\partial x=\lds_{\varepsilon\varepsilon}\neq0$. A non-analytic dependence of the minimum value on the
+parameter therefore requires that $g$ be non-analytic at $x_*$, that
+$g_{xx}=0$ at $x_*$, or that the minimiser be not unique.
+
+\subsection{The minimum of two competing powers}
+\label{sec:tools_min}
+
+\begin{lemma}[Balance of two powers]\label{lem:balance}
+Let $\lambda,\Lambda>0$ and $0<p<q$. The function
+\begin{equation}\label{eq:tools_g2}
+  g(x)=-\lambda\,x^{p}+\Lambda\,x^{q} , \qquad x\ge0 ,
+\end{equation}
+has a unique minimum, at
+\begin{equation}\label{eq:tools_xstar}
+  x_*=\left(\frac{p\,\lambda}{q\,\Lambda}\right)^{1/(q-p)} ,
+  \qquad
+  m=g(x_*)=-\frac{q-p}{q}\,\lambda\,x_*^{\,p}
+  \propto-\lambda^{\,q/(q-p)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$g'(x)=x^{p-1}\big(-p\lambda+q\Lambda x^{q-p}\big)$. The factor $x^{p-1}$ is
+positive, and the bracket increases with $x$ because $q>p$: it is negative
+for $x<x_*$, zero at $x_*$ and positive for $x>x_*$. Hence $g$ decreases
+below $x_*$ and increases above it, and $x_*$ is the unique minimum; no
+convexity of $g$ is required.
+There $\Lambda x_*^{q}=(p/q)\lambda x_*^{p}$, which gives $m$.
+\end{proof}
+As $\lambda \to 0^+$ the minimiser moves to the singular point as
+$\lambda^{1/(q-p)}$, and the minimum value vanishes as $\lambda^{q/(q-p)}$.
+Two instances cover the applications.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Power against a linear term} ($p=\sigma<1$, $q=1$, $\Lambda=1$):
+  $g=x-\lambda x^{\sigma}$, with
+  \begin{equation}\label{eq:tools_edge}
+    x_*=(\sigma\lambda)^{1/(1-\sigma)} ,\qquad
+    m=-\frac{1-\sigma}{\sigma}\,x_*\propto-\lambda^{1/(1-\sigma)} .
+  \end{equation}
+  This is the low-temperature case, $\lambda=T\cA$. For $\sigma\ge1$ the
+  minimum stays at $x=0$ for small $\lambda$.
+\item \emph{Linear term against a power} ($p=1$, $q=\sigma>1$): for $x$ of
+  either sign, $g=-\lambda x+\Lambda_\pm|x|^{\sigma}$ has its minimum at
+  $x_*>0$ if $\lambda>0$ and at $x_*<0$ if $\lambda<0$, since the term
+  $-\lambda x$ is negative only for $x$ of the sign of $\lambda$. With the
+  upper signs for $\lambda>0$ and the lower ones for $\lambda<0$,
+  \begin{equation}\label{eq:tools_crit}
+    x_*=\pm\left(\frac{|\lambda|}{\sigma\Lambda_\pm}\right)^{1/(\sigma-1)} ,\qquad
+    m=-\frac{\sigma-1}{\sigma}\,|\lambda|\,|x_*|\propto-|\lambda|^{\sigma/(\sigma-1)} .
+  \end{equation}
+  This is the critical case, $\lambda=t$. The exponents $\sigma$ of $g$ and
+  $\sigma'=\sigma/(\sigma-1)$ of $m$ are conjugate,
+  $1/\sigma+1/\sigma'=1$: the Legendre transform of $|x|^{\sigma}/\sigma$ is
+  $|\lambda|^{\sigma'}/\sigma'$.
+\end{itemize}
+The lemma locates the minimum of the local form~\eqref{eq:tools_local},
+which is valid for small $x$ only. It is the global minimum if, as
+$\lambda\to0$, the full function stays positive for $|x|\ge x_1$, while the
+local minimum value is negative. When
+the condition fails, two separate minima can exchange their roles: a
+discontinuous transition.
+
+\subsection{Derivatives of a minimum value}
+\label{sec:tools_env}
+
+\begin{lemma}[Envelope theorem]\label{lem:envelope}
+Let $g(x;\tau)$ be twice differentiable, and let $x_*(\tau)$ be a minimiser
+in the interior of the range of $x$, with $g_{xx}(x_*;\tau)>0$. Then
+\begin{equation}\label{eq:tools_env}
+  \frac{dm}{d\tau}=g_\tau\Big|_{x_*} ,\qquad
+  \frac{dx_*}{d\tau}=-\frac{g_{x\tau}}{g_{xx}}\Big|_{x_*} ,\qquad
+  \frac{d^{2}m}{d\tau^{2}}=\left[g_{\tau\tau}-\frac{g_{x\tau}^{2}}{g_{xx}}\right]_{x_*} ,
+\end{equation}
+and likewise for a second parameter.
+\end{lemma}
+\begin{proof}
+$dm/d\tau=g_x\,dx_*/d\tau+g_\tau$, and $g_x=0$ at $x_*$. Differentiating
+$g_x(x_*(\tau);\tau)=0$ gives $g_{xx}\,dx_*/d\tau+g_{x\tau}=0$, and
+differentiating $dm/d\tau=g_\tau(x_*(\tau);\tau)$ once more gives
+$d^{2}m/d\tau^{2}=g_{\tau x}\,dx_*/d\tau+g_{\tau\tau}$.
+\end{proof}
+A parameter enters the first derivative of the minimum value only through
+its \emph{explicit} presence in $g$; the minimiser responds to the parameter in
+inverse proportion to the curvature of $g$ at the minimum. With $g=\Fen$ the
+lemma gives Eqs.~\eqref{eq:filt_SI}, \eqref{eq:filt_curvmain},
+\eqref{eq:filt_dwdh} and~\eqref{eq:filt_chis}.
+
+\begin{lemma}[Subleading singular term]\label{lem:sublead}
+Let $\Lambda_2>0$, $\sigma>2$ and
+\begin{equation}\label{eq:tools_gsub}
+  g(x;\tau)=-\tau\,x+\Lambda_2\,x^{2}+\Lambda_\pm|x|^{\sigma} .
+\end{equation}
+Then, for $\tau\to0$,
+\begin{equation}\label{eq:tools_msub}
+  x_*=\frac{\tau}{2\Lambda_2}\,\big[1+O(|\tau|^{\sigma-2})\big] ,\qquad
+  m(\tau)=-\frac{\tau^{2}}{4\Lambda_2}
+  +\Lambda_\pm\Big|\frac{\tau}{2\Lambda_2}\Big|^{\sigma}\big[1+O(|\tau|^{\sigma-2})\big] .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Eq.~\eqref{eq:tools_pert} with $g_0=-\tau x+\Lambda_2x^{2}$,
+$x_0=\tau/2\Lambda_2$, $m_0=-\tau^{2}/4\Lambda_2$ and
+$\eta\,g_1=\Lambda_\pm|x|^{\sigma}$; the term of second order in
+$\Lambda_\pm$ is smaller than the first-order one by a factor
+$O(|x_0|^{\sigma-2})$.
+\end{proof}
+When the singular term is leading, Eq.~\eqref{eq:tools_crit}, the minimiser
+scales as $|\tau|^{1/(\sigma-1)}$ and the minimum value as
+$|\tau|^{\sigma/(\sigma-1)}$: the exponent is transformed. When it is
+subleading to a quadratic term, the minimiser is fixed by the quadratic
+term and the singular part of the minimum value is the singular term itself
+at $x_*$: the exponent is transmitted unchanged. The quadratic term is the
+lowest regular term of Eq.~\eqref{eq:tools_local} beyond the linear one and
+is present whenever the curvature $f_2$ does not vanish. If the lowest
+regular term is instead $\Lambda_nx^{n}$ with an even $n>2$ and $\sigma>n$,
+the same argument gives $x_*\propto\tau^{1/(n-1)}$ and a singular part
+$\propto|\tau|^{\sigma/(n-1)}$ of the minimum value, in addition to the
+term $\propto-|\tau|^{n/(n-1)}$ that the regular term itself produces
+(Eq.~\eqref{eq:tools_crit} with $n$ in the place of $\sigma$). Both cases occur at
+critical points (Section~\ref{sec:filt_critical}). The regimes are collected
+in Table~\ref{tab:tools_regimes}.
+\begin{table}[htbp]
+\centering
+\small
+\caption{The minimum of $g(x;\tau)$ near a singular term
+$\Lambda|x|^{\sigma}$ of $g$ at $x=0$, for $\tau\to0$. The last column is the
+second derivative of the minimum value, which gives the heat capacity in the
+applications.}
+\label{tab:tools_regimes}
+\begin{tabular}{lllll}
+\toprule
+exponent & $g(x;\tau)$ & $x_*$ & singular part of $m$ & $d^{2}m/d\tau^{2}$ \\
+\midrule
+$0<\sigma<1$ & $x-\tau\Lambda x^{\sigma}$ & $\propto\tau^{1/(1-\sigma)}$ & $\propto-\tau^{1/(1-\sigma)}$ & $\propto\tau^{(2\sigma-1)/(1-\sigma)}$ \\[2pt]
+$1<\sigma<2$ & $-\tau x+\Lambda|x|^{\sigma}$ & $\propto|\tau|^{1/(\sigma-1)}$ & $\propto-|\tau|^{\sigma/(\sigma-1)}$ & vanishes as $|\tau|^{(2-\sigma)/(\sigma-1)}$ \\[2pt]
+$\sigma>2$ & $-\tau x+\Lambda|x|^{\sigma}$ & $\propto|\tau|^{1/(\sigma-1)}$ & $\propto-|\tau|^{\sigma/(\sigma-1)}$ & diverges as $|\tau|^{-(\sigma-2)/(\sigma-1)}$ \\[2pt]
+$\sigma>2$ & $-\tau x+\Lambda_2x^{2}+\Lambda|x|^{\sigma}$ & $\simeq\tau/2\Lambda_2$ & $\simeq\Lambda|\tau/2\Lambda_2|^{\sigma}$ & finite; singular part $\propto|\tau|^{\sigma-2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scaling functions}
+\label{sec:tools_scaling}
+
+\begin{lemma}[Minimisation and rescaling]\label{lem:rescale}
+Let $g$ depend on a second parameter $h$ and satisfy, for all $\lambda>0$
+and fixed exponents $a$, $b$, $c$,
+\begin{equation}\label{eq:tools_ghom}
+  g(\lambda x;\lambda^{a}\tau,\lambda^{b}h)=\lambda^{c}\,g(x;\tau,h) .
+\end{equation}
+Then the minimum value and the minimiser satisfy
+\begin{equation}\label{eq:tools_mhom}
+  m(\lambda^{a}\tau,\lambda^{b}h)=\lambda^{c}\,m(\tau,h) ,\qquad
+  x_*(\lambda^{a}\tau,\lambda^{b}h)=\lambda\,x_*(\tau,h) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Substitute $x=\lambda x'$ in the minimisation:
+$m(\lambda^{a}\tau,\lambda^{b}h)=\min_{x'}g(\lambda x';\lambda^{a}\tau,\lambda^{b}h)
+=\lambda^{c}\min_{x'}g(x';\tau,h)$, and the minimiser of the right-hand side
+is $x'=x_*(\tau,h)$.
+\end{proof}
+The homogeneity of $g$ is inherited by the minimum value, with the same
+degree $c$ and the same exponents of the parameters; further parameters are
+treated in the same way. The function $g=x-\tau\,\lds(x;h)$ with $\lds$ as in
+Eq.~\eqref{eq:filt_shom0} satisfies Eq.~\eqref{eq:tools_ghom} with
+$a=1-\sigma$, $c=1$, and $g=-\tau x-T_c\lds_{\rm sing}(x;h)$ with
+Eq.~\eqref{eq:filt_shom} satisfies it with $a=\sigma-1$, $c=\sigma$.
+
+\paragraph{Scaling form.} The choice $\lambda=|\tau|^{-1/a}$ in
+Eq.~\eqref{eq:tools_mhom} gives
+\begin{equation}\label{eq:tools_scalingform}
+  m(\tau,h)=|\tau|^{c/a}\,\Phi_\pm(y) ,\qquad
+  y:=\frac{h}{|\tau|^{b/a}} ,\qquad
+  \Phi_\pm(y):=m(\pm1,y) ,
+\end{equation}
+with one function for $\tau>0$ and one for $\tau<0$: the function of two
+variables reduces to a power of $\tau$ times a function of one ratio.
+
+\paragraph{Exponents by differentiation.} Each derivative of
+Eq.~\eqref{eq:tools_mhom} with respect to $\tau$ or $h$ lowers the degree by
+the exponent of that variable. Hence
+\begin{equation}\label{eq:tools_expo}
+  \frac{\partial^{\,j+k}m}{\partial\tau^{j}\,\partial h^{k}}\bigg|_{h=0}
+  \propto|\tau|^{(c-ja-kb)/a} ,
+  \qquad
+  \frac{\partial^{k}m}{\partial h^{k}}\bigg|_{\tau=0}
+  \propto|h|^{(c-kb)/b} ,
+\end{equation}
+provided that the corresponding derivative of the scaling function is finite
+and non-zero. Every exponent of a derivative of $m$ is a linear function of
+the two ratios $c/a$ and $b/a$. Four exponents therefore satisfy two linear
+relations identically, whatever the values of $\sigma$ and $b$.
+
+\paragraph{Scaling function at large argument.} If $m(\tau=0,h)$ is finite and
+non-zero for $h\neq0$, the factor $|\tau|^{c/a}=|h|^{c/b}\,|y|^{-c/b}$ in
+Eq.~\eqref{eq:tools_scalingform} must be compensated:
+\begin{equation}\label{eq:tools_match}
+  \Phi_\pm(y)\simeq\Phi_\infty\,|y|^{c/b}\quad(|y|\to\infty) ,
+  \qquad m(0,h)=\Phi_\infty|h|^{c/b} .
+\end{equation}
+This argument gives $\delta$ in Proposition~\ref{prop:crit}, the Fisher
+relation in Section~\ref{sec:filt_length} (with $q$ in the role of $h$) and
+the finite-size behaviour of the susceptibility in
+Section~\ref{sec:filt_size} (with $V^{-1}$ in the role of $h$).
+
+\subsection{Logarithmic corrections}
+\label{sec:tools_logs}
+
+A singular term $\Lambda|x|^{\sigma}L(x)$ with a \emph{slowly varying}
+factor, $L(\lambda x)/L(x)\to1$ for $x\to0$ at every fixed $\lambda$ (a power
+of $\ln(1/x)$, for instance), satisfies Eq.~\eqref{eq:tools_hom1} only in the
+limit. Lemma~\ref{lem:balance} then holds with $\Lambda$ replaced by
+$\Lambda L(x_*)$, and in $L(x_*)$ the argument may be replaced by its
+power-law estimate. For $L=\ln^{\theta}(1/x)$ this gives
+$|x_*|\propto\big[|\lambda|/\ln^{\theta}(1/|\lambda|)\big]^{1/(\sigma-1)}$ and
+$m\propto-|\lambda|\,|x_*|$. The case $\sigma=2$, $L=1/\ln(1/x)$ gives
+$x_*\propto\lambda\ln(1/|\lambda|)$ and a second derivative of $m$ that
+diverges as $\ln(1/|\lambda|)$: the logarithmic heat capacity of
+Section~\ref{sec:filt_nonpower}. An essential singularity,
+$e^{-1/|x|^{\theta}}$, has no exponent, and the minimum value inherits an
+essential singularity.
 
 \section{The transverse-field Ising chain: derivations}
 \label{app:tfim}
