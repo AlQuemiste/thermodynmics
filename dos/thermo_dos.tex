@@ -1569,56 +1569,54 @@ $a_\pm(T,\hfield)$, defined by Eq.~\eqref{eq:filt_gibbs} for $\lds_\pm$:
   \qquad
   \frac{\partial\lds_\pm}{\partial\hfield}\bigg|_{\varepsilon_*^{\pm}}=\frac{a_\pm}{T} .
 \end{equation}
-By Eq.~\eqref{eq:filt_legendre}, divided by $-T$, the thermal energy is the
-energy at which $\lds(\varepsilon;\hfield)-\varepsilon/T$ is largest. At each
-energy $\lds$ is either $\lds_-$ or $\lds_+$ (Eq.~\eqref{eq:filt_smax}), so
-that the thermal energy is $\varepsilon_*^{-}$ or $\varepsilon_*^{+}$:
-\begin{equation}\label{eq:filt_select}
-  \lds(\varepsilon_*;\hfield)-\frac{\varepsilon_*}{T}
-  =\max\Big[\lds_-(\varepsilon_*^{-};\hfield)-\frac{\varepsilon_*^{-}}{T}\,,\;
-  \lds_+(\varepsilon_*^{+};\hfield)-\frac{\varepsilon_*^{+}}{T}\Big] .
-\end{equation}
-Only one of the two families attains the maximum: at the thermal energy
-$\lds$ is the \lndos{} of that family, $\lds(\varepsilon_*;\hfield)=\lds_-(\varepsilon_*^{-};\hfield)$
-or $\lds_+(\varepsilon_*^{+};\hfield)$, and the observables are those of its
-levels. The slope $1/T$ is the same for both families; the parameter decides
-which of them is selected. At a constant temperature the two members of
-Eq.~\eqref{eq:filt_select} change with the parameter as
-\begin{equation}\label{eq:filt_phih}
-  \frac{\partial}{\partial\hfield}\Big[\lds_\pm(\varepsilon_*^{\pm};\hfield)-\frac{\varepsilon_*^{\pm}}{T}\Big]_{T}
-  =\frac{\partial\lds_\pm}{\partial\hfield}\bigg|_{\varepsilon_*^{\pm}}
-  +\left(\frac{\partial\lds_\pm}{\partial\varepsilon}\bigg|_{\varepsilon_*^{\pm}}-\frac1T\right)
-  \frac{\partial\varepsilon_*^{\pm}}{\partial\hfield}\bigg|_{T}
-  =\frac{a_\pm}{T}
-\end{equation}
-(Eq.~\eqref{eq:filt_gibbs_k}): an increase of the parameter favours the family
-with the larger conjugate density. The selected family changes at the value
-$\hfield^\star(T)$ at which the two members are equal,
-\begin{equation}\label{eq:filt_equalh}
-  \lds_+(\varepsilon_*^{+};\hfield^\star)-\lds_-(\varepsilon_*^{-};\hfield^\star)
-  =\frac{\varepsilon_*^{+}-\varepsilon_*^{-}}{T} .
-\end{equation}
-Let $a_+>a_-$, so that $\lds=\lds_-$ at the thermal energy for
-$\hfield<\hfield^\star$ and $\lds=\lds_+$ for $\hfield>\hfield^\star$. The
-change of $\lds(\varepsilon_*;\hfield)$ at $\hfield^\star$ is discontinuous or
-continuous (Fig.~\ref{fig:families}a).
+At each energy $\lds$ is the larger of $\lds_-$ and $\lds_+$
+(Eq.~\eqref{eq:filt_smax}). At the thermal energy $\varepsilon_*(T,\hfield)$,
+therefore, one of the two families is the maximiser of
+Eq.~\eqref{eq:filt_smax}: the tangent of slope $1/T$ to the graph of $\lds$
+lies on or above this graph (Section~\ref{sec:large_laplace}), hence on or
+above the graphs of both families, and touches that of the maximiser. The
+thermal energy is then that of the maximiser, and the observables are those
+of its levels. The slope $1/T$ is the same for both families; the parameter
+changes the form of $\lds$. Let the graphs of the two families cross at an
+energy $\varepsilon_\times(\hfield)$,
+$\lds_+(\varepsilon_\times;\hfield)=\lds_-(\varepsilon_\times;\hfield)$, with
+$\lds_-$ the maximiser below it and $\lds_+$ above it. Since
+$\partial\lds_+/\partial\hfield\neq\partial\lds_-/\partial\hfield$ in
+general, a change of the parameter displaces $\varepsilon_\times$, and with
+it the ranges of energy in which each family is the maximiser. A transition
+in the parameter at the temperature $T$ is the change of the maximiser at
+the thermal energy, from $\lds_-$ to $\lds_+$, at a value $\hfield^\star(T)$.
+The change is discontinuous or continuous (Fig.~\ref{fig:families}a).
 \begin{itemize}\setlength{\itemsep}{0pt}
-\item \emph{Discontinuous.} Let
-  $\varepsilon_*^{+}\neq\varepsilon_*^{-}$ at $\hfield^\star$. The thermal
-  energy jumps from $\varepsilon_*^{-}$ to $\varepsilon_*^{+}$, the \lndos{}
-  at the thermal energy from $\lds_-(\varepsilon_*^{-})$ to
-  $\lds_+(\varepsilon_*^{+})$, and the conjugate density from $a_-$ to $a_+$.
-  Eq.~\eqref{eq:filt_equalh} relates the first two jumps, a latent heat, and
-  the susceptibility $\chi=\partial a/\partial\hfield$ contains the term
+\item \emph{Discontinuous.} Let the slopes of the two graphs differ at
+  $\varepsilon_\times$. The slope of $\lds$ then increases at
+  $\varepsilon_\times$, where no line that lies above the graph touches it:
+  the thermal energy cannot reach $\varepsilon_\times$. It jumps across it,
+  from $\varepsilon_*^{-}<\varepsilon_\times$ to
+  $\varepsilon_*^{+}>\varepsilon_\times$, at the value $\hfield^\star$ at which
+  the tangent of slope $1/T$ touches both graphs:
+  \begin{equation}\label{eq:filt_equalh}
+    \lds_+(\varepsilon_*^{+};\hfield^\star)-\lds_-(\varepsilon_*^{-};\hfield^\star)
+    =\frac{\varepsilon_*^{+}-\varepsilon_*^{-}}{T} .
+  \end{equation}
+  At $\hfield^\star$ the \lndos{} at the thermal energy jumps from
+  $\lds_-(\varepsilon_*^{-})$ to $\lds_+(\varepsilon_*^{+})$, by a latent heat
+  (Eq.~\eqref{eq:filt_equalh}), and the conjugate density
+  $a=T\,\partial\lds/\partial\hfield|_{\varepsilon_*}$
+  (Eq.~\eqref{eq:filt_gibbs}) from $a_-$ to $a_+$
+  (Eq.~\eqref{eq:filt_gibbs_k}); the susceptibility
+  $\chi=\partial a/\partial\hfield$ contains the term
   $(a_+-a_-)\,\delta(\hfield-\hfield^\star)$. Eq.~\eqref{eq:filt_equalh} is
   Eq.~\eqref{eq:filt_equal} with the parameter in the place of the
   temperature and the two families in the place of the two phases.
-\item \emph{Continuous.} Let $\varepsilon_*^{+}=\varepsilon_*^{-}$ and
-  $a_+=a_-$ at $\hfield^\star$. By Eq.~\eqref{eq:filt_equalh}
-  $\lds_+=\lds_-$ there: the graphs of the two families touch at the thermal
-  energy. The thermal energy, $\lds(\varepsilon_*;\hfield)$ and the conjugate
-  density are continuous, and the non-analyticity appears in a higher
-  derivative, e.g.\ in $\chi$.
+\item \emph{Continuous.} Let the two graphs have the same slope at
+  $\varepsilon_\times$. The thermal energy passes through $\varepsilon_\times$
+  at the value $\hfield^\star$ at which this slope is $1/T$; there
+  $\varepsilon_*^{+}=\varepsilon_*^{-}=\varepsilon_\times$ and
+  $\lds_+=\lds_-$, so that the thermal energy and $\lds(\varepsilon_*;\hfield)$
+  are continuous. If $a_+=a_-$ there as well, the conjugate density is
+  continuous and the non-analyticity appears in a higher derivative, e.g.\
+  in $\chi$.
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -1678,17 +1676,15 @@ thermal energy.}
 \label{fig:families}
 \end{figure}
 
-The maximum~\eqref{eq:filt_smax} of two concave functions is in general not
-concave: at an energy at which the graphs of $\lds_-$ and $\lds_+$ cross, the
-slope of the maximum increases. With short-range interactions $\lds$ is
-concave: the phase-separated levels of case~(i), in which a fraction $x$ of
-the sample is in a state of one family and the fraction $1-x$ in a state of
-the other, are part of the level count and replace the kink by the linear
-piece of the common tangent. Since Eq.~\eqref{eq:filt_legendre} gives the
-same $\omega$ for a function and for its concave hull
-(Section~\ref{sec:large_laplace}), Eq.~\eqref{eq:filt_equalh} and the jumps at
-$\hfield^\star$ are the same in both cases; the phase-separated levels are
-selected only at $\hfield^\star$.
+With short-range interactions $\lds$ is concave: the phase-separated levels
+of case~(i), in which a fraction $x$ of the sample is in a state of one
+family and the fraction $1-x$ in a state of the other, are part of the level
+count and replace the graph of $\lds$ between $\varepsilon_*^{-}$ and
+$\varepsilon_*^{+}$ by the linear piece of the common tangent. The tangent
+of slope $1/T$ is the same for a function and for its concave hull
+(Section~\ref{sec:large_laplace}), so that the thermal energy and the jumps at
+$\hfield^\star$ are unchanged; the phase-separated levels are selected only
+at $\hfield^\star$.
 
 Two instances are the following.
 \begin{itemize}\setlength{\itemsep}{0pt}
