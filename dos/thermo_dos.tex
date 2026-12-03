@@ -2870,56 +2870,67 @@ between the two orders, Eq.~\eqref{eq:filt_compete}.}
 \paragraph{Finite number of competing states.} Let the low-energy spectrum
 consist of $K$ families of levels, $k=0,\dots,K-1$. The family $k$ is the
 set of eigenstates built on a candidate ordered state of energy
-$\enrg_0+V\delta_k$ ($\delta_0=0\le\delta_k$), with the level count
-$\cN_k(\enrg)=\exp[V\lds_k(\delta\varepsilon-\delta_k)]$,
-$\delta\varepsilon=(\enrg-\enrg_0)/V$, and with an order parameter of density
-$m_k$ conjugate to a field $\hfield_k$ (Fig.~\ref{fig:frustration}). The
-families are disjoint sets of eigenstates of one system, not independent
-subsystems. As for the two families of Eq.~\eqref{eq:filt_smax}, the level
-counts therefore add, $\cN=\sum_k\cN_k$, and since $\Xi$ is linear in $\rho$,
-$\Xi=\sum_k\Xi_k$.
-Since $\max_k\Xi_k\le\Xi\le K\max_k\Xi_k$, the potential is the smallest of the
-thermodynamic potentials of the families, up to a term $O(T\ln K/V)$. To first order
-in the fields, which shift the levels of the family $k$ by $-Vm_k\hfield_k$,
+$\enrg_0+V\delta_k$ ($\delta_0=0\le\delta_k$), with the \lndos{}
+$\lds_k(\delta\varepsilon-\delta_k)$, $\delta\varepsilon=(\enrg-\enrg_0)/V$,
+and with an order parameter of density $m_k$ conjugate to a field
+$\hfield_k$ (Fig.~\ref{fig:frustration}). The families are disjoint sets of
+eigenstates of one system, not independent subsystems, so that
+Eq.~\eqref{eq:filt_smax} applies. To first order in the fields, which shift
+the levels of the family $k$ by $-Vm_k\hfield_k$,
 \begin{equation}\label{eq:filt_compete}
-\begin{gathered}
-  \omega(T,\{\hfield_k\})-\varepsilon_0=\min_k\,g_k ,\qquad
-  g_k:=\delta_k-m_k\hfield_k+\omega_k(T) ,
-  \\
-  \omega_k(T):=\min_{\delta\varepsilon}\big[\delta\varepsilon-T\,\lds_k(\delta\varepsilon)\big] .
-\end{gathered}
+  \lds(\delta\varepsilon;\{\hfield_k\})
+  =\max_k\,\lds_k(\delta\varepsilon-\delta_k+m_k\hfield_k) .
 \end{equation}
-For $\lds_k=\mathcal{A}_k\,(\delta\varepsilon)^{\sigma_k}$,
-Eq.~\eqref{eq:filt_lowTw} gives
-$\omega_k=-\tfrac{1-\sigma_k}{\sigma_k}(\sigma_k \mathcal{A}_k T)^{1/(1-\sigma_k)}$.
+As in Section~\ref{sec:transitions}, one family is the maximiser at the
+thermal energy, and the observables are those of its levels. The slope of
+$\lds$ there being $1/T$, the order parameter conjugate to $\hfield_k$,
+$T\,\partial\lds/\partial\hfield_k|_{\varepsilon_*}$
+(Eq.~\eqref{eq:filt_gibbs}), is $m_k$ if the family $k$ is the maximiser and
+zero otherwise. A transition between two orders is a change of the maximiser
+at the thermal energy.
 \begin{itemize}\setlength{\itemsep}{0pt}
-\item \emph{Selection by the level count.} For exactly degenerate states,
-  $\delta_k=0$, and without fields, the family realised at $T>0$ is the one
-  with the lowest $\omega_k(T)$: for $T\to0$ the family with the smallest
-  $\sigma_k$ and, among equal $\sigma_k$, the largest $\mathcal{A}_k$, i.e.\
-  the family with the largest number of low-lying levels. An order is
+\item \emph{Selection by the level count.} Let the states be exactly
+  degenerate, $\delta_k=0$, without fields, and
+  $\lds_k=\mathcal{A}_k\,(\delta\varepsilon)^{\sigma_k}$. For
+  $\delta\varepsilon\to0$ the maximiser of Eq.~\eqref{eq:filt_compete} is the
+  family with the smallest $\sigma_k$ and, among equal $\sigma_k$, the largest
+  $\mathcal{A}_k$, i.e.\ the family with the largest number of low-lying
+  levels; it is the maximiser at the thermal energy for $T\to0$. An order is
   selected at every $T>0$ although no state is preferred at $T=0$
   (\emph{order by disorder}~\cite{Villain1980,Henley1989}).
 \item \emph{Small temperature scale.} Let the family with more low-lying
   levels lie higher: $\delta_1>0$, with $\sigma_1=\sigma_0=\sigma$ and
-  $\mathcal{A}_1>\mathcal{A}_0$. Then $g_0<g_1$ at low temperature, and
-  $g_0=g_1$ at the temperature $T_\times$ given by
+  $\mathcal{A}_1>\mathcal{A}_0$. Then $\lds_0$ is the maximiser below the
+  energy at which the two graphs cross and $\lds_1$ above it, and their
+  slopes differ there. This is the discontinuous case of
+  Section~\ref{sec:transitions}, with the temperature in the place of the
+  parameter: the thermal energy jumps from $\delta\varepsilon_*^{0}$ to
+  $\delta\varepsilon_*^{1}$ at the temperature $T_\times$ at which the tangent
+  of slope $1/T_\times$ touches both graphs (Fig.~\ref{fig:frustration}),
+  $\lds_1-\lds_0=(\delta\varepsilon_*^{1}-\delta\varepsilon_*^{0})/T_\times$
+  (Eq.~\eqref{eq:filt_equal}). With
+  $\delta\varepsilon_*^{k}-\delta_k=(\sigma\mathcal{A}_kT)^{1/(1-\sigma)}$ and
+  $\lds_k=(\delta\varepsilon_*^{k}-\delta_k)/\sigma T$
+  (Eq.~\eqref{eq:filt_lowT}) this condition is
   \[
     \delta_1=\frac{1-\sigma}{\sigma}\,(\sigma T_\times)^{1/(1-\sigma)}
     \Big[\mathcal{A}_1^{1/(1-\sigma)}-\mathcal{A}_0^{1/(1-\sigma)}\Big] ,
     \qquad\text{i.e.}\qquad T_\times\propto\delta_1^{\,1-\sigma} .
   \]
-  At $T_\times$ the system passes from the family $0$ to the family $1$ in a
-  discontinuous transition. The temperature $T_\times$ is set by the
-  near-degeneracy $\delta_1$, not by the couplings, and vanishes with it.
-\item \emph{Coexistence at zero field.} Let $g_k$ at zero fields have the
-  same value $g(T)$ for the families of a set $\mathcal K$ (exact degeneracy
-  with equal spectra, or the point $T_\times$). For small fields,
-  $\omega-\varepsilon_0=g(T)-\max_{k\in\mathcal K}m_k\hfield_k$. As a function
-  of one field $\hfield_k$, the others being zero, $\omega$ has a kink at
-  $\hfield_k=0$, and the order parameter $-\partial\omega/\partial \hfield_k$
+  The temperature $T_\times$ is set by the near-degeneracy $\delta_1$, not by
+  the couplings, and vanishes with it.
+\item \emph{Coexistence at zero field.} Let the families of a set
+  $\mathcal K$ have the same $\delta_k$ and the same $\lds_k$ (exact
+  degeneracy with equal spectra). At zero fields each of them is a maximiser
+  of Eq.~\eqref{eq:filt_compete} at every energy. For small fields, the slope
+  of $\lds$ at the thermal energy being $1/T$,
+  $\lds(\varepsilon_*;\{\hfield_k\})=\lds(\varepsilon_*;0)
+  +T^{-1}\max_{k\in\mathcal K}m_k\hfield_k$. As a function of one field
+  $\hfield_k$, the others being zero, $\lds$ has a kink at $\hfield_k=0$,
+  and the order parameter $T\,\partial\lds/\partial\hfield_k|_{\varepsilon_*}$
   jumps from $0$ to $m_k$, for every $k\in\mathcal K$: an infinitesimal field
-  selects the corresponding order. At zero fields the equilibrium state is
+  selects the corresponding order, as in the case of spontaneous order of
+  Section~\ref{sec:transitions}. At zero fields the equilibrium state is
   the mixture of the families of $\mathcal K$ with equal weights, and no
   single order parameter characterises it (the ordered phase of the
   transverse-field Ising chain, Section~\ref{sec:ex_tfim}, with
@@ -2934,43 +2945,58 @@ gapless modes on the manifold suppress the divergence, and the transition is dri
 discontinuous~\cite{Brazovskii1975}.
 
 \paragraph{Exponentially many competing states.} Let the number $K$ of the
-families grow exponentially with the size. The term $T\ln K/V$ is then
-not negligible, and the smallest $g_k$ no longer gives the potential. At the
-temperature $T$ let $e^{V\Sigma(g)}$ families have a potential per unit
-volume $g_k$ below $g$, to logarithmic accuracy; $\Sigma\ge0$ is the
-logarithm of the number of families per unit volume (the
-\emph{configurational entropy}), and it depends on $T$ through the $g_k$.
-The sum over the families is then an integral of the form of
-Eq.~\eqref{eq:filt_laplace_log},
-$\Xi=\sum_ke^{-Vg_k/T}\asymp\int dg\,\exp\{-V[g-T\Sigma(g)]/T\}$, and
+families grow exponentially with the size. The factor $K$ in
+$\max_k\cN_k\le\cN\le K\max_k\cN_k$ is then not negligible, and
+Eq.~\eqref{eq:filt_smax} does not hold for the single families. Let
+$e^{V\Sigma(\delta)}$ families have their lowest level below
+$\enrg_0+V\delta$, to logarithmic accuracy, and for simplicity let every
+family have the same \lndos{} $\lds_{\rm in}(\delta\varepsilon-\delta)$ above
+its lowest level; $\Sigma\ge0$ is the logarithm of the number of families
+per unit volume (the \emph{configurational entropy}). The families with a
+lowest level near $\delta$ contribute
+$\exp\{V[\Sigma(\delta)+\lds_{\rm in}(\delta\varepsilon-\delta)]\}$ levels,
+and the sum over $\delta$ is given by its largest term, as in
+Eq.~\eqref{eq:filt_laplace_log}:
 \begin{equation}\label{eq:filt_complexity}
-  \omega-\varepsilon_0=\min_{g\ge g_{\min}}\big[g-T\,\Sigma(g)\big] :
+  \lds(\delta\varepsilon)=\max_{\delta_{\min}\le\delta\le\delta\varepsilon}
+  \big[\Sigma(\delta)+\lds_{\rm in}(\delta\varepsilon-\delta)\big] ,
 \end{equation}
-the minimisation of Eq.~\eqref{eq:filt_legendre}, with the count of the
-families in the place of the count of the levels and with the lowest
-potential $g_{\min}$ as the lower edge. Two cases follow, as for the thermal
-energy.
+which is Eq.~\eqref{eq:filt_smax} with the count of the families added to
+the count of the levels within a family. At a maximiser $\delta_*$ above
+$\delta_{\min}$ the two slopes are equal,
+$\partial\Sigma/\partial\delta=\partial\lds_{\rm in}/\partial\varepsilon$,
+and equal to that of $\lds$, which is $1/T$ at the thermal energy
+(Eq.~\eqref{eq:filt_stat}). Two cases follow.
 \begin{itemize}\setlength{\itemsep}{0pt}
-\item \emph{Minimiser above the edge.} If $\Sigma(g_*)>0$ at the minimiser
-  $g_*$, the equilibrium state is the mixture of $e^{V\Sigma(g_*)}$
-  families, each with the weight $e^{-V\Sigma(g_*)}$. No family and no
-  finite set of families carries a non-vanishing weight, and the entropy
-  per unit volume is $\Sigma(g_*)$ plus the entropy within a family.
-\item \emph{Minimiser at the edge.} If $\Sigma$ vanishes at $g_{\min}$ with
-  a finite slope, the minimiser lies at $g_{\min}$ wherever
-  $\partial\Sigma/\partial g|_{g_{\min}}<1/T$. The weight is then carried by
-  the lowest families, whose number is not exponential in the size, and
-  $\Sigma$ does not contribute to the entropy. The temperature $T_K$ at
-  which the minimiser reaches the edge on cooling is a transition
-  (Kauzmann's temperature~\cite{Kauzmann1948}): the configurational entropy
-  vanishes continuously, and the heat capacity loses the part due to the
-  redistribution of the weight among the families.
+\item \emph{Maximiser above the edge.} If $\Sigma(\delta_*)>0$, with
+  $\partial\Sigma/\partial\delta|_{\delta_*}=1/T$, the equilibrium state is
+  the mixture of $e^{V\Sigma(\delta_*)}$ families, each with the weight
+  $e^{-V\Sigma(\delta_*)}$. No family and no finite set of families carries
+  a non-vanishing weight, and the entropy per unit volume,
+  $\lds(\varepsilon_*)$, is $\Sigma(\delta_*)$ plus the entropy
+  $\lds_{\rm in}$ within a family.
+\item \emph{Maximiser at the edge.} If $\Sigma$ vanishes at $\delta_{\min}$
+  with a finite slope, the maximiser lies at $\delta_{\min}$ wherever
+  $\partial\Sigma/\partial\delta|_{\delta_{\min}}<1/T$. Then
+  $\lds=\lds_{\rm in}(\delta\varepsilon-\delta_{\min})$ at the thermal energy:
+  the levels are those of the lowest families, whose number is not
+  exponential in the size, and $\Sigma$ does not contribute to the entropy.
+  The temperature $T_K$ at which the maximiser reaches the edge on cooling
+  is a transition (Kauzmann's temperature~\cite{Kauzmann1948}): the
+  configurational entropy vanishes continuously, and the heat capacity loses
+  the part due to the redistribution of the weight among the families.
 \end{itemize}
-The second case does not occur for the levels under
+The Legendre transform~\eqref{eq:filt_legendre} of
+Eq.~\eqref{eq:filt_complexity} is
+$\omega-\varepsilon_0=\min_{g}[g-T\,\Sigma(g)]$, with
+$g=\delta+\min_{x}[x-T\lds_{\rm in}(x)]$ the potential of a family; in this
+form, with the families counted by their potential, the two cases hold also
+for families with different spectra (Appendix~\ref{app:fkm}).
+The second case has no counterpart for the levels under
 Assumption~\ref{ass:power}, because the slope of $\lds$ diverges at the lower
 edge for $\sigma<1$. It occurs if the slope at the edge is finite. The
 simplest instance is the random-energy model~\cite{Derrida1980}, in which
-each family is a single level: $2^{V}$ levels are independent Gaussian
+each family is a single level, $\lds_{\rm in}=0$ and $\lds=\Sigma$: $2^{V}$ levels are independent Gaussian
 random variables of zero mean and variance $VJ^{2}/2$. The mean number of
 levels below $V\varepsilon$ is $e^{V[\ln2-\varepsilon^{2}/J^{2}]}$ to
 logarithmic accuracy for $\varepsilon<0$. Where this number is exponentially
@@ -2998,7 +3024,7 @@ there is one, and the form of $\lds$ within a family. Whether a sample at
 the temperature $T$ passes from one family to another within the time of
 observation is a property of the dynamics, on which the formulation makes no
 statement. If it does not, the sample is confined to one family: its
-potential is $g_*$ and not $\omega$, its entropy lacks $\Sigma(g_*)$, and its
+entropy is $\lds_{\rm in}$ at the thermal energy and lacks $\Sigma(\delta_*)$, and its
 heat capacity and its responses lack the parts due to the redistribution of
 the weight among the families (Eq.~\eqref{eq:fkm_C} of
 Appendix~\ref{app:fkm} for the heat capacity).
@@ -4882,7 +4908,7 @@ $\Xi=\sum_{\mathbf f}e^{-Vg_{\mathbf f}/T}$, and to logarithmic accuracy
 \begin{equation}\label{eq:fkm_s}
   \omega(T)=\min_g\big[g-T\,\Sigma(g;T)\big] ,
 \end{equation}
-which is Eq.~\eqref{eq:filt_complexity}. For $T\to0$,
+which is the Legendre transform of Eq.~\eqref{eq:filt_complexity}. For $T\to0$,
 $g_{\mathbf f}\to E_0[\mathbf f]/V$ and $\Sigma(g;T)$ becomes the count of
 the configurations by their lowest level,
 \[
@@ -4893,7 +4919,7 @@ For a set $\mathcal S$ of families let
 $\omega_{\mathcal S}(T):=-(T/V)\ln\sum_{\mathbf f\in\mathcal S}\Xi_{\mathbf f}$.
 If the families are divided into $K$ sets, then
 $\omega=\min_{\mathcal S}\omega_{\mathcal S}$ up to a term $T\ln K/V$
-(Eq.~\eqref{eq:filt_compete}); the phases are defined below as such sets.
+(the Legendre transform of Eq.~\eqref{eq:filt_smax}); the phases are defined below as such sets.
 
 \paragraph{Heat capacity within and between the families.} Let
 $\bar n_k=1/(e^{\beta(E_k[\mathbf f]-\mu_c)}+1)$. The mean and the variance
