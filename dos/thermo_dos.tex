@@ -1822,7 +1822,7 @@ nothing singular.
 
 Eq.~\eqref{eq:filt_legendre} turns an assumption on the form of
 $\lds$, i.e.\ on the many-body level count on the
-logarithmic scale, into a statement on the observables (see Table~\ref{tab:tools}).
+logarithmic scale, into a statement on the observables.
 In the homogeneity assumptions of this section the arguments of $\lds$ are
 always dimensionless numbers.\footnote{The energy is measured in units of a
 coupling $J$ of the Hamiltonian, and the size $V$ is the number of
@@ -4328,8 +4328,7 @@ function to be minimised, $x_*(\tau)$ its minimiser and
 \begin{equation}\label{eq:tools_m}
   m(\tau):=\min_{x}g(x;\tau)=g\big(x_*(\tau);\tau\big)
 \end{equation}
-its minimum value. Subscripts denote partial derivatives. The correspondence
-with the quantities of the main text is given in Table~\ref{tab:tools}.
+its minimum value. Subscripts denote partial derivatives.
 
 \subsection{Power laws and analyticity}
 \label{sec:tools_power}
@@ -4474,7 +4473,13 @@ A parameter enters the first derivative of the minimum value only through
 its \emph{explicit} presence in $g$; the minimiser responds to the parameter in
 inverse proportion to the curvature of $g$ at the minimum. With $g=\Fen$ the
 lemma gives Eqs.~\eqref{eq:filt_SI}, \eqref{eq:filt_curvmain},
-\eqref{eq:filt_dwdh} and~\eqref{eq:filt_chis}.
+\eqref{eq:filt_dwdh} and~\eqref{eq:filt_chis}. Applied to a small term,
+$g=g_0+\eta\,g_1$ with $x_0$ the minimiser of $g_0$, it gives
+\begin{equation}\label{eq:tools_pert}
+  m=m_0+\eta\,g_1(x_0)+O(\eta^{2}) :
+\end{equation}
+to first order the minimum value changes by the perturbation evaluated at
+the unperturbed minimiser.
 
 \begin{lemma}[Subleading singular term]\label{lem:sublead}
 Let $\Lambda_2>0$, $\sigma>2$ and
