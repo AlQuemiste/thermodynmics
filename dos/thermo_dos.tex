@@ -1749,8 +1749,6 @@ finite and non-analytic at $T_c$. In both cases the singularity is a
 property of $\lds$ at $\varepsilon_c$, and it carries the exponents and the
 scaling functions of Section~\ref{sec:filt_critical}.
 
-% DO: Can a function be analytic while some of its derivative (nth-order derivative) is non-analytic?
-
 \subsubsection{Crossover}
 If $\lds$ has two different forms below and above an
 energy $\varepsilon_\times$ (e.g., two power laws, or an activated form below a
@@ -4365,6 +4363,12 @@ one that satisfies
 \end{equation}
 (set $x=1$): a power law is the statement that the function has no intrinsic
 scale.
+A function is \emph{analytic} at a point if it equals its Taylor series in a
+neighbourhood of that point. A power series can be differentiated term by
+term within its radius of convergence, and the result has the same radius;
+hence every derivative of an analytic function is analytic at the same
+point. Conversely, if some derivative of a function is non-analytic at a
+point, so is the function.
 The $k$th derivative of
 $x^{\sigma}$ is $\propto x^{\sigma-k}$; for $x\to0^{+}$ it vanishes if
 $k<\sigma$ and diverges if $k>\sigma$, unless $\sigma$ is an integer. Hence
