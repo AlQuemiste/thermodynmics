@@ -945,21 +945,12 @@ The left inequality, $\cN(\enrg)\ge\cN_k(\enrg)$, is exact at every size and
 at every energy: the removal of a constraint does not reduce the number of
 levels below a given energy.
 
-\paragraph{Assumptions.}
-\begin{enumerate}[label=(\alph*),itemsep=0pt]
-\item Each family has an extensive level count: as in
-  Eq.~\eqref{eq:filt_sdef}, the limit
-  \[
-    \lds_k(\varepsilon;\hfield):=\lim_{V\to\infty}\frac1V\ln\cN_k(V\varepsilon;\hfield)
-  \]
-  exists.
-\item The number of families is not exponential in the size,
-  $\ln K_V/V\to0$. This holds for a finite number of constraints on
-  extensive observables with discrete values, e.g.\ $K_V=V+1$ for the
-  magnetisation of $V$ Ising spins.
-\end{enumerate}
-The logarithm of Eq.~\eqref{eq:filt_sandwich}, divided by $V$, then gives
-for $V\to\infty$
+\paragraph{Assumptions.} Each family has an extensive level count, with
+the \lndos{}
+$\lds_k(\varepsilon;\hfield):=\lim_{V\to\infty}V^{-1}\ln\cN_k(V\varepsilon;\hfield)$,
+and the number of families is not exponential in the size,
+$\ln K_V/V\to0$. The logarithm of Eq.~\eqref{eq:filt_sandwich}, divided by
+$V$, then gives for $V\to\infty$
 \begin{equation}\label{eq:filt_smax}
   \lds(\varepsilon;\hfield)
   =\max_k\,\lds_k(\varepsilon;\hfield) :
@@ -1021,8 +1012,8 @@ system released from a constraint reaches the levels of the maximising
 family is a property of the dynamics, and so is the condition of
 statement~(iv). The inequality~(i) is exact at every size in the form
 $\cN\ge\cN_k$; the equality~\eqref{eq:filt_smax} requires $V\to\infty$ and
-assumption~(b). If the number of families is exponential in the size, their
-count adds to the \lndos{} (Eq.~\eqref{eq:filt_complexity} of
+a number of families that is not exponential in the size; if it is
+exponential, the count of the families adds to the \lndos{} (Eq.~\eqref{eq:filt_complexity} of
 Section~\ref{sec:frustration}).
 
 \subsection{Thermodynamic measurements as a determination of the spectrum}
