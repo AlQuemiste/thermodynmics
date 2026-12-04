@@ -255,6 +255,29 @@ $\enrg_a(\hfield)$, and with them the density of states and the level count,
   \cN(\enrg;\hfield):=\sum_a\Theta\big(\enrg-\enrg_a(\hfield)\big) .
 \end{equation}
 
+\paragraph{Relation to the spectral function.} The density of states
+$\rho$ counts the eigenvalues of the many-body Hamiltonian. It is not the
+single-particle spectral function of many-body theory, which for fermions
+in the single-particle state $\mathbf k$ is
+\[
+  A(\mathbf k,E)=\frac{1}{\Xi}\sum_{a,b}\big(e^{-\beta\enrg_a}+e^{-\beta\enrg_b}\big)\,
+  \big|\langle b|\hat c^{\dagger}_{\mathbf k}|a\rangle\big|^{2}\,
+  \delta\big(E-\enrg_b+\enrg_a\big) .
+\]
+The spectral function contains the \emph{differences} of the levels of
+states whose particle numbers differ by one, weighted by matrix elements
+and by Boltzmann factors, and it depends on the temperature; $\rho$
+contains the levels alone. For non-interacting particles
+$A(\mathbf k,E)=\delta(E-E_{\mathbf k})$, its sum over $\mathbf k$ is the
+single-particle density of states $\varrho(E)$, and $\varrho$ determines
+$\rho$ (Section~\ref{sec:ex_gases}). For interacting particles $A$ also
+determines the thermodynamics, through the density
+$n=V^{-1}\sum_{\mathbf k}\int dE\,A(\mathbf k,E)/(e^{\beta E}+1)$ and its
+integration over the chemical potential, but neither $A$ nor $\rho$ is
+known exactly in general. The present formulation uses $\rho$ because the
+thermodynamics follows from it without matrix elements, by
+Eq.~\eqref{eq:filt_laplace}.
+
 \subsection{The density of states as a distribution}
 \label{sec:filt_dist}
 
@@ -267,7 +290,7 @@ intervals defines one by $\langle F,\varphi\rangle=\int d\enrg\,F\varphi$;
 the delta function $\delta(\enrg-\enrg_a)$ is the functional
 $\varphi\mapsto\varphi(\enrg_a)$, which is not of this form. The derivative
 of a distribution is defined by
-$\langle\rho',\varphi\rangle:=-\langle\rho,\varphi'\rangle$~\cite{GelfandShilov,Zemanian}.}:
+$\langle\rho',\varphi\rangle:=-\langle\rho,\varphi'\rangle$~\cite{Zemanian}.}:
 the linear functional that assigns a scalar to a test function $\varphi$,
 \begin{equation}\label{eq:filt_pairing}
   \langle \rho,\varphi\rangle:=\int_{-\infty}^{+\infty} d\enrg\;\rho(\enrg)\,\varphi(\enrg)
@@ -503,7 +526,7 @@ $\lds$ is differentiable with a positive slope\footnote{For a finite Fock
 space $\lds$ is constant above the energy at which the levels are densest.
 Defined through the level count, it describes the part of the spectrum
 below that energy, which is the part selected by positive temperatures. The
-part above it, in which the level count is constant to logarithmic accuracy, corresponds to negative temperatures~\cite{Baldovin2021} and is
+part above it, in which the level count is constant to logarithmic accuracy, corresponds to negative temperatures and is
 not considered here.},
 the level count may be replaced by the \emph{smooth} function
 $e^{V\lds(\enrg/V)}$, whose derivative is an ordinary function,
@@ -531,7 +554,7 @@ therefore $V\lds(\varepsilon)+O(1)$ for every width of the
 shell~\cite[Sec.~2.3]{Schwabl}: the logarithmic density of states is the microcanonical entropy per unit volume.
 For a Hamiltonian that is a sum of local terms, the bulk of the levels is
 distributed as a Gaussian of variance $\propto V$ about the mean
-energy~\cite{Hartmann2004,Keating2015}: near its maximum $\lds$ is a
+energy~\cite{Hartmann2004}: near its maximum $\lds$ is a
 parabola, which gives $c_\mu\propto T^{-2}$ at high temperature
 (Eq.~\eqref{eq:filt_curvmain}).
 
@@ -838,7 +861,7 @@ Eq.~\eqref{eq:filt_chis} for a uniform field.
 
 In summary, every thermodynamic quantity at $(T,\hfield)$ is a function of
 $\lds$ and of its derivatives at the single point $(\varepsilon_*,\hfield)$
-(Table~\ref{tab:relations} in Section~\ref{sec:summary}).
+(Table~\ref{tab:relations}).
 A property of $\omega$ is the image of a property of the spectrum: a
 power law of $\omega$ in $T$ is a power law of $\ln\cN$ in the excitation
 energy, a scaling form of $\omega$ is a homogeneity of $\ln\cN$, and a
@@ -846,6 +869,152 @@ singularity of $\omega$ is a singularity of  $\ln\cN$ at the thermal energy,
 or a discontinuity of the thermal energy. Section~\ref{sec:forms} states
 this principle in general, and the following sections make it precise.
 
+\begin{table}[htbp]
+\centering
+\small
+\caption{The basic relations. Rows~1--4 are exact for a finite system; the
+others hold in the limit $V\to\infty$. $\varepsilon_*$ is the thermal energy,
+subscripts of $\lds$ denote partial derivatives with respect to its
+independent variables $\varepsilon$ and $\hfield$.}
+\label{tab:relations}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{p{0.26\linewidth}p{0.50\linewidth}l}
+\toprule
+Quantity & Relation & Eq. \\
+\midrule
+density of states, level count &
+$\rho(\enrg)=\sum_a\delta(\enrg-\enrg_a)$,\quad $\cN(\enrg)=\int_{-\infty}^{\enrg}d\enrg'\,\rho(\enrg')$ & \eqref{eq:filt_gN} \\
+partition function &
+$\Xi=\int d\enrg\,\rho(\enrg)\,e^{-\beta\enrg}=\beta\int d\enrg\,\cN(\enrg)\,e^{-\beta\enrg}$ & \eqref{eq:filt_laplace} \\
+entropy, heat capacity &
+$S=(\langle\hat{\mathcal H}\rangle-\Omega)/T$,\quad $C_\mu=\Var(\hat{\mathcal H})/T^{2}$ & \eqref{eq:filt_mb} \\
+response to a field &
+$\langle\hat A_i\rangle=T\,\Xi^{(i)}/\Xi$,\quad $\partial_\hfield\rho=\partial_\enrg\rho_A$ & \eqref{eq:filt_param}, \eqref{eq:filt_gA} \\
+\midrule
+\lndos &
+$\lds(\varepsilon)=\lim_{V\to\infty}(1/V)\ln\cN_V(V\varepsilon)$ & \eqref{eq:filt_sdef} \\
+thermodynamic potential &
+$\omega(T)=\min_\varepsilon[\varepsilon-T\lds(\varepsilon)]=\varepsilon_*-T\lds(\varepsilon_*)$ & \eqref{eq:filt_legendre} \\
+temperature &
+$\lds_\varepsilon(\varepsilon_*)=1/T$ & \eqref{eq:filt_stat} \\
+energy, entropy &
+$u-\mu n=\varepsilon_*$,\quad $S/V=\lds(\varepsilon_*)$ & \eqref{eq:filt_SI} \\
+heat capacity &
+$c_\mu=\partial\varepsilon_*/\partial T=-1/T^{2}\lds_{\varepsilon\varepsilon}$ & \eqref{eq:filt_curvmain} \\
+conjugate density, susceptibility &
+$a=T\lds_\hfield$,\quad $\chi=T\,[\lds_{\hfield\hfield}-\lds_{\varepsilon\hfield}^{2}/\lds_{\varepsilon\varepsilon}]$ & \eqref{eq:filt_dwdh}, \eqref{eq:filt_chis} \\
+susceptibility at wave vector $\mathbf q$ &
+$\chi(\mathbf q)=2T\,\partial^{2}\lds/\partial \hfield_{\mathbf q}^{2}$ & \eqref{eq:filt_chiq} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Families of levels and the second law}
+\label{sec:large_second}
+
+The second law, in the form that the entropy of an isolated system does not
+decrease when an internal constraint is
+removed~\cite[Ch.~1]{Callen}, is a property of the level count. Its
+derivation uses the spectrum alone: no assumption on the dynamics and no
+probability of the microscopic states enters.
+
+\paragraph{Families.} At the size $V$ let a complete set of eigenstates of
+$\hat{\mathcal H}(\hfield)$ be divided into $K_V$ \emph{families}, i.e.\
+disjoint sets whose union is the complete set, with the level counts
+$\cN_k(\enrg;\hfield)$, $k=1,\dots,K_V$. The division is arbitrary. The
+relevant ones are by the eigenvalue of an observable that commutes with
+$\hat{\mathcal H}$, e.g.\ the magnetisation of an Ising model, or the energy
+of one of two parts that do not interact: a family is then the set of
+levels compatible with a \emph{constraint}, a prescribed value of that
+observable. Every eigenstate is counted in exactly one family, so that
+$\cN=\sum_k\cN_k$, and the counts being non-negative,
+\begin{equation}\label{eq:filt_sandwich}
+  \max_k\cN_k\;\le\;\cN\;\le\;K_V\,\max_k\cN_k .
+\end{equation}
+The left inequality, $\cN(\enrg)\ge\cN_k(\enrg)$, is exact at every size and
+at every energy: the removal of a constraint does not reduce the number of
+levels below a given energy.
+
+\paragraph{Assumptions.}
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item Each family has an extensive level count: as in
+  Eq.~\eqref{eq:filt_sdef}, the limit
+  \[
+    \lds_k(\varepsilon;\hfield):=\lim_{V\to\infty}\frac1V\ln\cN_k(V\varepsilon;\hfield)
+  \]
+  exists.
+\item The number of families is not exponential in the size,
+  $\ln K_V/V\to0$. This holds for a finite number of constraints on
+  extensive observables with discrete values, e.g.\ $K_V=V+1$ for the
+  magnetisation of $V$ Ising spins.
+\end{enumerate}
+The logarithm of Eq.~\eqref{eq:filt_sandwich}, divided by $V$, then gives
+for $V\to\infty$
+\begin{equation}\label{eq:filt_smax}
+  \lds(\varepsilon;\hfield)
+  =\max_k\,\lds_k(\varepsilon;\hfield) :
+\end{equation}
+at each energy the \lndos{} is that of the family with the \emph{largest}
+number of levels.
+
+\paragraph{Consequences.} With the entropy $S/V=\lds(\varepsilon_*)$
+(Eq.~\eqref{eq:filt_SI}), Eq.~\eqref{eq:filt_smax} contains the following
+statements.
+\begin{enumerate}[label=(\roman*),itemsep=2pt]
+\item \emph{Increase of the entropy.} $\lds\ge\lds_k$ for every $k$ at
+  every energy: at a fixed energy the entropy of the equilibrium state
+  without the constraint is not smaller than the entropy with it.
+\item \emph{Maximum of the entropy.} The fraction of the levels below
+  $V\varepsilon$ that belong to the family $k$ is
+  $\cN_k/\cN\asymp e^{-V[\lds-\lds_k]}$, exponentially small for every
+  family that is not a maximiser. The equilibrium value of the constrained
+  observable is therefore that of the maximising family: the principle of
+  maximum entropy.
+\item \emph{Thermal contact.} Let the system consist of two parts of the
+  volumes $xV$ and $(1-x)V$, with the \lndos{} $\lds_1$ and $\lds_2$ per
+  unit volume, whose mutual interaction energy is $o(V)$. The families are
+  labelled by the energy density $\varepsilon_1$ of the first part, in steps
+  whose number is not exponential in $V$; the second part then has
+  $\varepsilon_2$ with $x\varepsilon_1+(1-x)\varepsilon_2=\varepsilon$.
+  Every pair of levels of the two parts is a level of the system, so that
+  the counts multiply and
+  \begin{equation}\label{eq:filt_contact}
+    \lds(\varepsilon)=\max_{\varepsilon_1}\,
+    \big[x\,\lds_1(\varepsilon_1)+(1-x)\,\lds_2(\varepsilon_2)\big] .
+  \end{equation}
+  The entropy after the contact is not smaller than the sum of the
+  entropies before it, for every initial division of the energy. At an
+  interior maximiser
+  $\partial\lds_1/\partial\varepsilon_1=\partial\lds_2/\partial\varepsilon_2$:
+  the two parts have the same temperature (Eq.~\eqref{eq:filt_stat}). The
+  derivative of the bracket with respect to $\varepsilon_1$ is
+  $x\,[1/T_1-1/T_2]$, positive for $T_1<T_2$: for concave $\lds_{1,2}$ the
+  maximiser lies at a larger $\varepsilon_1$ than the initial one, i.e.\
+  the energy passes from the hotter to the colder part. For two parts of the
+  same system, $\lds_1=\lds_2=\lds$, Eq.~\eqref{eq:filt_contact} gives
+  \[
+    \lds\big(x\varepsilon_1+(1-x)\varepsilon_2\big)\ge
+    x\,\lds(\varepsilon_1)+(1-x)\,\lds(\varepsilon_2) ,
+  \]
+  which is the concavity of $\lds$ for short-range interactions
+  (Section~\ref{sec:large_ext}).
+\item \emph{Slow change of a parameter.} The number of levels up to the
+  $a$th level is $a$ at every value of the parameter,
+  $\cN(\enrg_a(\hfield);\hfield)=a$ for non-degenerate levels in increasing
+  order. A change of $\hfield$ during which the system remains in the level
+  of the same number leaves $\ln\cN$ unchanged, and with it the entropy.
+\end{enumerate}
+
+\paragraph{Scope.} These statements compare level counts, i.e.\ equilibrium
+states. They do not concern the evolution in time: whether, and how fast, a
+system released from a constraint reaches the levels of the maximising
+family is a property of the dynamics, and so is the condition of
+statement~(iv). The inequality~(i) is exact at every size in the form
+$\cN\ge\cN_k$; the equality~\eqref{eq:filt_smax} requires $V\to\infty$ and
+assumption~(b). If the number of families is exponential in the size, their
+count adds to the \lndos{} (Eq.~\eqref{eq:filt_complexity} of
+Section~\ref{sec:frustration}).
 
 \section{The geometry of the logarithmic density of states}
 \label{sec:forms}
@@ -886,44 +1055,38 @@ condition~\eqref{eq:filt_stat} can be solved for an analytic
 $\varepsilon_*(T,\hfield)$ by the implicit-function
 theorem (Appendix~\ref{sec:tools_power}), and $\omega$
 is analytic. Such a point is
-\emph{regular}. In particular, where $\lds$ changes its form between two
-energies but is analytic throughout, the thermodynamic potential $\omega$ is analytic and the
-observables change gradually between the two corresponding temperatures:
-in particular, a \emph{crossover} is the image of a regular stretch of the graph.
+\emph{regular}. Where $\lds$ changes its form between two energies but is
+analytic throughout, $\omega$ is analytic and the observables change
+gradually between the two corresponding temperatures: a \emph{crossover}
+is the image of a regular stretch of the graph.
 
 \subsection{Classes of non-analyticity}
 \label{sec:forms_classes}
 
-The thermodynamic phenomena can be listed systematically by the ways in
-which $\lds$ can fail to be analytic, or to be strictly concave, in its
-two arguments. Two distinctions organise the
-list: the variable in which $\lds$ is non-analytic, and the position of
-the singular point in that variable.
-
-The strength of a singularity of $\omega$ follows from that of $\lds$ by the rules of
-Appendix~\ref{sec:tools}. Near a singular point the local form of $\lds$
-is a regular part plus a singular term $B_\pm|\delta\varepsilon|^{\sigma}$,
-possibly with a slowly varying factor (Eq.~\eqref{eq:tools_local}).
+The singular points are classified by two distinctions: the variable in
+which $\lds$ is non-analytic, and the position of the singular point in that
+variable. Near a singular point the local form of $\lds$ is a regular part
+plus a singular term $B_\pm|\delta\varepsilon|^{\sigma}$, possibly with a
+slowly varying factor (Eq.~\eqref{eq:tools_local}); the strength of the
+singularity of $\omega$ follows from it by the rules of
+Appendix~\ref{sec:tools}.
 
 \paragraph{The variable.} The cases fall into two classes.
 \begin{enumerate}[label=(\arabic*),itemsep=0pt]
 \item \emph{Non-analyticity in the energy.} At a fixed $\hfield$ the
-  graph of $\lds$ over the energy axis has a kink, a linear or a
-  non-concave stretch, a point of vanishing, discontinuous or singular
-  curvature, or an essential singularity, at an energy $\varepsilon_*$; the
-  image is a non-analytic dependence of $\omega$ on $T$ at the temperature
-  that selects $\varepsilon_*$. The lower edge $\varepsilon_0$ belongs to
+  graph of $\lds$ over the energy axis has a linear or a non-concave
+  stretch, or a point of vanishing, discontinuous or singular curvature, at
+  an energy $\varepsilon_*$; $\omega$ is non-analytic in $T$ at the
+  temperature that selects $\varepsilon_*$ (cases~(a) and~(b) of
+  Section~\ref{sec:transitions}). The lower edge $\varepsilon_0$ belongs to
   this class as the energy selected by $T\to0$.
 \item \emph{Non-analyticity in the parameter.} At a fixed energy, or at
   the lower edge, $\lds$ or $\varepsilon_0$ is non-analytic in $\hfield$
-  at some $\hfield_c$; the image is a non-analytic dependence of $\omega$
-  on $\hfield$ at a fixed temperature, including $T=0$.
+  at some $\hfield_c$; $\omega$ is non-analytic in $\hfield$ at a fixed
+  temperature, including $T=0$ (cases~(c) and~(d)).
 \end{enumerate}
 A homogeneity of $\lds$ in both arguments combines the two: the
-non-analytic point in the energy carries a field exponent $b$. Each of these
-non-analyticities is a property of the graph of $\lds$ alone, defined
-for every Hamiltonian, and its image in $\omega$ follows from
-Eq.~\eqref{eq:filt_legendre} by the rules of Appendix~\ref{sec:tools}.
+non-analytic point in the energy carries a field exponent $b$.
 
 \paragraph{The position of the singularity.} A second distinction cuts
 across both classes: where the singular point lies in each variable
@@ -1147,6 +1310,10 @@ power law $(\delta\varepsilon)^{\sigma}$, $\sigma<1$, at the lower edge &
 gapless phase, $c_\mu\propto T^{\sigma/(1-\sigma)}$ & \ref{sec:filt_power_mb} \\
 homogeneity in $(\delta\varepsilon,\hfield)$ at the lower edge &
 quantum critical point, scaling in $\hfield/T^{\,b/(1-\sigma)}$ & \ref{sec:filt_scaling0} \\
+homogeneity in the wave vector at $\varepsilon_c$ &
+$\nu=b_q/(\sigma-1)$, $\eta$, Fisher relation & \ref{sec:filt_length} \\
+homogeneity in the size at $\varepsilon_c$ &
+finite-size scaling; hyperscaling if $b_V=\sigma$ & \ref{sec:filt_size} \\
 non-analytic lower edge $\varepsilon_0(\hfield)$ &
 quantum transition & \ref{sec:transitions} \\
 $-x\ln x$ at the lower edge, $x\propto\delta\varepsilon$ &
@@ -1171,11 +1338,9 @@ family of functions can be non-analytic in its parameters. A phase
 transition is therefore a property of a minimisation: the different ways in which the
 minimum value of a function can depend non-analytically on a parameter
 (Appendix~\ref{sec:tools_power}) are the kinds of transition.
-If $\Fen$ is analytic at its minimiser, with a non-zero second derivative, and the
-minimiser is unique, the stationarity condition~\eqref{eq:filt_stat} can be
-solved for an analytic $\varepsilon_*(T,\hfield)$, and the potential $\omega$ is analytic
-(Appendix~\ref{sec:tools_power}). The thermodynamic potential is therefore
-non-analytic in the following cases:
+At a regular point (Section~\ref{sec:forms_regular}) $\omega$ is analytic.
+It is therefore non-analytic in the following cases, which are the two
+classes of Section~\ref{sec:forms_classes} in detail:
 \begin{enumerate}[label=(\alph*),itemsep=0pt]
 \item the minimiser $\varepsilon_*$ jumps between two (or more) separate minima of $\Fen$;
 \item the minimiser $\varepsilon_*$ is unique and $\lds$ is non-analytic at
@@ -1455,7 +1620,7 @@ With the Heaviside function $\Theta$, the entropy near $T_1$ is
 $S/V=s_{\rm reg}(T)+\Delta s\,\Theta(T-T_1)$ with a continuous
 $s_{\rm reg}$. The derivative of a function with a jump is, in the sense
 of distributions, its ordinary derivative plus the jump times a delta
-function~\cite[Theorem~7.47]{Appel2007}. Hence
+function. Hence
 $c_\mu=T\,\partial(S/V)/\partial T$ contains the term
 $T_1\Delta s\,\delta(T-T_1)$: the latent heat is the weight of a delta
 function in the heat capacity.
@@ -1470,9 +1635,7 @@ transition $\lds$ is \emph{exactly linear}, no temperature other than $T_1$ prob
 energy inside it, and the thermal energy jumps across it. In a finite
 system the distribution $P_{T}(\varepsilon)$ has two maxima, at
 $\varepsilon_-$ and $\varepsilon_+$, of equal weight at
-$T_1$~\cite{Challa1986,LeeKosterlitz1990}; the minimum between them, due
-to the interfaces, is the obstacle that multicanonical sampling
-removes~\cite{BergNeuhaus1992}.
+$T_1$~\cite{LeeKosterlitz1990}.
 
 Between $\varepsilon_-$ and $\varepsilon_+$ two forms of $\lds$ occur.
 \begin{enumerate}[label=(\roman*),itemsep=2pt]
@@ -1500,7 +1663,7 @@ Between $\varepsilon_-$ and $\varepsilon_+$ two forms of $\lds$ occur.
   (Section~\ref{sec:large_laplace}), $\lds$ coincides with the common tangent
   on the interval.
 \item \emph{Non-concave \lndos{}} (possible for \emph{long-range}
-  interactions~\cite{Campa2009,EllisHavenTurkington2000}). The common tangent lies strictly above the graph of $\lds$
+  interactions~\cite{Campa2009}). The common tangent lies strictly above the graph of $\lds$
   between the two points of contact. The minimiser jumps from
   $\varepsilon_-$ to $\varepsilon_+$ at $T_1$ as in case~(i), and
   no temperature selects an energy between them as the thermal energy. The
@@ -1515,36 +1678,11 @@ Between $\varepsilon_-$ and $\varepsilon_+$ two forms of $\lds$ occur.
 \subsubsection{Discontinuous transition in a parameter}
 The same scenario occurs as a function of a parameter $\hfield$ at a fixed temperature,
 including $T=0$.
-Let the eigenstates of $\hat{\mathcal H}(\hfield)$ be
-divided into $K$ families, i.e.\ $K$ \emph{disjoint} sets whose union is the
-set of all eigenstates, with the level counts $\cN_k(\enrg;\hfield)$,
-$k=1,\dots,K$. The division is arbitrary: an example is the division by the
-value of the magnetisation per site, which includes the value zero.
-The number $K$ may grow with the size, but more slowly than exponentially,
-$\ln K/V\to0$. Every eigenstate is counted in exactly one family, so that
-$\cN=\sum_k\cN_k$.
-The counts being non-negative, $\max_k\cN_k\le\cN\le K\max_k\cN_k$.
-We define for each family a \lndos{},
-$\lds_k(\varepsilon;\hfield):=\lim_{V\to\infty}V^{-1}\ln\cN_k(V\varepsilon;\hfield)$.
-The logarithm of the three members, divided by $V$, gives for $V\to\infty$
-\begin{equation}\label{eq:filt_smax}
-  \lds(\varepsilon;\hfield)
-  =\max_k\,\lds_k(\varepsilon;\hfield) ,
-\end{equation}
-since the factor $K$ contributes $\ln K/V\to0$: at each energy the \lndos{} is
-that of the family with the \emph{largest} number of levels.
-Notice that Eq.~\eqref{eq:filt_smax} is the principle of maximum
-entropy~\cite[Ch.~1]{Callen} as a property of the level count. A family is
-the set of levels compatible with a constraint, e.g.\ a prescribed value of
-the magnetisation, and $\lds_k$ corresponds to the entropy under that constraint.
-The \lndos{} without the constraint is the largest of the
-$\lds_k$, so that $\lds\ge\lds_k$ for every $k$: the removal of a constraint
-does not lower the entropy at a given energy, and the equilibrium value of
-the constrained quantity is the one whose family has the most levels. This
-is a restatement of the second law for the comparison of two equilibrium
-states. It is a statement about the counting of levels, not about the
-evolution in time by which the unconstrained equilibrium is reached.
 
+Let the eigenstates of $\hat{\mathcal H}(\hfield)$ be divided into families
+with the \lndos{} $\lds_k(\varepsilon;\hfield)$, so that at each energy
+$\lds=\max_k\lds_k$ (Eq.~\eqref{eq:filt_smax},
+Section~\ref{sec:large_second}).
 A transition in the parameter is a change of the family that attains the
 maximum in Eq.~\eqref{eq:filt_smax} at the thermal energy. Let two families,
 labelled $k=\pm$, have the largest level counts there, so that
@@ -1674,15 +1812,12 @@ thermal energy.}
 \label{fig:families}
 \end{figure}
 
-With short-range interactions $\lds$ is concave: the phase-separated levels
-of case~(i), in which a fraction $x$ of the sample is in a state of one
-family and the fraction $1-x$ in a state of the other, are part of the level
-count and replace the graph of $\lds$ between $\varepsilon_*^{-}$ and
-$\varepsilon_*^{+}$ by the linear piece of the common tangent. The tangent
-of slope $1/T$ is the same for a function and for its concave hull
-(Section~\ref{sec:large_laplace}), so that the thermal energy and the jumps at
-$\hfield^\star$ are unchanged; the phase-separated levels are selected only
-at $\hfield^\star$.
+With short-range interactions the phase-separated levels of case~(i)
+replace the graph of $\lds$ between $\varepsilon_*^{-}$ and
+$\varepsilon_*^{+}$ by the common tangent. The thermal energy and the jumps
+at $\hfield^\star$ are unchanged, since the tangent of slope $1/T$ is the
+same for a function and for its concave hull
+(Section~\ref{sec:large_laplace}).
 
 Two instances are the following.
 \begin{itemize}\setlength{\itemsep}{0pt}
@@ -1708,15 +1843,11 @@ Two instances are the following.
   continuously at $T_c$, is the continuous transition of the next paragraph:
   the line $\hfield^\star=0$, $T<T_c$, of discontinuous transitions ends at
   the critical point. As an example, the Ising model in the mean-field approximation is worked out in Section~\ref{sec:ex_mf}.
-\item \emph{Zero temperature.} Each family has a lowest level
-  $\varepsilon_0^{\pm}(\hfield)$; the family
-  has no levels below it, and $\lds_\pm$ is defined for
-  $\varepsilon\ge\varepsilon_0^{\pm}$. The ground state of the system is the
-  lower of the two lowest levels,
-  $\varepsilon_0(\hfield)=\min\big(\varepsilon_0^{+}(\hfield),\varepsilon_0^{-}(\hfield)\big)$.
-  This is Eq.~\eqref{eq:filt_smax} at the lower edge: the lower edge of
-  $\max(\lds_-,\lds_+)$ is the lower of the two edges. Where the two lowest
-  levels exchange, $\varepsilon_0(\hfield)$ has a kink
+\item \emph{Zero temperature.} At the lower edge
+  Eq.~\eqref{eq:filt_smax} reads
+  $\varepsilon_0(\hfield)=\min\big(\varepsilon_0^{+}(\hfield),\varepsilon_0^{-}(\hfield)\big)$,
+  with $\varepsilon_0^{\pm}$ the lowest levels of the two families. Where
+  they exchange, $\varepsilon_0(\hfield)$ has a kink
   (Fig.~\ref{fig:transitions}d): the discontinuous quantum transition
   described below, which is the end point at $T=0$ of the line
   $\hfield^\star(T)$.
@@ -1744,23 +1875,19 @@ property of $\lds$ at $\varepsilon_c$, and it carries the exponents and the
 scaling functions of Section~\ref{sec:filt_critical}.
 
 \subsubsection{Crossover}
-If $\lds$ has two different forms below and above an
-energy $\varepsilon_\times$ (e.g., two power laws, or an activated form below a
-gap and a power law above), the observables change their behaviour when
-$\varepsilon_*(T)$ passes $\varepsilon_\times$, at the temperature $T_\times$
-defined by
-$\partial \lds/\partial\varepsilon|_{\varepsilon_\times}=1/T_\times$. If $\lds$
-is analytic at $\varepsilon_\times$ with a finite curvature, $\omega(T)$ is
-analytic at $T_\times$ and the change is gradual: if the form of $\lds$
-changes between the energies $\varepsilon_1$ and $\varepsilon_2$, the
-observables change between the temperatures $T(\varepsilon_1)$ and
-$T(\varepsilon_2)$, with $1/T(\varepsilon)=\partial\lds/\partial\varepsilon$
-(Eq.~\eqref{eq:filt_stat}). Examples are the Debye crossover of
-the heat capacity of a crystal from $c\propto T^{3}$ to the Dulong--Petit
-value, the maximum of the heat capacity of a narrow group of levels
-(Section~\ref{sec:frustration}), and the rounding of a transition in a
-finite system (Section~\ref{sec:filt_size}).
-A crossover does not correspond to a non-analytic point of $\lds$.
+A crossover is the image of a regular stretch of the graph
+(Section~\ref{sec:forms_regular}). Let $\lds$ have two different forms below
+and above an energy $\varepsilon_\times$ (e.g., two power laws, or an
+activated form below a gap and a power law above) and be analytic at
+$\varepsilon_\times$ with a finite curvature. The observables then change
+gradually when $\varepsilon_*(T)$ passes $\varepsilon_\times$, about the
+temperature $T_\times$ defined by
+$\partial\lds/\partial\varepsilon|_{\varepsilon_\times}=1/T_\times$
+(Eq.~\eqref{eq:filt_stat}), and $\omega(T)$ is analytic there. Examples are
+the Debye crossover of the heat capacity of a crystal from $c\propto T^{3}$
+to the Dulong--Petit value, the maximum of the heat capacity of a narrow
+group of levels (Section~\ref{sec:frustration}), and the rounding of a
+transition in a finite system (Section~\ref{sec:filt_size}).
 
 \subsubsection{Quantum transition}
 At $T=0$ the thermal energy is the ground-state energy $\varepsilon_0(\hfield)$,
@@ -1781,8 +1908,7 @@ They coincide only if $\enrg_1=\enrg_2$ and $W=0$ at the same $\hfield$;
 otherwise their smallest distance, the gap, is $2|W|$. A sufficient
 condition for $W=0$ is that the two states are eigenstates, with different
 eigenvalues, of an operator that commutes with $\hat{\mathcal H}(\hfield)$
-(non-crossing rule~\cite{vonNeumannWigner1929},
-\cite[\S79]{LandauLifshitz3}).}. The reason for the degeneracy (due to a symmetry, or an accidental degeneracy)
+(non-crossing rule~\cite{vonNeumannWigner1929}).}. The reason for the degeneracy (due to a symmetry, or an accidental degeneracy)
 does not enter the following: for $V\to\infty$ the two cases have
 the same $\varepsilon_0(\hfield)$ if the gap is $o(V)$.
 
@@ -2258,7 +2384,7 @@ Eq.~\eqref{eq:filt_qcp} presupposes hyperscaling. Above the upper critical
 dimension, $d+z>4$ for an order parameter with a quartic interaction, the
 dependence on $\hfield$ involves a dangerously irrelevant
 coupling\footnote{A coupling that vanishes under the rescaling but on which
-the scaling function depends singularly.}~\cite{Millis1993,Lohneysen2007}:
+the scaling function depends singularly.}~\cite{Lohneysen2007}:
 Assumption~\ref{ass:hom0} may still hold, but the relation between $b$ and
 $\nu$ does not.
 The transverse-field Ising chain, the standard example of a quantum
@@ -2749,13 +2875,33 @@ Appendix~\ref{sec:tools_logs}.
   $t\simeq2T_cB\,\delta\varepsilon_*/\ln(1/|\delta\varepsilon_*|)$, i.e.\
   $\delta\varepsilon_*\propto t\,\ln(1/|t|)$, and
   $c_\mu=T_c^{-1}\partial\delta\varepsilon_*/\partial t\propto\ln(1/|t|)$.
-  The exact \lndos{} is shown in Section~\ref{sec:ex_ising2d}.
+
 \item \emph{Essential singularity.} At a Kosterlitz--Thouless
-  transition~\cite{Kosterlitz1974} the singular part of the thermodynamic
-  potential is $\omega_{\rm sing}\propto\exp(-{\rm const}/\sqrt{t})$ for
-  $t>0$, and all its derivatives vanish at $t=0$. Correspondingly $\lds$ has
-  a finite curvature and an essential singularity at $\varepsilon_c$, and no
-  pair $(\sigma,b)$ describes it.
+  transition~\cite{Kosterlitz1974} of a two-dimensional system the
+  correlation length diverges as $\xi\propto\exp(c/\sqrt{t})$ for $t\to0^{+}$
+  and is infinite for $t<0$. Above $T_c$ the vortices are unbound at
+  distances beyond $\xi$, with the density $\xi^{-2}$ of free vortices,
+  each of which contributes an entropy of order one. Hence
+  $\omega_{\rm sing}\simeq-A\,T_c\,\xi^{-2}=-A\,T_c\exp(-2c/\sqrt{t})$ for
+  $t>0$ and zero for $t<0$, with a constant $A>0$: all derivatives of
+  $\omega_{\rm sing}$ vanish at $t=0$. To first order in this term the
+  minimum value changes by the term at the unperturbed minimiser
+  (Eq.~\eqref{eq:tools_pert}), with
+  $t=\delta\varepsilon/T_c\,c_\mu(T_c)$ and a finite $c_\mu(T_c)$:
+  \[
+    \lds_{\rm sing}(\delta\varepsilon)=-\frac{\omega_{\rm sing}}{T_c}
+    \simeq A\,\exp\!\Big(-\frac{c'}{\sqrt{\delta\varepsilon}}\Big)
+    \quad(\delta\varepsilon>0) ,\qquad
+    c':=2c\,\sqrt{T_c\,c_\mu(T_c)} ,
+  \]
+  and $\lds_{\rm sing}=0$ for $\delta\varepsilon<0$. The level count above
+  $\varepsilon_c$ exceeds the continuation of the count below it by the
+  factor $\exp[V\lds_{\rm sing}]$, the number of arrangements of
+  $V\xi^{-2}$ free vortices. The \lndos{} is infinitely differentiable at
+  $\varepsilon_c$ and not analytic there; its curvature is finite and
+  continuous, so that $c_\mu$ is smooth at $T_c$, and no pair $(\sigma,b)$
+  describes the point. The maximum of the heat capacity above $T_c$ is a
+  regular feature of $\lds$.
 \item \emph{Logarithmic correction at low temperature.} A heat capacity
   $c_\mu=\mathcal C_0\,T\ln(T_0/T)$ (a marginal Fermi liquid) gives, by the
   integrals of Section~\ref{sec:filt_power_mb} to leading logarithmic order,
@@ -2838,6 +2984,27 @@ broken symmetry: Fermi and non-Fermi liquids, and glasses, whose heat
 capacity is linear in $T$ at low
 temperature~\cite{Anderson1972,Phillips1972} (Section~\ref{sec:disorder}).
 
+\paragraph{Phases without an order parameter.} In these terms a
+\emph{phase} is a connected region of the $(\hfield,T)$ plane in which
+$\omega$ is analytic: the thermal energy lies on a regular stretch of the
+graph of $\lds$ (Section~\ref{sec:forms_regular}), and the maximiser of
+Eq.~\eqref{eq:filt_smax} does not change. Two phases are distinguished by
+properties of the level count, none of which refers to a symmetry:
+\begin{enumerate}[label=(\roman*),itemsep=0pt]
+\item the families that attain the maximum of Eq.~\eqref{eq:filt_smax} at
+  the thermal energy: one family, a finite number (coexistence), or a number
+  exponential in the size (a glass, Section~\ref{sec:frustration});
+\item the value $\lds_0$ of $\lds$ at the lower edge (residual entropy);
+\item the form of $\lds$ above the lower edge: the exponent $\sigma$ of a
+  gapless phase, or a gap;
+\item the slope of $\lds$ at the lower edge, infinite or finite (the
+  temperature $T_K$ of Section~\ref{sec:frustration}).
+\end{enumerate}
+An order parameter exists in case~(i) if a field distinguishes the families,
+$\partial\lds_k/\partial\hfield\neq\partial\lds_{k'}/\partial\hfield$;
+the properties (ii)--(iv) have none. The following subsections apply these
+criteria to frustrated systems, to disordered systems and to metals.
+
 \subsection{Frustration}
 \label{sec:frustration}
 
@@ -2918,7 +3085,7 @@ at the thermal energy.
   $\mathcal{A}_k$, i.e.\ the family with the largest number of low-lying
   levels; it is the maximiser at the thermal energy for $T\to0$. An order is
   selected at every $T>0$ although no state is preferred at $T=0$
-  (\emph{order by disorder}~\cite{Villain1980,Henley1989}).
+  (\emph{order by disorder}~\cite{Villain1980}).
 \item \emph{Small temperature scale.} Let the family with more low-lying
   levels lie higher: $\delta_1>0$, with $\sigma_1=\sigma_0=\sigma$ and
   $\mathcal{A}_1>\mathcal{A}_0$. Then $\lds_0$ is the maximiser below the
@@ -2967,7 +3134,7 @@ discontinuous~\cite{Brazovskii1975}.
 
 \paragraph{Exponentially many competing states.} Let the number $K$ of the
 families grow exponentially with the size. The factor $K$ in
-$\max_k\cN_k\le\cN\le K\max_k\cN_k$ is then not negligible, and
+Eq.~\eqref{eq:filt_sandwich} is then not negligible, and
 Eq.~\eqref{eq:filt_smax} does not hold for the single families. Let
 $e^{V\Sigma(\delta)}$ families have their lowest level below
 $\enrg_0+V\delta$, to logarithmic accuracy, and for simplicity let every
@@ -3005,8 +3172,31 @@ and equal to that of $\lds$, which is $1/T$ at the thermal energy
   The temperature $T_K$ at which the maximiser reaches the edge on cooling
   is a transition (Kauzmann's temperature~\cite{Kauzmann1948}): the
   configurational entropy vanishes continuously, and the heat capacity loses
-  the part due to the redistribution of the weight among the families.
+  the part due to the redistribution of the weight among the families
+  (Eq.~\eqref{eq:filt_cadd}).
 \end{itemize}
+The curvature of $\lds$ follows from those of $\Sigma$ and
+$\lds_{\rm in}$. At a maximiser above the edge the two stationarity
+conditions are $\Sigma'(\delta_*)=1/T$ and
+$\lds_{\rm in}'(\delta\varepsilon-\delta_*)=1/T$. A change $d(1/T)$ of
+the common slope displaces the two arguments by
+$d\delta_*=d(1/T)/\Sigma''$ and
+$d(\delta\varepsilon-\delta_*)=d(1/T)/\lds_{\rm in}''$, whose sum is
+$d\,\delta\varepsilon=d(1/T)/\lds_{\varepsilon\varepsilon}$. Hence, with
+Eq.~\eqref{eq:filt_curvmain},
+\begin{equation}\label{eq:filt_cadd}
+  \frac{1}{\lds_{\varepsilon\varepsilon}}
+  =\frac{1}{\Sigma''}+\frac{1}{\lds_{\rm in}''} ,
+  \qquad\text{i.e.}\qquad
+  c_\mu=c_\Sigma+c_{\rm in} ,\qquad
+  c_\Sigma:=-\frac{1}{T^{2}\,\Sigma''(\delta_*)} ,\quad
+  c_{\rm in}:=-\frac{1}{T^{2}\,\lds_{\rm in}''} :
+\end{equation}
+the inverse curvatures add, and the heat capacity is the sum of that of the
+levels within a family and of that of the redistribution of the weight
+among the families. At $T_K$ the second term is lost: $c_\mu$ drops by
+$c_\Sigma(T_K)=-1/T_K^{2}\,\Sigma''(\delta_{\min})$, without a latent heat
+and without an order parameter.
 The Legendre transform~\eqref{eq:filt_legendre} of
 Eq.~\eqref{eq:filt_complexity} is
 $\omega-\varepsilon_0=\min_{g}[g-T\,\Sigma(g)]$, with
@@ -3035,7 +3225,8 @@ Eq.~\eqref{eq:filt_sk}. For $T<T_K$ the slope of the concave $\lds$ is
 nowhere as large as $1/T$, $\Fen$ increases with the energy on the whole
 spectrum, and $\varepsilon_*=\varepsilon_0$: $\omega=\varepsilon_0$, $S=0$
 and $c_\mu=0$. At $T_K$ the heat capacity drops from $2\ln2$ to zero
-without a latent heat.
+without a latent heat: Eq.~\eqref{eq:filt_cadd} with
+$\Sigma''=-2/J^{2}$ and $c_{\rm in}=0$.
 
 A \emph{glass} is, in these terms, a system whose equilibrium weight is
 divided among exponentially many families that no symmetry of the
@@ -3047,8 +3238,30 @@ observation is a property of the dynamics, on which the formulation makes no
 statement. If it does not, the sample is confined to one family: its
 entropy is $\lds_{\rm in}$ at the thermal energy and lacks $\Sigma(\delta_*)$, and its
 heat capacity and its responses lack the parts due to the redistribution of
-the weight among the families (Eq.~\eqref{eq:fkm_C} of
-Appendix~\ref{app:fkm} for the heat capacity).
+the weight among the families: $c_\mu=c_{\rm in}$ in
+Eq.~\eqref{eq:filt_cadd} (Eq.~\eqref{eq:fkm_C} of Appendix~\ref{app:fkm}
+for families with different spectra).
+
+The division of the weight among the families is measured by the
+\emph{overlap} of two independent copies of the system at the same
+temperature, for Ising variables $q=V^{-1}\sum_ix_i^{(1)}x_i^{(2)}$. Let
+two configurations of the same family have the overlap $q_1$ and two of
+different families $q_0<q_1$, and let $w_k$ be the equilibrium weight of
+the family $k$. The two copies are in the same family with the probability
+$Y=\sum_kw_k^{2}$, so that the distribution of the overlap is
+\[
+  P(q)=(1-Y)\,\delta(q-q_0)+Y\,\delta(q-q_1) .
+\]
+For a maximiser above the edge, $w_k=e^{-V\Sigma(\delta_*)}$ and
+$Y=e^{-V\Sigma(\delta_*)}\to0$: the overlap has the single value $q_0$ and
+does not register the families, although the entropy contains
+$\Sigma(\delta_*)$. For a maximiser at the edge the weights of the lowest
+families are finite, $0<Y<1$, and $P(q)$ has two
+peaks~\cite{MezardParisiVirasoro1987}. The temperature $T_K$ is therefore
+the temperature below which the overlap of two copies has more than one
+value. If the families are themselves divided into families at every scale
+of the overlap, $P(q)$ is continuous between $q_0$ and $q_1$; this is the
+case of the Sherrington--Kirkpatrick model (Section~\ref{sec:ex_sk}).
 
 \paragraph{Exponentially many ground states.} If the number of ground
 states is exponential in the size, $d_0=e^{V\lds_0}$, the Boltzmann
@@ -3059,7 +3272,7 @@ sum rule $\int_0^\infty C_\mu\,dT/T=S(\infty)-S(0)$ is reduced by $V\lds_0$.
 For the triangular Ising antiferromagnet $\lds_0=0.323$ per
 spin~\cite{Wannier1950}, for spin ice
 $\lds_0\simeq\tfrac12\ln\tfrac32$ per
-spin~\cite{Pauling1935,Ramirez1999}. If the first excitations are separated
+spin~\cite{Pauling1935}. If the first excitations are separated
 by a gap $\Delta$, the heat capacity is activated, Eq.~\eqref{eq:filt_gap}
 (Fig.~\ref{fig:residual}a).
 
@@ -3243,6 +3456,26 @@ $(\delta\varepsilon)^{\theta/(\theta+1)}$ for a power-law $P(\Delta)$.}
 \label{fig:disorder}
 \end{figure}
 \begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Typical and average level count.} With $[\,\cdot\,]$ the
+  average over the disorder, the \lndos{} of almost every sample is
+  $\lds=\lim_{V\to\infty}V^{-1}[\ln\cN]$. The logarithm of the average
+  count, $\lds_{\rm av}:=\lim_{V\to\infty}V^{-1}\ln[\cN]$, is simpler to
+  compute, and since the logarithm is concave, $[\ln\cN]\le\ln[\cN]$:
+  \begin{equation}\label{eq:filt_annealed}
+    \lds(\varepsilon)\le\lds_{\rm av}(\varepsilon)
+  \end{equation}
+  at every energy. The two agree where the relative fluctuations of $\cN$
+  from sample to sample are small. They differ where $[\cN]$ is dominated
+  by exponentially rare samples with exponentially more levels than the
+  typical one. An energy $\varepsilon_c$ below which
+  $\lds<\lds_{\rm av}$ is a non-analytic point of $\lds$ at which
+  $\lds_{\rm av}$ is analytic: a transition at the temperature
+  $1/T_c=\partial\lds/\partial\varepsilon|_{\varepsilon_c}$ that the
+  average count does not contain. In the random-energy model
+  (Section~\ref{sec:frustration}) $\lds=\lds_{\rm av}$ down to the energy
+  at which $\lds_{\rm av}$ vanishes, which is the lower edge; in the
+  Sherrington--Kirkpatrick model the two separate at an interior energy,
+  where the spin glass forms (Section~\ref{sec:ex_sk}).
 \item \emph{Band edges and gaps.} At a band edge $E_0$ of the clean system,
   with $\varrho(E)=B|E-E_0|^{r}$ on the side of the band and zero on the
   other, the ground-state energy has the singular part
@@ -3336,7 +3569,18 @@ $(\delta\varepsilon)^{\theta/(\theta+1)}$ for a power-law $P(\Delta)$.}
 A limit of the formulation appears here. The density of states does not
 register whether the eigenstates are extended or localised: at an Anderson
 transition of non-interacting electrons $\rho$ is smooth, and the
-thermodynamics with it. That distinction lies in the eigenvectors.
+thermodynamics with it~\cite{EversMirlin2008}. The distinction lies in the
+eigenvectors and in the correlations of neighbouring levels, neither of
+which enters $\lds$. Two quantities register it. The \emph{inverse
+participation ratio} of a single-particle eigenstate $\psi$,
+$I:=\sum_i|\psi(i)|^{4}$, is the inverse of the number of sites that the
+state occupies: $I\propto V^{-1}$ for an extended state and independent of
+$V$ for a localised one. The distribution of the spacings of neighbouring
+levels is that of independent levels for localised states and shows the
+repulsion of the levels for extended ones. A description of localisation
+therefore needs, beside $\lds$, a count of the levels weighted by a
+property of the eigenvectors (Appendix~\ref{app:fkm} uses $I$ in this
+way).
 
 \subsection{Fermi liquids and non-Fermi liquids}
 \label{sec:nfl}
@@ -3344,26 +3588,52 @@ A Fermi liquid has $c_\mu\propto T$, i.e.\ $\kappa=1$ and $\sigma=\tfrac12$ in
 Eq.~\eqref{eq:filt_powerT}: its low-energy many-body spectrum is that of
 independent quasiparticles, and
 $\lds=\sqrt{2\,\mathcal C_0\,\delta\varepsilon}$ (Bethe's formula,
-Section~\ref{sec:ex_gases}). In the present terms, a non-Fermi liquid
-is a metal whose level count above the ground state has another form.
-Two-dimensional fermions coupled to a gapless boson (a gauge field, or the
-order-parameter fluctuations at a quantum critical point with dynamical
-exponent $z=3$) have $c\sim T^{2/3}$~\cite{HLR1993,Lohneysen2007}, i.e.\
-$\kappa=\tfrac23$ and
-\[
-  \lds\propto(\delta\varepsilon)^{2/5}
-  \qquad\text{against}\qquad
-  \lds\propto(\delta\varepsilon)^{1/2}\ \ \text{for a Fermi liquid} ,
-\]
-in agreement with $\sigma=d/(d+z)$, Eq.~\eqref{eq:filt_qcp}: there are more
-low-lying levels than in any Fermi liquid. The marginal Fermi liquid is the
-logarithmic case of Section~\ref{sec:filt_nonpower}. In these systems the
-description by independent quasiparticles fails, and the interaction
-mediated by the gapless boson is long-ranged in space and time. Neither
-affects Propositions~\ref{prop:power} and~\ref{prop:scaling0}, which require
-only the stated form of the level count: the concavity of $\lds$, which
-rests on a division of the system into parts, is not guaranteed there, and
-the steepest-descent method does not need it.
+Section~\ref{sec:ex_gases}). This is Eq.~\eqref{eq:filt_qcp} with one
+effective dimension: the excitations disperse linearly ($z=1$) in the
+single direction normal to the Fermi surface, and the directions along the
+surface only multiply their number. Hence $\kappa=1$ and
+$\sigma=\tfrac12$ in every dimension, and the \lndos{} of a Fermi liquid
+has the form of that of a conformally invariant chain
+(Section~\ref{sec:ex_tfim}).
+
+In the present terms, a non-Fermi liquid is a metal whose level count above
+the ground state has another form. Three forms occur.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Another exponent.} Two-dimensional fermions coupled to a gapless
+  boson (a gauge field, or the order-parameter fluctuations at a quantum
+  critical point with dynamical exponent $z=3$) have
+  $c_\mu\sim T^{2/3}$~\cite{Lohneysen2007}, i.e.\ $\kappa=\tfrac23$ and
+  \[
+    \lds\propto(\delta\varepsilon)^{2/5}
+    \qquad\text{against}\qquad
+    \lds\propto(\delta\varepsilon)^{1/2}\ \ \text{for a Fermi liquid} ,
+  \]
+  in agreement with $\sigma=d/(d+z)$, Eq.~\eqref{eq:filt_qcp}, for $d=2$
+  and $z=3$: there are more low-lying levels than in any Fermi liquid.
+\item \emph{A logarithmic factor.} The marginal Fermi liquid,
+  $c_\mu\propto T\ln(1/T)$, is the logarithmic case of
+  Section~\ref{sec:filt_nonpower}.
+\item \emph{A residual term.} In the Sachdev--Ye--Kitaev model, fermions
+  with random all-to-all interactions and no quasiparticles,
+  $S/V=\lds_0+\gamma T$ for $T\to0$ with
+  $\lds_0>0$~\cite{Chowdhury2022}, i.e.\ by Proposition~\ref{prop:power}
+  \[
+    \lds=\lds_0+\sqrt{2\gamma\,\delta\varepsilon} .
+  \]
+  The exponent $\sigma=\tfrac12$ and the linear heat capacity are those of a
+  Fermi liquid. The difference lies in the criterion~(ii) of
+  Section~\ref{sec:beyond}: the number of levels within any
+  $\delta\varepsilon>0$ of the ground state is exponential in the size, as
+  for the degenerate ground states of Section~\ref{sec:frustration}, but
+  without a gap above them. The heat capacity does not distinguish the two
+  metals; the entropy sum rule, reduced by $\lds_0$, does.
+\end{itemize}
+In these systems the description by independent quasiparticles fails, and
+the interaction is long-ranged in space and time, or of infinite range.
+Neither affects Propositions~\ref{prop:power} and~\ref{prop:scaling0}, which
+require only the stated form of the level count: the concavity of $\lds$,
+which rests on a division of the system into parts, is not guaranteed
+there, and the steepest-descent method does not need it.
 
 \subsection{Power laws without tuning}
 \label{sec:soc}
@@ -3455,7 +3725,7 @@ acoustic phonons & $c=\tfrac{2\pi^{2}}{5}\,(T/v)^{3}$ & $3$ & $\tfrac34$ & Eq.~(
   $ \mu=0 $ and $ \varrho(E)=BE^{1/2} $; the density
   $n=B\,\Gamma(\tfrac32)\zeta(\tfrac32)T_c^{3/2}$ eliminates $B$. In $d$
   dimensions $\kappa=d/2$, for $d>2$ only: for $d\le2$ there is no
-  condensation at a fixed density~\cite[Sec.~6.4]{Honerkamp}.
+  condensation at a fixed density.
 \item \emph{Photons and phonons.} $\varrho(E)\propto E^{2}$ and $\mu=0$,
   with two polarisations for photons and three branches for phonons
   (Debye's law).
@@ -3480,7 +3750,7 @@ site is a function of $\magn$ alone,
 The approximation neglects the correlations between neighbouring spins
 other than those due to the magnetisation. It is exact for the model in
 which every pair of sites is coupled with the strength $J_0/V$ (the
-Curie--Weiss model~\cite[Sec.~4.5.1]{Honerkamp}).
+Curie--Weiss model).
 
 \paragraph{Level count.} A configuration with the magnetisation $\magn$ has
 $V(1\pm \magn)/2$ sites with $x_i=\pm1$, and the number of such configurations
@@ -3611,78 +3881,6 @@ $6J$~\cite{PelissettoVicari2002}, and the exponents of the spectrum are
 $(\sigma,b)\simeq(2.12,1.76)$ (Section~\ref{sec:filt_critical}) instead of
 $(2,\tfrac32)$.
 
-\subsection{The two-dimensional Ising model: an exact \lndos}
-\label{sec:ex_ising2d}
-
-This example illustrates Sections~\ref{sec:filt_critical}
-and~\ref{sec:filt_nonpower} with a \lndos{} that is known exactly, at a
-finite size and for $V\to\infty$. For the Ising model on the square lattice
-of $V=L^{2}$ sites with periodic boundary conditions,
-$\hat H=-J\sum_{\langle ij\rangle}x_ix_j$, the levels are
-$\enrg_k=-2JV+4Jk$, $k=0,\dots,V$, and their degeneracies $g_k$ are the
-coefficients of the partition function $\Xi=\sum_kg_k\,e^{-\beta\enrg_k}$,
-which is known in closed form~\cite{Kaufman1949}; the integers $g_k$ follow
-from it exactly~\cite{Beale1996}. For $V\to\infty$ Onsager's
-solution~\cite{Onsager1944} gives $u(T)$ and $S(T)/V$; by
-Eq.~\eqref{eq:filt_SI} the graph of $\lds$ is the curve $(u(T),S(T)/V)$, and
-its curvature is $\lds_{\varepsilon\varepsilon}=-1/T^{2}c_\mu$
-(Eq.~\eqref{eq:filt_curvmain}). Both are shown in Fig.~\ref{fig:ising2d}.
-
-\begin{figure}[htbp]
-\centering
-\tikzset{
-  lds/.style={very thick,figblue},
-  edge/.style={line width=1pt,figyellow},
-  guide/.style={thin,dotted,black!60},
-  alt/.style={very thick,figred,dashed},
-  third/.style={line width=1pt,figyellow},
-  lbl/.style={font=\scriptsize,text=black},
-}
-\input{fig_ising2d}
-\caption{The \lndos{} of the two-dimensional Ising model.
-(a)~$\lds(\varepsilon)$ for $V\to\infty$ (blue) and from the exact level
-count of the lattice with $L=64$ (circles); the tangent at
-$\varepsilon_c=-\sqrt2\,J$ (yellow) has the slope $1/T_c$.
-(b)~The curvature $-\lds_{\varepsilon\varepsilon}$ for $V\to\infty$ (blue,
-solid), which vanishes at $\varepsilon_c$, and from the second difference of
-the exact $\ln g_k$ for $L=64$ (yellow, solid) and $L=32$ (red, dashed).
-(c)~The inverse curvature $-1/\lds_{\varepsilon\varepsilon}=T^{2}c_\mu$ for
-$V\to\infty$ against $\ln(J/|\delta\varepsilon|)$, above (blue, solid) and
-below (red, dashed) $\varepsilon_c$; the dotted line has the slope $8/\pi$
-of Eq.~\eqref{eq:ising2d_log}.}
-\label{fig:ising2d}
-\end{figure}
-
-\begin{itemize}\setlength{\itemsep}{0pt}
-\item \emph{Regular part.} The \lndos{} rises from $\lds=0$ at the lower
-  edge $\varepsilon_0=-2J$ to $\ln2$ at $\varepsilon=0$; the count of the
-  lattice with $L=64$ agrees with the limit within the size of the symbols
-  (Fig.~\ref{fig:ising2d}a). The critical energy is
-  $\varepsilon_c=-\sqrt2\,J$, where the slope is
-  $1/T_c=\ln(1+\sqrt2)/2J$ and $\lds_c\simeq0.3065$.
-\item \emph{Singular part.} The curvature vanishes at the single energy
-  $\varepsilon_c$ (Fig.~\ref{fig:ising2d}b), as required for a divergent
-  heat capacity (Section~\ref{sec:transitions}). Near $T_c$,
-  $c_\mu\simeq(8/\pi)(J/T_c)^{2}\ln(1/|t|)$~\cite{Onsager1944}, so that by
-  Eq.~\eqref{eq:filt_curvmain}, to leading logarithmic order,
-  \begin{equation}\label{eq:ising2d_log}
-    -\frac{1}{\lds_{\varepsilon\varepsilon}}\simeq\frac{8J^{2}}{\pi}\,\ln\frac{J}{|\delta\varepsilon|} ,
-    \qquad
-    \lds_{\rm sing}\simeq-\frac{\pi}{16J^{2}}\,\frac{(\delta\varepsilon)^{2}}{\ln(J/|\delta\varepsilon|)} :
-  \end{equation}
-  the marginal case $\sigma=2$ with a logarithm
-  (Section~\ref{sec:filt_nonpower}), with the same amplitude on both sides
-  of $\varepsilon_c$. The slope $8/\pi$ is approached slowly
-  (Fig.~\ref{fig:ising2d}c), the corrections being of the relative order
-  $\ln\ln(J/|\delta\varepsilon|)/\ln(J/|\delta\varepsilon|)$.
-\item \emph{Finite size.} At a finite size the curvature does not vanish:
-  it has a minimum above $\varepsilon_c$, $-J^{2}\lds_{\varepsilon\varepsilon}=0.074$
-  at $\varepsilon=-1.37J$ for $L=32$ and $0.070$ at $-1.39J$ for $L=64$,
-  which decreases slowly with the size and moves towards $\varepsilon_c$
-  (Fig.~\ref{fig:ising2d}b): the rounding of Section~\ref{sec:filt_size},
-  seen directly in the level count.
-\end{itemize}
-
 \subsection{The Sherrington--Kirkpatrick spin glass}
 \label{sec:ex_sk}
 
@@ -3772,7 +3970,7 @@ unbroken for $g>1$~\cite{Pfeuty1970}. The parameter is
 \]
 in the sense of Section~\ref{sec:filt_dist}, with $\hat A=J\sum_i\hat\sigma^{x}_i$
 ($\mu$ plays no role). By the Jordan--Wigner
-transformation~\cite{LSM1961,Pfeuty1970} the many-body levels are those of
+transformation~\cite{Pfeuty1970} the many-body levels are those of
 independent fermions,
 \begin{equation}\label{eq:tfim_levels}
   \enrg=\enrg_0+\sum_k\epsilon_k\,n_k ,\quad n_k\in\{0,1\} ,
@@ -3945,83 +4143,9 @@ only where $\lds$ is non-analytic or has zero curvature at $\varepsilon_*$,
 where $\varepsilon_*$ jumps, or where $\varepsilon_0(\hfield)$ is non-analytic
 (Section~\ref{sec:transitions}). The exponents and the scaling functions of
 a transition or of a low-temperature regime are fixed by the form of $\lds$
-about the energy involved (Table~\ref{tab:assumptions}), without reference
+about the energy involved (Table~\ref{tab:dictionary}), without reference
 to a symmetry, an order parameter or a fixed point; a symmetry, where there
 is one, is a reason for the form.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{The basic relations. Rows~1--4 are exact for a finite system; the
-others hold in the limit $V\to\infty$. $\varepsilon_*$ is the thermal energy,
-subscripts of $\lds$ denote partial derivatives with respect to its
-independent variables $\varepsilon$ and $\hfield$.}
-\label{tab:relations}
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{p{0.26\linewidth}p{0.50\linewidth}l}
-\toprule
-Quantity & Relation & Eq. \\
-\midrule
-density of states, level count &
-$\rho(\enrg)=\sum_a\delta(\enrg-\enrg_a)$,\quad $\cN(\enrg)=\int_{-\infty}^{\enrg}d\enrg'\,\rho(\enrg')$ & \eqref{eq:filt_gN} \\
-partition function &
-$\Xi=\int d\enrg\,\rho(\enrg)\,e^{-\beta\enrg}=\beta\int d\enrg\,\cN(\enrg)\,e^{-\beta\enrg}$ & \eqref{eq:filt_laplace} \\
-entropy, heat capacity &
-$S=(\langle\hat{\mathcal H}\rangle-\Omega)/T$,\quad $C_\mu=\Var(\hat{\mathcal H})/T^{2}$ & \eqref{eq:filt_mb} \\
-response to a field &
-$\langle\hat A_i\rangle=T\,\Xi^{(i)}/\Xi$,\quad $\partial_\hfield\rho=\partial_\enrg\rho_A$ & \eqref{eq:filt_param}, \eqref{eq:filt_gA} \\
-\midrule
-\lndos &
-$\lds(\varepsilon)=\lim_{V\to\infty}(1/V)\ln\cN_V(V\varepsilon)$ & \eqref{eq:filt_sdef} \\
-thermodynamic potential &
-$\omega(T)=\min_\varepsilon[\varepsilon-T\lds(\varepsilon)]=\varepsilon_*-T\lds(\varepsilon_*)$ & \eqref{eq:filt_legendre} \\
-temperature &
-$\lds_\varepsilon(\varepsilon_*)=1/T$ & \eqref{eq:filt_stat} \\
-energy, entropy &
-$u-\mu n=\varepsilon_*$,\quad $S/V=\lds(\varepsilon_*)$ & \eqref{eq:filt_SI} \\
-heat capacity &
-$c_\mu=\partial\varepsilon_*/\partial T=-1/T^{2}\lds_{\varepsilon\varepsilon}$ & \eqref{eq:filt_curvmain} \\
-conjugate density, susceptibility &
-$a=T\lds_\hfield$,\quad $\chi=T\,[\lds_{\hfield\hfield}-\lds_{\varepsilon\hfield}^{2}/\lds_{\varepsilon\varepsilon}]$ & \eqref{eq:filt_dwdh}, \eqref{eq:filt_chis} \\
-susceptibility at wave vector $\mathbf q$ &
-$\chi(\mathbf q)=2T\,\partial^{2}\lds/\partial \hfield_{\mathbf q}^{2}$ & \eqref{eq:filt_chiq} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Assumptions on the spectrum and their consequences.}
-\label{tab:assumptions}
-\begin{tabular}{p{0.34\linewidth}p{0.58\linewidth}}
-\toprule
-Assumption & Result \\
-\midrule
-none (any $\hat H$, finite size) &
-$\Xi=\int d\enrg\,\rho\,e^{-\beta\enrg}$; $S$, $C_\mu$ and the responses from
-$\Xi$ and $\partial_\hfield^{n}\rho$,
-Eqs.~\eqref{eq:filt_mb}, \eqref{eq:filt_param} \\[2pt]
-extensive $\ln\cN$ (Section~\ref{sec:large}) &
-$\omega=\min_\varepsilon[\varepsilon-T\lds]$, $S/V=\lds(\varepsilon_*)$,
-Eqs.~\eqref{eq:filt_legendre}, \eqref{eq:filt_SI} \\[2pt]
-\ref{ass:power}: $\lds=\lds_0+\cA\,(\delta\varepsilon)^{\sigma}$ above the ground state &
-$c_\mu\propto T^{\sigma/(1-\sigma)}$, $(S-V\lds_0)/C_\mu=(1-\sigma)/\sigma$,
-Eq.~\eqref{eq:filt_powerT} \\[2pt]
-\ref{ass:hom0}: homogeneous in $(\delta\varepsilon,\hfield)$ above the ground state &
-scaling function, quantum critical fan, Eq.~\eqref{eq:filt_scalingform} \\[2pt]
-\ref{ass:crit}: homogeneous in $(\delta\varepsilon,\hfield)$ about $\varepsilon_c$ &
-$\alpha$, $\tilde\beta$, $\gamma$, $\delta$ from $(\sigma,b)$,
-Eqs.~\eqref{eq:filt_critexp}, \eqref{eq:filt_critexp2} \\[2pt]
-\ref{ass:q}: homogeneous in the wave vector &
-$\nu=b_q/(\sigma-1)$, $\eta$ and the Fisher relation,
-Eqs.~\eqref{eq:filt_chiqscal}, \eqref{eq:filt_fisher} \\[2pt]
-\ref{ass:V}: homogeneous in the size &
-finite-size scaling, Eq.~\eqref{eq:filt_fss}; hyperscaling $2-\alpha=\nu_*$
-if $b_V=\sigma$, Eq.~\eqref{eq:filt_hyper} \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \paragraph{Limits.}\label{sec:scope}
 First, at a critical point the formulation is equivalent to the scaling
@@ -4030,12 +4154,32 @@ hypothesis and adds no relation among the exponents
 spectrum but does not compute the spectrum: $(\sigma,b,b_q,b_V)$ must be
 obtained from the Hamiltonian, exactly or numerically, and the fact that
 different Hamiltonians share them is explained by the renormalisation
-group. Third, properties of the eigenvectors that leave the level count
-unchanged are invisible to it: localisation, a ground-state degeneracy that
-is not exponential in the size (topological order), and all dynamical
+group. Third, $\lds$ is the level count to logarithmic accuracy.
+Properties of the eigenvectors, and of the spectrum on the scale of the
+level spacing, are invisible to it: localisation, which requires the
+inverse participation ratio or the statistics of the level spacings
+(Section~\ref{sec:disorder}); a ground-state degeneracy that is not
+exponential in the size (topological order); and all dynamical
 quantities. Fourth, the thermodynamic potential determines only the concave hull of
 $\lds$; where $\lds$ is not concave (long-range interactions) the
 microcanonical and the canonical descriptions differ~\cite{Campa2009}.
+
+\paragraph{Open problems.}
+First, the direct computation of $\lds$ and of the exponents
+$(\sigma,b,b_q,b_V)$ from the level count of interacting models, by exact
+enumeration at small sizes and by sampling at large ones, with the
+finite-size form of Assumption~\ref{ass:V} as the tool of extrapolation.
+Second, the \lndos{} of the separate families of levels of frustrated and
+glassy systems (Section~\ref{sec:frustration}): the configurational term
+$\Sigma$ of Eq.~\eqref{eq:filt_complexity} is defined by a level count, and
+its measurement in a model without quenched disorder would test the
+description of a glass as a property of the spectrum. Third, a criterion
+on the Hamiltonian for the form of $\lds$ at the lower edge, i.e.\ for the
+exponent $\sigma$ of a gapless phase without quasiparticles
+(Section~\ref{sec:nfl}). Fourth, the extension to quantities that depend on
+the eigenvectors, by the level count weighted with the matrix elements of
+an observable, of which $\rho_A$ of Eq.~\eqref{eq:filt_gA} is the first
+instance.
 
 \clearpage
 \appendix
@@ -4769,7 +4913,7 @@ $v=2J$ (lattice constant $1$).
 spinless fermions $\hat c_i$, $\hat\sigma^{x}_i=1-2\hat c^\dagger_i\hat c_i$
 and $\hat\sigma^{z}_i=\prod_{j<i}(1-2\hat c^\dagger_j\hat c_j)(\hat c_i+\hat c^\dagger_i)$,
 in terms of which $\hat H$ is quadratic. A Fourier and a Bogoliubov
-transformation diagonalise it~\cite{LSM1961,Pfeuty1970,Sachdev2011}:
+transformation diagonalise it~\cite{Pfeuty1970,Sachdev2011}:
 \[
   \hat H=\sum_k\epsilon_k\Big(\hat\gamma^\dagger_k\hat\gamma_k-\tfrac12\Big) ,
   \qquad
@@ -4888,11 +5032,12 @@ are the regimes of Fig.~\ref{fig:tfim}b.
 %% OF THE APPENDIX ON THE FALICOV--KIMBALL MODEL"), together with the
 %% bibliography entries NejatiLenk2026, Oliveira2019,
 %% FerrenbergSwendsen1989, SchmalianWolynes2000, Kagawa2013, Mahmoudian2015,
-%% EdwardsAnderson1975, BunchNielsenSorensen1978, GuEisenstat1994 and
+%% EdwardsAnderson1975, BunchNielsenSorensen1978 and
 %% LeeKosterlitz1990, which are cited only here. The main text refers to
 %% this appendix once, at the end of the paragraph "Exponentially many
 %% competing states" (Eq. fkm_C).
 %% ---------------------------------------------------------------------------
+
 \section{The Falicov--Kimball model on the triangular lattice: three questions and their tests}
 \label{app:fkm}
 
@@ -4905,7 +5050,8 @@ questions.
   whether a quantum critical point divides it
   (Section~\ref{sec:fkm_liquid}).
 \item \emph{The transition from the charge liquid to the charge-density
-  wave.} Its order, its latent heat, and the form of its boundary
+  wave.} Its order, its latent heat, the form of its boundary, and the
+  change of the exponent of the heat capacity across it
   (Section~\ref{sec:fkm_transition}).
 \item \emph{A charge glass.} Whether, near that boundary, the localised
   particles have exponentially many disordered arrangements that are stable,
@@ -5221,7 +5367,7 @@ eigenvectors~\eqref{eq:fkm_newvec} lose their orthogonality by rounding
 where a root lies close to a pole; the remedy is to replace the $z_l$ in
 Eq.~\eqref{eq:fkm_newvec} by the values
 $\hat z_l^{2}=\prod_k(\lambda_k-E_l)\big/\varrho_i\prod_{k\neq l}(E_k-E_l)$
-for which the computed $\lambda_k$ are the exact roots~\cite{GuEisenstat1994}.
+for which the computed $\lambda_k$ are the exact roots.
 And the rounding errors of successive changes accumulate, so that the
 spectrum is recomputed by a full diagonalisation at regular intervals, which
 also measures the accumulated error.
@@ -5565,6 +5711,48 @@ Eq.~\eqref{eq:filt_lowTw} gives
 the exponent of the heat capacity of the charge liquid fixes the form of
 the boundary, $(U-U_c)^{1/3}$ for $c_\mu\propto T^{2}$, and its amplitude
 fixes the prefactor.
+
+\paragraph{The exponent of the heat capacity across $U_c$ (open).} The
+charge liquid has $c_\mu\propto T^{\kappa}$ and the charge-density wave an
+activated heat capacity. Let
+\[
+  \kappa_{\rm eff}(T,U):=\frac{\partial\ln c_\mu}{\partial\ln T} ,
+\]
+which is $\kappa$ for a power law and $\Delta/T-2$ for the activated
+law~\eqref{eq:filt_gap} with the gap $\Delta$. Its dependence on $U$ at
+decreasing $T$ distinguishes the ways in which the form of $\lds$ above the
+lower edge can change between the two states at $T=0$
+(Section~\ref{sec:transitions}).
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Discontinuous quantum transition.} The lowest levels of the two
+  sets of families exchange at $U_c$, with $\Delta n_{cf}\neq0$. The form of
+  $\lds$ above the lower edge of each set is not affected: the exponent
+  $\kappa$ and the amplitude of the law of the charge liquid, and the gap
+  $\Delta$ of the charge-density wave, are analytic in $U$ and finite at
+  $U_c$. $\kappa_{\rm eff}$ jumps from $\Delta/T-2$ to $\kappa$ on the line
+  $T_\times(U)$ of Eq.~\eqref{eq:fkm_boundary}, at every temperature.
+\item \emph{Continuous quantum transition.} Assumption~\ref{ass:hom0} holds
+  at $U_c$, which is then the point $U_{\rm QCP}$ of
+  Section~\ref{sec:fkm_liquid}. By Eq.~\eqref{eq:fkm_amp} the amplitude of
+  the law of the charge liquid varies as $|U-U_c|^{-q_-}$, the gap of the
+  charge-density wave closes as $|U-U_c|^{(1-\sigma)/b}$, and between the
+  two crossover lines $c_\mu\propto T^{\kappa_c}$. $\kappa_{\rm eff}$ is a
+  function of $y=(U-U_c)/T^{\,b/(1-\sigma)}$ alone, continuous in $U$ at
+  every $T>0$, and equal to $\kappa_c$ at $U_c$.
+\item \emph{Quantum crossover.} A smooth variation of $\kappa_{\rm eff}$
+  with $U$ at every $T$, without the collapse on $y$ and without a line of
+  jumps, is excluded between a state with $m_{\mathbf Q}=0$ and a state with
+  $m_{\mathbf Q}>0$: a function of $U$ that vanishes on an interval and is
+  analytic vanishes everywhere. It is possible within the charge liquid,
+  between two regimes of different exponents, and it is what a lattice of
+  finite size shows in every case, since $S(\mathbf Q)/V$ is then analytic
+  in $U$.
+\end{itemize}
+The three cases are distinguished by $\kappa_{\rm eff}$ on a grid of $U$
+and $T$ at increasing $L$, above the temperature $9t/L^{2}$ of
+Section~\ref{sec:fkm_liquid}: a jump whose position follows
+Eq.~\eqref{eq:fkm_boundary} and sharpens with $L$; a collapse on $y$ with
+the exponents $\sigma$ and $b$ of the fan; or neither.
 
 \paragraph{Competing wave vectors (open).} For sets of families with
 different ordering wave vectors and nearly equal lowest levels,
