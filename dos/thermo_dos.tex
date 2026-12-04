@@ -95,19 +95,27 @@ singularity}, such as $e^{-1/|t|}$ at $t=0$). A function that is not
 \emph{smooth} (infinitely differentiable) at a point is therefore singular
 there; by the last example the converse does not hold. The \emph{singular
 part} of a function is what remains after an analytic function has been
-subtracted. A phase transition is a singularity of a thermodynamic potential
-as a function of $T$, or of a parameter of the Hamiltonian.} part is a
+subtracted. A phase transition is observed as a singularity of a
+thermodynamic potential as a function of $T$, or of a parameter of the
+Hamiltonian; the property of the spectrum that produces it is the subject
+of Section~\ref{sec:transitions}.} part is a
 generalised homogeneous function, and Landau's theory expands it in an order
 parameter.
 
-The aim of this article is to base, in a systematic manner, the thermodynamics on the \emph{spectrum}
-and its \emph{geometry} instead: the assumptions are made on the spectrum, and the
+The aim of this article is to formulate thermodynamics, in a systematic
+manner, on the foundation of the microscopic \emph{spectrum} and its
+\emph{geometry}: the assumptions are made on the spectrum, and the
 thermodynamic statements are derived from them. The thermodynamic
-potential is then a secondary quantity: at the temperature $T$ it depends on
-the spectrum only through the form of $\lds$ at the single energy
-$\varepsilon_*(T)$ at which the slope of $\lds$ is $1/T$, and every
-singularity, power law and exponent of the thermodynamics is a property of
-the form of $\lds$ near that energy.
+potentials and the observables are secondary quantities. At the
+temperature $T$ they depend on the spectrum only through the form of
+$\lds$ at the single energy $\varepsilon_*(T)$ at which the slope of $\lds$
+is $1/T$: each of them is the image of a property of the spectrum at the
+energy that the temperature selects, and every singularity, power law and
+exponent of the thermodynamics is a property of the form of $\lds$ near
+that energy. Read in the opposite direction, the same relations make
+thermodynamics a method of investigating the spectrum: a measurement of a
+thermodynamic quantity at the temperature $T$ determines $\lds$ and its
+derivatives at $\varepsilon_*(T)$ (Section~\ref{sec:large_inverse}).
 The essay is organised as follows.
 \begin{enumerate}[label=(\roman*),itemsep=2pt]
 \item \emph{Exact relations} (Section~\ref{sec:filters}). The density of
@@ -153,7 +161,8 @@ intervals on which it is linear and the points at which it is non-analytic.
 They constitute the \emph{geometry} of the \lndos{}, also called its
 \emph{form} below; a
 thermodynamic phenomenon is a property of this geometry at the thermal
-energy. Since it is defined for every Hamiltonian, the
+energy, and the thermodynamic quantity in which it is observed is its
+image. Since the geometry is defined for every Hamiltonian, the
 description does not presuppose a broken symmetry or an order parameter, and
 it covers the cases outside Landau's paradigm in the same terms as those
 inside it (Section~\ref{sec:beyond}).
@@ -1016,6 +1025,55 @@ assumption~(b). If the number of families is exponential in the size, their
 count adds to the \lndos{} (Eq.~\eqref{eq:filt_complexity} of
 Section~\ref{sec:frustration}).
 
+\subsection{Thermodynamic measurements as a determination of the spectrum}
+\label{sec:large_inverse}
+
+The relations of this section hold in two directions. The spectrum
+determines the thermodynamics: every potential and every observable at
+$(T,\hfield)$ is a property of $\lds$ at the thermal energy
+$\varepsilon_*(T,\hfield)$ (Table~\ref{tab:relations}). Conversely, the
+thermodynamic observables determine the spectrum: the temperature is the
+variable by which an energy is selected, and a measurement at $T$ returns
+$\lds$ and its derivatives at that energy.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Heat capacity.} By Eqs.~\eqref{eq:filt_SI}
+  and~\eqref{eq:filt_curvmain}, a heat capacity $c_\mu(T)$ measured between
+  $T_0$ and $T$ gives
+  \begin{equation}\label{eq:filt_calorimetry}
+    \varepsilon_*(T)-\varepsilon_*(T_0)=\int_{T_0}^{T}dT'\,c_\mu(T') ,
+    \qquad
+    \lds\big(\varepsilon_*(T)\big)-\lds\big(\varepsilon_*(T_0)\big)
+    =\int_{T_0}^{T}dT'\,\frac{c_\mu(T')}{T'} :
+  \end{equation}
+  the graph of $\lds$ in parametric form, with the slope $1/T$ and the
+  curvature $-1/T^{2}c_\mu(T)$ at the point reached at $T$. For $T_0\to0$
+  the first point is the lower edge $\varepsilon_0$, and the constant
+  $\lds_0$ follows from the known value of $\lds$ at the energy at which the
+  levels are densest, e.g.\ $\ln2$ per site for Ising variables.
+\item \emph{Response to a parameter.} The conjugate density is the
+  derivative of $\lds$ with respect to the parameter at a fixed energy,
+  $a=T\,\partial\lds/\partial\hfield|_{\varepsilon_*}$
+  (Eq.~\eqref{eq:filt_dwdh}), and the susceptibility contains its second
+  derivatives (Eq.~\eqref{eq:filt_chis}). Measured over a range of $T$ and
+  $\hfield$, they give the dependence of the graph on the parameter, by
+  the Gibbs relation~\eqref{eq:filt_gibbs}.
+\item \emph{Distribution of the energy.} At a finite size
+  $P_T(V\varepsilon)\asymp\exp\{V[\lds_V(\varepsilon)-\varepsilon/T]\}$ up to
+  the normalisation: the histogram of the energy at one temperature gives
+  $\lds_V$ in an interval of the width $(T^{2}c_\mu/V)^{1/2}$ about
+  $\varepsilon_*(T)$, which is the resolution in energy of a measurement at
+  that temperature.
+\end{itemize}
+The method has the following limits. It returns the concave hull of
+$\lds$: the energies of a linear or a non-concave stretch are selected by no
+temperature (Section~\ref{sec:transitions}). It reaches only the energies
+below the one at which the levels are densest. And it returns the level
+count to logarithmic accuracy, without the properties of the eigenvectors.
+Within these limits a phase transition, a crossover, a power law or an
+exponent observed in a thermodynamic quantity is a statement on the form of
+$\lds$ at the energy that the temperature selects, and the following
+sections are written in this sense.
+
 \section{The geometry of the logarithmic density of states}
 \label{sec:forms}
 
@@ -1335,9 +1393,12 @@ $\beta$ or of a field reach the real axis only for
 $V\to\infty$~\cite{YangLee1952,Fisher1965}. The limit $V\to\infty$ replaces
 the sum by the minimisation~\eqref{eq:filt_legendre}, and the minimum of a
 family of functions can be non-analytic in its parameters. A phase
-transition is therefore a property of a minimisation: the different ways in which the
-minimum value of a function can depend non-analytically on a parameter
-(Appendix~\ref{sec:tools_power}) are the kinds of transition.
+transition is therefore a property of the spectrum: a feature of the graph
+of $\lds$ at the thermal energy that makes the minimum value depend
+non-analytically on $T$ or on $\hfield$
+(Appendix~\ref{sec:tools_power}). The singularity of the thermodynamic
+potential is its image, and the kinds of transition are the kinds of such
+features.
 At a regular point (Section~\ref{sec:forms_regular}) $\omega$ is analytic.
 It is therefore non-analytic in the following cases, which are the two
 classes of Section~\ref{sec:forms_classes} in detail:
@@ -1951,7 +2012,9 @@ nothing singular.
 
 Eq.~\eqref{eq:filt_legendre} turns an assumption on the form of
 $\lds$, i.e.\ on the many-body level count on the
-logarithmic scale, into a statement on the observables.
+logarithmic scale, into a statement on the observables; conversely, an
+observed power law or scaling form is a statement on the level count
+(Section~\ref{sec:large_inverse}).
 In the homogeneity assumptions of this section the arguments of $\lds$ are
 always dimensionless numbers.\footnote{The energy is measured in units of a
 coupling $J$ of the Hamiltonian, and the size $V$ is the number of
@@ -2135,7 +2198,8 @@ $\delta\varepsilon_*$; eliminating $T$,
 \end{equation}
 which is Eq.~\eqref{eq:filt_stretched}. The parametric relation
 $\lds(u-\mu n)=S/V$ holds at every temperature and returns the concave hull of
-$\lds$; hence, the \lndos{} can be measured by calorimetry. In the mathematical
+$\lds$: the \lndos{} is measured by calorimetry
+(Eq.~\eqref{eq:filt_calorimetry}). In the mathematical
 literature the equivalence of $\ln\cN\simeq B(\enrg-\enrg_0)^{\sigma}$ and
 $\ln\Xi+\beta\enrg_0\propto T^{\kappa}$ is Kohlbecker's Tauberian
 theorem\footnote{A \emph{Tauberian theorem} infers the asymptotic form of a
@@ -4138,7 +4202,10 @@ properties of the spectrum and do not depend on $T$. In the limit of large
 size a state $(T,\hfield)$ selects the single energy $\varepsilon_*(T,\hfield)$
 at which the slope of $\lds$ is $1/T$, and every thermodynamic quantity is a
 function of $\lds$ and of its derivatives at that energy
-(Table~\ref{tab:relations}). The thermodynamic potential is non-analytic
+(Table~\ref{tab:relations}): the thermodynamic potentials and observables
+are images of the spectrum at the energy that the temperature selects, and
+their measurement is a determination of $\lds$ at that energy
+(Section~\ref{sec:large_inverse}). The thermodynamic potential is non-analytic
 only where $\lds$ is non-analytic or has zero curvature at $\varepsilon_*$,
 where $\varepsilon_*$ jumps, or where $\varepsilon_0(\hfield)$ is non-analytic
 (Section~\ref{sec:transitions}). The exponents and the scaling functions of
