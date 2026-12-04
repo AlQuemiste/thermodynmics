@@ -1583,21 +1583,24 @@ discontinuous or divergent.} of the transition.
   % panel (d): the lower edge of the spectrum as a function of a parameter;
   % two branches of different slopes, 1.1 + 0.25 x and 1.1 - 0.5 x
   \node[font=\normalsize] at (-2.5,2.5) {(d)};
-  \draw[->] (-2.2,1.0) -- (2.3,1.0) node[above left]{$\hfield$};
+  \draw[->] (-2.2,1.4) -- (2.3,1.4) node[above left]{$\hfield$};
   \draw[->] (0,-0.2) -- (0,2.4) node[right]{$\varepsilon_0(\hfield)$};
-  % the ground-state energy: lower envelope of the two branches (wide grey band)
-  \draw[line width=5pt,black!22,line join=round] (-2,0.6) -- (0,1.1) -- (2,0.1);
+  % the ground-state energy: lower envelope of the two branches (wide grey band);
+  % the branches cross at (0,0.7), below the axis of the parameter
+  \draw[line width=5pt,black!22,line join=round] (-2,0.2) -- (0,0.7) -- (1.8,-0.2);
   % the two branches: lowest levels of two different families of eigenstates
-  \draw[very thick,figred] (-2,0.6) -- (2,1.6);
-  \draw[very thick,figblue,densely dashed] (-2,2.1) -- (2,0.1);
+  \draw[very thick,figred] (-2,0.2) -- (2,1.2);
+  \draw[very thick,figblue,densely dashed] (-2,1.7) -- (1.8,-0.2);
   % the gap per unit volume between the two lowest levels, |eps_0^+ - eps_0^-| = 0.75 |x|,
   % measured from the horizontal axis as in panel (e)
-  \draw[edge] (-1.2,1.9) -- (0,1.0) -- (1.2,1.9);
-  \node[lbl,anchor=north east] at (-0.05,0.9) {$\hfield_c$};
-  \node[lbl,anchor=west] at (2.03,1.6) {$\varepsilon_0^{-}$};
-  \node[lbl,anchor=east] at (-2.03,2.1) {$\varepsilon_0^{+}$};
-  \node[lbl,anchor=west] at (1.22,1.95) {gap $\Delta/V$};
-  \node[lbl,anchor=west] at (-2.0,0.3) {$V\to\infty$: kink};
+  \draw[edge] (-1.2,2.3) -- (0,1.4) -- (1.2,2.3);
+  \draw[guide] (0,0.7) -- (0,1.4);
+  \fill (0,0.7) circle (1.5pt);
+  \node[lbl,anchor=north west] at (0.05,1.37) {$\hfield_c$};
+  \node[lbl,anchor=west] at (2.03,1.15) {$\varepsilon_0^{-}$};
+  \node[lbl,anchor=east] at (-2.03,1.7) {$\varepsilon_0^{+}$};
+  \node[lbl,anchor=west] at (1.22,2.3) {gap $\Delta/V$};
+  \node[lbl,anchor=west] at (-2.0,-0.1) {$V\to\infty$: kink};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
   % panel (e): continuous quantum transition; the lower edge has a continuous slope,
