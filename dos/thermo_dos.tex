@@ -148,7 +148,7 @@ The essay is organised as follows.
   disorder, non-Fermi liquids, and power laws that require no tuning.
 \item \emph{Examples} (Section~\ref{sec:examples}): ideal quantum gases,
   the Ising model in the mean-field approximation, the
-  Sherrington--Kirkpatrick spin glass, the Lifshitz transition and the
+  Sherrington--Kirkpatrick spin glass and the
   transverse-field Ising chain, in which
   the \lndos{} is known.
 \end{enumerate}
@@ -2455,9 +2455,7 @@ the scaling function depends singularly.}~\cite{Lohneysen2007}:
 Assumption~\ref{ass:hom0} may still hold, but the relation between $b$ and
 $\nu$ does not.
 The transverse-field Ising chain, the standard example of a quantum
-critical point, is worked out in Section~\ref{sec:ex_tfim}, and the
-Lifshitz transition, at which no symmetry changes, in
-Section~\ref{sec:ex_lifshitz}.
+critical point, is worked out in Section~\ref{sec:ex_tfim}.
 
 \subsection{Critical point at a finite temperature}
 \label{sec:filt_critical}
@@ -3043,8 +3041,7 @@ of $\lds$, whatever
 produces it, and the Goldstone modes of a broken symmetry are one source
 of such a homogeneity among others, a Fermi surface, a critical point,
 frustration or disorder. The formulation therefore applies without change to
-transitions without a change of symmetry (the Lifshitz transition,
-Section~\ref{sec:ex_lifshitz}) or without a local order parameter (the
+transitions without a local order parameter (the
 Kosterlitz--Thouless transition, Section~\ref{sec:filt_nonpower}), to frustrated systems, in which several
 orders compete, and to gapless phases whose power laws are not due to a
 broken symmetry: Fermi and non-Fermi liquids, and glasses, whose heat
@@ -3546,10 +3543,8 @@ $(\delta\varepsilon)^{\theta/(\theta+1)}$ for a power-law $P(\Delta)$.}
 \item \emph{Band edges and gaps.} At a band edge $E_0$ of the clean system,
   with $\varrho(E)=B|E-E_0|^{r}$ on the side of the band and zero on the
   other, the ground-state energy has the singular part
-  $\propto|\mu-E_0|^{r+2}$ on the side of the band: the Lifshitz
-  transition of Section~\ref{sec:ex_lifshitz} (for a three-dimensional band edge,
-  $r=\tfrac12$, the third derivative with respect to $\mu$ diverges: a
-  transition of order $\tfrac52$). In the disordered system the band edge moves to $E_0'$, the
+  $\propto|\mu-E_0|^{r+2}$ on the side of the band, a non-analytic point
+  of the lower edge as a function of $\mu$. In the disordered system the band edge moves to $E_0'$, the
   lowest energy that any configuration of the disorder allows. A state of
   energy $E$ just above $E_0'$ must be confined to a region throughout which
   the random potential is close to its lowest value. The kinetic energy of
@@ -4081,27 +4076,6 @@ The non-negativity of $\lds$ (Section~\ref{sec:large_ext}) is a criterion
 for approximate solutions: the replica-symmetric solution has $S/V<0$ at
 $T=0$~\cite{SherringtonKirkpatrick1975}, \cite[Sec.~13.4.3]{Plischke}, and
 therefore corresponds to no spectrum.
-
-\subsection{The Lifshitz transition: a quantum transition without a change of symmetry}
-\label{sec:ex_lifshitz}
-
-This example illustrates Sections~\ref{sec:transitions}
-and~\ref{sec:filt_scaling0}. The passage of the chemical potential
-of independent fermions through a band edge $E_0$, with
-$\varrho(E)=B\,(E-E_0)^{r}$ above it~\cite{Lifshitz1960}, is a quantum
-transition at which no symmetry changes and no order parameter exists. The
-parameter is $\hfield=\mu-E_0$, conjugate to the particle density. The level
-count is homogeneous in the excitation energy and $\hfield$
-(Assumption~\ref{ass:hom0}) with
-\[
-  \sigma=\frac{r+1}{r+2} ,\qquad b=\frac{1}{r+2} ,
-\]
-i.e.\ $z=2$ and $\nu=\tfrac12$ in Eq.~\eqref{eq:filt_qcp} for a parabolic
-band, $r=d/2-1$. The ground-state energy has the singular part
-$\propto|\hfield|^{r+2}$ on the side of the band, and at $T>0$ the regimes
-of the empty band (activated), of the critical fan
-($c_\mu\propto T^{r+1}$) and of the Fermi liquid ($c_\mu\propto T$) are
-separated by crossovers at $T\sim|\hfield|$.
 
 \subsection{The transverse-field Ising chain: a quantum critical point}
 \label{sec:ex_tfim}
