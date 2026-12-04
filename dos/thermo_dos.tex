@@ -814,7 +814,7 @@ $\varepsilon_*$; without the explicit dependence, the response would vanish.
 
 Eq.~\eqref{eq:filt_dwdh} is the analogue of the stationarity
 condition~\eqref{eq:filt_stat} with the roles of $\varepsilon$ and $\hfield$
-exchanged: the two partial derivatives of the \lndos{} at the thermal
+interchanged: the two partial derivatives of the \lndos{} at the thermal
 energy are the conjugates of its two arguments,
 \begin{equation}\label{eq:filt_gibbs}
   \frac{\partial\lds}{\partial\varepsilon}\bigg|_{\varepsilon_*}=\frac1T ,
@@ -1171,6 +1171,53 @@ Without this property the singular value $\hfield^\star$ has to be located.
 
 The four combinations are the four kinds of singular point that the
 following sections treat (Fig.~\ref{fig:where}).
+
+\paragraph{The manner of the change.} A third distinction is the manner in
+which the level count changes at the singular point.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Sudden.} The family of levels that attains the maximum of
+  Eq.~\eqref{eq:filt_smax} is interchanged with another one whose \lndos{}
+  has a different slope at the energy of the crossing. The thermal energy
+  jumps, and with it $\lds(\varepsilon_*)$ or the conjugate density.
+\item \emph{Gradual.} The same family remains the maximiser, and its
+  \lndos{} is non-analytic at a point: the curvature vanishes there, or a
+  higher derivative is singular. The thermal energy and the conjugate
+  density are continuous.
+\end{itemize}
+Together with the position in the energy, the manner of the change gives
+the four cases that are known under their conventional names
+(Table~\ref{tab:fourcases}). The number of the families that take part is
+a further property of the spectrum: two families or a few, as in the
+table, or a number that is exponential in the size, which is the case of a
+glass (Section~\ref{sec:frustration}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The singular points of $\lds$ by their position in the energy and
+by the manner of the change, with the conventional names of the
+corresponding transitions.}
+\label{tab:fourcases}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{0.16\linewidth}p{0.37\linewidth}p{0.37\linewidth}}
+\toprule
+ & Sudden: interchange of the maximising family &
+ Gradual: singular point of one family \\
+\midrule
+Interior of the spectrum, $T>0$ &
+discontinuous transition; latent heat $\varepsilon_+-\varepsilon_-$, or a
+jump of $a$ (Section~\ref{sec:transitions}) &
+critical point; exponents $(\sigma,b)$ about $\varepsilon_c$
+(Section~\ref{sec:filt_critical}) \\
+Lower edge, $T\to0$ &
+discontinuous quantum transition; the lowest levels of two families are
+interchanged, kink of $\varepsilon_0(\hfield)$
+(Section~\ref{sec:transitions}) &
+quantum critical point; exponents $(\sigma,b)$ at the edge
+(Section~\ref{sec:filt_scaling0}) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[htbp]
 \centering
@@ -1648,7 +1695,7 @@ Assumption~\ref{ass:crit}).
 (grey), and $\omega(T)$ is analytic.
 (d)~Discontinuous quantum transition: the lowest levels
 $\varepsilon_0^{-}$ (red, solid) and $\varepsilon_0^{+}$ (blue, dashed) of two families of
-eigenstates, of different slopes, exchange at $\hfield_c$; the ground-state
+eigenstates, of different slopes, are interchanged at $\hfield_c$; the ground-state
 energy $\varepsilon_0(\hfield)$ (grey band) is the lower of the two and has
 a kink for $V\to\infty$. The gap between the two lowest levels,
 $\Delta=V|\varepsilon_0^{+}-\varepsilon_0^{-}|$ (yellow, per unit volume),
@@ -1912,7 +1959,7 @@ Two instances are the following.
   Eq.~\eqref{eq:filt_smax} reads
   $\varepsilon_0(\hfield)=\min\big(\varepsilon_0^{+}(\hfield),\varepsilon_0^{-}(\hfield)\big)$,
   with $\varepsilon_0^{\pm}$ the lowest levels of the two families. Where
-  they exchange, $\varepsilon_0(\hfield)$ has a kink
+  they are interchanged, $\varepsilon_0(\hfield)$ has a kink
   (Fig.~\ref{fig:transitions}d): the discontinuous quantum transition
   described below, which is the end point at $T=0$ of the line
   $\hfield^\star(T)$.
@@ -1983,7 +2030,7 @@ Eq.~\eqref{eq:filt_smax}. Let $\enrg_\pm(\hfield)$ be the lowest eigenvalues of
 two families of eigenstates whose conjugate densities
 $a_\pm=-V^{-1}\partial\enrg_\pm/\partial\hfield$ (Eq.~\eqref{eq:filt_HF})
 differ, so that the slopes of the two eigenvalues differ by an amount of
-order $V$. Where they exchange, the lowest eigenvalue is
+order $V$. Where they are interchanged, the lowest eigenvalue is
 $\enrg_0=\tfrac12(\enrg_++\enrg_-)-[\tfrac14(\enrg_+-\enrg_-)^{2}+|W|^{2}]^{1/2}$, which is a crossing for $W=0$ and an avoided
 crossing otherwise. If the gap $2|W|$ is $o(V)$, the limit
 $\varepsilon_0=\lim_{V\to\infty}\enrg_0/V$ is
@@ -3295,7 +3342,18 @@ $\Sigma''=-2/J^{2}$ and $c_{\rm in}=0$.
 
 A \emph{glass} is, in these terms, a system whose equilibrium weight is
 divided among exponentially many families that no symmetry of the
-Hamiltonian relates and that no periodic order distinguishes. The level
+Hamiltonian relates and that no periodic order distinguishes. It extends
+the interchange of the maximising family
+(Section~\ref{sec:forms_classes}) from two families to exponentially many.
+At a discontinuous transition the maximiser of Eq.~\eqref{eq:filt_smax}
+is interchanged between two families at one temperature. In a glass above
+$T_K$ the maximising set, the $e^{V\Sigma(\delta_*)}$ families with the
+lowest level near $\delta_*(T)$, is replaced by another set at every change
+of the temperature, since $\delta_*$ moves with $T$; the change of the
+observables is continuous, and its contribution to the heat capacity is
+$c_\Sigma$ of Eq.~\eqref{eq:filt_cadd}. The cases of one maximiser, of a
+few and of exponentially many are thus the ordinary phase, the coexistence
+of phases and the glass. The level
 count gives its equilibrium properties: $\Sigma$, the temperature $T_K$ if
 there is one, and the form of $\lds$ within a family. Whether a sample at
 the temperature $T$ passes from one family to another within the time of
@@ -4861,7 +4919,7 @@ The lemma locates the minimum of the local form~\eqref{eq:tools_local},
 which is valid for small $x$ only. It is the global minimum if, as
 $\lambda\to0$, the full function stays positive for $|x|\ge x_1$, while the
 local minimum value is negative. When
-the condition fails, two separate minima can exchange their roles: a
+the condition fails, two separate minima can interchange their roles: a
 discontinuous transition.
 
 \subsection{Derivatives of a minimum value}
@@ -5856,7 +5914,7 @@ lower edge can change between the two states at $T=0$
 (Section~\ref{sec:transitions}).
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item \emph{Discontinuous quantum transition.} The lowest levels of the two
-  sets of families exchange at $U_c$, with $\Delta n_{cf}\neq0$. The form of
+  sets of families are interchanged at $U_c$, with $\Delta n_{cf}\neq0$. The form of
   $\lds$ above the lower edge of each set is not affected: the exponent
   $\kappa$ and the amplitude of the law of the charge liquid, and the gap
   $\Delta$ of the charge-density wave, are analytic in $U$ and finite at
@@ -5887,9 +5945,9 @@ the exponents $\sigma$ and $b$ of the fan; or neither.
 
 \paragraph{Competing wave vectors (open).} For sets of families with
 different ordering wave vectors and nearly equal lowest levels,
-Section~\ref{sec:frustration} gives discontinuous exchanges between the
+Section~\ref{sec:frustration} gives discontinuous interchanges between the
 sets, with a latent heat $T_\times\Delta s$ set by the difference $\delta_1$
-of the lowest levels. Whether such exchanges account for the failure of the
+of the lowest levels. Whether such interchanges account for the failure of the
 criteria of universal scaling below the couplings quoted in
 Section~\ref{sec:fkm_model} is decided by the three quantities above,
 evaluated at each maximum of the heat capacity.
