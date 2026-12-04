@@ -115,7 +115,7 @@ exponent of the thermodynamics is a property of the form of $\lds$ near
 that energy. Read in the opposite direction, the same relations make
 thermodynamics a method of investigating the spectrum: a measurement of a
 thermodynamic quantity at the temperature $T$ determines $\lds$ and its
-derivatives at $\varepsilon_*(T)$ (Section~\ref{sec:large_inverse}).
+derivatives at $\varepsilon_*(T)$.
 The essay is organised as follows.
 \begin{enumerate}[label=(\roman*),itemsep=2pt]
 \item \emph{Exact relations} (Section~\ref{sec:filters}). The density of
@@ -264,29 +264,6 @@ $\enrg_a(\hfield)$, and with them the density of states and the level count,
   \cN(\enrg;\hfield):=\sum_a\Theta\big(\enrg-\enrg_a(\hfield)\big) .
 \end{equation}
 
-\paragraph{Relation to the spectral function.} The density of states
-$\rho$ counts the eigenvalues of the many-body Hamiltonian. It is not the
-single-particle spectral function of many-body theory, which for fermions
-in the single-particle state $\mathbf k$ is
-\[
-  A(\mathbf k,E)=\frac{1}{\Xi}\sum_{a,b}\big(e^{-\beta\enrg_a}+e^{-\beta\enrg_b}\big)\,
-  \big|\langle b|\hat c^{\dagger}_{\mathbf k}|a\rangle\big|^{2}\,
-  \delta\big(E-\enrg_b+\enrg_a\big) .
-\]
-The spectral function contains the \emph{differences} of the levels of
-states whose particle numbers differ by one, weighted by matrix elements
-and by Boltzmann factors, and it depends on the temperature; $\rho$
-contains the levels alone. For non-interacting particles
-$A(\mathbf k,E)=\delta(E-E_{\mathbf k})$, its sum over $\mathbf k$ is the
-single-particle density of states $\varrho(E)$, and $\varrho$ determines
-$\rho$ (Section~\ref{sec:ex_gases}). For interacting particles $A$ also
-determines the thermodynamics, through the density
-$n=V^{-1}\sum_{\mathbf k}\int dE\,A(\mathbf k,E)/(e^{\beta E}+1)$ and its
-integration over the chemical potential, but neither $A$ nor $\rho$ is
-known exactly in general. The present formulation uses $\rho$ because the
-thermodynamics follows from it without matrix elements, by
-Eq.~\eqref{eq:filt_laplace}.
-
 \subsection{The density of states as a distribution}
 \label{sec:filt_dist}
 
@@ -412,45 +389,11 @@ $\rho\mapsto\Xi(\beta)$ has four properties.
   are narrow in energy, i.e.\ a spectroscopy.
 \end{itemize}
 
-\subsection{Thermodynamic quantities as derivatives of the partition function}
-\label{sec:filt_summary}
-
-Every equilibrium quantity of the finite system is a derivative of $\ln\Xi$,
-i.e.\ a pairing of $\rho$ or of its derivatives with the Boltzmann factor.
-The derivations are collected in Appendix~\ref{app:derivatives}; the
-results used below are the following.
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item \emph{Energy, entropy and heat capacity} (Appendix~\ref{sec:filt_mb}).
-  The moments of the energy are
-  $\langle\hat{\mathcal H}^{n}\rangle=(-1)^{n}\Xi^{-1}\partial^{n}\Xi/\partial\beta^{n}$,
-  the entropy is $S=(\langle\hat{\mathcal H}\rangle-\Omega)/T$, and the heat
-  capacity at fixed $\mu$ and $V$ is the variance of the energy,
-  $C_\mu=\Var(\hat{\mathcal H})/T^{2}=\partial\langle\hat{\mathcal H}\rangle/\partial T$
-  (Eqs.~\eqref{eq:filt_moments} and~\eqref{eq:filt_mb}).
-\item \emph{Response to a field} (Appendix~\ref{sec:filt_resp}). For
-  $\hat{\mathcal H}(\{\hfield_i\})=\hat{\mathcal H}-\sum_i\hfield_i\hat A_i$,
-  the conjugate quantity and the static response function are
-  $\langle\hat A_i\rangle=T\,\partial\ln\Xi/\partial\hfield_i$ and
-  $\chi_{ij}=T\,\partial^{2}\ln\Xi/\partial\hfield_i\partial\hfield_j$
-  (Eq.~\eqref{eq:filt_param}), i.e.\ the Laplace transforms of
-  $\partial\rho/\partial\hfield_i$ and of its second derivatives, by
-  Eq.~\eqref{eq:filt_gA}; no commutation of the $\hat A_i$ with
-  $\hat{\mathcal H}$ is required. For commuting local order parameters
-  $\hat m_i$, $T\chi_{ij}$ is the correlation function $G_{ij}$
-  (Eq.~\eqref{eq:filt_G}). Only the \emph{static} response is considered
-  in this article: the derivative of an equilibrium mean with respect to a
-  field that does not depend on time. The response to a time-dependent
-  field requires the quantum theory of linear response and is not needed
-  here.
-\item \emph{Modulated field.} The susceptibility at the wave vector
-  $\mathbf q$ of a translation-invariant system,
-  $\chi(\mathbf q)=\sum_{\mathbf r}e^{-i\mathbf q\cdot\mathbf r}\chi(\mathbf r)$
-  (Eq.~\eqref{eq:filt_chiq_def}), is the second derivative of $\ln\Xi$ with
-  respect to the amplitude $\hfield_{\mathbf q}$ of a field modulated with
-  $\cos(\mathbf q\cdot\mathbf r_i)$,
-  $\chi(\mathbf q)=(2T/V)\,\partial^{2}\ln\Xi/\partial\hfield_{\mathbf q}^{2}$
-  (Eq.~\eqref{eq:filt_chiq_lnXi}).
-\end{itemize}
+Every equilibrium quantity of the finite system is thus a derivative of
+$\ln\Xi$ with respect to $\beta$ or to a field: the energy, the entropy and
+the heat capacity, the quantity conjugate to a field and the static
+response function, including the susceptibility at a wave vector. For
+completeness, the derivations are given in Appendix~\ref{app:derivatives}.
 
 \section{The limit of large size}
 \label{sec:large}
@@ -492,11 +435,11 @@ exactly
 The exponent is proportional to $V$.
 
 The exponent of Eq.~\eqref{eq:filt_sV}, $V\lds_V(\varepsilon)=\ln\cN_V$, is
-Boltzmann's entropy $\ln W$, with $W=\cN_V(V\varepsilon)$
+essentially Boltzmann's entropy $\ln W$, with $W=\cN_V(V\varepsilon)$
 the number of levels up to the energy: the logarithm is the function of the
 level count that is proportional to the size (\emph{extensivity}).
 
-For a macroscopic system the limit
+For a \emph{macroscopic} system the limit
 $\varepsilon_0:=\lim_{V\to\infty}\enrg_0/V$, the ground-state energy per unit
 volume, exists, and so does the
 \emph{logarithmic density of states} (\lndos)
@@ -594,9 +537,8 @@ Eq.~\eqref{eq:filt_rhosmooth}.
 Extensive quantities are divided by volume: $\omega:=\Omega/V$,
 $u-\mu n:=\langle\hat{\mathcal H}\rangle/V$, $c_\mu:=C_\mu/V$ and
 $a:=\langle\hat A\rangle/V$ (Eq.~\eqref{eq:filt_intensive} of
-Appendix~\ref{sec:filt_mb}), in terms of which the exact relations of
-Section~\ref{sec:filt_summary} hold at every size in the form of
-Eq.~\eqref{eq:filt_exactV} there.
+Appendix~\ref{sec:filt_mb}), in terms of which the exact relations hold at
+every size in the form of Eq.~\eqref{eq:filt_exactV} there.
 
 For $V\to\infty$, $\lds_V$ in the exact Eq.~\eqref{eq:filt_laplace_V} is replaced by its limit:
 \begin{equation}\label{eq:filt_laplace_log}
@@ -922,10 +864,10 @@ $\chi(\mathbf q)=2T\,\partial^{2}\lds/\partial \hfield_{\mathbf q}^{2}$ & \eqref
 \subsection{Families of levels and the second law}
 \label{sec:large_second}
 
-The second law, in the form that the entropy of an isolated system does not
+The second law, that the entropy of an isolated system does not
 decrease when an internal constraint is
-removed~\cite[Ch.~1]{Callen}, is a property of the level count. Its
-derivation uses the spectrum alone: no assumption on the dynamics and no
+removed~\cite[Ch.~1]{Callen}, can be restated as a property of the level count.
+The derivation uses the spectrum alone: no assumption on the dynamics and no
 probability of the microscopic states enters.
 
 \paragraph{Families.} At the size $V$ let a complete set of eigenstates of
@@ -945,8 +887,7 @@ The left inequality, $\cN(\enrg)\ge\cN_k(\enrg)$, is exact at every size and
 at every energy: the removal of a constraint does not reduce the number of
 levels below a given energy.
 
-\paragraph{Assumptions.} Each family has an extensive level count, with
-the \lndos{}
+We assume that each family has an extensive level count, with the \lndos{}
 $\lds_k(\varepsilon;\hfield):=\lim_{V\to\infty}V^{-1}\ln\cN_k(V\varepsilon;\hfield)$,
 and the number of families is not exponential in the size,
 $\ln K_V/V\to0$. The logarithm of Eq.~\eqref{eq:filt_sandwich}, divided by
@@ -955,12 +896,12 @@ $V$, then gives for $V\to\infty$
   \lds(\varepsilon;\hfield)
   =\max_k\,\lds_k(\varepsilon;\hfield) :
 \end{equation}
-at each energy the \lndos{} is that of the family with the \emph{largest}
+at each $(\varepsilon, \hfield)$, the \lndos{} is that of the family with the \emph{largest}
 number of levels.
 
-\paragraph{Consequences.} With the entropy $S/V=\lds(\varepsilon_*)$
-(Eq.~\eqref{eq:filt_SI}), Eq.~\eqref{eq:filt_smax} contains the following
-statements.
+With the entropy $S/V=\lds(\varepsilon_*)$
+(Eq.~\eqref{eq:filt_SI}), Eq.~\eqref{eq:filt_smax} has the following
+consequences.
 \begin{enumerate}[label=(\roman*),itemsep=2pt]
 \item \emph{Increase of the entropy.} $\lds\ge\lds_k$ for every $k$ at
   every energy: at a fixed energy the entropy of the equilibrium state
@@ -971,99 +912,25 @@ statements.
   family that is not a maximiser. The equilibrium value of the constrained
   observable is therefore that of the maximising family: the principle of
   maximum entropy.
-\item \emph{Thermal contact.} Let the system consist of two parts of the
-  volumes $xV$ and $(1-x)V$, with the \lndos{} $\lds_1$ and $\lds_2$ per
-  unit volume, whose mutual interaction energy is $o(V)$. The families are
-  labelled by the energy density $\varepsilon_1$ of the first part, in steps
-  whose number is not exponential in $V$; the second part then has
-  $\varepsilon_2$ with $x\varepsilon_1+(1-x)\varepsilon_2=\varepsilon$.
-  Every pair of levels of the two parts is a level of the system, so that
-  the counts multiply and
-  \begin{equation}\label{eq:filt_contact}
-    \lds(\varepsilon)=\max_{\varepsilon_1}\,
-    \big[x\,\lds_1(\varepsilon_1)+(1-x)\,\lds_2(\varepsilon_2)\big] .
-  \end{equation}
-  The entropy after the contact is not smaller than the sum of the
-  entropies before it, for every initial division of the energy. At an
-  interior maximiser
-  $\partial\lds_1/\partial\varepsilon_1=\partial\lds_2/\partial\varepsilon_2$:
-  the two parts have the same temperature (Eq.~\eqref{eq:filt_stat}). The
-  derivative of the bracket with respect to $\varepsilon_1$ is
-  $x\,[1/T_1-1/T_2]$, positive for $T_1<T_2$: for concave $\lds_{1,2}$ the
-  maximiser lies at a larger $\varepsilon_1$ than the initial one, i.e.\
-  the energy passes from the hotter to the colder part. For two parts of the
-  same system, $\lds_1=\lds_2=\lds$, Eq.~\eqref{eq:filt_contact} gives
+\item \emph{Slow change of a parameter.} Let the levels be numbered in
+  increasing order at each value of the parameter,
+  $\enrg_1(\hfield)<\enrg_2(\hfield)<\dots$, without degeneracies. By the
+  definition of the level count (Eq.~\eqref{eq:filt_gNh}), the number of
+  levels up to the $j$th level is $j$ at every value of the parameter,
   \[
-    \lds\big(x\varepsilon_1+(1-x)\varepsilon_2\big)\ge
-    x\,\lds(\varepsilon_1)+(1-x)\,\lds(\varepsilon_2) ,
+    \cN\big(\enrg_j(\hfield);\hfield\big)=j .
   \]
-  which is the concavity of $\lds$ for short-range interactions
-  (Section~\ref{sec:large_ext}).
-\item \emph{Slow change of a parameter.} The number of levels up to the
-  $a$th level is $a$ at every value of the parameter,
-  $\cN(\enrg_a(\hfield);\hfield)=a$ for non-degenerate levels in increasing
-  order. A change of $\hfield$ during which the system remains in the level
-  of the same number leaves $\ln\cN$ unchanged, and with it the entropy.
+  If the parameter is changed slowly enough, a system in the $j$th
+  eigenstate remains in the eigenstate of the same number $j$ (the adiabatic
+  theorem of quantum mechanics). Its energy per unit volume,
+  $\varepsilon=\enrg_j(\hfield)/V$, changes with the parameter, whereas the
+  level count at its energy does not: $V^{-1}\ln\cN=V^{-1}\ln j$ throughout.
+  The \lndos{} at the energy of the system, and with it the entropy, is
+  therefore constant along such a change, $d\lds=0$. The Gibbs
+  relation~\eqref{eq:filt_gibbs}, $T\,d\lds=d\varepsilon+a\,d\hfield$, then
+  gives $d\varepsilon=-a\,d\hfield$: the energy changes by the work of the
+  parameter alone.
 \end{enumerate}
-
-\paragraph{Scope.} These statements compare level counts, i.e.\ equilibrium
-states. They do not concern the evolution in time: whether, and how fast, a
-system released from a constraint reaches the levels of the maximising
-family is a property of the dynamics, and so is the condition of
-statement~(iv). The inequality~(i) is exact at every size in the form
-$\cN\ge\cN_k$; the equality~\eqref{eq:filt_smax} requires $V\to\infty$ and
-a number of families that is not exponential in the size; if it is
-exponential, the count of the families adds to the \lndos{} (Eq.~\eqref{eq:filt_complexity} of
-Section~\ref{sec:frustration}).
-
-\subsection{Thermodynamic measurements as a determination of the spectrum}
-\label{sec:large_inverse}
-
-The relations of this section hold in two directions. The spectrum
-determines the thermodynamics: every potential and every observable at
-$(T,\hfield)$ is a property of $\lds$ at the thermal energy
-$\varepsilon_*(T,\hfield)$ (Table~\ref{tab:relations}). Conversely, the
-thermodynamic observables determine the spectrum: the temperature is the
-variable by which an energy is selected, and a measurement at $T$ returns
-$\lds$ and its derivatives at that energy.
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item \emph{Heat capacity.} By Eqs.~\eqref{eq:filt_SI}
-  and~\eqref{eq:filt_curvmain}, a heat capacity $c_\mu(T)$ measured between
-  $T_0$ and $T$ gives
-  \begin{equation}\label{eq:filt_calorimetry}
-    \varepsilon_*(T)-\varepsilon_*(T_0)=\int_{T_0}^{T}dT'\,c_\mu(T') ,
-    \qquad
-    \lds\big(\varepsilon_*(T)\big)-\lds\big(\varepsilon_*(T_0)\big)
-    =\int_{T_0}^{T}dT'\,\frac{c_\mu(T')}{T'} :
-  \end{equation}
-  the graph of $\lds$ in parametric form, with the slope $1/T$ and the
-  curvature $-1/T^{2}c_\mu(T)$ at the point reached at $T$. For $T_0\to0$
-  the first point is the lower edge $\varepsilon_0$, and the constant
-  $\lds_0$ follows from the known value of $\lds$ at the energy at which the
-  levels are densest, e.g.\ $\ln2$ per site for Ising variables.
-\item \emph{Response to a parameter.} The conjugate density is the
-  derivative of $\lds$ with respect to the parameter at a fixed energy,
-  $a=T\,\partial\lds/\partial\hfield|_{\varepsilon_*}$
-  (Eq.~\eqref{eq:filt_dwdh}), and the susceptibility contains its second
-  derivatives (Eq.~\eqref{eq:filt_chis}). Measured over a range of $T$ and
-  $\hfield$, they give the dependence of the graph on the parameter, by
-  the Gibbs relation~\eqref{eq:filt_gibbs}.
-\item \emph{Distribution of the energy.} At a finite size
-  $P_T(V\varepsilon)\asymp\exp\{V[\lds_V(\varepsilon)-\varepsilon/T]\}$ up to
-  the normalisation: the histogram of the energy at one temperature gives
-  $\lds_V$ in an interval of the width $(T^{2}c_\mu/V)^{1/2}$ about
-  $\varepsilon_*(T)$, which is the resolution in energy of a measurement at
-  that temperature.
-\end{itemize}
-The method has the following limits. It returns the concave hull of
-$\lds$: the energies of a linear or a non-concave stretch are selected by no
-temperature (Section~\ref{sec:transitions}). It reaches only the energies
-below the one at which the levels are densest. And it returns the level
-count to logarithmic accuracy, without the properties of the eigenvectors.
-Within these limits a phase transition, a crossover, a power law or an
-exponent observed in a thermodynamic quantity is a statement on the form of
-$\lds$ at the energy that the temperature selects, and the following
-sections are written in this sense.
 
 \section{The geometry of the logarithmic density of states}
 \label{sec:forms}
@@ -1122,16 +989,16 @@ Appendix~\ref{sec:tools}.
 
 \paragraph{The variable.} The cases fall into two classes.
 \begin{enumerate}[label=(\arabic*),itemsep=0pt]
-\item \emph{Non-analyticity in the energy.} At a fixed $\hfield$ the
-  graph of $\lds$ over the energy axis has a linear or a non-concave
+\item \emph{Non-analyticity in the energy.} At a fixed $\hfield$,
+  the graph of $\lds$ over the energy axis has a linear or a non-concave
   stretch, or a point of vanishing, discontinuous or singular curvature, at
-  an energy $\varepsilon_*$; $\omega$ is non-analytic in $T$ at the
+  an energy $\varepsilon_*$; $\omega$ is then non-analytic in $T$ at the
   temperature that selects $\varepsilon_*$ (cases~(a) and~(b) of
   Section~\ref{sec:transitions}). The lower edge $\varepsilon_0$ belongs to
   this class as the energy selected by $T\to0$.
 \item \emph{Non-analyticity in the parameter.} At a fixed energy, or at
   the lower edge, $\lds$ or $\varepsilon_0$ is non-analytic in $\hfield$
-  at some $\hfield_c$; $\omega$ is non-analytic in $\hfield$ at a fixed
+  at some $\hfield^\star$; $\omega$ is non-analytic in $\hfield$ at a fixed
   temperature, including $T=0$ (cases~(c) and~(d)).
 \end{enumerate}
 A homogeneity of $\lds$ in both arguments combines the two: the
@@ -1150,7 +1017,7 @@ leading; in the interior, the slope is finite, $\sigma>1$, and the
 singular term is subleading to the tangent (Section~\ref{sec:filt_lowenergy}).
 
 In terms of the parameter $\hfield$, the singularity lies either at
-$\hfield=0$ or at some $\hfield \neq 0$.
+$\hfield=0$ or at some finite $\hfield \neq 0$.
 The value $\hfield=0$ is distinguished if the Hamiltonians
 $\hat{\mathcal H}(\hfield)$ and $\hat{\mathcal H}(-\hfield)$ have the same
 eigenvalues with the same degeneracies, as for the field conjugate to an
@@ -1163,21 +1030,13 @@ Without this property the singular value $\hfield^\star$ has to be located.
 The four combinations are the four kinds of singular point that the
 following sections treat (Fig.~\ref{fig:where}).
 
-\paragraph{The manner of the change.} A third distinction is the manner in
-which the level count changes at the singular point.
-\begin{itemize}\setlength{\itemsep}{0pt}
-\item \emph{Sudden.} The family of levels that attains the maximum of
-  Eq.~\eqref{eq:filt_smax} is interchanged with another one whose \lndos{}
-  has a different slope at the energy of the crossing. The thermal energy
-  jumps, and with it $\lds(\varepsilon_*)$ or the conjugate density.
-\item \emph{Gradual.} The same family remains the maximiser, and its
-  \lndos{} is non-analytic at a point: the curvature vanishes there, or a
-  higher derivative is singular. The thermal energy and the conjugate
-  density are continuous.
-\end{itemize}
-Together with the position in the energy, the manner of the change gives
-the four cases that are known under their conventional names
-(Table~\ref{tab:fourcases}). The number of the families that take part is
+Table~\ref{tab:fourcases} gives the conventional names of the corresponding
+transitions, by the position of the singular point in the energy and by the
+change of the level count there: either the family of levels that attains
+the maximum of Eq.~\eqref{eq:filt_smax} is interchanged with another one, or
+the same family remains the maximiser and its \lndos{} is non-analytic at a
+point.
+The number of the families that take part is
 a further property of the spectrum: two families or a few, as in the
 table, or a number that is exponential in the size, which is the case of a
 glass (Section~\ref{sec:frustration}).
@@ -1186,14 +1045,14 @@ glass (Section~\ref{sec:frustration}).
 \centering
 \small
 \caption{The singular points of $\lds$ by their position in the energy and
-by the manner of the change, with the conventional names of the
+by the change of the level count there, with the conventional names of the
 corresponding transitions.}
 \label{tab:fourcases}
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{p{0.16\linewidth}p{0.37\linewidth}p{0.37\linewidth}}
 \toprule
- & Sudden: interchange of the maximising family &
- Gradual: singular point of one family \\
+ & Interchange of the maximising family &
+ Singular point of one family \\
 \midrule
 Interior of the spectrum, $T>0$ &
 discontinuous transition; latent heat $\varepsilon_+-\varepsilon_-$, or a
@@ -1460,26 +1319,7 @@ parameter at a finite temperature.
 Notice that the classification is by the relocation
 of the thermal energy $\varepsilon_\ast$ through the spectrum, not by any symmetry.
 
-The points at which $\lds(\varepsilon;\hfield)$ is non-analytic need not
-form a curve in the plane of its two arguments. A non-analyticity defined by
-one condition, e.g.\ $\lds_{\varepsilon\varepsilon}=0$, persists under a
-small change of $\hfield$ and lies on a curve $\varepsilon^\star(\hfield)$;
-one that requires two conditions is an isolated point
-$(\varepsilon^\star,\hfield^\star)$, e.g.\ the end point of such a curve, and
-is reached only by tuning $T$ and $\hfield$ together
-(Fig.~\ref{fig:where}d). In the case of a curve, the thermal
-energy $\varepsilon_*(T,\hfield)$ reaches such a curve by a change of $T$ at
-a fixed $\hfield$, which is case~(b), or by a change of $\hfield$ at a fixed
-$T$, which is case~(d): the two are the same line $T^\star(\hfield)$, or
-$\hfield^\star(T)$, of the $(\hfield,T)$ plane, crossed in two directions.
-Only case~(d) occurs where the curve is \emph{parallel to the energy axis}, i.e.\ where
-$\lds$ is non-analytic at the same $\hfield^\star$ for a range of energies. The
-consequence of case~(d) for the observables follows from
-Eq.~\eqref{eq:filt_dwdh}, $a=T\,\partial\lds/\partial\hfield|_{\varepsilon_*}$:
-a kink of $\lds$ in $\hfield$ is a jump of the conjugate density $a$, a
-discontinuous transition in the parameter, and a weaker non-analyticity of $\lds$
-in $\hfield$ is a continuous one, with a singular susceptibility
-$\chi=\partial a/\partial\hfield$. The weaker the non-analyticity, the higher the
+The weaker the non-analyticity of $\lds$, the higher the
 order\footnote{In Ehrenfest's classification a transition is of order $k$ if
 the $k$th is the lowest derivative of the thermodynamic potential that is
 discontinuous or divergent.} of the transition.
@@ -1768,18 +1608,24 @@ Between $\varepsilon_-$ and $\varepsilon_+$ two forms of $\lds$ occur.
   interactions~\cite{Campa2009}). The common tangent lies strictly above the graph of $\lds$
   between the two points of contact. The minimiser jumps from
   $\varepsilon_-$ to $\varepsilon_+$ at $T_1$ as in case~(i), and
-  no temperature selects an energy between them as the thermal energy. The
-  stationarity condition~\eqref{eq:filt_stat} does have solutions there, since
-  the graph has tangents of slope $1/T$ inside the non-concave stretch. Such
-  a tangent does not lie above the whole graph, so that its point of contact
+  no temperature selects an energy between them as the thermal energy.
+  Although the graph has tangents of slope $1/T$ inside the non-concave stretch, such a tangent does not lie above the whole graph, so that its point of contact
   is not the global minimiser of $\Fen$: it is a local minimum where
-  $\lds_{\varepsilon\varepsilon}<0$ (a metastable state) and a maximum where
+  $\lds_{\varepsilon\varepsilon}<0$ (a \emph{metastable} state) and a maximum where
   $\lds_{\varepsilon\varepsilon}>0$.
 \end{enumerate}
 
 \subsubsection{Discontinuous transition in a parameter}
 The same scenario occurs as a function of a parameter $\hfield$ at a fixed temperature,
-including $T=0$.
+including $T=0$. At $T>0$ this is case~(d): $\lds(\varepsilon;\hfield)$ is
+non-analytic in $\hfield$ at the thermal energy. Its consequence for the
+observables follows from
+Eq.~\eqref{eq:filt_dwdh}, $a=T\,\partial\lds/\partial\hfield|_{\varepsilon_*}$:
+a kink of $\lds$ in $\hfield$ is a jump of the conjugate density $a$, a
+discontinuous transition in the parameter, and a weaker non-analyticity of $\lds$
+in $\hfield$ is a continuous one, with a singular susceptibility
+$\chi=\partial a/\partial\hfield$. In terms of the families of levels, the
+two arise as follows.
 
 Let the eigenstates of $\hat{\mathcal H}(\hfield)$ be divided into families
 with the \lndos{} $\lds_k(\varepsilon;\hfield)$, so that at each energy
@@ -1836,18 +1682,6 @@ The change is discontinuous or continuous (Fig.~\ref{fig:families}a).
   $(a_+-a_-)\,\delta(\hfield-\hfield^\star)$. Eq.~\eqref{eq:filt_equalh} is
   Eq.~\eqref{eq:filt_equal} with the parameter in the place of the
   temperature and the two families in the place of the two phases.
-  Along the line $\hfield^\star(T)$ the jumps
-  $\Delta\lds:=\lds_+-\lds_-$ and $\Delta a:=a_+-a_-$ obey the
-  Clausius--Clapeyron relation\footnote{The Gibbs relation of each family,
-  $T\,d\lds_\pm=d\varepsilon_*^{\pm}+a_\pm\,d\hfield$
-  (Eq.~\eqref{eq:filt_gibbs_k}), gives for the jumps
-  $T\,d\Delta\lds=d\Delta\varepsilon+\Delta a\,d\hfield$. The differential
-  of Eq.~\eqref{eq:filt_equalh}, $T\,\Delta\lds=\Delta\varepsilon$, is
-  $T\,d\Delta\lds+\Delta\lds\,dT=d\Delta\varepsilon$. The difference of the
-  two is $\Delta\lds\,dT=-\Delta a\,d\hfield$.}
-  \begin{equation}\label{eq:filt_clausius}
-    \frac{dT}{d\hfield}\bigg|_{\hfield^\star(T)}=-\frac{\Delta a}{\Delta\lds} .
-  \end{equation}
 \item \emph{Continuous.} Let the two graphs have the same slope at
   $\varepsilon_\times$. The thermal energy passes through $\varepsilon_\times$
   at the value $\hfield^\star$ at which this slope is $1/T$; there
@@ -1935,8 +1769,8 @@ Two instances are the following.
     +|\hfield|\,\frac{\partial\lds_+}{\partial\hfield}\bigg|_{\varepsilon,\,\hfield=0}+O(\hfield^{2}) :
   \]
   the \lndos{} has a kink in the field at $\hfield^\star=0$, at every energy
-  at which $\partial\lds_+/\partial\hfield\neq0$ (Fig.~\ref{fig:families}b). This is case~(d) with a
-  curve of non-analytic points parallel to the energy axis. By
+  at which $\partial\lds_+/\partial\hfield\neq0$ (Fig.~\ref{fig:families}b). This is case~(d) with
+  $\lds$ non-analytic at the same $\hfield^\star$ for a range of energies. By
   Eq.~\eqref{eq:filt_dwdh} the conjugate density is $a=\pm \magn_{\rm s}$ for
   $\hfield\to0^{\pm}$, with the spontaneous value
   $\magn_{\rm s}(T):=T\,\partial\lds_+/\partial\hfield|_{\varepsilon_*(T),\,\hfield=0}\ge0$.
@@ -2055,8 +1889,7 @@ nothing singular.
 Eq.~\eqref{eq:filt_legendre} turns an assumption on the form of
 $\lds$, i.e.\ on the many-body level count on the
 logarithmic scale, into a statement on the observables; conversely, an
-observed power law or scaling form is a statement on the level count
-(Section~\ref{sec:large_inverse}).
+observed power law or scaling form is a statement on the level count.
 In the homogeneity assumptions of this section the arguments of $\lds$ are
 always dimensionless numbers.\footnote{The energy is measured in units of a
 coupling $J$ of the Hamiltonian, and the size $V$ is the number of
@@ -2133,8 +1966,8 @@ to leading order in $\delta\varepsilon$ (Eq.~\eqref{eq:tools_hom1}). In terms
 of the level count,
 $\cN(\enrg)\asymp\exp[V\lds_0+V\cA\,((\enrg-\enrg_0)/V)^{\sigma}]$: it grows
 above the ground state as a stretched exponential of the
-energy. The meaning of ``to leading order'' is made precise in
-Appendix~\ref{sec:tools_power}.
+energy.\footnote{The meaning of ``to leading order'' is made precise in
+Appendix~\ref{sec:tools_power}.}
 \end{assumption}
 The amplitude and the exponent are positive because $\cN$ is non-decreasing.
 The homogeneity is a property of the singular part: the regular part $\lds_0$
@@ -2227,8 +2060,7 @@ $\delta\varepsilon_*$; eliminating $T$,
 \end{equation}
 which is Eq.~\eqref{eq:filt_stretched}. The parametric relation
 $\lds(u-\mu n)=S/V$ holds at every temperature and returns the concave hull of
-$\lds$: the \lndos{} is measured by calorimetry
-(Eq.~\eqref{eq:filt_calorimetry}). In the mathematical
+$\lds$: the \lndos{} is measured by calorimetry. In the mathematical
 literature the equivalence of $\ln\cN\simeq B(\enrg-\enrg_0)^{\sigma}$ and
 $\ln\Xi+\beta\enrg_0\propto T^{\kappa}$ is Kohlbecker's Tauberian
 theorem\footnote{A \emph{Tauberian theorem} infers the asymptotic form of a
@@ -4028,17 +3860,18 @@ thermal energy at the freezing temperature
 $T_f=J$~\cite{SherringtonKirkpatrick1975}, and differ below $\varepsilon_c$.
 
 \paragraph{Numerical determination of the \lndos.} The \lndos{} of the
-samples is obtained from their thermodynamics by the method of
-Section~\ref{sec:large_inverse}. For each sample of the couplings the
+samples is obtained from their thermodynamics. For each sample of the couplings the
 energy per site $u(T)$, the heat capacity
 $c_\mu=\Var(\hat H)/VT^{2}$ and the distribution $P(q)$ of the overlap
 $q=V^{-1}\sum_ix_i^{(1)}x_i^{(2)}$ of two independent copies are computed by
 Monte Carlo sampling at the inverse temperatures
 $\beta J=0.1,0.2,\dots,4.0$, with exchanges of the configurations between
 neighbouring temperatures~\cite{HukushimaNemoto1996}, and averaged over
-$800$, $480$ and $300$ samples for $V=32$, $64$ and $128$. Since
-$\lds=\ln2$ at $\varepsilon=0$, which is the thermal energy for
-$\beta\to0$, Eq.~\eqref{eq:filt_calorimetry} takes the form
+$800$, $480$ and $300$ samples for $V=32$, $64$ and $128$. The slope of $\lds$ at the thermal energy $u(\beta)$ is $\beta$
+(Eq.~\eqref{eq:filt_stat}), and $\lds=\ln2$ at $\varepsilon=0$, which is the
+thermal energy for $\beta\to0$. Hence
+$\lds(u(\beta))=\ln2+\int_0^{\beta}\beta'\,du(\beta')$, and an integration by
+parts gives
 \[
   \lds\big(u(\beta)\big)=\ln2+\beta\,u(\beta)-\int_0^{\beta}d\beta'\,u(\beta') ,
 \]
@@ -4362,8 +4195,7 @@ at which the slope of $\lds$ is $1/T$, and every thermodynamic quantity is a
 function of $\lds$ and of its derivatives at that energy
 (Table~\ref{tab:relations}): the thermodynamic potentials and observables
 are images of the spectrum at the energy that the temperature selects, and
-their measurement is a determination of $\lds$ at that energy
-(Section~\ref{sec:large_inverse}). The thermodynamic potential is non-analytic
+their measurement is a determination of $\lds$ at that energy. The thermodynamic potential is non-analytic
 only where $\lds$ is non-analytic or has zero curvature at $\varepsilon_*$,
 where $\varepsilon_*$ jumps, or where $\varepsilon_0(\hfield)$ is non-analytic
 (Section~\ref{sec:transitions}). The exponents and the scaling functions of
@@ -4412,10 +4244,15 @@ instance.
 \section{Thermodynamic quantities as derivatives of the partition function}
 \label{app:derivatives}
 
-This appendix derives the exact relations of a finite system summarised in
-Section~\ref{sec:filt_summary}: the energy, the entropy and the heat
-capacity, and the static response to fields, including the susceptibility
-at a wave vector $\mathbf q$.
+This appendix derives the exact relations of a finite system that express
+the equilibrium quantities as derivatives of $\ln\Xi$, i.e.\ as pairings of
+$\rho$ or of its derivatives with the Boltzmann factor: the energy, the
+entropy and the heat capacity, and the static response to fields, including
+the susceptibility at a wave vector $\mathbf q$. Only the \emph{static}
+response is considered in this article: the derivative of an equilibrium
+mean with respect to a field that does not depend on time. The response to
+a time-dependent field requires the quantum theory of linear response and
+is not needed here.
 
 \subsection{Energy, entropy and heat capacity}
 \label{sec:filt_mb}
