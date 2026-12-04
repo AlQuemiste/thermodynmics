@@ -3122,10 +3122,12 @@ treated: a finite number of competing states, and a number of ground states
 that is exponential in the size.
 
 \begin{figure}[htbp]
-  % s_0 blue and solid, s_1 red and dashed, common tangent yellow
+  % s_0 blue and solid, s_1 red and dashed, common tangent yellow;
+  % grey band: the logdos, the larger of the two (crossing at 0.752)
 \centering
 \tikzset{
-  ldsgraph/.style={>=Stealth,font=\small,x=1.6cm,y=1.6cm},
+  ldsgraph/.style={>=Stealth,font=\small,x=2.4cm,y=2.4cm},
+  band/.style={line width=5pt,black!22,line join=round,line cap=round},
   lds/.style={very thick,figblue},
   edge/.style={line width=1pt,figyellow},
   guide/.style={thin,dotted,black!60},
@@ -3139,22 +3141,35 @@ that is exponential in the size.
   \draw[->] (-0.15,0) -- (2.5,0) node[below left]{$\delta\varepsilon$};
   \draw[->] (0,-0.1) -- (0,1.5) node[above]{$\lds$};
   % common tangent: touches 0.55 sqrt(x) at x1 and 0.95 sqrt(x-0.5) at x2 with equal slope
-  \draw[edge] (-0.1,0.083) -- (2.4,1.452);
-  \draw[lds,domain=0:2.3,samples=50,smooth] plot (\x,{0.55*sqrt(\x)});
+  \draw[band] plot[variable=\t,domain=0:1,samples=40,smooth] ({0.752*\t*\t},{0.55*sqrt(0.752)*\t})
+    -- plot[variable=\t,domain=0.3742:1,samples=40,smooth] ({0.5+1.8*\t*\t},{0.95*sqrt(1.8)*\t});
+  \draw[edge] (0.252,0.276) -- (1.252,0.824);
+  \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({2.3*\t*\t},{0.55*sqrt(2.3)*\t});
   \draw[alt,variable=\t,domain=0:1,samples=60,smooth] plot ({0.5+1.8*\t*\t},{0.95*sqrt(1.8)*\t});
   \fill (0.252,0.276) circle (1.4pt);
   \fill (1.252,0.824) circle (1.4pt);
+  \draw[guide] (0.252,0) -- (0.252,0.276);
+  \draw[guide] (1.252,0) -- (1.252,0.824);
   \node[lbl,below] at (0.5,0) {$\delta_1$};
+  \node[lbl,below] at (0.252,0) {$\varepsilon_-$};
+  \node[lbl,below] at (1.252,0) {$\varepsilon_+$};
   \node[lbl,anchor=west] at (2.32,0.834) {$\lds_0$};
   \node[lbl,anchor=west] at (2.32,1.24) {$\lds_1$};
-  \node[lbl,anchor=south east] at (1.05,0.85) {slope $1/T_\times$};
+  \node[lbl,anchor=south] (st) at (0.55,0.9) {slope $1/T_\times$};
+  \draw[leader] (st.south) -- (0.75,0.57);
+  \node[lbl,anchor=north west] (sl) at (1.5,0.62) {$\lds=\max(\lds_0,\lds_1)$};
+  \draw[leader] (sl.north west) -- (1.62,1.0);
 \end{tikzpicture}
 \caption{Two competing families of levels above the ground state: $\lds_0$
 (blue, solid) built on the ground state, and $\lds_1$ (red, dashed), of
 larger amplitude, built on a state that lies higher by $\delta_1$. The
-\lndos{} is the larger of the two. The common tangent of slope
-$1/T_\times$ (yellow) is a discontinuous transition
-between the two orders, Eq.~\eqref{eq:filt_compete}.}
+\lndos{} $\lds$ (grey band) is the larger of the two,
+Eq.~\eqref{eq:filt_compete}: that of the family~$0$ at low energies and
+that of the family~$1$ at high energies. The common tangent of slope
+$1/T_\times$ (yellow) touches the two graphs at $\varepsilon_-$ and
+$\varepsilon_+$: at $T_\times$ the thermal energy jumps from
+$\varepsilon_-$ to $\varepsilon_+$, a discontinuous transition between the
+two orders.}
 \label{fig:frustration}
 \end{figure}
 
