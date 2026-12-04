@@ -3948,7 +3948,9 @@ $(2,\tfrac32)$.
 \subsection{The Sherrington--Kirkpatrick spin glass}
 \label{sec:ex_sk}
 
-This example illustrates Section~\ref{sec:disorder}. In the Sherrington--Kirkpatrick
+This example illustrates Sections~\ref{sec:frustration}
+and~\ref{sec:disorder}: the formation of a glass as a property of the level
+count of a sample. In the Sherrington--Kirkpatrick
 model~\cite{SherringtonKirkpatrick1975}, \cite[Sec.~13.4.3]{Plischke},
 $\hat H=-\sum_{i<j}J_{ij}\,x_ix_j$ with $x_i=\pm1$ on $V$ sites, every pair
 of sites is coupled by an independent Gaussian random variable $J_{ij}$ of
@@ -3956,40 +3958,124 @@ zero mean and variance $J^{2}/V$. The energy of a given configuration is
 then a Gaussian random variable of zero mean and variance
 $\sum_{i<j}J^{2}/V\simeq VJ^{2}/2$, and the number of levels per unit
 energy, averaged over the couplings, is that of the $2^{V}$ configurations
-times this Gaussian, $2^{V}(\pi VJ^{2})^{-1/2}\,e^{-\enrg^{2}/VJ^{2}}$. To
-logarithmic accuracy, and with Eqs.~\eqref{eq:filt_stat}
-and~\eqref{eq:filt_curvmain},
+times this Gaussian, $2^{V}(\pi VJ^{2})^{-1/2}\,e^{-\enrg^{2}/VJ^{2}}$. The
+logarithm of the average count (Section~\ref{sec:disorder}) and, by
+Eqs.~\eqref{eq:filt_stat} and~\eqref{eq:filt_curvmain}, the thermodynamics
+that it would give are
 \begin{equation}\label{eq:filt_sk}
-  \lds(\varepsilon)=\Big[\ln2-\frac{\varepsilon^{2}}{J^{2}}\Big] ,
+  \lds_{\rm av}(\varepsilon)=\ln2-\frac{\varepsilon^{2}}{J^{2}} ,
   \qquad
   \varepsilon_*=-\frac{J^{2}}{2T} ,\qquad
   c_\mu=\frac{J^{2}}{2T^{2}} :
 \end{equation}
-a \lndos{} of constant curvature. This is the thermodynamics of the model
-above the freezing temperature
-$T_f=J$~\cite{SherringtonKirkpatrick1975}, i.e.\ Eq.~\eqref{eq:filt_sk}
-is the \lndos{} of almost every sample for
-$\varepsilon_c\le\varepsilon\le0$, with
-$\varepsilon_c:=\varepsilon_*(T_f)=-J/2$. Below $\varepsilon_c$ the level
-count of a sample is smaller than the average count. Three
-properties of the spectrum below $\varepsilon_c$ follow from the known
-solution. First, the heat capacity is continuous at $T_f$ and its slope
-jumps; this is a non-analytic term of third order on one side of
-$\varepsilon_c$, subleading to the curvature of Eq.~\eqref{eq:filt_sk}:
-$2-\alpha=\sigma=3$ in Eq.~\eqref{eq:filt_critexp2}. Second, the lower
-edge lies at
-$\varepsilon_0\simeq-0.763\,J$~\cite{Parisi1979,CrisantiRizzo2002}, above
-the energy $-J\sqrt{\ln2}\simeq-0.833\,J$ at which Eq.~\eqref{eq:filt_sk}
-vanishes: the low-lying levels are fewer than the average count. Third,
-at low temperature the distribution of the local fields
-$\sum_jJ_{ij}x_j$, whose magnitude is half the energy required to reverse
-the spin at the site $i$, vanishes linearly at zero
-field~\cite{TAP1977}. In the terms of Eq.~\eqref{eq:filt_tls} this is
-$\theta=2$, i.e.\ $c_\mu\propto T^{2}$ and
-$\lds\propto(\delta\varepsilon)^{2/3}$, without a residual
-entropy~\cite{CrisantiRizzo2002}. The non-negativity of $\lds$
-(Section~\ref{sec:large_ext}) is a criterion for approximate solutions:
-the replica-symmetric solution has $S/V<0$ at
+a \lndos{} of constant curvature, with the inverse curvature
+$-1/\lds_{\varepsilon\varepsilon}=J^{2}/2$. By Eq.~\eqref{eq:filt_annealed}
+the \lndos{} of a sample satisfies $\lds\le\lds_{\rm av}$. The two are equal
+for $\varepsilon_c\le\varepsilon\le0$ with $\varepsilon_c=-J/2$, the
+thermal energy at the freezing temperature
+$T_f=J$~\cite{SherringtonKirkpatrick1975}, and differ below $\varepsilon_c$.
+
+\paragraph{Numerical determination of the \lndos.} The \lndos{} of the
+samples is obtained from their thermodynamics by the method of
+Section~\ref{sec:large_inverse}. For each sample of the couplings the
+energy per site $u(T)$, the heat capacity
+$c_\mu=\Var(\hat H)/VT^{2}$ and the distribution $P(q)$ of the overlap
+$q=V^{-1}\sum_ix_i^{(1)}x_i^{(2)}$ of two independent copies are computed by
+Monte Carlo sampling at the inverse temperatures
+$\beta J=0.1,0.2,\dots,3.2$, with exchanges of the configurations between
+neighbouring temperatures~\cite{HukushimaNemoto1996}, and averaged over
+$800$, $480$ and $300$ samples for $V=32$, $64$ and $128$. Since
+$\lds=\ln2$ at $\varepsilon=0$, which is the thermal energy for
+$\beta\to0$, Eq.~\eqref{eq:filt_calorimetry} takes the form
+\[
+  \lds\big(u(\beta)\big)=\ln2+\beta\,u(\beta)-\int_0^{\beta}d\beta'\,u(\beta') ,
+\]
+and the inverse curvature at the energy $u(T)$ is $T^{2}c_\mu(T)$
+(Eq.~\eqref{eq:filt_curvmain}). A repetition with the same samples and a quarter of the Monte Carlo steps
+changes $u$ by less than $10^{-4}J$ and $c_\mu$ and the mean of $q^{2}$ by
+less than $3\times10^{-4}$ at every temperature, so that the averages are
+those of equilibrium; the statistical error, from the variation between
+the samples, is $10^{-3}J$ for $u$ at the lowest temperatures.
+The results are shown in Fig.~\ref{fig:sk}.
+
+\begin{figure}[htbp]
+\centering
+\tikzset{
+  lds/.style={very thick,figblue},
+  edge/.style={line width=1pt,figyellow},
+  guide/.style={thin,dotted,black!60},
+  alt/.style={very thick,figred,dashed},
+  third/.style={line width=1pt,figyellow},
+  lbl/.style={font=\scriptsize,text=black},
+}
+\input{fig_sk.tex}
+\caption{The \lndos{} of the Sherrington--Kirkpatrick model from the
+thermodynamics of its samples.
+(a)~$\lds(\varepsilon)$ for $V=128$ (blue, solid) and $V=32$ (yellow,
+solid), and the logarithm of the average count,
+Eq.~\eqref{eq:filt_sk} (red, dashed), which vanishes at
+$-J\sqrt{\ln2}$; $\varepsilon_c=-J/2$, and the dot marks the lower edge
+$\varepsilon_0\simeq-0.763\,J$ for $V\to\infty$.
+(b)~The inverse curvature $-1/\lds_{\varepsilon\varepsilon}=T^{2}c_\mu$
+for $V=128$ (blue, solid), $64$ (red, dashed) and $32$ (yellow, solid);
+the dotted line is the value $J^{2}/2$ of Eq.~\eqref{eq:filt_sk}.
+(c)~The distribution of the overlap of two copies for $V=128$, above
+$T_f$ (red, dashed) and below it (blue, solid).}
+\label{fig:sk}
+\end{figure}
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Above $\varepsilon_c$.} The \lndos{} of the samples agrees with
+  $\lds_{\rm av}$: at $T=2J$, $\lds=0.631$ for $V=128$ against
+  $\lds_{\rm av}=0.632$ at the same energy, and the inverse curvature is
+  $0.49\,J^{2}$ against $J^{2}/2$ (Fig.~\ref{fig:sk}a,b). The level
+  count of a sample is the average count.
+\item \emph{Below $\varepsilon_c$.} The \lndos{} falls below
+  $\lds_{\rm av}$, and the difference grows towards the lower edge: at
+  $T=J/2$, $\lds=0.191$ at $\varepsilon=-0.677\,J$ against
+  $\lds_{\rm av}=0.234$, and at $T=0.31\,J$, $\lds=0.093$ at
+  $\varepsilon=-0.718\,J$ against $0.178$. The levels of a typical
+  sample at these energies are fewer than the average count by the factor
+  $e^{-V(\lds_{\rm av}-\lds)}$; the average is carried by rare samples.
+\item \emph{Curvature.} The inverse curvature leaves the value $J^{2}/2$ at
+  $\varepsilon_c$ and decreases towards the lower edge
+  (Fig.~\ref{fig:sk}b). For $V\to\infty$ it is continuous at
+  $\varepsilon_c$ with a change of slope~\cite{SherringtonKirkpatrick1975}:
+  the heat capacity is continuous at $T_f$ and its slope jumps. This is a
+  non-analytic term of third order on one side of $\varepsilon_c$,
+  subleading to the curvature of Eq.~\eqref{eq:filt_sk}:
+  $2-\alpha=\sigma=3$ in Eq.~\eqref{eq:filt_critexp2}. At a finite size the
+  change of slope is rounded over an interval of energies that narrows with
+  increasing $V$ (Section~\ref{sec:filt_size}).
+\item \emph{Lower edge.} For $V\to\infty$ the lower edge lies at
+  $\varepsilon_0\simeq-0.763\,J$~\cite{Parisi1979,CrisantiRizzo2002}, above
+  the energy $-J\sqrt{\ln2}\simeq-0.833\,J$ at which $\lds_{\rm av}$
+  vanishes. The thermal energy at the lowest temperature of the samples,
+  $-0.718\,J$ for $V=128$ and $-0.667\,J$ for $V=32$, approaches it from
+  above with increasing size.
+\item \emph{Families.} Above $T_f$ the overlap of two copies has a single
+  value, $q=0$, with a width $\propto V^{-1/2}$ at a finite size. Below
+  $T_f$ its distribution extends over the whole interval between two
+  maxima at $\pm q_1$ (Fig.~\ref{fig:sk}c; the two signs are due to the
+  symmetry $x\to-x$): the equilibrium weight is divided among families of
+  levels with finite weights, and the families are themselves divided at
+  every scale of the overlap~\cite{Parisi1983}. In the terms of
+  Section~\ref{sec:frustration}, the number of the families that carry the
+  weight is not exponential in the size, $\Sigma=0$ at the thermal energy,
+  and $\lds$ is that of the levels within the families; the energy
+  $\varepsilon_c$ at which $\lds$ separates from $\lds_{\rm av}$ is the
+  energy below which more than one family is a maximiser of
+  Eq.~\eqref{eq:filt_smax}.
+\item \emph{Low temperature.} The distribution of the local fields
+  $\sum_jJ_{ij}x_j$, whose magnitude is half the energy required to reverse
+  the spin at the site $i$, vanishes linearly at zero
+  field~\cite{TAP1977}. In the terms of Eq.~\eqref{eq:filt_tls} this is
+  $\theta=2$, i.e.\ $c_\mu\propto T^{2}$ and
+  $\lds\propto(\delta\varepsilon)^{2/3}$, without a residual
+  entropy~\cite{CrisantiRizzo2002}.
+\end{itemize}
+The non-negativity of $\lds$ (Section~\ref{sec:large_ext}) is a criterion
+for approximate solutions: the replica-symmetric solution has $S/V<0$ at
 $T=0$~\cite{SherringtonKirkpatrick1975}, \cite[Sec.~13.4.3]{Plischke}, and
 therefore corresponds to no spectrum.
 
