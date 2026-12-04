@@ -91,12 +91,14 @@ the thermodynamic potential as an envelope of straight lines
 Hamiltonians, for which the many-body filters reduce to single-particle
 ones (Section~\ref{app:quadratic}), and the Lifshitz transition, whose
 exponents the main text states without derivation
-(Section~\ref{app:lifshitz}). Three further sections, on quantum spin
+(Section~\ref{app:lifshitz}). Four further sections, on quantum spin
 liquids (Section~\ref{sec:spinliquids}), on the sum of delta functions
 that encodes a spectrum and its limit for large size
-(Section~\ref{sec:deltas}), and on the level count of
+(Section~\ref{sec:deltas}), on the level count of
 Goldstone modes and of degenerate manifolds of wave vectors
-(Section~\ref{sec:goldstone}), are not used by the main text. Sections, equations and propositions of
+(Section~\ref{sec:goldstone}), and on the exact \lndos{} of the
+two-dimensional Ising model (Section~\ref{sec:ex_ising2d}), are not used
+by the main text. Sections, equations and propositions of
 the supplement are numbered with the prefix S; numbers without it refer to
 the main text, whose notation is used throughout.
 
@@ -3020,6 +3022,78 @@ it. Conversely, $\rho(\enrg)$ alone does not identify the modes (acoustic
 phonons and antiferromagnetic magnons both give $c\sim T^{3}$); that
 requires the dependence of $\rho$ on the field that couples to them.
 %% ------------- END OF THE SECTION ON GOLDSTONE MODES -------------
+
+\section{The two-dimensional Ising model: an exact \lndos}
+\label{sec:ex_ising2d}
+
+This section illustrates Sections~\ref{M-sec:filt_critical}
+and~\ref{M-sec:filt_nonpower} with a \lndos{} that is known exactly, at a
+finite size and for $V\to\infty$. For the Ising model on the square lattice
+of $V=L^{2}$ sites with periodic boundary conditions,
+$\hat H=-J\sum_{\langle ij\rangle}x_ix_j$, the levels are
+$\enrg_k=-2JV+4Jk$, $k=0,\dots,V$, and their degeneracies $g_k$ are the
+coefficients of the partition function $\Xi=\sum_kg_k\,e^{-\beta\enrg_k}$,
+which is known in closed form~\cite{Kaufman1949}; the integers $g_k$ follow
+from it exactly~\cite{Beale1996}. For $V\to\infty$ Onsager's
+solution~\cite{Onsager1944} gives $u(T)$ and $S(T)/V$; by
+Eq.~\eqref{M-eq:filt_SI} the graph of $\lds$ is the curve $(u(T),S(T)/V)$, and
+its curvature is $\lds_{\varepsilon\varepsilon}=-1/T^{2}c_\mu$
+(Eq.~\eqref{M-eq:filt_curvmain}). Both are shown in Fig.~\ref{fig:ising2d}.
+
+\begin{figure}[htbp]
+\centering
+\tikzset{
+  lds/.style={very thick,figblue},
+  edge/.style={line width=1pt,figyellow},
+  guide/.style={thin,dotted,black!60},
+  alt/.style={very thick,figred,dashed},
+  third/.style={line width=1pt,figyellow},
+  lbl/.style={font=\scriptsize,text=black},
+}
+\input{fig_ising2d}
+\caption{The \lndos{} of the two-dimensional Ising model.
+(a)~$\lds(\varepsilon)$ for $V\to\infty$ (blue) and from the exact level
+count of the lattice with $L=64$ (circles); the tangent at
+$\varepsilon_c=-\sqrt2\,J$ (yellow) has the slope $1/T_c$.
+(b)~The curvature $-\lds_{\varepsilon\varepsilon}$ for $V\to\infty$ (blue,
+solid), which vanishes at $\varepsilon_c$, and from the second difference of
+the exact $\ln g_k$ for $L=64$ (yellow, solid) and $L=32$ (red, dashed).
+(c)~The inverse curvature $-1/\lds_{\varepsilon\varepsilon}=T^{2}c_\mu$ for
+$V\to\infty$ against $\ln(J/|\delta\varepsilon|)$, above (blue, solid) and
+below (red, dashed) $\varepsilon_c$; the dotted line has the slope $8/\pi$
+of Eq.~\eqref{eq:ising2d_log}.}
+\label{fig:ising2d}
+\end{figure}
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Regular part.} The \lndos{} rises from $\lds=0$ at the lower
+  edge $\varepsilon_0=-2J$ to $\ln2$ at $\varepsilon=0$; the count of the
+  lattice with $L=64$ agrees with the limit within the size of the symbols
+  (Fig.~\ref{fig:ising2d}a). The critical energy is
+  $\varepsilon_c=-\sqrt2\,J$, where the slope is
+  $1/T_c=\ln(1+\sqrt2)/2J$ and $\lds_c\simeq0.3065$.
+\item \emph{Singular part.} The curvature vanishes at the single energy
+  $\varepsilon_c$ (Fig.~\ref{fig:ising2d}b), as required for a divergent
+  heat capacity (Section~\ref{M-sec:transitions}). Near $T_c$,
+  $c_\mu\simeq(8/\pi)(J/T_c)^{2}\ln(1/|t|)$~\cite{Onsager1944}, so that by
+  Eq.~\eqref{M-eq:filt_curvmain}, to leading logarithmic order,
+  \begin{equation}\label{eq:ising2d_log}
+    -\frac{1}{\lds_{\varepsilon\varepsilon}}\simeq\frac{8J^{2}}{\pi}\,\ln\frac{J}{|\delta\varepsilon|} ,
+    \qquad
+    \lds_{\rm sing}\simeq-\frac{\pi}{16J^{2}}\,\frac{(\delta\varepsilon)^{2}}{\ln(J/|\delta\varepsilon|)} :
+  \end{equation}
+  the marginal case $\sigma=2$ with a logarithm
+  (Section~\ref{M-sec:filt_nonpower}), with the same amplitude on both sides
+  of $\varepsilon_c$. The slope $8/\pi$ is approached slowly
+  (Fig.~\ref{fig:ising2d}c), the corrections being of the relative order
+  $\ln\ln(J/|\delta\varepsilon|)/\ln(J/|\delta\varepsilon|)$.
+\item \emph{Finite size.} At a finite size the curvature does not vanish:
+  it has a minimum above $\varepsilon_c$, $-J^{2}\lds_{\varepsilon\varepsilon}=0.074$
+  at $\varepsilon=-1.37J$ for $L=32$ and $0.070$ at $-1.39J$ for $L=64$,
+  which decreases slowly with the size and moves towards $\varepsilon_c$
+  (Fig.~\ref{fig:ising2d}b): the rounding of Section~\ref{M-sec:filt_size},
+  seen directly in the level count.
+\end{itemize}
 
 \bibliographystyle{plain}
 \bibliography{thermo_dos}
