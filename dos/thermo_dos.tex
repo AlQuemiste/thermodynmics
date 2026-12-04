@@ -3664,9 +3664,11 @@ $(\delta\varepsilon)^{\theta/(\theta+1)}$ for a power-law $P(\Delta)$.}
   magnets in which rare, weakly coupled spins or regions dominate the
   response at low temperature.}~\cite{BhattLee1982,Griffiths1969}): power
   laws without a critical point and without universality. The
-  Sherrington--Kirkpatrick spin glass, in which the distribution of the
-  local fields vanishes linearly ($\theta=2$), is worked out in
-  Section~\ref{sec:ex_sk}.
+  Sherrington--Kirkpatrick spin glass is a case of two-level systems that
+  are not independent: the distribution of the splittings is linear
+  ($\theta=2$), the exponents are those of Eq.~\eqref{eq:filt_tls}, and the
+  coefficient of the heat capacity is larger than that of independent
+  systems (Section~\ref{sec:ex_sk}).
 \item \emph{Stability of a critical point.} Let the disorder shift the local
   value of $t$ by independent random amounts of variance $w^{2}$. Over the
   $V_c\sim|t|^{-\nu_*}$ components of Section~\ref{sec:filt_size} the mean
@@ -4030,7 +4032,7 @@ energy per site $u(T)$, the heat capacity
 $c_\mu=\Var(\hat H)/VT^{2}$ and the distribution $P(q)$ of the overlap
 $q=V^{-1}\sum_ix_i^{(1)}x_i^{(2)}$ of two independent copies are computed by
 Monte Carlo sampling at the inverse temperatures
-$\beta J=0.1,0.2,\dots,3.2$, with exchanges of the configurations between
+$\beta J=0.1,0.2,\dots,4.0$, with exchanges of the configurations between
 neighbouring temperatures~\cite{HukushimaNemoto1996}, and averaged over
 $800$, $480$ and $300$ samples for $V=32$, $64$ and $128$. Since
 $\lds=\ln2$ at $\varepsilon=0$, which is the thermal energy for
@@ -4041,7 +4043,7 @@ $\beta\to0$, Eq.~\eqref{eq:filt_calorimetry} takes the form
 and the inverse curvature at the energy $u(T)$ is $T^{2}c_\mu(T)$
 (Eq.~\eqref{eq:filt_curvmain}). A repetition with the same samples and a quarter of the Monte Carlo steps
 changes $u$ by less than $10^{-4}J$ and $c_\mu$ and the mean of $q^{2}$ by
-less than $3\times10^{-4}$ at every temperature, so that the averages are
+less than $6\times10^{-4}$ at every temperature, so that the averages are
 those of equilibrium; the statistical error, from the variation between
 the samples, is $10^{-3}J$ for $u$ at the lowest temperatures.
 The results are shown in Fig.~\ref{fig:sk}.
@@ -4068,7 +4070,15 @@ $\varepsilon_0\simeq-0.763\,J$ for $V\to\infty$.
 for $V=128$ (blue, solid), $64$ (red, dashed) and $32$ (yellow, solid);
 the dotted line is the value $J^{2}/2$ of Eq.~\eqref{eq:filt_sk}.
 (c)~The distribution of the overlap of two copies for $V=128$, above
-$T_f$ (red, dashed) and below it (blue, solid).}
+$T_f$ (red, dashed) and below it (blue, solid).
+(d)~The distribution of the local fields $h_i=|\sum_jJ_{ij}x_j|$ in the
+configurations that are stable against the reversal of every single spin;
+dotted: linear fit for $0.1<h/J<0.7$, $V=128$.
+(e)~$c_\mu/T^{2}$; dotted: the value for independent two-level systems
+with the distribution of~(d), Eq.~\eqref{eq:filt_tls}.
+(f)~$\lds$ against $(\delta\varepsilon)^{2/3}$, with $\delta\varepsilon$
+measured from the lowest level found in each sample; dotted: straight line
+through the origin and the point of the lowest temperature for $V=128$.}
 \label{fig:sk}
 \end{figure}
 
@@ -4081,8 +4091,8 @@ $T_f$ (red, dashed) and below it (blue, solid).}
 \item \emph{Below $\varepsilon_c$.} The \lndos{} falls below
   $\lds_{\rm av}$, and the difference grows towards the lower edge: at
   $T=J/2$, $\lds=0.191$ at $\varepsilon=-0.677\,J$ against
-  $\lds_{\rm av}=0.234$, and at $T=0.31\,J$, $\lds=0.093$ at
-  $\varepsilon=-0.718\,J$ against $0.178$. The levels of a typical
+  $\lds_{\rm av}=0.234$, and at $T=J/4$, $\lds=0.066$ at
+  $\varepsilon=-0.725\,J$ against $0.167$. The levels of a typical
   sample at these energies are fewer than the average count by the factor
   $e^{-V(\lds_{\rm av}-\lds)}$; the average is carried by rare samples.
 \item \emph{Curvature.} The inverse curvature leaves the value $J^{2}/2$ at
@@ -4098,9 +4108,10 @@ $T_f$ (red, dashed) and below it (blue, solid).}
 \item \emph{Lower edge.} For $V\to\infty$ the lower edge lies at
   $\varepsilon_0\simeq-0.763\,J$~\cite{Parisi1979,CrisantiRizzo2002}, above
   the energy $-J\sqrt{\ln2}\simeq-0.833\,J$ at which $\lds_{\rm av}$
-  vanishes. The thermal energy at the lowest temperature of the samples,
-  $-0.718\,J$ for $V=128$ and $-0.667\,J$ for $V=32$, approaches it from
-  above with increasing size.
+  vanishes. The lowest level found in the samples, averaged over
+  the samples, is $-0.687\,J$, $-0.716\,J$ and $-0.734\,J$ for $V=32$, $64$
+  and $128$, and approaches it from above with increasing size; the thermal
+  energy at $T=J/4$ is $-0.725\,J$ for $V=128$.
 \item \emph{Families.} Above $T_f$ the overlap of two copies has a single
   value, $q=0$, with a width $\propto V^{-1/2}$ at a finite size. Below
   $T_f$ its distribution extends over the whole interval between two
@@ -4114,13 +4125,45 @@ $T_f$ (red, dashed) and below it (blue, solid).}
   $\varepsilon_c$ at which $\lds$ separates from $\lds_{\rm av}$ is the
   energy below which more than one family is a maximiser of
   Eq.~\eqref{eq:filt_smax}.
-\item \emph{Low temperature.} The distribution of the local fields
-  $\sum_jJ_{ij}x_j$, whose magnitude is half the energy required to reverse
-  the spin at the site $i$, vanishes linearly at zero
-  field~\cite{TAP1977}. In the terms of Eq.~\eqref{eq:filt_tls} this is
-  $\theta=2$, i.e.\ $c_\mu\propto T^{2}$ and
-  $\lds\propto(\delta\varepsilon)^{2/3}$, without a residual
-  entropy~\cite{CrisantiRizzo2002}.
+\item \emph{Low temperature: coupled two-level systems.} In a
+  configuration that is stable against the reversal of every single spin,
+  the reversal of the spin at the site $i$ costs the energy
+  $\Delta_i=2h_i$, with the local field $h_i=|\sum_jJ_{ij}x_j|$: every site
+  is a system with two levels of splitting $\Delta_i$, as in
+  Section~\ref{sec:disorder}. Such configurations are obtained from the
+  equilibrium configurations at $T=J/4$ by reversing unstable spins until
+  none is left. The distribution of their local fields is linear at small
+  fields~\cite{TAP1977}, $P(h)\simeq a\,h/J^{2}$ with $a=0.45$ for $V=128$
+  (Fig.~\ref{fig:sk}d); its value at $h\to0$, $0.18/J$, $0.14/J$ and
+  $0.11/J$ for $V=32$, $64$ and $128$, decreases with the size. The density
+  of the splittings is therefore $P(\Delta)=a\,\Delta/4J^{2}$: $\theta=2$
+  and $P_2=a/4J^{2}$ in the notation of Eq.~\eqref{eq:filt_tls}.
+  \begin{itemize}\setlength{\itemsep}{0pt}
+  \item \emph{Exponent.} Eq.~\eqref{eq:filt_tls} with $\theta=2$ gives
+    $c_\mu\propto T^{2}$ and $\lds\propto(\delta\varepsilon)^{2/3}$, without
+    a residual entropy; this is the form of the solution for
+    $V\to\infty$~\cite{CrisantiRizzo2002}. In the samples with $V=128$,
+    $J^{2}c_\mu/T^{2}$ changes from $1.43$ to $1.57$ between $T=J/3$ and
+    $T=J/4$, while $c_\mu$ decreases by the factor $0.62$
+    (Fig.~\ref{fig:sk}e). The logarithmic slope
+    $d\ln\lds/d\ln\delta\varepsilon$ at $T=J/4$ is $0.46$, $0.51$ and
+    $0.56$ for $V=32$, $64$ and $128$ (Fig.~\ref{fig:sk}f): it increases
+    with the size towards $\tfrac23$, which is not yet reached at these
+    sizes and temperatures.
+  \item \emph{Amplitude.} For independent systems Eq.~\eqref{eq:filt_tls}
+    gives $c_\mu=6\,\etaD(3)\,P_2\,T^{2}=0.60\,T^{2}/J^{2}$. The measured
+    heat capacity is larger by the factor $2.6$ at $T=J/4$. The two-level
+    systems of this model are not independent: every spin is coupled to
+    every other one, the reversal of one spin changes the splittings of all
+    the others, and the low levels of a sample include the simultaneous
+    reversals of several spins, whose energy differs from the sum of the
+    $\Delta_i$ by the couplings among these spins and can be lower. The
+    count of independent systems underestimates the number of low levels.
+  \end{itemize}
+  The distribution of the splittings thus accounts for the form of $\lds$
+  at the lower edge, i.e.\ for the exponent $\sigma=\theta/(\theta+1)$, and
+  for the absence of a residual entropy, but not for the coefficient of the
+  power law when the systems are coupled.
 \end{itemize}
 The non-negativity of $\lds$ (Section~\ref{sec:large_ext}) is a criterion
 for approximate solutions: the replica-symmetric solution has $S/V<0$ at
@@ -4823,17 +4866,7 @@ $k<\sigma$ and diverges if $k>\sigma$, unless $\sigma$ is an integer. Hence
 $x^{\sigma}$ is analytic at $x=0$ only if $\sigma$ is a non-negative
 integer, and $|x|^{\sigma}$ only if $\sigma$ is an even integer. Near a point
 $x=0$ at which it is not analytic, every function considered in this note
-has the local form\footnote{Two classical expansions about a singular
-point are special cases. A \emph{Laurent series} is a series in integer
-powers $x^{k}$ that includes negative $k$; it describes an isolated
-singularity of a single-valued analytic function, e.g.\ a pole. A
-\emph{Puiseux series} is a series in the fractional powers $x^{k/n}$ with a
-fixed integer $n$; it describes the solutions of polynomial equations, and
-therefore the minimum of a polynomial $g$, which is why the exponents of
-mean-field theories are rational. Eq.~\eqref{eq:tools_local} with a rational
-$\sigma$ is the beginning of a Puiseux series. An irrational exponent or a
-logarithmic factor (Section~\ref{sec:tools_logs}) belongs to neither class;
-Eq.~\eqref{eq:tools_local} assumes only the leading singular term.}
+has the local form
 \begin{equation}\label{eq:tools_local}
   f(x)=\underbrace{f_0+f_1x+\tfrac12f_2x^{2}+\dots}_{\text{regular part}}
   +\underbrace{B_\pm|x|^{\sigma}\,[1+o(1)]}_{\text{singular part}} ,

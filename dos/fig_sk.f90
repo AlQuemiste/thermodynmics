@@ -8,11 +8,19 @@
 !!   fig_sk_mc mc   N n_samples n_therm n_meas seed   (parallel tempering)
 !!   fig_sk_mc enum N n_samples seed                  (exact enumeration, N <= 30)
 !!
-!! Both write, for beta = 0.1, 0.2, ..., 3.2, the averages over the samples of
+!! Both write, for beta = 0.1, 0.2, ..., 4.0, the averages over the samples of
 !! the energy per spin u, of the heat capacity per spin
 !! c = beta^2 (<E^2> - <E>^2)/N, and (mc only) of <q^2> and of the
 !! distribution P(q) of the overlap q = (1/N) sum_i x_i^(1) x_i^(2) of two
 !! independent copies with the same couplings.
+!!
+!! The mc mode also writes the distribution of the local fields
+!! h_i = |sum_j J_ij x_j| in configurations that are stable against the
+!! reversal of every single spin (x_i sum_j J_ij x_j > 0 for all i). These
+!! are obtained from the configurations at the lowest temperature, every
+!! quench_every steps, by reversing unstable spins until none is left. The
+!! lowest energy found in this way is written as an estimate of the lowest
+!! level of the sample.
 !!
 !! The Monte Carlo kernel (Metropolis sweep with local fields maintained
 !! incrementally, two copies per sample) follows skglass.f90; added are the
@@ -30,7 +38,9 @@
 module sk_thermo
   implicit none
   integer, parameter :: f64 = selected_real_kind(15), i64 = selected_int_kind(18)
-  integer, parameter :: nb = 32
+  integer, parameter :: nb = 40
+  integer, parameter :: nh = 80, quench_every = 200
+  real(f64), parameter :: dh = 0.05_f64
   real(f64), parameter :: dbeta = 0.1_f64
 
   type :: Rng
@@ -121,20 +131,49 @@ contains
     end do
   end subroutine sweep
 
+  ! Reversal of unstable spins until the configuration is stable against the
+  ! reversal of every single spin. The energy decreases at every reversal.
+  subroutine quench(n, coupling, spins, fields, energy)
+    integer, intent(in) :: n
+    real(f64), intent(in) :: coupling(n, n)
+    integer, intent(inout) :: spins(n)
+    real(f64), intent(inout) :: fields(n), energy
+    integer :: i
+    logical :: changed
+    do
+       changed = .false.
+       do i = 1, n
+          if (spins(i) * fields(i) < 0.0_f64) then
+             energy = energy + 2.0_f64 * spins(i) * fields(i)
+             fields = fields - 2.0_f64 * spins(i) * coupling(:, i)
+             spins(i) = -spins(i)
+             changed = .true.
+          end if
+       end do
+       if (.not. changed) exit
+    end do
+  end subroutine quench
+
   ! Parallel tempering for one sample. Returns the thermal averages of E, E^2,
   ! q^2 and the histogram of q at each beta, and the exchange rates.
-  subroutine sampleMC(n, n_therm, n_meas, seed, stream, e1, e2, q2, hist, rate)
+  subroutine sampleMC(n, n_therm, n_meas, seed, stream, e1, e2, q2, hist, rate, hfld, e_min)
     integer, intent(in) :: n, n_therm, n_meas, seed, stream
     real(f64), intent(out) :: e1(nb), e2(nb), q2(nb), hist(0:n, nb), rate(nb - 1)
+    real(f64), intent(out) :: hfld(0:nh - 1), e_min
 
     type(Rng) :: r
+    real(f64), allocatable :: fq(:)
+    integer, allocatable :: sq(:)
+    real(f64) :: eq
+    integer :: n_quench, j
     real(f64), allocatable :: coupling(:, :), fields(:, :, :)
     integer, allocatable :: spins(:, :, :)
     real(f64) :: energy(nb, 2), beta(nb), e, q
     integer :: slot(nb, 2), k, c, i, step, tmp, ov
     integer(i64) :: n_try, n_acc(nb - 1)
 
-    allocate(coupling(n, n), fields(n, nb, 2), spins(n, nb, 2))
+    allocate(coupling(n, n), fields(n, nb, 2), spins(n, nb, 2), fq(n), sq(n))
+    hfld = 0; e_min = huge(1.0_f64); n_quench = 0
     call rngSeed(r, seed, stream)
     call drawCouplings(r, n, coupling)
     do k = 1, nb
@@ -181,11 +220,26 @@ contains
           q2(k) = q2(k) + q * q
           hist((ov + n) / 2, k) = hist((ov + n) / 2, k) + 1.0_f64
        end do
+       if (mod(step, quench_every) == 0) then
+          do c = 1, 2
+             sq = spins(:, slot(nb, c), c)
+             fq = fields(:, slot(nb, c), c)
+             eq = energy(slot(nb, c), c)
+             call quench(n, coupling, sq, fq, eq)
+             e_min = min(e_min, eq)
+             n_quench = n_quench + 1
+             do i = 1, n
+                j = int(abs(fq(i)) / dh)
+                if (j < nh) hfld(j) = hfld(j) + 1.0_f64
+             end do
+          end do
+       end if
     end do
+    hfld = hfld / (max(n_quench, 1) * real(n, f64) * dh)
     e1 = e1 / n_meas; e2 = e2 / n_meas; q2 = q2 / n_meas; hist = hist / n_meas
     ! each pair of neighbours is tried on every second step, in both copies
     rate = real(n_acc, f64) / max(real(n_meas, f64), 1.0_f64)
-    deallocate(coupling, fields, spins)
+    deallocate(coupling, fields, spins, fq, sq)
   end subroutine sampleMC
 
   ! Exact enumeration of the 2^(n-1) configurations with x_n = +1 (the energy
@@ -249,7 +303,7 @@ program fig_sk
   character(len=32) :: mode, arg
   integer :: n, n_samples, n_therm, n_meas, seed, s, k, m
   real(f64), allocatable :: hist(:, :), h(:, :)
-  real(f64) :: e1(nb), e2(nb), q2(nb), rate(nb - 1), e_min
+  real(f64) :: e1(nb), e2(nb), q2(nb), rate(nb - 1), e_min, hf(0:nh - 1), hfld(0:nh - 1)
   real(f64) :: u(nb), u_sq(nb), cv(nb), cv_sq(nb), qq(nb), rr(nb - 1)
   real(f64) :: e0, e0_sq, beta, x, y
   logical :: mc
@@ -269,16 +323,16 @@ program fig_sk
 
   allocate(hist(0:n, nb), h(0:n, nb))
   u = 0; u_sq = 0; cv = 0; cv_sq = 0; qq = 0; rr = 0; hist = 0
-  e0 = 0; e0_sq = 0
+  e0 = 0; e0_sq = 0; hfld = 0
 
   !$omp parallel do schedule(dynamic) default(shared) &
-  !$omp   private(s, e1, e2, q2, h, rate, e_min, k, x, y)
+  !$omp   private(s, e1, e2, q2, h, rate, e_min, k, x, y, hf)
   do s = 1, n_samples
      if (mc) then
-        call sampleMC(n, n_therm, n_meas, seed, s, e1, e2, q2, h, rate)
+        call sampleMC(n, n_therm, n_meas, seed, s, e1, e2, q2, h, rate, hf, e_min)
      else
         call sampleEnum(n, seed, s, e1, e2, e_min)
-        q2 = 0; h = 0; rate = 0
+        q2 = 0; h = 0; rate = 0; hf = 0
      end if
      !$omp critical
      do k = 1, nb
@@ -287,10 +341,8 @@ program fig_sk
         u(k) = u(k) + x; u_sq(k) = u_sq(k) + x * x
         cv(k) = cv(k) + y; cv_sq(k) = cv_sq(k) + y * y
      end do
-     qq = qq + q2; rr = rr + rate; hist = hist + h
-     if (.not. mc) then
-        e0 = e0 + e_min / n; e0_sq = e0_sq + (e_min / n) ** 2
-     end if
+     qq = qq + q2; rr = rr + rate; hist = hist + h; hfld = hfld + hf
+     e0 = e0 + e_min / n; e0_sq = e0_sq + (e_min / n) ** 2
      !$omp end critical
   end do
   !$omp end parallel do
@@ -302,11 +354,9 @@ program fig_sk
 
   write(*, '(a,a,4(a,i0))') '# mode ', trim(mode), ' N ', n, ' samples ', m, &
        ' therm ', n_therm, ' meas ', n_meas
-  if (.not. mc) then
-     e0 = e0 / m
-     write(*, '(a,2f12.6)') '# e_min mean, error: ', e0, &
-          sqrt(max(e0_sq / m - e0 ** 2, 0.0_f64) / max(m - 1, 1))
-  end if
+  e0 = e0 / m
+  write(*, '(a,2f12.6)') '# e_min mean, error: ', e0, &
+       sqrt(max(e0_sq / m - e0 ** 2, 0.0_f64) / max(m - 1, 1))
   write(*, '(a)') '# beta  u  err_u  c  err_c  q2  -(beta/2)(1-q2)  exchange_rate'
   do k = 1, nb
      beta = dbeta * k
@@ -319,6 +369,10 @@ program fig_sk
      write(*, '(a)') '# P(q): one line per beta, bins q = (2j - N)/N, j = 0..N'
      do k = 1, nb
         write(*, '(a,f6.2,*(es12.4))') 'P ', dbeta * k, hist(:, k)
+     end do
+     write(*, '(a,f6.3)') '# local fields of the stable configurations: h, density; bin width ', dh
+     do k = 0, nh - 1
+        write(*, '(a,f8.4,es14.5)') 'H ', (k + 0.5_f64) * dh, hfld(k) / m
      end do
   end if
 end program fig_sk
