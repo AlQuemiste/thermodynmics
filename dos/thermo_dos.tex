@@ -146,12 +146,12 @@ The essay is organised as follows.
 \item \emph{Applications} (Section~\ref{sec:beyond}) to spectra whose form is
   not due to a broken symmetry: competing orders, residual entropy,
   disorder, non-Fermi liquids, and power laws that require no tuning.
-\item \emph{Examples} (Section~\ref{sec:examples}): ideal quantum gases,
-  the Ising model in the mean-field approximation, the
-  Sherrington--Kirkpatrick spin glass and the
-  transverse-field Ising chain, in which
-  the \lndos{} is known.
 \end{enumerate}
+Worked examples in which the \lndos{} is known, the ideal quantum gases,
+the Ising model in the mean-field approximation, the
+Sherrington--Kirkpatrick spin glass and the transverse-field Ising chain,
+are collected in Appendix~\ref{sec:examples}; each illustrates one of the
+sections.
 
 The contribution of this note is a reformulation of phase transitions, crossovers and power laws
 directly in terms of the microscopic spectrum, instead of the free energy.
@@ -256,6 +256,23 @@ the density of states weighted by the Boltzmann factor,
 \[
   P_T(\enrg) := \frac{\rho(\enrg)\,e^{-\beta \enrg}}{\Xi} .
 \]
+The occupation of the levels is not lost in this description; it is the
+Boltzmann factor. In the state $\hat\rho_{\rm eq}$ the occupation $p_a$ of
+a level depends on the level only through its energy, so that the levels
+of one energy are occupied equally, $\rho(\enrg)\,d\enrg$ of them with the
+weight $e^{-\beta\enrg}/\Xi$ each, and $P_T$ is their occupation per unit
+energy. The temperature probes a level to the extent that the level is
+occupied, and a level with a negligible Boltzmann weight contributes
+negligibly to $\Xi$ and to every average: the Laplace
+transform~\eqref{eq:filt_laplace} contains this, and assumes nothing
+beyond the state $\hat\rho_{\rm eq}$ itself. That is the one assumption
+that the description does not derive: that the system is in the Gibbs
+state, i.e.\ that every eigenstate of $\hat{\mathcal H}$ counted in $\rho$
+is accessible to it on the time of the measurement, and none is occupied
+in excess of its Boltzmann weight. Where a conserved quantity other than
+$\hat N$, or a barrier that is not crossed on that time, confines the
+system to a subset of the eigenstates, the relevant level count is that of
+the subset, the families of Section~\ref{sec:large_second}.
 A parameter $\hfield$ of the Hamiltonian changes the levels,
 $\enrg_a(\hfield)$, and with them the density of states and the level count,
 \begin{equation}\label{eq:filt_gNh}
@@ -912,23 +929,50 @@ consequences.
   family that is not a maximiser. The equilibrium value of the constrained
   observable is therefore that of the maximising family: the principle of
   maximum entropy.
-\item \emph{Slow change of a parameter.} Let the levels be numbered in
-  increasing order at each value of the parameter,
-  $\enrg_1(\hfield)<\enrg_2(\hfield)<\dots$, without degeneracies. By the
+
+\item \emph{Slow change of a parameter: work and heat.} Let the size be
+  finite and the levels numbered in increasing order at each value of the
+  parameter, $\enrg_1(\hfield)<\enrg_2(\hfield)<\dots$, without
+  degeneracies along the change; in a finite system the levels of a
+  one-parameter family cross only where a symmetry permits it (non-crossing
+  rule~\cite{vonNeumannWigner1929}). By the
   definition of the level count (Eq.~\eqref{eq:filt_gNh}), the number of
-  levels up to the $i$th level is $I$ at every value of the parameter,
+  levels up to the $I$th level is $I$ at every value of the parameter,
   \[
-    \cN\big(\enrg_i(\hfield);\hfield\big)= I .
+    \cN\big(\enrg_I(\hfield);\hfield\big)= I .
   \]
   If the parameter is changed slowly enough, a system in the $I$th
   eigenstate remains in the eigenstate of the same number $I$ (the adiabatic
-  theorem of quantum mechanics~\cite{BornFock1928}). Its energy  $\enrg_i(\hfield)$, changes with the parameter, whereas the
-  level count at its energy does not: $V^{-1}\ln\cN=V^{-1}\ln(I)$ throughout.
+  theorem of quantum mechanics~\cite{BornFock1928}). Its energy
+  $\enrg_I(\hfield)$ changes with the parameter, whereas the
+  level count at its energy does not: $V^{-1}\ln\cN=V^{-1}\ln I$ throughout.
   The \lndos{} at the energy of the system, and with it the entropy, is
   therefore constant along such a change, $d\lds=0$. The Gibbs
   relation~\eqref{eq:filt_gibbs}, $T\,d\lds=d\varepsilon+a\,d\hfield$, then
   gives $d\varepsilon=-a\,d\hfield$: the energy changes by the work of the
   parameter alone.
+
+  The two terms of the Gibbs relation are thereby given a microscopic
+  meaning. The energy of a state $\sum_ap_a|a\rangle\langle a|$ is
+  $V\varepsilon=\sum_ap_a\enrg_a$, and
+  \[
+    V\,d\varepsilon=\sum_ap_a\,d\enrg_a+\sum_a\enrg_a\,dp_a .
+  \]
+  The first term is the displacement of the levels at fixed occupations.
+  By the Hellmann--Feynman theorem (Eq.~\eqref{eq:filt_HF}) it is
+  $-d\hfield\sum_ap_aA_{aa}=-Va\,d\hfield$: the \emph{work} is the motion
+  of the levels, driven by the parameter, with the system riding on its
+  level. The second term is a change of the occupations at fixed levels, a
+  motion of the system through the spectrum: it is the \emph{heat}
+  $VT\,d\lds$, and since $\lds$ is the logarithm of the level number, heat is
+  the change of the number of the level that the system occupies, counted
+  from the ground state. The slow change is the case in which the second
+  term vanishes exactly: the levels move, the level number does not. In
+  the limit of large size the spacing of the levels vanishes and the time
+  required by the adiabatic theorem diverges, so that the statement
+  $d\lds=0$ is that of the finite system, and the limit is taken afterwards:
+  the Gibbs relation, which holds in the limit, is then applied to the
+  result.
 \end{enumerate}
 
 \section{The geometry of the logarithmic density of states}
@@ -1767,7 +1811,7 @@ same for a function and for its concave hull
   the order with decreasing $T$ at $\hfield=0$, where $\magn_{\rm s}(T)$ vanishes
   continuously at $T_c$, is the continuous transition described below:
   the line $\hfield^\star=0$, $T<T_c$, of discontinuous transitions ends at
-  the critical point. As an example, the Ising model in the mean-field approximation is worked out in Section~\ref{sec:ex_mf}.
+  the critical point. As an example, the Ising model in the mean-field approximation is worked out in Appendix~\ref{sec:ex_mf}.
 
 \subsubsection{Continuous transition at finite temperature}
 The curvature of the \lndos{} vanishes at a \emph{single} energy $\varepsilon_c$,
@@ -2123,7 +2167,7 @@ logarithmically divergent slope (Fig.~\ref{fig:residual}a).
 \end{enumerate}
 
 As an example, ideal quantum gases, for which both sides of Eq.~\eqref{eq:filt_powerT}
-are known independently, are worked out in Section~\ref{sec:ex_gases}.
+are known independently, are worked out in Appendix~\ref{sec:ex_gases}.
 
 \subsection{Scaling in the energy and a parameter above the ground state}
 \label{sec:filt_scaling0}
@@ -2309,7 +2353,7 @@ the scaling function depends singularly.}~\cite{Lohneysen2007}:
 Assumption~\ref{ass:hom0} may still hold, but the relation between $b$ and
 $\nu$ does not.
 The transverse-field Ising chain, the standard example of a quantum
-critical point, is worked out in Section~\ref{sec:ex_tfim}.
+critical point, is worked out in Appendix~\ref{sec:ex_tfim}.
 
 \subsection{Critical point at a finite temperature}
 \label{sec:filt_critical}
@@ -2587,7 +2631,7 @@ first case; in the second, $\sigma-1$ is replaced by $1$ in the denominators
 of the exponents.
 
 The Ising model in the mean-field approximation, for which $\sigma=2$ and
-$b=\tfrac32$, is worked out in Section~\ref{sec:ex_mf}.
+$b=\tfrac32$, is worked out in Appendix~\ref{sec:ex_mf}.
 
 \subsection{Wave vector and correlation length}
 \label{sec:filt_length}\label{sec:filt_corrq}
@@ -3054,7 +3098,7 @@ at the thermal energy.
   Section~\ref{sec:transitions}. At zero fields the equilibrium state is
   the mixture of the families of $\mathcal K$ with equal weights, and no
   single order parameter characterises it (the ordered phase of the
-  transverse-field Ising chain, Section~\ref{sec:ex_tfim}, with
+  transverse-field Ising chain, Appendix~\ref{sec:ex_tfim}, with
   $K=2$).
 \end{itemize}
 In the response, competing orders are several maxima of
@@ -3205,7 +3249,7 @@ peaks~\cite{MezardParisiVirasoro1987}. The temperature $T_K$ is therefore
 the temperature below which the overlap of two copies has more than one
 value. If the families are themselves divided into families at every scale
 of the overlap, $P(q)$ is continuous between $q_0$ and $q_1$; this is the
-case of the Sherrington--Kirkpatrick model (Section~\ref{sec:ex_sk}).
+case of the Sherrington--Kirkpatrick model (Appendix~\ref{sec:ex_sk}).
 
 \paragraph{Exponentially many ground states.} If the number of ground
 states is exponential in the size, $d_0=e^{V\lds_0}$, the Boltzmann
@@ -3419,7 +3463,7 @@ $(\delta\varepsilon)^{\theta/(\theta+1)}$ for a power-law $P(\Delta)$.}
   (Section~\ref{sec:frustration}) $\lds=\lds_{\rm av}$ down to the energy
   at which $\lds_{\rm av}$ vanishes, which is the lower edge; in the
   Sherrington--Kirkpatrick model the two separate at an interior energy,
-  where the spin glass forms (Section~\ref{sec:ex_sk}).
+  where the spin glass forms (Appendix~\ref{sec:ex_sk}).
 \item \emph{Band edges and gaps.} At a band edge $E_0$ of the clean system,
   with $\varrho(E)=B|E-E_0|^{r}$ on the side of the band and zero on the
   other, the ground-state energy has the singular part
@@ -3498,7 +3542,7 @@ $(\delta\varepsilon)^{\theta/(\theta+1)}$ for a power-law $P(\Delta)$.}
   are not independent: the distribution of the splittings is linear
   ($\theta=2$), the exponents are those of Eq.~\eqref{eq:filt_tls}, and the
   coefficient of the heat capacity is larger than that of independent
-  systems (Section~\ref{sec:ex_sk}).
+  systems (Appendix~\ref{sec:ex_sk}).
 \item \emph{Stability of a critical point.} Let the disorder shift the local
   value of $t$ by independent random amounts of variance $w^{2}$. Over the
   $V_c\sim|t|^{-\nu_*}$ components of Section~\ref{sec:filt_size} the mean
@@ -3532,13 +3576,13 @@ A Fermi liquid has $c_\mu\propto T$, i.e.\ $\kappa=1$ and $\sigma=\tfrac12$ in
 Eq.~\eqref{eq:filt_powerT}: its low-energy many-body spectrum is that of
 independent quasiparticles, and
 $\lds=\sqrt{2\,\mathcal C_0\,\delta\varepsilon}$ (Bethe's formula,
-Section~\ref{sec:ex_gases}). This is Eq.~\eqref{eq:filt_qcp} with one
+Appendix~\ref{sec:ex_gases}). This is Eq.~\eqref{eq:filt_qcp} with one
 effective dimension: the excitations disperse linearly ($z=1$) in the
 single direction normal to the Fermi surface, and the directions along the
 surface only multiply their number. Hence $\kappa=1$ and
 $\sigma=\tfrac12$ in every dimension, and the \lndos{} of a Fermi liquid
 has the form of that of a conformally invariant chain
-(Section~\ref{sec:ex_tfim}).
+(Appendix~\ref{sec:ex_tfim}).
 
 In the present terms, a non-Fermi liquid is a metal whose level count above
 the ground state has another form. Three forms occur.
@@ -3596,10 +3640,68 @@ only for the homogeneity in the parameter itself, Assumption~\ref{ass:hom0},
 i.e.\ at a quantum critical point.
 
 
+\section{Conclusion}
+\label{sec:principle}\label{sec:summary}
+
+The thermodynamics of a Hamiltonian is encoded in the \lndos{}
+$\lds(\varepsilon;\hfield)$ on the domain $\varepsilon\ge\varepsilon_0(\hfield)$
+and in the lower edge $\varepsilon_0(\hfield)$ of this domain. Both are
+properties of the spectrum and do not depend on $T$. In the limit of large
+size a state $(T,\hfield)$ selects the single energy $\varepsilon_*(T,\hfield)$
+at which the slope of $\lds$ is $1/T$, and every thermodynamic quantity is a
+function of $\lds$ and of its derivatives at that energy
+(Table~\ref{tab:relations}): the thermodynamic potentials and observables
+are images of the spectrum at the energy that the temperature selects, and
+their measurement is a determination of $\lds$ at that energy. The thermodynamic potential is non-analytic
+only where $\lds$ is non-analytic or has zero curvature at $\varepsilon_*$,
+where $\varepsilon_*$ jumps, or where $\varepsilon_0(\hfield)$ is non-analytic
+(Section~\ref{sec:transitions}). The exponents and the scaling functions of
+a transition or of a low-temperature regime are fixed by the form of $\lds$
+about the energy involved (Table~\ref{tab:dictionary}), without reference
+to a symmetry, an order parameter or a fixed point; a symmetry, where there
+is one, is a reason for the form.
+
+\paragraph{Limits.}\label{sec:scope}
+First, at a critical point the formulation is equivalent to the scaling
+hypothesis and adds no relation among the exponents
+(Section~\ref{sec:filt_rg}). Second, it relates the exponents to the
+spectrum but does not compute the spectrum: $(\sigma,b,b_q,b_V)$ must be
+obtained from the Hamiltonian, exactly or numerically, and the fact that
+different Hamiltonians share them is explained by the renormalisation
+group. Third, $\lds$ is the level count to logarithmic accuracy.
+Properties of the eigenvectors, and of the spectrum on the scale of the
+level spacing, are invisible to it: localisation, which requires the
+inverse participation ratio or the statistics of the level spacings
+(Section~\ref{sec:disorder}); a ground-state degeneracy that is not
+exponential in the size (topological order); and all dynamical
+quantities. Fourth, the thermodynamic potential determines only the concave hull of
+$\lds$; where $\lds$ is not concave (long-range interactions) the
+microcanonical and the canonical descriptions differ~\cite{Campa2009}.
+
+\paragraph{Open problems.}
+First, the direct computation of $\lds$ and of the exponents
+$(\sigma,b,b_q,b_V)$ from the level count of interacting models, by exact
+enumeration at small sizes and by sampling at large ones, with the
+finite-size form of Assumption~\ref{ass:V} as the tool of extrapolation.
+Second, the \lndos{} of the separate families of levels of frustrated and
+glassy systems (Section~\ref{sec:frustration}): the configurational term
+$\Sigma$ of Eq.~\eqref{eq:filt_complexity} is defined by a level count, and
+its measurement in a model without quenched disorder would test the
+description of a glass as a property of the spectrum. Third, a criterion
+on the Hamiltonian for the form of $\lds$ at the lower edge, i.e.\ for the
+exponent $\sigma$ of a gapless phase without quasiparticles
+(Section~\ref{sec:nfl}). Fourth, the extension to quantities that depend on
+the eigenvectors, by the level count weighted with the matrix elements of
+an observable, of which $\rho_A$ of Eq.~\eqref{eq:filt_gA} is the first
+instance.
+
+\clearpage
+\appendix
+
 \section{Examples}
 \label{sec:examples}
 
-The examples of this section are models in which the \lndos{} is known
+The examples of this appendix are models in which the \lndos{} is known
 independently of the thermodynamics, exactly or to leading order. Each
 subsection names the section whose statements it illustrates.
 
@@ -3884,7 +3986,7 @@ The results are shown in Fig.~\ref{fig:sk}.
 \tikzset{
   lds/.style={very thick,figblue},
   edge/.style={line width=1pt,figyellow},
-  guide/.style={thin,dotted,black!60},
+  guide/.style={thick,dotted,black!70},
   alt/.style={very thick,figred,dashed},
   third/.style={line width=1pt,figyellow},
   lbl/.style={font=\scriptsize,text=black},
@@ -4178,64 +4280,6 @@ $T=0$. The two gapped phases have the same level count, by the
 duality~\eqref{eq:tfim_duality}.}
 \label{fig:tfim}
 \end{figure}
-
-\section{Conclusion}
-\label{sec:principle}\label{sec:summary}
-
-The thermodynamics of a Hamiltonian is encoded in the \lndos{}
-$\lds(\varepsilon;\hfield)$ on the domain $\varepsilon\ge\varepsilon_0(\hfield)$
-and in the lower edge $\varepsilon_0(\hfield)$ of this domain. Both are
-properties of the spectrum and do not depend on $T$. In the limit of large
-size a state $(T,\hfield)$ selects the single energy $\varepsilon_*(T,\hfield)$
-at which the slope of $\lds$ is $1/T$, and every thermodynamic quantity is a
-function of $\lds$ and of its derivatives at that energy
-(Table~\ref{tab:relations}): the thermodynamic potentials and observables
-are images of the spectrum at the energy that the temperature selects, and
-their measurement is a determination of $\lds$ at that energy. The thermodynamic potential is non-analytic
-only where $\lds$ is non-analytic or has zero curvature at $\varepsilon_*$,
-where $\varepsilon_*$ jumps, or where $\varepsilon_0(\hfield)$ is non-analytic
-(Section~\ref{sec:transitions}). The exponents and the scaling functions of
-a transition or of a low-temperature regime are fixed by the form of $\lds$
-about the energy involved (Table~\ref{tab:dictionary}), without reference
-to a symmetry, an order parameter or a fixed point; a symmetry, where there
-is one, is a reason for the form.
-
-\paragraph{Limits.}\label{sec:scope}
-First, at a critical point the formulation is equivalent to the scaling
-hypothesis and adds no relation among the exponents
-(Section~\ref{sec:filt_rg}). Second, it relates the exponents to the
-spectrum but does not compute the spectrum: $(\sigma,b,b_q,b_V)$ must be
-obtained from the Hamiltonian, exactly or numerically, and the fact that
-different Hamiltonians share them is explained by the renormalisation
-group. Third, $\lds$ is the level count to logarithmic accuracy.
-Properties of the eigenvectors, and of the spectrum on the scale of the
-level spacing, are invisible to it: localisation, which requires the
-inverse participation ratio or the statistics of the level spacings
-(Section~\ref{sec:disorder}); a ground-state degeneracy that is not
-exponential in the size (topological order); and all dynamical
-quantities. Fourth, the thermodynamic potential determines only the concave hull of
-$\lds$; where $\lds$ is not concave (long-range interactions) the
-microcanonical and the canonical descriptions differ~\cite{Campa2009}.
-
-\paragraph{Open problems.}
-First, the direct computation of $\lds$ and of the exponents
-$(\sigma,b,b_q,b_V)$ from the level count of interacting models, by exact
-enumeration at small sizes and by sampling at large ones, with the
-finite-size form of Assumption~\ref{ass:V} as the tool of extrapolation.
-Second, the \lndos{} of the separate families of levels of frustrated and
-glassy systems (Section~\ref{sec:frustration}): the configurational term
-$\Sigma$ of Eq.~\eqref{eq:filt_complexity} is defined by a level count, and
-its measurement in a model without quenched disorder would test the
-description of a glass as a property of the spectrum. Third, a criterion
-on the Hamiltonian for the form of $\lds$ at the lower edge, i.e.\ for the
-exponent $\sigma$ of a gapless phase without quasiparticles
-(Section~\ref{sec:nfl}). Fourth, the extension to quantities that depend on
-the eigenvectors, by the level count weighted with the matrix elements of
-an observable, of which $\rho_A$ of Eq.~\eqref{eq:filt_gA} is the first
-instance.
-
-\clearpage
-\appendix
 
 \section{Thermodynamic quantities as derivatives of the partition function}
 \label{app:derivatives}
@@ -4953,7 +4997,7 @@ essential singularity.
 
 This appendix derives Eqs.~\eqref{eq:tfim_levels}--\eqref{eq:tfim_crit} and
 the regimes of the transverse-field Ising chain
-(Section~\ref{sec:ex_tfim}), in the notation defined there:
+(Appendix~\ref{sec:ex_tfim}), in the notation defined there:
 $\hat H$ of Eq.~\eqref{eq:tfim_H}, $\hfield=g-1$, $\Delta=2J|\hfield|$,
 $v=2J$ (lattice constant $1$).
 
@@ -5055,7 +5099,7 @@ are the regimes of Fig.~\ref{fig:tfim}b.
   $\int_0^{\infty}dq\,e^{-\sqrt{q^{2}+x^{2}}}=x\,K_1(x)\simeq\sqrt{\pi x/2}\,e^{-x}$
   ($K_1$ the modified Bessel function),
   $\Phi_{\rm I}(x)\simeq-\sqrt{x/2\pi}\,e^{-x}$, which gives the activated
-  law of Section~\ref{sec:ex_tfim}. The same result follows from the
+  law of Appendix~\ref{sec:ex_tfim}. The same result follows from the
   level count of a dilute gas of quasiparticles of energy
   $\Delta+(vk)^{2}/2\Delta$: the activated law~\eqref{eq:filt_gap}
   with the prefactor of a one-dimensional ideal gas.
