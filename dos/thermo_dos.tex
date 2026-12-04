@@ -2165,15 +2165,13 @@ Under Assumption~\ref{ass:power}, to leading order for $T\to0$ and with
 $\kappa=\sigma/(1-\sigma)$, the thermal excitation energy, the entropy and
 the heat capacity are
 \begin{equation}\label{eq:filt_lowT}
-  \delta\varepsilon_*=T^{1/(1-\sigma)}\,\mathcal E_1 ,\qquad
-  \frac{S}{V}-\lds_0=T^{\kappa}\,\frac{\mathcal E_1}{\sigma} ,\qquad
-  c_\mu=T^{\kappa}\,\frac{\mathcal E_1}{1-\sigma} ,
+  \delta\varepsilon_*=(\sigma\cA\,T)^{1/(1-\sigma)}\propto T^{\kappa+1} ,\qquad
+  \frac{S}{V}-\lds_0=\frac{\delta\varepsilon_*}{\sigma\,T} ,\qquad
+  c_\mu=\frac{\delta\varepsilon_*}{(1-\sigma)\,T} .
 \end{equation}
-where $\mathcal E_1:=\delta\varepsilon_*(T=1)=(\sigma\cA)^{1/(1-\sigma)}$ is
-the thermal excitation energy at $T = 1$.
 Consequently $\delta\omega:=\omega-\varepsilon_0+T\lds_0$ is
 \begin{equation}\label{eq:filt_lowTw}
-  \delta\omega(T)=-T^{1/(1-\sigma)}\,\frac{1-\sigma}{\sigma}\,\mathcal E_1 ,
+  \delta\omega(T)=-\frac{1-\sigma}{\sigma}\,\delta\varepsilon_*(T) ,
 \end{equation}
 and
 \begin{equation}\label{eq:filt_powerT}
@@ -2186,37 +2184,26 @@ and
 \end{equation}
 \end{proposition}
 \begin{proof}
-One derivative of Eq.~\eqref{eq:filt_stretched} with respect to
-$\delta\varepsilon$ gives
-$\lds_{{\rm sing},\varepsilon}(\lambda\,\delta\varepsilon)=\lambda^{\sigma-1}\lds_{{\rm sing},\varepsilon}(\delta\varepsilon)$,
-with the subscript denoting the derivative.
-
 \emph{Thermal energy.} The constant $\lds_0$ does not depend on the energy,
-and the stationarity condition~\eqref{eq:filt_stat} is
-$\lds_{{\rm sing},\varepsilon}(\delta\varepsilon_*(T))=1/T$. Hence
-$\lds_{{\rm sing},\varepsilon}(\lambda\,\delta\varepsilon_*(T))=\lambda^{\sigma-1}/T$:
-the energy $\lambda\,\delta\varepsilon_*(T)$ satisfies the stationarity
-condition at the temperature $\lambda^{1-\sigma}T$. The minimiser being
-unique,
-$\delta\varepsilon_*(\lambda^{1-\sigma}T)=\lambda\,\delta\varepsilon_*(T)$
-(Lemma~\ref{lem:rescale}), and the choice $\lambda=T^{-1/(1-\sigma)}$ gives
-the first relation of Eq.~\eqref{eq:filt_lowT}. At $T=1$ the condition is
-$\sigma\cA\,\mathcal E_1^{\,\sigma-1}=1$, which yields $\mathcal E_1$.
+and the stationarity condition~\eqref{eq:filt_stat} for
+$\lds_{\rm sing}=\cA\,(\delta\varepsilon)^{\sigma}$ is
+$\sigma\cA\,(\delta\varepsilon_*)^{\sigma-1}=1/T$, which gives the first
+relation of Eq.~\eqref{eq:filt_lowT}; $1/(1-\sigma)=\kappa+1$.
 
 \emph{Entropy.} By Eq.~\eqref{eq:filt_SI},
 $S/V-\lds_0=\lds_{\rm sing}(\delta\varepsilon_*)
-=T^{\sigma/(1-\sigma)}\,\lds_{\rm sing}(\mathcal E_1)$ by
-Eq.~\eqref{eq:filt_stretched} with $\lambda=T^{1/(1-\sigma)}$, and
-$\lds_{\rm sing}(\mathcal E_1)=\cA\,\mathcal E_1^{\,\sigma}=\mathcal E_1/\sigma$.
+=\delta\varepsilon_*\cdot\cA\,(\delta\varepsilon_*)^{\sigma-1}
+=\delta\varepsilon_*/\sigma T$, by the stationarity condition.
 
 \emph{Heat capacity.} By Eq.~\eqref{eq:filt_SI},
 $u-\mu n-\varepsilon_0=\delta\varepsilon_*$ and
-$c_\mu=\partial\varepsilon_*/\partial T$, which is the derivative of the
-first relation of Eq.~\eqref{eq:filt_lowT}.
+$c_\mu=\partial\varepsilon_*/\partial T$; the derivative of
+$\delta\varepsilon_*\propto T^{1/(1-\sigma)}$ is
+$\delta\varepsilon_*/(1-\sigma)T$.
 
 \emph{Potential.} By Eq.~\eqref{eq:filt_legendre},
 $\delta\omega=\delta\varepsilon_*-T\,\lds_{\rm sing}(\delta\varepsilon_*)
-=T^{1/(1-\sigma)}\,[\mathcal E_1-\mathcal E_1/\sigma]$.
+=\delta\varepsilon_*\,[1-1/\sigma]$.
 \end{proof}
 
 A stretched-exponential level count with exponent $\sigma$ is thus equivalent
@@ -2450,7 +2437,7 @@ $-(a+d\varepsilon_{\rm reg}/d\hfield)$ by Eq.~\eqref{eq:filt_dwdh}; hence
 $\Phi'=-\Phi_a$.
 \end{proof}
 At $y=0$ these relations are Eqs.~\eqref{eq:filt_lowT} and~\eqref{eq:filt_lowTw}, with
-$\mathcal E(0)=\mathcal E_1$. The susceptibility follows by
+$\mathcal E(0)=(\sigma\cA)^{1/(1-\sigma)}$. The susceptibility follows by
 one more derivative,
 $\chi=\partial a/\partial\hfield|_{T}=T^{(1-2b)/(1-\sigma)}\,\Phi_a'(y)-d^{2}\varepsilon_{\rm reg}/d\hfield^{2}$.
 No property of the Hamiltonian is used beyond Eq.~\eqref{eq:filt_shom0}:
