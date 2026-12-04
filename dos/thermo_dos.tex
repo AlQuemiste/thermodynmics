@@ -922,7 +922,7 @@ consequences.
   \]
   If the parameter is changed slowly enough, a system in the $j$th
   eigenstate remains in the eigenstate of the same number $j$ (the adiabatic
-  theorem of quantum mechanics). Its energy per unit volume,
+  theorem of quantum mechanics~\cite{BornFock1928}). Its energy per unit volume,
   $\varepsilon=\enrg_j(\hfield)/V$, changes with the parameter, whereas the
   level count at its energy does not: $V^{-1}\ln\cN=V^{-1}\ln j$ throughout.
   The \lndos{} at the energy of the system, and with it the entropy, is
@@ -1616,16 +1616,14 @@ Between $\varepsilon_-$ and $\varepsilon_+$ two forms of $\lds$ occur.
 \end{enumerate}
 
 \subsubsection{Discontinuous transition in a parameter}
-The same scenario occurs as a function of a parameter $\hfield$ at a fixed temperature,
-including $T=0$. At $T>0$ this is case~(d): $\lds(\varepsilon;\hfield)$ is
+The same scenario occurs as a function of a parameter $\hfield$ at a fixed
+temperature $T>0$. This is case~(d): $\lds(\varepsilon;\hfield)$ is
 non-analytic in $\hfield$ at the thermal energy. Its consequence for the
 observables follows from
 Eq.~\eqref{eq:filt_dwdh}, $a=T\,\partial\lds/\partial\hfield|_{\varepsilon_*}$:
 a kink of $\lds$ in $\hfield$ is a jump of the conjugate density $a$, a
-discontinuous transition in the parameter, and a weaker non-analyticity of $\lds$
-in $\hfield$ is a continuous one, with a singular susceptibility
-$\chi=\partial a/\partial\hfield$. In terms of the families of levels, the
-two arise as follows.
+discontinuous transition in the parameter. In terms of the families of
+levels it arises as follows.
 
 Let the eigenstates of $\hat{\mathcal H}(\hfield)$ be divided into families
 with the \lndos{} $\lds_k(\varepsilon;\hfield)$, so that at each energy
@@ -1659,9 +1657,11 @@ general, a change of the parameter displaces $\varepsilon_\times$, and with
 it the ranges of energy in which each family is the maximiser. A transition
 in the parameter at the temperature $T$ is the change of the maximiser at
 the thermal energy, from $\lds_-$ to $\lds_+$, at a value $\hfield^\star(T)$.
-The change is discontinuous or continuous (Fig.~\ref{fig:families}a).
-\begin{itemize}\setlength{\itemsep}{0pt}
-\item \emph{Discontinuous.} Let the slopes of the two graphs differ at
+The change is discontinuous if the slopes of the two graphs differ at
+$\varepsilon_\times$ (Fig.~\ref{fig:families}a); if they are equal, it is
+the continuous transition treated below.
+
+Let the slopes of the two graphs differ at
   $\varepsilon_\times$. The slope of $\lds$ then increases at
   $\varepsilon_\times$, where no line that lies above the graph touches it:
   the thermal energy cannot reach $\varepsilon_\times$. It jumps across it,
@@ -1682,15 +1682,6 @@ The change is discontinuous or continuous (Fig.~\ref{fig:families}a).
   $(a_+-a_-)\,\delta(\hfield-\hfield^\star)$. Eq.~\eqref{eq:filt_equalh} is
   Eq.~\eqref{eq:filt_equal} with the parameter in the place of the
   temperature and the two families in the place of the two phases.
-\item \emph{Continuous.} Let the two graphs have the same slope at
-  $\varepsilon_\times$. The thermal energy passes through $\varepsilon_\times$
-  at the value $\hfield^\star$ at which this slope is $1/T$; there
-  $\varepsilon_*^{+}=\varepsilon_*^{-}=\varepsilon_\times$ and
-  $\lds_+=\lds_-$, so that the thermal energy and $\lds(\varepsilon_*;\hfield)$
-  are continuous. If $a_+=a_-$ there as well, the conjugate density is
-  continuous and the non-analyticity appears in a higher derivative, e.g.\
-  in $\chi$.
-\end{itemize}
 
 \begin{figure}[htbp]
 \centering
@@ -1756,9 +1747,7 @@ at $\hfield^\star$ are unchanged, since the tangent of slope $1/T$ is the
 same for a function and for its concave hull
 (Section~\ref{sec:large_laplace}).
 
-Two instances are the following.
-\begin{itemize}\setlength{\itemsep}{0pt}
-\item \emph{Spontaneous order.} Let the levels of one family at the field
+\paragraph{Spontaneous order.} Let the levels of one family at the field
   $\hfield$ be those of the other at $-\hfield$, so that at every energy
   $\lds_+(\varepsilon;\hfield)=\lds_-(\varepsilon;-\hfield)$; the temperature does not appear here. The two graphs coincide at
   $\hfield=0$, and by Eq.~\eqref{eq:filt_smax}
@@ -1777,18 +1766,9 @@ Two instances are the following.
   The transition in the field is discontinuous at every temperature whose
   thermal energy lies in the range of energies with the kink. The onset of
   the order with decreasing $T$ at $\hfield=0$, where $\magn_{\rm s}(T)$ vanishes
-  continuously at $T_c$, is the continuous transition of the next paragraph:
+  continuously at $T_c$, is the continuous transition described below:
   the line $\hfield^\star=0$, $T<T_c$, of discontinuous transitions ends at
   the critical point. As an example, the Ising model in the mean-field approximation is worked out in Section~\ref{sec:ex_mf}.
-\item \emph{Zero temperature.} At the lower edge
-  Eq.~\eqref{eq:filt_smax} reads
-  $\varepsilon_0(\hfield)=\min\big(\varepsilon_0^{+}(\hfield),\varepsilon_0^{-}(\hfield)\big)$,
-  with $\varepsilon_0^{\pm}$ the lowest levels of the two families. Where
-  they are interchanged, $\varepsilon_0(\hfield)$ has a kink
-  (Fig.~\ref{fig:transitions}d): the discontinuous quantum transition
-  described below, which is the end point at $T=0$ of the line
-  $\hfield^\star(T)$.
-\end{itemize}
 
 \subsubsection{Continuous transition at finite temperature}
 The curvature of the \lndos{} vanishes at a \emph{single} energy $\varepsilon_c$,
@@ -1810,6 +1790,22 @@ minimiser remains unique; if the curvature there is finite, $c_\mu$ is
 finite and non-analytic at $T_c$. In both cases the singularity is a
 property of $\lds$ at $\varepsilon_c$, and it carries the exponents and the
 scaling functions of Section~\ref{sec:filt_critical}.
+
+The same singular point is reached by a change of the parameter at a fixed
+temperature (case~(d)), at the value $\hfield^\star$ at which the thermal
+energy $\varepsilon_*(T,\hfield)$ passes through it. By
+Eq.~\eqref{eq:filt_dwdh} a non-analyticity of $\lds$ in $\hfield$ that is
+weaker than a kink leaves the conjugate density $a$ continuous and appears
+in the susceptibility $\chi=\partial a/\partial\hfield$ or in a higher
+derivative. For the two families of Eq.~\eqref{eq:filt_gibbs_k} this is the
+case in which the two graphs have the same slope at the energy
+$\varepsilon_\times$ at which they cross. The thermal energy passes through
+$\varepsilon_\times$ at the value $\hfield^\star$ at which this slope is
+$1/T$; there $\varepsilon_*^{+}=\varepsilon_*^{-}=\varepsilon_\times$ and
+$\lds_+=\lds_-$, so that the thermal energy and $\lds(\varepsilon_*;\hfield)$
+are continuous. If $a_+=a_-$ there as well, the conjugate density is
+continuous and the non-analyticity appears in a higher derivative, e.g.\ in
+$\chi$.
 
 \subsubsection{Crossover}
 A crossover is the image of a regular stretch of the graph
@@ -1862,7 +1858,8 @@ $\varepsilon_0=\lim_{V\to\infty}\enrg_0/V$ is
 $\min(\varepsilon_0^{+},\varepsilon_0^{-})$ in both cases. Then
 $\varepsilon_0(\hfield)$ has a kink at $\hfield_c$, and the conjugate density
 $a=-\partial\varepsilon_0/\partial\hfield$ jumps from $a_-$ to $a_+$
-(Fig.~\ref{fig:transitions}d).
+(Fig.~\ref{fig:transitions}d). This point is the end at $T=0$ of the line
+$\hfield^\star(T)$ of discontinuous transitions in the parameter.
 \item \emph{Continuous.} The conjugate density $a$ is continuous at
 $\hfield^\star = \hfield_c$ and a higher derivative of $\varepsilon_0$ is singular
 (Fig.~\ref{fig:transitions}e). The gap above the ground state closes at
