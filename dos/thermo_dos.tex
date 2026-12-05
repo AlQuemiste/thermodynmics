@@ -1137,31 +1137,26 @@ quantum critical point; exponents $(\sigma,b)$ at the edge
 \centering
 % the four kinds of singular point. rows: position in the
 % energy (lower edge, interior); columns: position in the parameter (h = 0,
-% h^\star != 0). in each panel, left: the logdos over the energy axis at the
+% h^\star != 0). in each panel, the logdos over the energy axis at the
 % singular value of the parameter, the singular point marked by a dot;
-% right: the (h, T) plane with the locus of the singularity of omega
+% the lower edge of every curve is at the origin
 \tikzset{
   ldsgraph/.style={>=Stealth,font=\small,x=0.95cm,y=1.25cm},
-  phasegraph/.style={>=Stealth,font=\small,x=0.95cm,y=1.1cm},
   lds/.style={very thick,figblue},
   edge/.style={line width=1pt,figyellow},
   guide/.style={thin,dotted,black!60},
   alt/.style={very thick,figred,dashed},
-  third/.style={line width=1pt,figyellow},
   lbl/.style={font=\scriptsize,text=black},
-  leader/.style={thin,black!60},
-  tline/.style={very thick,figred},
-  xover/.style={thick,black!55,dashed},
-  route/.style={-{Stealth[length=2.4mm,width=2mm]},line width=1.4pt,black!50},
 }
-\makebox[0.5\linewidth]{\small at $\hfield=0$ ($\lds$ even in $\hfield$)}%
-\makebox[0.5\linewidth]{\small at $\hfield^\star\neq0$ (to be located)}
+\makebox[0.5\linewidth]{\small at $\hfield = 0$}%
+\makebox[0.5\linewidth]{\small at $\hfield \neq 0$}
 
 \vspace{1mm}
 
 % ---------------- upper row: singular point at the lower edge
+\makebox[0.5\linewidth]{%
 \begin{tikzpicture}[ldsgraph]
-  % panel (a): gapless phase, power law s = A (delta eps)^sigma with sigma = 1/2 at the edge
+  % panel (a): power law s = A (delta eps)^sigma with sigma = 1/2 at the edge
   \node[font=\normalsize] at (-0.5,2.3) {(a)};
   \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
@@ -1172,73 +1167,46 @@ quantum critical point; exponents $(\sigma,b)$ at the edge
   \fill (0,0) circle (1.8pt);
   \node[lbl,below left] at (0,0) {$\varepsilon_0$};
   \node[lbl,anchor=north west] at (1.6,0.9) {$\propto(\delta\varepsilon)^{\sigma}$, $\sigma<1$};
-\end{tikzpicture}\hspace{1mm}%
-\begin{tikzpicture}[phasegraph]
-  % phase diagram (a): the singularity is reached by T -> 0 at every h
-  \draw[->] (-1.5,0) -- (1.6,0) node[below left]{$\hfield$};
-  \draw (0,0) -- (0,1.6) node[above]{$T$};
-  \draw[route] (0,1.35) -- (0,0.1);
-  \fill (0,0) circle (1.8pt);
-  \node[lbl,anchor=west] at (0.12,0.9) {$T\to0$};
-  \node[lbl,below] at (0,0) {$0$};
-\end{tikzpicture}\hfill
+\end{tikzpicture}}%
+\makebox[0.5\linewidth]{%
 \begin{tikzpicture}[ldsgraph]
   % panel (b): quantum critical point; at h = h^\star a power law at the edge (sigma = 2/3),
-  % at h != h^\star a gapped spectrum, whose logdos lies below it near the edge
+  % at h != h^\star another form, whose logdos lies below it near the edge
   \node[font=\normalsize] at (-0.5,2.3) {(b)};
   \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
   \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({3.2*\t*\t*\t},{0.95*(3.2)^(2/3)*\t*\t});
-  \draw[alt,domain=0.02:3.2,samples=60,smooth] plot (\x,{0.95*(\x)^(2/3)*sqrt(\x/(\x+0.7))});
+  \draw[alt,domain=0:3.2,samples=60,smooth] plot (\x,{0.95*(\x)^(2/3)*sqrt(\x/(\x+0.7))});
   \fill (0,0) circle (1.8pt);
-  \node[lbl,below right] at (0,0) {$\varepsilon_0(\hfield^\star)$};
+  \node[lbl,below left] at (0,0) {$\varepsilon_0$};
   \draw[lds] (1.5,0.6) -- (2.0,0.6) node[right,lbl]{$\hfield=\hfield^\star$};
   \draw[alt] (1.5,0.3) -- (2.0,0.3) node[right,lbl]{$\hfield\neq\hfield^\star$};
-\end{tikzpicture}\hspace{1mm}%
-\begin{tikzpicture}[phasegraph]
-  % phase diagram (b): the singular point at (h^\star, 0), with the crossover lines
-  % T ~ |h - h^\star|^{(1-sigma)/b} of the quantum critical fan
-  \draw[->] (-0.2,0) -- (3.0,0) node[below left]{$\hfield$};
-  \draw[->] (0,-0.2) -- (0,1.6) node[above]{$T$};
-  \draw[xover,domain=0.25:1.4,samples=30,smooth] plot (\x,{1.3*(1.4-\x)^0.8});
-  \draw[xover,domain=1.4:2.55,samples=30,smooth] plot (\x,{1.3*(\x-1.4)^0.8});
-  \draw[route] (1.4,1.3) -- (1.4,0.1);
-  \fill (1.4,0) circle (1.8pt);
-  \node[lbl,anchor=north] at (1.4,-0.05) {$\hfield^\star$};
-  \node[lbl,anchor=west] at (1.85,0.28) {$T\sim|\hfield-\hfield^\star|^{(1-\sigma)/b}$};
-  \node[lbl,anchor=south] at (1.4,1.33) {$T\to0$};
-\end{tikzpicture}
+\end{tikzpicture}}
 
 \vspace{2mm}
 
 % ---------------- lower row: singular point in the interior of the spectrum
+\makebox[0.5\linewidth]{%
 \begin{tikzpicture}[ldsgraph]
-  % panel (c): thermal critical point at h = 0; s = s^\star + du/T^\star - B|du|^3 (sigma = 3)
+  % panel (c): thermal transition point at h = 0; s = s^\star + du/T^\star - B|du|^3 (sigma = 3),
+  % the constant chosen so that s = 0 at the lower edge
   \node[font=\normalsize] at (-0.5,2.3) {(c)};
   \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
-  \draw[lds,domain=0:3.4,samples=80,smooth] plot (\x,{1.15+0.5*(\x-1.7)-0.05*abs(\x-1.7)^3});
-  \draw[edge] (0.1,0.35) -- (3.3,1.95);
-  \node[lbl,anchor=south east] at (2.7,1.95) {slope $1/T^\star$};
-  \fill (1.7,1.15) circle (1.8pt);
-  \draw[guide] (1.7,0) -- (1.7,1.15);
+  \draw[lds,domain=0:3.4,samples=80,smooth] plot (\x,{1.096+0.5*(\x-1.7)-0.05*abs(\x-1.7)^3});
+  \draw[edge] (0.1,0.296) -- (3.3,1.896);
+  \node[lbl,anchor=south east] at (2.7,1.896) {slope $1/T^\star$};
+  \fill (1.7,1.096) circle (1.8pt);
+  \draw[guide] (1.7,0) -- (1.7,1.096);
   \node[lbl,below] at (1.7,0) {$\varepsilon^\star$};
+  \fill (0,0) circle (1.8pt);
   \node[lbl,below left] at (0,0) {$\varepsilon_0$};
-\end{tikzpicture}\hspace{1mm}%
-\begin{tikzpicture}[phasegraph]
-  % phase diagram (c): the line h = 0, T < T^\star of discontinuous transitions, ending at T^\star
-  \draw[->] (-1.5,0) -- (1.6,0) node[below left]{$\hfield$};
-  \draw (0,0) -- (0,1.6) node[above]{$T$};
-  \draw[tline] (0,0) -- (0,1.0);
-  \draw[route] (0,1.55) -- (0,1.08);
-  \fill (0,1.0) circle (1.8pt);
-  \node[lbl,anchor=west] at (0.1,1.0) {$T^\star$};
-  \node[lbl,anchor=east] at (-0.08,0.5) {$a$ jumps};
-  \node[lbl,below] at (0,0) {$0$};
-\end{tikzpicture}\hfill
+\end{tikzpicture}}%
+\makebox[0.5\linewidth]{%
 \begin{tikzpicture}[ldsgraph]
-  % panel (d): a transition line crossed at a generic point: at h = h^\star the logdos
-  % is linear between eps_- and eps_+ (discontinuous transition at the given T)
+  % panel (d): transition in the parameter at a fixed T > 0, drawn for the discontinuous
+  % case: at h = h^\star the logdos is linear between eps_- and eps_+ (eps_- = eps_+ in
+  % the continuous case)
   \node[font=\normalsize] at (-0.5,2.3) {(d)};
   \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
   \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
@@ -1251,50 +1219,28 @@ quantum critical point; exponents $(\sigma,b)$ at the edge
   \draw[guide] (0.9,0) -- (0.9,1.0); \draw[guide] (2.0,0) -- (2.0,1.55);
   \node[lbl,below] at (0.9,0) {$\varepsilon_-$};
   \node[lbl,below] at (2.0,0) {$\varepsilon_+$};
-\end{tikzpicture}\hspace{1mm}%
-\begin{tikzpicture}[phasegraph]
-  % phase diagram (d): a transition line T^\star(h) crossed at a generic point (h^\star, T)
-  % by varying h at fixed T; the line ends at a critical point, reached only by
-  % tuning both T and h
-  \draw[->] (-0.2,0) -- (3.0,0) node[below left]{$\hfield$};
-  \draw[->] (0,-0.2) -- (0,1.6) node[above]{$T$};
-  \draw[tline,domain=0:2.2,samples=40,smooth] plot (\x,{1.45-0.22*(\x)^1.5});
-  \draw[route] (0.4,1.0) -- (2.15,1.0);
-  \fill (1.61,1.0) circle (1.8pt);
-  \draw[fill=white] (2.2,0.732) circle (2pt);
-  \node[lbl,anchor=north] at (1.61,-0.05) {$\hfield^\star$};
-  \draw[guide] (1.61,0) -- (1.61,1.0);
-  \node[lbl,anchor=south west] at (0.45,1.42) {$T^\star(\hfield)$};
-  \node[lbl,anchor=north west] at (2.0,0.62) {critical point:};
-  \node[lbl,anchor=north west] at (2.0,0.39) {two parameters};
-\end{tikzpicture}
+  \fill (0,0) circle (1.8pt);
+  \node[lbl,below left] at (0,0) {$\varepsilon_0$};
+\end{tikzpicture}}
 \caption{The four kinds of singular point of $\lds$.
 Rows: the position in the energy, at the lower edge (upper row) or in
 the interior of the spectrum (lower row). Columns: the position in the
-parameter, at $\hfield=0$ (left) or at $\hfield^\star\neq0$ (right). In each
-panel, the left graph is $\lds$ over the energy axis at the singular
-value of the parameter, the singular point marked by a dot and the
-tangent of slope $1/T$ in yellow; the right graph is the $(\hfield,T)$
-plane, with the path (grey arrow) along which the singularity is
-reached.
-(a)~Gapless phase: a power law with $\sigma<1$ at the edge, reached by
-$T\to0$.
+parameter, at $\hfield=0$ (left) or at $\hfield^\star\neq0$ (right). Each
+panel shows $\lds$ over the energy axis at the singular value of the
+parameter, with the lower edge $\varepsilon_0$ at the origin, the singular
+point marked by a dot and the tangent of slope $1/T$ in yellow.
+(a)~A power law with $\sigma<1$ at the edge, reached by $T\to0$.
 (b)~Quantum critical point: at $\hfield^\star$ a power law at the edge
-(blue, solid), at $\hfield\neq\hfield^\star$ a different form, here a gap
-(red, dashed; a gapless form with another exponent is equally possible); in the plane, the
-point $(\hfield^\star,0)$ and the crossover lines (grey, dashed) of the scaling
-region, Section~\ref{sec:filt_scaling0}.
-(c)~Thermal critical point at $\hfield=0$: the curvature of
+(blue, solid), at $\hfield\neq\hfield^\star$ a different form
+(red, dashed), Section~\ref{sec:filt_scaling0}.
+(c)~Thermal transition point at $\hfield=0$: the curvature of
 $\lds$ vanishes at an interior energy $\varepsilon^\star$, selected at
-$T^\star$; in the plane, the line $\hfield=0$, $T<T^\star$ (red), across
-which the conjugate density $a$ jumps from $-\magn_{\rm s}(T)$ to $+\magn_{\rm s}(T)$ when $\hfield$
-changes sign (discontinuous transition in the parameter,
-Section~\ref{sec:transitions}), ending at $T^\star$.
-(d)~A transition line $T^\star(\hfield)$ crossed at a generic point: at
-$(\hfield^\star,T)$ the graph of $\lds$ is linear between $\varepsilon_-$ and
-$\varepsilon_+$ (discontinuous transition, Section~\ref{sec:transitions});
-the line ends at a critical point (open circle) that is reached only by
-tuning $T$ and $\hfield$ together.}
+$T^\star$.
+(d)~Transition in the parameter at a fixed $T>0$: at $\hfield^\star$,
+$\lds$ is non-analytic in $\hfield$ at the thermal energy. Drawn is the
+discontinuous case, in which the graph is linear between $\varepsilon_-$
+and $\varepsilon_+$; in the continuous case $\varepsilon_-=\varepsilon_+$
+(Section~\ref{sec:transitions}).}
 \label{fig:where}
 \end{figure}
 
@@ -1362,24 +1308,21 @@ potential is its image, and the kinds of transition are the kinds of such
 features.
 At a regular point (Section~\ref{sec:forms_regular}) $\omega$ is analytic.
 It is therefore non-analytic in the following cases, which are the two
-classes of Section~\ref{sec:forms_classes} in detail:
+classes of Section~\ref{sec:forms_classes} in detail (see Fig.~\ref{fig:transitions}):
 \begin{enumerate}[label=(\alph*),itemsep=0pt]
-\item the minimiser $\varepsilon_*$ jumps between two (or more) separate minima of $\Fen$;
+\item the minimiser $\varepsilon_*$ jumps between two (or more) separate minima of $\Fen$; \emph{discontinuous transition}.
 \item the minimiser $\varepsilon_*$ is unique and $\lds$ is non-analytic at
   $\varepsilon_*$: its curvature vanishes there
   ($\lds_{\varepsilon\varepsilon}\to0$, i.e.\ $c_\mu\to\infty$ by
   Eq.~\eqref{eq:filt_curvmain}), or is discontinuous there
   ($\lds_{\varepsilon\varepsilon}(\varepsilon_*^{+})\neq\lds_{\varepsilon\varepsilon}(\varepsilon_*^{-})$,
-  i.e.\ $c_\mu$ jumps), or is finite and continuous but not analytic;
+  i.e.\ $c_\mu$ jumps), or is finite and continuous but not analytic; \emph{continuous transition}.
 \item the lower edge $\varepsilon_0(\hfield)$ of the spectrum, at which the
-  minimiser lies for $T\to0$, is non-analytic in $\hfield$;
+  minimiser lies for $T\to0$, is non-analytic in $\hfield$; \emph{quantum transition}.
 \item at a fixed temperature $T>0$, $\lds(\varepsilon;\hfield)$ is
   non-analytic in $\hfield$ at some $\hfield^\star$ at the thermal energy
-  $\varepsilon_*(T,\hfield^\star)$.
+  $\varepsilon_*(T,\hfield^\star)$; \emph{transition in the parameter at a finite temperature}.
 \end{enumerate}
-Cases~(a)--(c) are the discontinuous, the continuous and the quantum
-transition (Fig.~\ref{fig:transitions}). Case~(d) is a transition in the
-parameter at a finite temperature.
 Notice that the classification is by the relocation
 of the thermal energy $\varepsilon_\ast$ through the spectrum, not by any symmetry.
 
@@ -1613,14 +1556,13 @@ $\Fen[T_1]$, with the same value,
 \begin{equation}\label{eq:filt_equal}
   \varepsilon_--T_1\,\lds(\varepsilon_-)=\varepsilon_+-T_1\,\lds(\varepsilon_+)=\omega(T_1) ,
 \end{equation}
-i.e.\ the common tangents of slope $1/T_1$ at the two energies are a single straight line.
+i.e.\ the common tangent line of slope $1/T_1$ at the two energies is a single straight line.
 Eqs.~\eqref{eq:filt_SI} and~\eqref{eq:filt_equal} give the thermodynamic consequences. The potential $\omega$ is continuous at $T_1$ and has a
 kink\footnote{A \emph{kink} of a function is a point at which it is continuous and its first derivative jumps.}; $\lds(\varepsilon_*) = S/V$ jumps by
 $\Delta s:=\lds(\varepsilon_+)-\lds(\varepsilon_-)>0$.
 
-The singularity of $\omega$ lies in a specific form of $\lds$. The forms of $\lds$ below
-$\varepsilon_-$ and above $\varepsilon_+$ are those of the two phases: each
-has its own heat capacity at $T_1$,
+The forms of $\lds$ below $\varepsilon_-$ and above $\varepsilon_+$ are those of the two phases:
+each has its own heat capacity at $T_1$,
 $c_\mp=-1/T_1^{2}\lds_{\varepsilon\varepsilon}(\varepsilon_\mp)$,\footnote{%
 With the Heaviside function $\Theta$, the entropy near $T_1$ is
 $S/V=s_{\rm reg}(T)+\Delta s\,\Theta(T-T_1)$ with a continuous
@@ -1665,16 +1607,24 @@ Between $\varepsilon_-$ and $\varepsilon_+$ two forms of $\lds$ occur.
   $\lds(\varepsilon)\ge(1-x)\,\lds(\varepsilon_-)+x\,\lds(\varepsilon_+)$: the
   right-hand side is linear in $\varepsilon$ and agrees with $\lds$ at
   $\varepsilon_-$ and $\varepsilon_+$, i.e.\ it is the common tangent. Since
-  the graph of $\lds$ also lies on or below its tangent of slope $1/T_1$
-  (Section~\ref{sec:large_laplace}), $\lds$ coincides with the common tangent
+  the concave graph of $\lds$ must lie on or below its tangent of slope $1/T_1$
+  (Section~\ref{sec:large_laplace}), in this case, $\lds$ coincides with the common tangent
   on the interval.
 \item \emph{Non-concave \lndos{}} (possible for \emph{long-range}
   interactions~\cite{Campa2009}). The common tangent lies strictly above the graph of $\lds$
   between the two points of contact. The minimiser jumps from
   $\varepsilon_-$ to $\varepsilon_+$ at $T_1$ as in case~(i), and
   no temperature selects an energy between them as the thermal energy.
-  Although the graph has tangents of slope $1/T$ inside the non-concave stretch, such a tangent does not lie above the whole graph, so that its point of contact
-  is not the global minimiser of $\Fen$: it is a local minimum where
+  The graph has tangents of slope $1/T$ inside the non-concave stretch,
+  but their points of contact $\varepsilon'$ are not the global minimiser of
+  $\Fen$: $\varepsilon'$ is the global minimiser only if
+  $\Fen(\varepsilon)\ge\Fen(\varepsilon')$ for all $\varepsilon$, i.e.\ if
+  $\lds(\varepsilon)\le\lds(\varepsilon')+(\varepsilon-\varepsilon')/T$ for all
+  $\varepsilon$, which says that the tangent at $\varepsilon'$ lies on or above
+  the whole graph (Section~\ref{sec:large_laplace}); inside the non-concave
+  stretch the tangent cuts the graph, and the graph rises above it near
+  $\varepsilon_-$ or $\varepsilon_+$. Such a point of contact is
+  a local minimum of $\Fen$ where
   $\lds_{\varepsilon\varepsilon}<0$ (a \emph{metastable} state) and a maximum where
   $\lds_{\varepsilon\varepsilon}>0$.
 \end{enumerate}
@@ -1721,7 +1671,7 @@ general, a change of the parameter displaces $\varepsilon_\times$, and with
 it the ranges of energy in which each family is the maximiser. A transition
 in the parameter at the temperature $T$ is the change of the maximiser at
 the thermal energy, from $\lds_-$ to $\lds_+$, at a value $\hfield^\star(T)$.
-The change is discontinuous if the slopes of the two graphs differ at
+The change can be discontinuous if the slopes of the two graphs differ at
 $\varepsilon_\times$ (Fig.~\ref{fig:families}a); if they are equal, it is
 the continuous transition treated below.
 
