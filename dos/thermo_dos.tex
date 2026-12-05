@@ -77,9 +77,12 @@ logarithms to leading order in $V$), and the Laplace transform reduces to a
 Legendre transform: the thermodynamic potential per unit volume is
 $\omega(T)=\min_\varepsilon[\varepsilon-T\lds(\varepsilon)]$.
 The function $\lds(\varepsilon)$, the
-\emph{logarithmic density of states} (hereafter \emph{\lndos}), corresponds to the
-microcanonical entropy per unit volume, Boltzmann's $\ln W$ with $W$ written
-in terms of the level count,\footnote{Natural units $\hbar=c=k_B=1$ are used
+\emph{logarithmic density of states} (hereafter \emph{\lndos}), is the
+logarithm of the number of levels \emph{up to} the energy, per unit volume:
+Gibbs' volume entropy~\cite[Ch.~XIV]{Gibbs1902}, which agrees with
+Boltzmann's $\ln W$ for the levels in a shell at the energy wherever the
+level count grows with the energy, and is the microcanonical entropy per
+unit volume,\footnote{Natural units $\hbar=c=k_B=1$ are used
 throughout: a temperature is an energy, and an entropy is a pure number.} and the second step is the equivalence of the
 ensembles.
 
@@ -452,8 +455,11 @@ exactly
 The exponent is proportional to $V$.
 
 The exponent of Eq.~\eqref{eq:filt_sV}, $V\lds_V(\varepsilon)=\ln\cN_V$, is
-essentially Boltzmann's entropy $\ln W$, with $W=\cN_V(V\varepsilon)$
-the number of levels up to the energy: the logarithm is the function of the
+the entropy of the level count, $\ln W$ with $W=\cN_V(V\varepsilon)$
+the number of levels up to the energy, Gibbs' volume
+entropy~\cite[Ch.~XIV]{Gibbs1902} rather than Boltzmann's count of the
+levels in a shell at the energy (the two are compared below
+Eq.~\eqref{eq:filt_rhos}): the logarithm is the function of the
 level count that is proportional to the size (\emph{extensivity}).
 
 For a \emph{macroscopic} system the limit
