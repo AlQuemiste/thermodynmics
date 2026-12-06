@@ -2129,38 +2129,6 @@ $\ln\cN$ itself be a power of the excitation energy,
 Eq.~\eqref{eq:filt_stretched}; the level count then grows faster than
 $(\enrg-\enrg_0)^{p}$ for every finite $p>0$.
 
-%%%%%%%%%% MOVE TO SECTION [???]
-\emph{Gap.} Let the lowest level, of degeneracy $d_0$, be separated by
-a gap $\Delta$ from the next one, of degeneracy $d_1$. For $T$ small
-compared with the distance to the following level,
-$e^{\beta\enrg_0}\Xi \approx d_0(1+q)$ with $q:=(d_1/d_0)\,e^{-\beta\Delta}$. Two
-derivatives of $\ln\Xi$ with respect to
-$\beta$ (Eq.~\eqref{eq:filt_moments}, with $\partial q/\partial\beta=-\Delta q$)
-give $\Var(\hat{\mathcal H})=\Delta^{2}q/(1+q)^{2}$,
-and Eq.~\eqref{eq:filt_mb} gives, to leading order in $q$,
-\begin{equation}\label{eq:filt_gap}
-  C_\mu \;\simeq\; \left(\frac{\Delta}{T}\right)^{2}\frac{d_1}{d_0}\,e^{-\Delta/T} ~,
-\end{equation}
-the heat capacity has an `activated exponential' form as a function of gap $\Delta$.
-Eq.~\eqref{eq:filt_gap} requires $q\ll1$ and involves
-the two lowest levels only. A heat capacity proportional to the size
-requires the levels above them. Assume that the spectrum above the ground
-state consists of the levels $\enrg_0+k\Delta$, $k=0,1,\dots,M$, with the
-degeneracies $d_0\binom{M}{k}$ and $M=n_1V$: the level $k$ contains $k$
-excitations of energy $\Delta$, placed on $k$ of $M$ positions, and their
-energies add. This is the spectrum of $M$ two-level systems (Schottky
-anomaly).
-The assumption omits the interaction energy between the
-excitations, whose contribution is of higher order in their density
-$k/M\sim e^{-\Delta/T}$. Then $e^{\beta\enrg_0}\Xi=d_0(1+e^{-\beta\Delta})^{M}$,
-and Eqs.~\eqref{eq:filt_moments} and~\eqref{eq:filt_mb} give
-$c_\mu=n_1(\Delta/T)^{2}e^{-\Delta/T}/(1+e^{-\Delta/T})^{2}
-\simeq n_1(\Delta/T)^{2}e^{-\Delta/T}$ for $T\ll\Delta$. The
-corresponding \lndos{} is
-$\lds-\lds_0=n_1[-x\ln x-(1-x)\ln(1-x)]$ with
-$x=\delta\varepsilon/n_1\Delta$, which rises from $\delta\varepsilon=0$ with a
-logarithmically divergent slope (Fig.~\ref{fig:residual}a).
-%%%%%%%%%%
 
 As an example, ideal quantum gases, for which both sides of Eq.~\eqref{eq:filt_powerT}
 are known independently, are worked out in Appendix~\ref{sec:ex_gases}.
@@ -3185,9 +3153,35 @@ sum rule $\int_0^\infty C_\mu\,dT/T=S(\infty)-S(0)$ is reduced by $V\lds_0$.
 For the triangular Ising antiferromagnet $\lds_0=0.323$ per
 spin~\cite{Wannier1950}, for spin ice
 $\lds_0\simeq\tfrac12\ln\tfrac32$ per
-spin~\cite{Pauling1935}. If the first excitations are separated
-by a gap $\Delta$, the heat capacity is activated, Eq.~\eqref{eq:filt_gap}
-(Fig.~\ref{fig:residual}a).
+spin~\cite{Pauling1935}.
+
+Let the ground states be separated by a gap $\Delta$ from the next level,
+of degeneracy $d_1$. For $T$ small compared with the distance to the
+following level, $e^{\beta\enrg_0}\Xi\approx d_0(1+q)$ with
+$q:=(d_1/d_0)\,e^{-\beta\Delta}$. Two derivatives of $\ln\Xi$ with respect
+to $\beta$ (Eq.~\eqref{eq:filt_moments}, with
+$\partial q/\partial\beta=-\Delta q$) give
+$\Var(\hat{\mathcal H})=\Delta^{2}q/(1+q)^{2}$, and Eq.~\eqref{eq:filt_mb}
+gives, to leading order in $q$,
+\begin{equation}\label{eq:filt_gap}
+  C_\mu \;\simeq\; \left(\frac{\Delta}{T}\right)^{2}\frac{d_1}{d_0}\,e^{-\Delta/T} ~,
+\end{equation}
+the activated form of the heat capacity. Eq.~\eqref{eq:filt_gap} requires
+$q\ll1$ and involves the two lowest levels only; a heat capacity
+proportional to the size requires the levels above them. Let the spectrum
+above the ground states consist of the levels $\enrg_0+k\Delta$,
+$k=0,1,\dots,M$, with the degeneracies $d_0\binom{M}{k}$ and $M=n_1V$: the
+level $k$ contains $k$ excitations of energy $\Delta$, placed on $k$ of $M$
+positions, whose energies add (the spectrum of $M$ two-level systems, the
+Schottky anomaly; the interaction energy between the excitations is of
+higher order in their density $k/M\sim e^{-\Delta/T}$). Then
+$e^{\beta\enrg_0}\Xi=d_0(1+e^{-\beta\Delta})^{M}$, and
+Eqs.~\eqref{eq:filt_moments} and~\eqref{eq:filt_mb} give
+$c_\mu=n_1(\Delta/T)^{2}e^{-\Delta/T}/(1+e^{-\Delta/T})^{2}
+\simeq n_1(\Delta/T)^{2}e^{-\Delta/T}$ for $T\ll\Delta$. The corresponding
+\lndos{} is $\lds-\lds_0=n_1[-x\ln x-(1-x)\ln(1-x)]$ with
+$x=\delta\varepsilon/n_1\Delta$, which rises from $\delta\varepsilon=0$ with
+a logarithmically divergent slope (Fig.~\ref{fig:residual}a).
 
 Let a weak perturbation spread the $d_0$ degenerate levels over energies
 $\enrg_j$ within a local scale $W$ above $\enrg_0$, small compared with the
