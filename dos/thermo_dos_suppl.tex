@@ -44,6 +44,7 @@
 \newcommand{\hmag}{\mathcal{H}_M}
 \newcommand{\evalat}{\bigg\vert}  % evaluation bar, as in (d/d beta)|_mu
 \newcommand{\lndos}{{logdos}}  % abbreviation for the logarithmic density of states
+\newcommand{\mdensity}{\mathscr{m}}  % density conjugate to a parameter of the Hamiltonian
 \newcommand{\hfield}{\mathscr{h}}  % parameter (field or coupling) of the Hamiltonian
 \newcommand{\enrg}{\mathcal{E}}  % energy eigenvalue of H - mu N (formerly \xi)
 \newcommand{\Fen}[1][T]{\mathscr{F}_{#1}}  % F_T(eps) = eps - T s(eps), as in the main text
@@ -257,10 +258,10 @@ derivatives, evaluated at $ (\varepsilon_*,\hfield) $.
   \]
   Then $ c_\mu = \partial\varepsilon_*/\partial T $ and, from
   Eq.~\eqref{M-eq:filt_dwdh},
-  $ \chi := (\partial a/\partial \hfield)_T
+  $ \chi := (\partial \mdensity/\partial \hfield)_T
   = T\,[\,\lds_{\hfield\hfield} + \lds_{\hfield\varepsilon}\,\partial\varepsilon_*/\partial \hfield\,] $, i.e.
   \begin{equation}\label{eq:filt_curv}
-    a = T\,\lds_\hfield , \qquad
+    \mdensity = T\,\lds_\hfield , \qquad
     c_\mu = -\frac{1}{T^{2}\,\lds_{\varepsilon\varepsilon}} , \qquad
     \chi = T\left(\lds_{\hfield\hfield} - \frac{\lds_{\varepsilon \hfield}^{2}}{\lds_{\varepsilon\varepsilon}}\right) .
   \end{equation}
@@ -2384,7 +2385,7 @@ Fig.~\ref{fig:lifshitz}a), and let
 be the chemical potential measured from the band edge. It is a parameter of
 $\hat{\mathcal H}=\hat H-\mu\hat N$ in the sense of
 Section~\ref{M-sec:filt_dist}, with $\hat A=\hat N$ and the conjugate density
-$a=n$. The following results are derived in Section~\ref{sec:lif_deriv}.
+$\mdensity=n$. The following results are derived in Section~\ref{sec:lif_deriv}.
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \emph{Lower edge of the spectrum.} The ground-state energy per unit
   volume is
