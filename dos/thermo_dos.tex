@@ -3739,7 +3739,50 @@ level count is that at $\mdensity_\pm$, to logarithmic accuracy:
 \end{equation}
 The second relation holds because $\mdensity_-(\varepsilon;\hfield)=-\mdensity_+(\varepsilon;-\hfield)$
 and $\mathcal S$ is even; the third is Eq.~\eqref{eq:filt_smax}, since
-$|\mdensity_+|<|\mdensity_-|$ for $\hfield>0$.
+$|\mdensity_+|<|\mdensity_-|$ for $\hfield>0$. For $\varepsilon\ge0$ (at $\hfield=0$) the
+configurations with $\mdensity=0$ are counted, and $\lds=\ln2$
+(Fig.~\ref{fig:mf}).
+
+\begin{figure}[htbp]
+\centering
+% computed: s(eps;h) = ln2 - S(m) on the curve eps = -m^2/2 - h m (J_0 = 1), m from 0 to 1;
+% s = ln 2 for eps >= 0. tangents: T = 0.8 at m_s = 0.7104 (eps = -0.2523, s = 0.4136),
+% T = 1.25 through the kink (0, ln 2)
+\begin{tikzpicture}[>=Stealth,font=\small,x=9cm,y=6cm,
+  lbl/.style={font=\scriptsize,text=black},
+  leader/.style={thin,black!60},
+  guide/.style={thin,dotted,black!60}]
+  \draw[->] (-0.72,0) -- (0.16,0) node[below left]{$\varepsilon/J_0$};
+  \draw[->] (-0.7,-0.03) -- (-0.7,0.85) node[above]{$\lds$};
+  \foreach \x/\l in {-0.6/-0.6,-0.4/-0.4,-0.2/-0.2,0/0}
+    \draw (\x,0) -- (\x,-0.015) node[below,lbl]{$\l$};
+  \draw (-0.7,0.6931) -- (-0.71,0.6931) node[left,lbl]{$\ln2$};
+  \draw[line width=1pt,figyellow] (-0.55,0.0414) -- (0.05,0.7914);
+  \draw[line width=1pt,figyellow] (-0.45,0.3331) -- (0.1,0.7731);
+  \draw[very thick,figblue,variable=\m,domain=0:0.9999,samples=200,smooth]
+    plot ({-0.5*\m*\m},{ln(2)-0.5*(1+\m)*ln(1+\m)-0.5*(1-\m)*ln(1-\m+1e-12)});
+  \draw[very thick,figred,dashed,variable=\m,domain=0:0.9999,samples=200,smooth]
+    plot ({-0.5*\m*\m-0.15*\m},{ln(2)-0.5*(1+\m)*ln(1+\m)-0.5*(1-\m)*ln(1-\m+1e-12)});
+  \draw[very thick,figblue] (0,0.6931) -- (0.14,0.6931);
+  \fill (-0.2523,0.4136) circle (0.6pt);
+  \fill (0,0.6931) circle (0.6pt);
+  \draw[guide] (-0.2523,0) -- (-0.2523,0.4136);
+  \node[lbl,anchor=west] (ta) at (-0.12,0.22) {$T=0.8\,J_0$};
+  \draw[leader] (ta.west) -- (-0.235,0.39);
+  \node[lbl,anchor=south] at (0.1,0.78) {$T=1.25\,J_0$};
+  \draw[very thick,figblue] (-0.66,0.80) -- (-0.60,0.80) node[right,lbl]{$\hfield=0$};
+  \draw[very thick,figred,dashed] (-0.66,0.73) -- (-0.60,0.73) node[right,lbl]{$\hfield=0.15\,J_0$};
+\end{tikzpicture}
+\caption{The \lndos{} of the mean-field Ising model, Eq.~\eqref{eq:mf_s},
+at $\hfield=0$ (blue, solid) and $\hfield=0.15\,J_0$ (red, dashed), with the
+tangents of slope $1/T$ (yellow) at $T=0.8\,J_0$ and $T=1.25\,J_0$. Below
+$T_c=J_0$ the point of contact moves along the graph, at
+$\varepsilon_*=-J_0\mdensity_{\rm s}^{2}/2$; above $T_c$ it stays at the kink
+$\varepsilon_c=0$, where the slope drops from $1/J_0$ to $0$. At fixed
+energy the graph at $\hfield\neq0$ lies above that at $\hfield=0$ by an
+amount proportional to $|\hfield|$: the kink in the field.}
+\label{fig:mf}
+\end{figure}
 
 \paragraph{Equation of state.} By Eq.~\eqref{eq:mf_energy},
 \[
