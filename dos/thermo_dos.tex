@@ -667,28 +667,63 @@ Section~\ref{sec:filt_lowenergy} works out.
   (Proposition~\ref{prop:power}). A power is the only form with this
   property (Eq.~\eqref{eq:tools_hom1}).
 \item \emph{Homogeneous \lndos{} with a parameter.} A parameter $\hfield$
-  of the Hamiltonian enters Eq.~\eqref{eq:filt_dilate} as a second argument
-  of $\lds$, which the dilation leaves unchanged. Let $\lds$, as a function
-  of the excitation energy
-  $\delta\varepsilon=\varepsilon-\varepsilon_0(\hfield)$ and of the
+  of the Hamiltonian is a second argument of $\lds$ and of the lower edge
+  $\varepsilon_0(\hfield)$. Let $\lds$, as a function of the excitation
+  energy $\delta\varepsilon=\varepsilon-\varepsilon_0(\hfield)$ and of the
   parameter, be a generalised homogeneous function: for all $\lambda>0$,
   \begin{equation}\label{eq:filt_dil_hom}
     \lds(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
     =\lambda^{\sigma}\lds(\delta\varepsilon;\hfield) ,
-    \qquad 0<\sigma<1 ,\quad b>0 .
+    \qquad b>0 .
   \end{equation}
-  With $\lambda=T^{1/(1-\sigma)}$ it gives
-  $\lds(T^{1/(1-\sigma)}x';\hfield)=T^{\kappa}\,\lds(x';y)$, where
-  $y:=\hfield/T^{\,b/(1-\sigma)}$. The same substitution $x=T^{\kappa}x'$,
-  i.e.\ $\delta\varepsilon=Tx=T^{1/(1-\sigma)}x'$, therefore gives, for
-  every $x'\ge0$,
+  With $\lambda=1/\delta\varepsilon$ it reads
+  $\lds(\delta\varepsilon;\hfield)
+  =(\delta\varepsilon)^{\sigma}\,\lds(1;\hfield/(\delta\varepsilon)^{b})$:
+  the homogeneity fixes $\lds$ as a power of the excitation energy times a
+  function of the ratio $\hfield/(\delta\varepsilon)^{b}$, and leaves this
+  function undetermined. Only at $\hfield=0$ is the form fixed, as the
+  power $\cA\,(\delta\varepsilon)^{\sigma}$ of the first item, with
+  $\cA=\lds(1;0)$.
+
+  The function to be minimised in Eq.~\eqref{eq:filt_legendre} is
+  $\varepsilon_0(\hfield)+\delta\varepsilon-T\,\lds(\delta\varepsilon;\hfield)$.
+  Let $\delta\varepsilon=\lambda\,x'$, with a factor $\lambda>0$ still to be
+  chosen. Eq.~\eqref{eq:filt_dil_hom}, with $x'$ and $\hfield/\lambda^{b}$
+  as the arguments on its right-hand side, gives
+  $\lds(\lambda x';\hfield)=\lambda^{\sigma}\lds(x';\hfield/\lambda^{b})$,
+  so that
+  \[
+    \delta\varepsilon-T\,\lds(\delta\varepsilon;\hfield)
+    =\lambda\,x'-T\lambda^{\sigma}\,\lds(x';\hfield/\lambda^{b}) .
+  \]
+  The two terms have the same prefactor if $\lambda=T\lambda^{\sigma}$,
+  i.e.\ $\lambda=T^{1/(1-\sigma)}$, which requires $\sigma\neq1$. The second
+  argument of $\lds$ is then
+  $y:=\hfield/\lambda^{b}=\hfield/T^{\,b/(1-\sigma)}$, and
   \begin{equation}\label{eq:filt_dil_F}
     \delta\varepsilon-T\,\lds(\delta\varepsilon;\hfield)
-    =T^{1/(1-\sigma)}\,\big[x'-\lds(x';y)\big] :
+    =T^{1/(1-\sigma)}\,\big[x'-\lds(x';y)\big] ,
+    \qquad x'=\frac{\delta\varepsilon}{T^{1/(1-\sigma)}} ,
+    \quad y=\frac{\hfield}{T^{\,b/(1-\sigma)}} .
   \end{equation}
-  the function to be minimised at $(T,\hfield)$ is the one at $(1,y)$,
-  with the energy axis dilated by the factor $T^{1/(1-\sigma)}$ and the
-  values multiplied by the same factor. Two statements follow.
+  In terms of the variable $x=\delta\varepsilon/T$ of
+  Eq.~\eqref{eq:filt_dilate}, $x'=x/T^{\kappa}$ with
+  $\kappa=\sigma/(1-\sigma)$: the substitution is that of the first item.
+  The condition $\sigma<1$ is not a consequence of the homogeneity; it
+  selects the case in which Eq.~\eqref{eq:filt_dil_F} describes low
+  temperatures. For $\sigma<1$ the factor $T^{1/(1-\sigma)}$ vanishes for
+  $T\to0$, so that low temperatures correspond to small excitation
+  energies $\delta\varepsilon=T^{1/(1-\sigma)}x'$, i.e.\ to the levels just
+  above the ground state. For $\sigma>1$ it diverges for $T\to0$, and at
+  $\hfield=0$ the power $\cA\,(\delta\varepsilon)^{\sigma}$ is convex, which
+  the concavity of $\lds$ excludes at the lower edge; a homogeneity with
+  $\sigma>1$ occurs about an energy in the interior of the spectrum
+  (Section~\ref{sec:filt_critical}). In the following $0<\sigma<1$.
+
+  By Eq.~\eqref{eq:filt_dil_F} the function to be minimised at
+  $(T,\hfield)$ is the one at $(T=1,y)$, which is $x'-\lds(x';y)$, with the
+  energy axis dilated by the factor $T^{1/(1-\sigma)}$ and the values
+  multiplied by the same factor. Two statements follow.
   First, the minimum values are related by this factor,
   \begin{equation}\label{eq:filt_dil_w}
     \omega(T,\hfield)-\varepsilon_0(\hfield)
@@ -702,23 +737,24 @@ Section~\ref{sec:filt_lowenergy} works out.
   parameter unchanged; it depends on $\hfield$ only through the ratio $y$.
   Second, the minimisers correspond one to one: $\delta\varepsilon$
   minimises the left-hand side of Eq.~\eqref{eq:filt_dil_F} if and only if
-  $x'=\delta\varepsilon/T^{1/(1-\sigma)}$ minimises the bracket. The
-  minimiser at $(T,\hfield)$ is therefore unique if and only if the one at
-  $(1,y)$ is, and then
+  $x'=\delta\varepsilon/T^{1/(1-\sigma)}$ minimises $x'-\lds(x';y)$. Every
+  minimiser at $(T,\hfield)$ is therefore $T^{1/(1-\sigma)}$ times a
+  minimiser at $(1,y)$,
   \begin{equation}\label{eq:filt_dil_min}
-    \delta\varepsilon_*(T,\hfield)=T^{1/(1-\sigma)}\,\delta\varepsilon_*(1,y) .
+    \delta\varepsilon_*(T,\hfield)=T^{1/(1-\sigma)}\,\delta\varepsilon_*(1,y) ,
   \end{equation}
-  The minimiser at $(1,y)$ is unique where $\lds(x';y)$ is strictly concave
-  in $x'$: the bracket is then strictly convex, and if it had two
-  minimisers its value at their midpoint would be smaller than the minimum.
-  At $\hfield=0$ this is always the case, since
-  $\lds=\cA\,(\delta\varepsilon)^{\sigma}$ with $\sigma<1$ is strictly
-  concave. At $\hfield\neq0$ the homogeneity does not fix the form of
-  $\lds(x';y)$ in $x'$. Uniqueness fails only at a value $y_1$ at which the
+  whatever the number of minimisers, and this number is the same at
+  $(T,\hfield)$ and at $(1,y)$. There is one minimiser where $\lds(x';y)$
+  is strictly concave in $x'$: the function $x'-\lds(x';y)$ is then
+  strictly convex, and if it had two minimisers its value at their midpoint
+  would be smaller than the minimum. At $\hfield=0$ this is always the
+  case, since $\cA\,(\delta\varepsilon)^{\sigma}$ with $\sigma<1$ is
+  strictly concave. There are two at a value $y_1$ at which the
   tangent of slope $1$ touches the graph of $\lds(x';y_1)$ at two energies
-  (a linear or non-concave stretch, Section~\ref{sec:transitions}); by the
-  correspondence it then fails on the whole curve
-  $\hfield=y_1T^{\,b/(1-\sigma)}$, a line of discontinuous transitions, at
+  (a linear or non-concave stretch, Section~\ref{sec:transitions}). By the
+  correspondence there are then two on the whole curve
+  $\hfield=y_1T^{\,b/(1-\sigma)}$, each of which satisfies
+  Eq.~\eqref{eq:filt_dil_min}: a line of discontinuous transitions, at
   which $\Phi_\omega$ has a kink. A regular part of $\lds$, such as a constant, does
   not take part in the rescaling and is treated separately
   (Assumption~\ref{ass:hom0} and Proposition~\ref{prop:scaling0}).
@@ -1979,108 +2015,38 @@ nothing singular.
 
 \section{Power laws and exponents from the spectrum}
 \label{sec:filt_lowenergy}
-
 Eq.~\eqref{eq:filt_legendre} turns an assumption on the form of
 $\lds$, i.e.\ on the many-body level count on the
 logarithmic scale, into a statement on the observables; conversely, an
 observed power law or scaling form is a statement on the level count.
-The mechanism is the dilation of Eq.~\eqref{eq:filt_dilate}: a homogeneity
-of $\lds$ is inherited by the thermodynamic potential
-(Lemma~\ref{lem:rescale}).
-In the homogeneity assumptions of this section the arguments of $\lds$ are
+The method is the same in each part of this section. Near a reference
+energy, $\lds$ is assumed to be the sum of a regular part and of a singular
+part $\lds_{\rm sing}$ that is a (generalised) homogeneous function of its
+arguments. The condition~\eqref{eq:filt_stat} for the thermal energy then
+maps a change of the temperature onto a dilation of the energy axis
+(Eq.~\eqref{eq:filt_dilate}), so that the thermal energy, and with it
+every observable and the potential, is a power of the temperature times a
+function of one ratio (Lemma~\ref{lem:rescale}). The reference energy is
+the lower edge of the spectrum in
+Sections~\ref{sec:filt_power_mb} and~\ref{sec:filt_scaling0}, where the
+limit is $T\to0$, and an energy in the interior in
+Section~\ref{sec:filt_critical}, where the limit is $T\to T_c$; each part
+states its own assumption.
+In these assumptions the arguments of $\lds$ are
 always dimensionless numbers.\footnote{The energy is measured in units of a
 coupling $J$ of the Hamiltonian, and the size $V$ is the number of
 components. Lengths are measured in units of a microscopic length $a_0$
 (e.g.\ the lattice spacing), wave vectors in units of $1/a_0$, and a
-parameter $\hfield$ is likewise dimensionless: it is measured in the units
-in which it enters the Hamiltonian, divided by $J$ where it is an energy.
+parameter $\hfield$ is likewise dimensionless.
 The exponents are properties of the spectrum and have to be obtained from
 the Hamiltonian; they are not the engineering dimensions of the
 quantities, which the choice of units has removed.}
 
-The assumptions of this section are instances of a single statement: near a reference energy $\varepsilon^\star$, $\lds$ is the sum of a regular part $\lds_{\rm reg}$, its tangent at $\varepsilon^\star$, and of a
-singular part $\lds_{\rm sing}$ without an intrinsic scale,
-\begin{equation}\label{eq:filt_onehom}
-\begin{gathered}
-  \lds(\varepsilon;\hfield)=\lds_{\rm reg}(\varepsilon)
-  +\lds_{\rm sing}(\delta\varepsilon;\hfield) ,
-  \qquad
-  \lds_{\rm reg}(\varepsilon):=\lds^{\star}+\frac{\delta\varepsilon}{T^{\star}} ,
-  \qquad \delta\varepsilon:=\varepsilon-\varepsilon^{\star} ,
-  \\
-  \lds_{\rm sing}(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
-  =\lambda^{\sigma}\lds_{\rm sing}(\delta\varepsilon;\hfield) ,
-\end{gathered}
-\end{equation}
-with $1/T^{\star}$ the slope of $\lds$ at $\varepsilon^{\star}$ (Eq.~\eqref{eq:filt_stat}).
-The exponent decides where $\varepsilon^\star$ can lie for a power-law form of $\lds_{\rm sing}$
-(Appendix~\ref{sec:tools_power}, Eq.~\eqref{eq:tools_local}).
-For $\sigma<1$ the singular term dominates the linear one
-as $\delta\varepsilon\to0$ and its slope diverges at $\varepsilon^{\star}$;
-since the slope of a \emph{concave} function does not increase, a vertical
-tangent occurs only at the lower edge of the spectrum, $\varepsilon_0$. Then
-$\varepsilon^{\star}=\varepsilon_0$, $T^{\star}=0$, the linear term is absent,
-$\lds_{\rm reg}=\lds^{\star}=\lds_0$ is the \emph{residual entropy}, and the levels
-concerned are those within a small $\delta\varepsilon$ above the ground
-state: Assumptions~\ref{ass:power} and~\ref{ass:hom0}, with
-$T\to0$ as the limit in which $\varepsilon_*\to\varepsilon^{\star}$. For
-$\sigma>1$ the singular term is subleading to the linear term for small $|\delta\varepsilon|$, the slope $1/T^\star$ at
-$\varepsilon^{\star}$ is finite, and $\varepsilon^{\star}$ can lie in the
-interior of the spectrum: Assumption~\ref{ass:crit}, with
-$\varepsilon^{\star}=\varepsilon_c$, $T^{\star}=T_c$ and $t=(T-T_c)/T_c\to0$
-as the limit. The minimisation is the same in both cases
-(Lemma~\ref{lem:balance}, with the two orderings of the exponents of the
-competing terms), and so is the status of the results: they hold to
-leading order as $T\to T^{\star}$, which is $T\to0$ at the lower edge and
-$T\to T_c$ in the interior. A singular term with $\sigma<1$ at an interior
-energy is possible only for a \emph{non-concave} $\lds$ (long-range
-interactions); it is then a point across which the thermal energy jumps
-(Section~\ref{sec:transitions}, case~(ii)), not a critical point.
-
-\paragraph{The scaling step.} The propositions of this section follow from
-one step. For the form~\eqref{eq:filt_onehom} the stationarity
-condition~\eqref{eq:filt_stat} at the thermal energy
-$\delta\varepsilon_*:=\varepsilon_*-\varepsilon^{\star}$ is
-\begin{equation}\label{eq:filt_theta}
-  \lds_{{\rm sing},\varepsilon}(\delta\varepsilon_*;\hfield)=\theta ,
-  \qquad \theta:=\frac1T-\frac1{T^{\star}} ,
-\end{equation}
-i.e.\ $\theta=1/T$ at the lower edge and $\theta=-t/T$ in the interior. One
-derivative of the homogeneity relation in Eq.~\eqref{eq:filt_onehom} with
-respect to $\delta\varepsilon$, and one with respect to $\hfield$, give
-\begin{equation}\label{eq:filt_shomd}
-  \lds_{{\rm sing},\varepsilon}(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
-  =\lambda^{\sigma-1}\lds_{{\rm sing},\varepsilon}(\delta\varepsilon;\hfield) ,
-  \qquad
-  \lds_{{\rm sing},\hfield}(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
-  =\lambda^{\sigma-b}\lds_{{\rm sing},\hfield}(\delta\varepsilon;\hfield) ,
-\end{equation}
-with subscripts denoting the partial derivatives of
-$\lds_{\rm sing}(\delta\varepsilon;\hfield)$ with respect to its first and
-second argument. By the first relation, if $\delta\varepsilon_*$ solves
-Eq.~\eqref{eq:filt_theta} at $(\theta,\hfield)$, then
-$\lambda\,\delta\varepsilon_*$ solves it at
-$(\lambda^{\sigma-1}\theta,\lambda^{b}\hfield)$. Away from a discontinuous
-transition the minimiser is unique (Eq.~\eqref{eq:filt_dil_min} and the text
-below it; Section~\ref{sec:transitions} for the interior), so that
-\begin{equation}\label{eq:filt_step}
-  \delta\varepsilon_*(\lambda^{\sigma-1}\theta,\lambda^{b}\hfield)
-  =\lambda\,\delta\varepsilon_*(\theta,\hfield)
-\end{equation}
-(Lemma~\ref{lem:rescale}). With $\lambda=|\theta|^{-1/(\sigma-1)}$ the thermal
-energy is $|\theta|^{1/(\sigma-1)}$ times a function of the ratio
-$\hfield/|\theta|^{b/(\sigma-1)}$. Eqs.~\eqref{eq:filt_onehom}
-and~\eqref{eq:filt_shomd} then give $\lds_{\rm sing}$ and
-$\lds_{{\rm sing},\hfield}$ at the thermal energy as
-$|\theta|^{\sigma/(\sigma-1)}$ and $|\theta|^{(\sigma-b)/(\sigma-1)}$ times
-functions of the same ratio. The observables are these three quantities
-(Eqs.~\eqref{eq:filt_SI} and~\eqref{eq:filt_dwdh}).
-
 \subsection{Power law in the energy above the ground state at vanishing temperature}
 \label{sec:filt_power_mb}
 
-The simplest case of Eq.~\eqref{eq:filt_onehom} is a homogeneity in the
-energy alone, at $\varepsilon^{\star}=\varepsilon_0$:
+The simplest case is a homogeneity in the energy alone above the lower
+edge $\varepsilon_0$,
 $\lds(\varepsilon_0+\lambda\,\delta\varepsilon)=\lambda^{\sigma}\lds(\varepsilon_0+\delta\varepsilon)$,
 i.e.\ a power of the excitation energy (Eq.~\eqref{eq:tools_hom1}) at low temperatures:
 for $\sigma<1$ the slope of $\lds$ diverges at the lower
@@ -2155,7 +2121,7 @@ and
 \end{proposition}
 \begin{proof}
 For $\lds_{\rm sing}=\cA\,(\delta\varepsilon)^{\sigma}$,
-Eq.~\eqref{eq:filt_theta} with $\theta=1/T$ is
+Eq.~\eqref{eq:filt_stat} is
 $\sigma\cA\,(\delta\varepsilon_*)^{\sigma-1}=1/T$, which gives the first
 relation of Eq.~\eqref{eq:filt_lowT}; $1/(1-\sigma)=\kappa+1$. With it,
 Eq.~\eqref{eq:filt_SI} gives
@@ -2302,10 +2268,28 @@ has the scaling form
 \end{equation}
 \end{proposition}
 \begin{proof}
-Here $\theta=1/T$, and $\lds_{\rm reg}=\lds_0$ does not depend on the energy.
-Eq.~\eqref{eq:filt_step} with $\lambda=T^{1/(1-\sigma)}$ is the first
-relation of Eq.~\eqref{eq:filt_scalingobs} (Eq.~\eqref{eq:filt_dil_min}).
-The others follow from it.
+The regular part $\lds_{\rm reg}=\lds_0$ does not depend on the energy: it
+adds $-T\lds_0$ to the function to be minimised and leaves the minimiser
+unchanged. Eqs.~\eqref{eq:filt_dil_F} and~\eqref{eq:filt_dil_min} therefore
+hold with $\lds_{\rm sing}$ in the place of $\lds$, and
+Eq.~\eqref{eq:filt_dil_min} is the first relation of
+Eq.~\eqref{eq:filt_scalingobs}. The stationarity
+condition~\eqref{eq:filt_stat} at the thermal energy is
+\begin{equation}\label{eq:filt_theta}
+  \lds_{{\rm sing},\varepsilon}(\delta\varepsilon_*;\hfield)=\frac1T ,
+\end{equation}
+and one derivative of Eq.~\eqref{eq:filt_shom0} with respect to
+$\delta\varepsilon$, and one with respect to $\hfield$, give
+\begin{equation}\label{eq:filt_shomd}
+  \lds_{{\rm sing},\varepsilon}(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
+  =\lambda^{\sigma-1}\lds_{{\rm sing},\varepsilon}(\delta\varepsilon;\hfield) ,
+  \qquad
+  \lds_{{\rm sing},\hfield}(\lambda\,\delta\varepsilon;\lambda^{b}\hfield)
+  =\lambda^{\sigma-b}\lds_{{\rm sing},\hfield}(\delta\varepsilon;\hfield) ,
+\end{equation}
+with subscripts denoting the partial derivatives of
+$\lds_{\rm sing}(\delta\varepsilon;\hfield)$ with respect to its first and
+second argument.
 
 \emph{Entropy.} By Eq.~\eqref{eq:filt_SI},
 $S/V-\lds_0=\lds_{\rm sing}(\delta\varepsilon_*;\hfield)$, which is
@@ -2321,7 +2305,8 @@ $\partial\lds/\partial\hfield|_{\varepsilon}=\lds_{{\rm sing},\hfield}-(d\vareps
 With $\lds_{{\rm sing},\varepsilon}=1/T$ (Eq.~\eqref{eq:filt_theta}),
 $\mdensity-\mdensity_0=T\,\lds_{{\rm sing},\hfield}(\delta\varepsilon_*;\hfield)$,
 which is $T\cdot T^{(\sigma-b)/(1-\sigma)}\,\lds_{{\rm sing},\hfield}(\Phi_\varepsilon(y);y)$
-by the second relation of Eq.~\eqref{eq:filt_shomd}.
+by the second relation of Eq.~\eqref{eq:filt_shomd} with
+$\lambda=T^{1/(1-\sigma)}$.
 
 \emph{Heat capacity.} By Eq.~\eqref{eq:filt_SI},
 $c_\mu=\partial\varepsilon_*/\partial T|_{\hfield}$; with
@@ -2456,7 +2441,12 @@ arguments,
 The regular part $\lds_{\rm reg}$ consists of the value and the slope of $\lds$ at $\varepsilon_c$.
 The slope fixes the critical temperature: by Eq.~\eqref{eq:filt_stat} the
 thermal energy reaches $\varepsilon_c$ at $T=T_c$. The condition $\sigma>1$
-makes $\lds_{\rm sing}$ subleading to the linear term for small $|\delta\varepsilon|$. The simplest instance
+makes $\lds_{\rm sing}$ subleading to the linear term for small $|\delta\varepsilon|$. A singular
+part with $\sigma<1$ has a diverging slope at $\delta\varepsilon\to0$; since
+the slope of a concave function does not increase, this occurs only at
+the lower edge (Section~\ref{sec:filt_power_mb}). At an interior energy it
+requires a non-concave $\lds$ and is then a point across which the thermal
+energy jumps (Section~\ref{sec:transitions}), not a critical point. The simplest instance
 is $\lds_{\rm sing}(\delta\varepsilon;0)=-B_\pm|\delta\varepsilon|^{\sigma}$
 with amplitudes $B_\pm>0$ for $\delta\varepsilon\gtrless0$. The graph of $\lds$ lies on or below its tangent at the thermal
 energy (Section~\ref{sec:large_laplace}), so that the deviation of $\lds$ from the
@@ -2531,14 +2521,27 @@ $\omega_{\rm reg}:=\varepsilon_c-T\lds_c$, with
 which is the scaling hypothesis~\eqref{eq:scaling}.
 \end{proposition}
 \begin{proof}
-Here $\theta=1/T-1/T_c=-t/T$, so that to leading order in $t$
-Eq.~\eqref{eq:filt_theta} is
+With Eq.~\eqref{eq:filt_gcrit} the stationarity
+condition~\eqref{eq:filt_stat} is
+$1/T_c+\lds_{{\rm sing},\varepsilon}=1/T$, and $1/T-1/T_c=-t/T$, so that
+to leading order in $t$
 \begin{equation}\label{eq:filt_critstat}
   \lds_{{\rm sing},\varepsilon}\big(\delta\varepsilon_*(t,\hfield);\hfield\big)=-\frac{t}{T_c} :
 \end{equation}
-the reduced temperature is the variable conjugate to the energy.
-Eq.~\eqref{eq:filt_step} then reads
-$\delta\varepsilon_*(\lambda^{\sigma-1}t,\lambda^{b}\hfield)=\lambda\,\delta\varepsilon_*(t,\hfield)$,
+the reduced temperature is the variable conjugate to the energy. The
+derivatives of $\lds_{\rm sing}$ satisfy Eq.~\eqref{eq:filt_shomd}, which
+uses only the homogeneity. By its first relation, if $\delta\varepsilon_*$
+solves Eq.~\eqref{eq:filt_critstat} at $(t,\hfield)$, then
+$\lambda\,\delta\varepsilon_*$ solves it at
+$(\lambda^{\sigma-1}t,\lambda^{b}\hfield)$, and the dilation maps each
+minimiser onto a minimiser (Lemma~\ref{lem:rescale}, applied to the
+function minimised in Eq.~\eqref{eq:filt_omsing}). Away from a
+discontinuous transition the minimiser is unique
+(Section~\ref{sec:transitions}), so that
+\begin{equation}\label{eq:filt_step}
+  \delta\varepsilon_*(\lambda^{\sigma-1}t,\lambda^{b}\hfield)
+  =\lambda\,\delta\varepsilon_*(t,\hfield) ,
+\end{equation}
 and $\lambda=|t|^{-1/(\sigma-1)}$ gives the first relation of
 Eq.~\eqref{eq:filt_critobs}.
 
@@ -2788,7 +2791,7 @@ denote the logarithm of the level count per unit volume of the finite system
   =\lambda^{\sigma}\lds_{\rm sing}(\delta\varepsilon;\hfield,V^{-1}) ,\qquad b_V>0 .
 \end{equation}
 \end{assumption}
-With $V^{-1}$ as a further argument, the scaling step
+With $V^{-1}$ as a further argument, the dilation of the thermal energy
 (Eq.~\eqref{eq:filt_step}) gives, as in Proposition~\ref{prop:crit},
 $\omega_{\rm sing}(\lambda^{\sigma-1}t,\lambda^{b}\hfield,\lambda^{b_V}V^{-1})
 =\lambda^{\sigma}\,\omega_{\rm sing}(t,\hfield,V^{-1})$, and the choice
