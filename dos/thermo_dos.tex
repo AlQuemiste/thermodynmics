@@ -638,19 +638,8 @@ For $V\to\infty$, $\lds_V$ in the exact Eq.~\eqref{eq:filt_laplace_V} is replace
 \end{equation}
 The notation recalls the Helmholtz free energy $F=E-TS$: $V\Fen(\varepsilon)$
 is the free energy of the levels at the energy $\varepsilon$, and the
-integrand, divided by $\Xi$, is the probability density $P_T$ of the energy $\varepsilon$.\footnote{
-The function $\Fen$ has a minimum for $T<\Tmax$.
-By the bound~\eqref{eq:filt_linbound},
-$\Fen(\varepsilon)\ge(1-T/\Tmax)\,\varepsilon-c_0T$, which grows without
-limit for $\varepsilon\to\infty$. Hence $\Fen$ exceeds its value at
-$\varepsilon_0$ for all $\varepsilon$ above some $\varepsilon_{\max}$, its
-lowest value is that on the bounded closed interval
-$[\varepsilon_0,\varepsilon_{\max}]$, and a continuous function attains its
-minimum on such an interval. The \lndos{} is taken to be continuous;
-a concave function is continuous in the interior of its domain. If the level
-count grew faster than exponentially in the energy, $\Fen$ would be unbounded
-below and $\Xi$ would not exist at any temperature; if it grows
-exponentially, $\Xi$ exists only for $T<\Tmax$.}
+integrand, divided by $\Xi$, is the probability density $P_T$ of the energy $\varepsilon$. The minimum of $\Fen$ exists for $T<\Tmax$
+(Appendix~\ref{sec:tools_laplace}).
 Since the exponent in Eq.~\eqref{eq:filt_laplace_log} is proportional to $V$, the integral is
 dominated by the neighbourhood of the minimum of $\Fen$ (the steepest-descent, or
 Laplace, method): it equals $\exp \left[-(V/T) \; \min\Fen \right]$ up to a factor that is
@@ -661,27 +650,8 @@ the minimiser, the \emph{thermal energy}. With $\omega=-(T/V)\ln\Xi$
   \omega(T) = \min_{\varepsilon\ge\varepsilon_0}\big[\varepsilon - T\,\lds(\varepsilon)\big]
   = \varepsilon_* - T\,\lds(\varepsilon_*) ,
 \end{equation}
-whether or not $\lds$ is concave\footnote{\label{fn:finite}\emph{Corrections
-at finite size.} Eq.~\eqref{eq:filt_legendre} is exact for $V\to\infty$.
-Three contributions to $\ln\Xi$ of the exact Eq.~\eqref{eq:filt_laplace_V}
-are discarded.
-(i)~The difference $\lds_V-\lds$ changes the exponent by
-$V(\lds_V-\lds)$, which is $o(V)$ by the uniform convergence in
-Eq.~\eqref{eq:filt_sdef} (a surface term, for short-range interactions and
-open boundaries).
-(ii)~The energies away from the minimiser: if the minimiser is unique,
-$\Fen(\varepsilon)-\Fen(\varepsilon_*)\ge\Delta_\eta>0$ for
-$|\varepsilon-\varepsilon_*|\ge\eta$, so that the integrand is smaller there
-than at $\varepsilon_*$ by the factor $e^{-V\Delta_\eta/T}=e^{-O(V)}$.
-(iii)~Near the minimiser,
-$\Fen(\varepsilon)=\omega+\tfrac12\Fen''(\varepsilon_*)(\varepsilon-\varepsilon_*)^{2}+\dots$
-with $\Fen''=-T\,\partial^{2}\lds/\partial\varepsilon^{2}>0$; the linear term
-vanishes by Eq.~\eqref{eq:filt_stat}. The integrand is therefore a Gaussian
-of width $(T/V\Fen'')^{1/2}=O(V^{-1/2})$, whose integral is
-$(2\pi T/V\Fen'')^{1/2}$. With the prefactor $\beta V$,
-$\ln\Xi=-V\omega/T+\tfrac12\ln(2\pi V/T\Fen'')$: a correction
-$O(\ln V)$. In $\omega=-(T/V)\ln\Xi$ all three contributions vanish for
-$V\to\infty$.}. If $\varepsilon_*>\varepsilon_0$ and $\lds$ is
+whether or not $\lds$ is concave; the corrections at a finite size vanish
+in $\omega$ for $V\to\infty$ (Appendix~\ref{sec:tools_laplace}). If $\varepsilon_*>\varepsilon_0$ and $\lds$ is
 differentiable at $\varepsilon_*$, the condition for the minimum,
 $\partial\Fen/\partial\varepsilon=0$, is
 \begin{equation}\label{eq:filt_stat}
@@ -697,23 +667,10 @@ increasing $T$ the point of contact moves from the ground state ($T\to0$) to
 the energy at which $\lds$ reaches its maximum ($T\to\infty$).
 
 The potential $\omega(T)$ is a \emph{concave} function of $T$ regardless of the form of
-$\lds$: concave, convex, or neither.\footnote{%
-For each fixed $\varepsilon$ the
-function $T\mapsto\varepsilon-T\lds(\varepsilon)$ is linear in $T$. For
-$T=(1-x)T_1+xT_2$ with $0\le x\le1$ it therefore equals
-$(1-x)[\varepsilon-T_1\lds(\varepsilon)]+x[\varepsilon-T_2\lds(\varepsilon)]
-\ge(1-x)\,\omega(T_1)+x\,\omega(T_2)$, and the minimum over $\varepsilon$ of
-the left-hand side gives
-\begin{equation}\label{eq:filt_wconcave}
-  \omega\big((1-x)T_1+xT_2\big)\ge(1-x)\,\omega(T_1)+x\,\omega(T_2) .
-\end{equation}
-The energy is only a label in this argument, and no property of $\lds$ is
-used. By Eq.~\eqref{eq:filt_exactV} the concavity is $c_\mu\ge0$. The
-converse does not hold: the concavity of $\lds$ is a property of the
-Hamiltonian (short-range interactions), and where it fails $\omega$ remains
-concave and determines only the concave hull of $\lds$
-(Section~\ref{sec:transitions}).
-}
+$\lds$: concave, convex, or neither. It is the minimum over $\varepsilon$ of
+functions linear in $T$ (Eq.~\eqref{eq:filt_wconcave} of
+Appendix~\ref{sec:tools_laplace}), and by Eq.~\eqref{eq:filt_exactV} its
+concavity is $c_\mu\ge0$.
 
 For $T>0$ let $x:=(\varepsilon-\varepsilon_0)/T\ge0$; then
 $\Fen(\varepsilon)=\varepsilon_0+T\,[x-\lds(\varepsilon_0+Tx)]$, and
@@ -4932,12 +4889,69 @@ Steps (i)--(iii) give Eq.~\eqref{eq:filt_chiq}.
 The results of Sections~\ref{sec:transitions} and~\ref{sec:filt_lowenergy}
 are obtained by minimising $\Fen(\varepsilon)=\varepsilon-T\,\lds(\varepsilon)$
 over the energy and differentiating the minimum value $\omega$ and the
-minimiser $\varepsilon_*$ with respect to $T$ and to the parameters. This
-appendix states the facts used, without reference to thermodynamics:
+minimiser $\varepsilon_*$ with respect to $T$ and to the parameters. The
+first subsection justifies the steepest-descent step; the others state the
+facts used, without reference to thermodynamics:
 $x$ is the distance from the singular point, $\tau$ a small parameter,
 $g(x;\tau)$ the function to be minimised, $x_*(\tau)$ its minimiser and
 $m(\tau):=g(x_*(\tau);\tau)$ its minimum value. Subscripts denote partial
 derivatives.
+
+\subsection{The steepest-descent step}
+\label{sec:tools_laplace}
+
+This subsection supplies the three steps of Section~\ref{sec:large_laplace}
+that use the function $\Fen(\varepsilon)=\varepsilon-T\lds(\varepsilon)$.
+
+\paragraph{Existence of the minimum.} The function $\Fen$ has a minimum for $T<\Tmax$.
+By the bound~\eqref{eq:filt_linbound},
+$\Fen(\varepsilon)\ge(1-T/\Tmax)\,\varepsilon-c_0T$, which grows without
+limit for $\varepsilon\to\infty$. Hence $\Fen$ exceeds its value at
+$\varepsilon_0$ for all $\varepsilon$ above some $\varepsilon_{\max}$, its
+lowest value is that on the bounded closed interval
+$[\varepsilon_0,\varepsilon_{\max}]$, and a continuous function attains its
+minimum on such an interval. The \lndos{} is taken to be continuous;
+a concave function is continuous in the interior of its domain. If the level
+count grew faster than exponentially in the energy, $\Fen$ would be unbounded
+below and $\Xi$ would not exist at any temperature; if it grows
+exponentially, $\Xi$ exists only for $T<\Tmax$.
+
+\paragraph{Corrections at finite size.} Eq.~\eqref{eq:filt_legendre} is exact for $V\to\infty$.
+Three contributions to $\ln\Xi$ of the exact Eq.~\eqref{eq:filt_laplace_V}
+are discarded.
+(i)~The difference $\lds_V-\lds$ changes the exponent by
+$V(\lds_V-\lds)$, which is $o(V)$ by the uniform convergence in
+Eq.~\eqref{eq:filt_sdef} (a surface term, for short-range interactions and
+open boundaries).
+(ii)~The energies away from the minimiser: if the minimiser is unique,
+$\Fen(\varepsilon)-\Fen(\varepsilon_*)\ge\Delta_\eta>0$ for
+$|\varepsilon-\varepsilon_*|\ge\eta$, so that the integrand is smaller there
+than at $\varepsilon_*$ by the factor $e^{-V\Delta_\eta/T}=e^{-O(V)}$.
+(iii)~Near the minimiser,
+$\Fen(\varepsilon)=\omega+\tfrac12\Fen''(\varepsilon_*)(\varepsilon-\varepsilon_*)^{2}+\dots$
+with $\Fen''=-T\,\partial^{2}\lds/\partial\varepsilon^{2}>0$; the linear term
+vanishes by Eq.~\eqref{eq:filt_stat}. The integrand is therefore a Gaussian
+of width $(T/V\Fen'')^{1/2}=O(V^{-1/2})$, whose integral is
+$(2\pi T/V\Fen'')^{1/2}$. With the prefactor $\beta V$,
+$\ln\Xi=-V\omega/T+\tfrac12\ln(2\pi V/T\Fen'')$: a correction
+$O(\ln V)$. In $\omega=-(T/V)\ln\Xi$ all three contributions vanish for
+$V\to\infty$.
+
+\paragraph{Concavity of the potential.} For each fixed $\varepsilon$ the
+function $T\mapsto\varepsilon-T\lds(\varepsilon)$ is linear in $T$. For
+$T=(1-x)T_1+xT_2$ with $0\le x\le1$ it therefore equals
+$(1-x)[\varepsilon-T_1\lds(\varepsilon)]+x[\varepsilon-T_2\lds(\varepsilon)]
+\ge(1-x)\,\omega(T_1)+x\,\omega(T_2)$, and the minimum over $\varepsilon$ of
+the left-hand side gives
+\begin{equation}\label{eq:filt_wconcave}
+  \omega\big((1-x)T_1+xT_2\big)\ge(1-x)\,\omega(T_1)+x\,\omega(T_2) .
+\end{equation}
+The energy is only a label in this argument, and no property of $\lds$ is
+used. By Eq.~\eqref{eq:filt_exactV} the concavity is $c_\mu\ge0$. The
+converse does not hold: the concavity of $\lds$ is a property of the
+Hamiltonian (short-range interactions), and where it fails $\omega$ remains
+concave and determines only the concave hull of $\lds$
+(Section~\ref{sec:transitions}).
 
 \subsection{Power laws and analyticity}
 \label{sec:tools_power}
