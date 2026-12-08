@@ -115,7 +115,8 @@ of the \lndos{} is the inverse temperature (Section~\ref{sec:large}). The
 entropy per unit volume is the value of the \lndos{} at the thermal energy,
 the heat capacity is its inverse curvature there, and the density conjugate
 to a parameter of the Hamiltonian (a field or a coupling) is its derivative
-with respect to the parameter (Table~\ref{tab:relations}). Each of
+with respect to the parameter (Fig.~\ref{fig:idea},
+Table~\ref{tab:relations}). Each of
 them is the image of a property of the spectrum at the energy that the
 temperature selects, and every singularity, power law and exponent of the
 thermodynamics is a property of the form of the \lndos{} near that energy.
@@ -123,6 +124,43 @@ Read in the opposite direction, the same relations make
 thermodynamics a method of investigating the spectrum: a measurement of a
 thermodynamic quantity at a temperature determines the \lndos{} and its
 derivatives at the corresponding thermal energy.
+
+\begin{figure}[htbp]
+\centering
+% the idea: s(eps;h) (blue, solid) = 1.3 sqrt(eps), s(eps;h+dh) (red, dashed) = 1.3 sqrt(eps+0.6),
+% the tangent of slope 1/T (yellow) at eps_* = 1.5, where s = 1.592 and ds/deps = 0.531
+\begin{tikzpicture}[>=Stealth,font=\small,x=1.35cm,y=1.25cm,
+  lbl/.style={font=\scriptsize,text=black},
+  leader/.style={thin,black!60},
+  guide/.style={thin,dotted,black!60}]
+  \draw[->] (-0.9,0) -- (4.5,0) node[below left]{$\varepsilon$};
+  \draw[->] (-0.8,-0.2) -- (-0.8,3.2) node[above]{$\lds$};
+  \draw[very thick,figred,dashed,domain=-0.6:4.1,samples=120,smooth] plot (\x,{1.3*sqrt(\x+0.6)});
+  \draw[very thick,figblue,domain=0:4.1,samples=120,smooth] plot (\x,{1.3*sqrt(\x)});
+  \draw[line width=1pt,figyellow] (0.1,0.857) -- (3.9,2.866);
+  \draw[guide] (1.5,0) -- (1.5,1.592);
+  \draw[guide] (-0.8,1.592) -- (1.5,1.592);
+  \fill (1.5,1.592) circle (1.6pt);
+  \node[lbl,below] at (1.5,0) {$\varepsilon_*$};
+  \node[lbl,left] at (-0.8,1.592) {$\lds(\varepsilon_*)=S/V$};
+  \draw[<->,thin] (1.62,1.60) -- (1.62,1.88);
+  \node[lbl,anchor=west] (dm) at (1.75,0.35) {$\delta\hfield\,\partial\lds/\partial\hfield|_{\varepsilon_*}=\delta\hfield\,\mdensity/T$};
+  \draw[leader] (1.75,0.48) -- (1.68,1.72);
+  \node[lbl,anchor=west] (cv) at (2.45,1.05) {curvature $\lds_{\varepsilon\varepsilon}=-1/T^{2}c_\mu$};
+  \draw[leader] (2.5,1.18) -- (2.5,2.04);
+  \node[lbl,anchor=south] at (3.9,2.9) {slope $1/T$};
+  \draw[very thick,figblue] (-0.6,2.95) -- (-0.15,2.95) node[right,lbl]{$\lds(\varepsilon;\hfield)$};
+  \draw[very thick,figred,dashed] (-0.6,2.65) -- (-0.15,2.65) node[right,lbl]{$\lds(\varepsilon;\hfield+\delta\hfield)$};
+\end{tikzpicture}
+\caption{The thermodynamics at $(T,\hfield)$ read off the \lndos{}. The
+tangent of slope $1/T$ (yellow) touches the graph of $\lds(\varepsilon;\hfield)$
+(blue, solid) at the thermal energy $\varepsilon_*$, the energy per unit
+volume (Section~\ref{sec:large_laplace}). There the value of $\lds$ is the
+entropy per unit volume, its curvature gives the heat capacity, and the
+distance at fixed energy from the graph at $\hfield+\delta\hfield$ (red,
+dashed) gives the conjugate density $\mdensity$ (Table~\ref{tab:relations}).}
+\label{fig:idea}
+\end{figure}
 The essay is organised as follows.
 \begin{enumerate}[label=(\roman*),itemsep=2pt]
 \item \emph{Exact relations} (Section~\ref{sec:filters}). The density of
