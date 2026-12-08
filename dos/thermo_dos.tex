@@ -2987,7 +2987,10 @@ properties of the level count, none of which refers to a symmetry:
 \item the slope of $\lds$ at the lower edge, infinite or finite (the
   temperature $T_K$ of Section~\ref{sec:frustration}).
 \end{enumerate}
-An order parameter exists in case~(i) if a field distinguishes the families, $\mdensity_k \neq \mdensity_{k'} $ or
+An order parameter exists in case~(i) if a field coupled to a sum of local
+operators\footnote{A \emph{local} operator acts on the degrees of freedom
+within a bounded region; the magnetisation $\sum_ix_i$ is a sum of local
+operators.} distinguishes the families, $\mdensity_k \neq \mdensity_{k'} $ or
 $\partial\lds_k/\partial\hfield\neq\partial\lds_{k'}/\partial\hfield$;
 the properties (ii)--(iv) have none. The following subsections apply these
 criteria to frustrated systems, to disordered systems and to metals with
@@ -3000,6 +3003,122 @@ $\varepsilon_c$ of Assumption~\ref{ass:crit} is reached only at $T_c$. A
 Assumption~\ref{ass:power} holds, with an exponent $\sigma$ that may depend
 on $\hfield$; tuning is required only for the homogeneity in the parameter
 itself (Assumption~\ref{ass:hom0}, a quantum critical point).
+
+\subsection{Landau theory as a level count at fixed order parameter}
+\label{sec:landau}
+
+Let the operator $\hat A$ conjugate to the field commute with
+$\hat{\mathcal H}$ (a classical model, or a conserved total moment). Every
+level then has a definite density $\mdensity_a=A_{aa}/V$, and the field
+shifts it to $\enrg_a-V\hfield\mdensity_a$ (Eq.~\eqref{eq:filt_HF}). Let
+$\lds(\varepsilon\,|\,\mdensity)$ be the \lndos{} at $\hfield=0$ of the
+levels of density $\mdensity$: the logarithm per unit volume of the number
+of levels with density in $[\mdensity,\mdensity+d\mdensity)$ and energy up
+to $V\varepsilon$, for $V\to\infty$ and then $d\mdensity\to0$. A level of
+density $\mdensity$ lies below $V\varepsilon$ at the field $\hfield$ if and
+only if it lies below $V(\varepsilon+\hfield\mdensity)$ at $\hfield=0$.
+Eq.~\eqref{eq:filt_smax}, with the densities as the labels of the families,
+therefore gives
+\begin{equation}\label{eq:landau_s}
+  \lds(\varepsilon;\hfield)=\max_{\mdensity}\,\lds(\varepsilon+\hfield\mdensity\,|\,\mdensity) ,
+\end{equation}
+which is Eq.~\eqref{eq:filt_compete} with a continuous label. Inserted in
+Eq.~\eqref{eq:filt_legendre}, with $\varepsilon'=\varepsilon+\hfield\mdensity$
+in the place of $\varepsilon$,
+\begin{equation}\label{eq:landau_L}
+  \omega(T,\hfield)=\min_{\mdensity}\big[\mathcal L(\mdensity;T)-\hfield\mdensity\big] ,
+  \qquad
+  \mathcal L(\mdensity;T):=\min_{\varepsilon'}\big[\varepsilon'-T\,\lds(\varepsilon'\,|\,\mdensity)\big] :
+\end{equation}
+Landau's free energy as a function of the order parameter is the Legendre
+transform of the level count at fixed order parameter, and its minimisation
+over $\mdensity$ is the choice of the maximising family in
+Eq.~\eqref{eq:landau_s}. In the mean-field Ising model
+(Appendix~\ref{sec:ex_mf}) all levels of density $\mdensity$ have the energy
+$-\tfrac12J_0\mdensity^{2}$, so that
+$\lds(\varepsilon\,|\,\mdensity)=\ln2-\mathcal S(\mdensity)$ for
+$\varepsilon\ge-\tfrac12J_0\mdensity^{2}$, and Eq.~\eqref{eq:landau_L} gives
+the Bragg--Williams functional
+$\mathcal L=-\tfrac12J_0\mdensity^{2}-T[\ln2-\mathcal S(\mdensity)]$.
+
+\paragraph{Landau's postulate.} Landau theory postulates that $\mathcal L$
+is analytic in $\mdensity$ and $T$ near $(0,T_c)$. By the
+implicit-function theorem (Appendix~\ref{sec:tools_power}) this holds if
+$\lds(\varepsilon\,|\,\mdensity)$ is analytic in both arguments and strictly
+concave in $\varepsilon$ at the minimiser in Eq.~\eqref{eq:landau_L}. Let
+the count be even in $\mdensity$,
+\[
+  \lds(\varepsilon\,|\,\mdensity)=\lds(\varepsilon\,|\,0)-A(\varepsilon)\,\mdensity^{2}
+  -B\,\mdensity^{4}+O(\mdensity^{6}) ,\qquad B>0 ,
+\]
+with $A$ changing sign at an energy $\varepsilon_c$,
+$A(\varepsilon)\simeq A_1\,(\varepsilon-\varepsilon_c)$, $A_1>0$: the levels
+below $\varepsilon_c$ are most numerous at $\mdensity\neq0$, those above it at
+$\mdensity=0$. Let $1/T_c$ be the slope of $\lds(\varepsilon\,|\,0)$ at
+$\varepsilon_c$. To leading order in $\delta\varepsilon=\varepsilon-\varepsilon_c$
+and $\hfield$, $\lds(\varepsilon+\hfield\mdensity\,|\,0)
+=\lds(\varepsilon\,|\,0)+\hfield\mdensity/T_c$, and Eq.~\eqref{eq:landau_s}
+gives the singular part
+\begin{equation}\label{eq:landau_sing}
+  \lds_{\rm sing}(\delta\varepsilon;\hfield)
+  =\max_{\mdensity}\Big[\frac{\hfield\mdensity}{T_c}
+  -A_1\,\delta\varepsilon\,\mdensity^{2}-B\,\mdensity^{4}\Big] .
+\end{equation}
+It satisfies Eq.~\eqref{eq:filt_shom} with $\sigma=2$ and $b=\tfrac32$ (the
+substitution $\mdensity\to\lambda^{1/2}\mdensity$ shows
+$\lds_{\rm sing}(\lambda\delta\varepsilon;\lambda^{3/2}\hfield)=\lambda^{2}\lds_{\rm sing}(\delta\varepsilon;\hfield)$),
+and Eq.~\eqref{eq:filt_critexp} gives the mean-field exponents
+$\alpha=0$, $\tilde\beta=\tfrac12$, $\gamma=1$, $\delta=3$. At $\hfield=0$
+the maximum is at $\mdensity=0$ for $\delta\varepsilon>0$ and at
+$\mdensity^{2}=A_1|\delta\varepsilon|/2B$ for $\delta\varepsilon<0$, where
+$\lds_{\rm sing}=A_1^{2}(\delta\varepsilon)^{2}/4B$: the curvature of $\lds$,
+and with it the heat capacity, jumps at $\varepsilon_c$
+(Eq.~\eqref{eq:filt_curvmain}).
+
+Exponents other than these, such as $(\sigma,b)\simeq(2.12,1.76)$ of the
+three-dimensional Ising class (Section~\ref{sec:filt_critical}), therefore
+require that the level count at fixed order parameter be non-analytic at
+$(\varepsilon_c,\mdensity=0)$, or that $A_1$ or $B$ vanish (a multicritical
+point). The failure of Landau theory at a critical point is this
+non-analyticity of a level count.
+
+\paragraph{Beyond Landau theory.} Landau theory thus rests on two
+properties of the level count: the maximising families carry the label of a
+local order parameter, and the count at fixed label is analytic in it. Each
+situation beyond the theory is the failure of one of them, or a form of
+$\lds$ that the theory does not consider (Table~\ref{tab:beyond}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Properties of the level count outside Landau's assumptions, their
+thermodynamic signature and examples.}
+\label{tab:beyond}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{0.36\linewidth}p{0.30\linewidth}p{0.24\linewidth}}
+\toprule
+Property of the level count & Signature & Example (Section) \\
+\midrule
+$\lds(\varepsilon\,|\,\mdensity)$ non-analytic at $(\varepsilon_c,0)$ &
+exponents $(\sigma,b)\neq(2,\tfrac32)$ &
+three-dimensional Ising class (\ref{sec:filt_critical}) \\
+exponentially many maximising families, distinguished by random local
+fields &
+order parameter is the overlap, not a field response &
+glass (\ref{sec:frustration}, \ref{sec:disorder}) \\
+$\lds_0>0$: exponentially many ground states that no local field
+distinguishes &
+residual entropy, reduced sum rule &
+spin ice (\ref{sec:frustration}) \\
+change of the form of $\lds$ above the lower edge without an interchange &
+change of the exponent of $c_\mu$, no order parameter &
+Fermi to non-Fermi liquid (\ref{sec:nfl}) \\
+singularity of $\lds$ that is not a power, no local order parameter &
+essential singularity of $\omega$ &
+Kosterlitz--Thouless (\ref{sec:filt_nonpower}) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Frustration}
 \label{sec:frustration}
