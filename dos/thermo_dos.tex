@@ -992,8 +992,31 @@ consequences.
   family that is not a maximiser. The equilibrium value of the constrained
   observable is therefore that of the maximising family: the principle of
   maximum entropy.
-
 \end{enumerate}
+
+\paragraph{Independent parts.} Let the system consist of two parts without
+mutual interaction, with the \lndos{} $\lds_1$ and $\lds_2$. Its levels are
+the sums $\enrg^{(1)}_{a_1}+\enrg^{(2)}_{a_2}$, and its families may be
+labelled by the energy $V\varepsilon_1$ of the part~$1$, in intervals of a
+small width $V\delta$. To logarithmic accuracy the family at $\varepsilon_1$
+contains $e^{V\lds_1(\varepsilon_1)}$ levels of the part~$1$ (where $\lds_1$
+increases, Section~\ref{sec:large_ext}) times the $e^{V\lds_2(\varepsilon-\varepsilon_1)}$
+levels of the part~$2$ below the remaining energy. The number of families
+is proportional to $1/\delta$, not exponential in $V$, and
+Eq.~\eqref{eq:filt_smax} gives the \emph{composition rule}
+\begin{equation}\label{eq:filt_compose}
+  \lds(\varepsilon)=\max_{\varepsilon_1}\big[\lds_1(\varepsilon_1)+\lds_2(\varepsilon-\varepsilon_1)\big] .
+\end{equation}
+At an interior maximiser the slopes of $\lds_1$ and $\lds_2$ are equal, and
+equal to $1/T$ at the thermal energy; the inverse curvatures add, i.e.\ the
+heat capacities add, as in Eq.~\eqref{eq:filt_cadd}; and the potentials
+add, $\omega=\omega_1+\omega_2$, which is the product $\Xi=\Xi_1\Xi_2$ of
+Section~\ref{sec:filt_dist}. Conversely, a potential that is a sum of two
+terms is the Legendre transform of the sup-convolution~\eqref{eq:filt_compose}
+of their \lndos. If $\lds_i\simeq\cA_i(\delta\varepsilon)^{\sigma_i}$ at the
+lower edge, $c_i\propto T^{\sigma_i/(1-\sigma_i)}$, and for $T\to0$ the part
+with the smaller exponent, i.e.\ with more low-lying levels, dominates the
+heat capacity.
 
 \section{The geometry of the logarithmic density of states}
 \label{sec:forms}
@@ -3694,7 +3717,10 @@ single direction normal to the Fermi surface, and the directions along the
 surface only multiply their number. Hence $\kappa=1$ and
 $\sigma=\tfrac12$ in every dimension, and the \lndos{} of a Fermi liquid
 has the form of that of a conformally invariant chain
-(Appendix~\ref{sec:ex_tfim}).
+(Appendix~\ref{sec:ex_tfim}). With $\theta$ the number of directions along
+which the excitations only multiply in number, the exponent is
+$\sigma=(d-\theta)/(d-\theta+z)$~\cite{HuijseSachdevSwingle2012}; the Fermi
+liquid has $\theta=d-1$ and $z=1$.
 
 In the present terms, a non-Fermi liquid is a metal whose level count above
 the ground state has another form. Three forms occur.
@@ -3709,7 +3735,10 @@ the ground state has another form. Three forms occur.
     \lds\propto(\delta\varepsilon)^{1/2}\ \ \text{for a Fermi liquid} ,
   \]
   in agreement with $\sigma=d/(d+z)$, Eq.~\eqref{eq:filt_qcp}, for $d=2$
-  and $z=3$: there are more low-lying levels than in any Fermi liquid.
+  and $z=3$: there are more low-lying levels than in any Fermi liquid. Two
+  counts give this exponent: that of the bosons ($\theta=0$, $z=3$) and
+  that of the fermions near the Fermi surface, whose self-energy
+  $\propto\omega^{2/3}$ gives $\theta=1$ and $z=\tfrac32$.
 \item \emph{A logarithmic factor.} For the marginal Fermi liquid,
   $c_\mu=\mathcal C_0\,T\ln(T_0/T)$, the integrals of
   Section~\ref{sec:filt_power_mb} give, to leading logarithmic order,
@@ -3742,6 +3771,25 @@ Neither affects Propositions~\ref{prop:power} and~\ref{prop:scaling0}, which
 require only the stated form of the level count: the concavity of $\lds$,
 which rests on a division of the system into parts, is not guaranteed
 there, and the steepest-descent method does not need it.
+
+\paragraph{Metals at a quantum critical point.} In the Hertz--Millis
+theory~\cite{Lohneysen2007} the potential is the sum of that of the
+fermions and that of the overdamped fluctuations of the order parameter,
+with the dynamical exponent $z$ ($z=3$ for a ferromagnet, $z=2$ for an
+antiferromagnet). By the composition rule~\eqref{eq:filt_compose} the
+\lndos{} is the sup-convolution of $\lds_F\propto(\delta\varepsilon)^{1/2}$
+and $\lds_B\propto(\delta\varepsilon)^{d/(d+z)}$, and for $T\to0$ the part
+with the smaller exponent dominates:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $d<z$: $\sigma=d/(d+z)<\tfrac12$, and $c_\mu\propto T^{d/z}$
+  (two-dimensional ferromagnet: $T^{2/3}$);
+\item $d=z$: equal exponents, the bosonic count carrying a logarithmic
+  factor, and $c_\mu/T\propto\ln(1/T)$ (three-dimensional ferromagnet,
+  two-dimensional antiferromagnet);
+\item $d>z$: the fermions dominate, $c_\mu\propto T$, and the bosons add a
+  term $\propto T^{d/z}$ (three-dimensional antiferromagnet: $T^{3/2}$).
+\end{itemize}
+The three regimes of the heat capacity are thus one rule on the level count.
 
 
 \section{Conclusion}
