@@ -3728,10 +3728,39 @@ single direction normal to the Fermi surface, and the directions along the
 surface only multiply their number. Hence $\kappa=1$ and
 $\sigma=\tfrac12$ in every dimension, and the \lndos{} of a Fermi liquid
 has the form of that of a conformally invariant chain
-(Appendix~\ref{sec:ex_tfim}). With $\theta$ the number of directions along
-which the excitations only multiply in number, the exponent is
-$\sigma=(d-\theta)/(d-\theta+z)$~\cite{HuijseSachdevSwingle2012}; the Fermi
-liquid has $\theta=d-1$ and $z=1$.
+(Appendix~\ref{sec:ex_tfim}). In general, with $d_{\rm eff}$ the number of
+directions in which the excitations disperse, the exponent is
+$\sigma=d_{\rm eff}/(d_{\rm eff}+z)$ ($d-d_{\rm eff}$ is the
+hyperscaling-violation exponent of Ref.~\cite{HuijseSachdevSwingle2012});
+the Fermi liquid has $d_{\rm eff}=1$ and $z=1$. Table~\ref{tab:sigma} collects the
+exponent $\sigma$ of gapless phases: a measured exponent $\kappa$ of the
+heat capacity places a phase on this single axis, whatever the nature of
+its excitations.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Exponent $\sigma=\kappa/(\kappa+1)$ of the \lndos{}
+$\lds-\lds_0\propto(\delta\varepsilon)^{\sigma}$ of gapless phases, from
+the heat capacity $c_\mu\propto T^{\kappa}$ (Eq.~\eqref{eq:filt_powerT}).
+A logarithmic factor in $c_\mu$ gives one in $\lds$
+(Appendix~\ref{sec:tools_logs}).}
+\label{tab:sigma}
+\begin{tabular}{llll}
+\toprule
+Phase & $c_\mu$ ($T\to0$) & $\sigma$ & Section \\
+\midrule
+Fermi liquid; one-dimensional critical chain & $T$ & $\tfrac12$ & \ref{sec:ex_gases}, \ref{sec:ex_tfim} \\
+independent two-level systems, flat distribution of splittings & $T$ & $\tfrac12$ & \ref{sec:disorder} \\
+acoustic phonons, antiferromagnetic magnons ($d=3$) & $T^{3}$ & $\tfrac34$ & \ref{sec:ex_gases} \\
+ferromagnetic magnons, Bose condensate ($d=3$) & $T^{3/2}$ & $\tfrac35$ & \ref{sec:ex_gases} \\
+point nodes in $d=2$ (Dirac fermions, $d$-wave superconductor) & $T^{2}$ & $\tfrac23$ & \ref{sec:ex_gases} \\
+$d=2$ metal at a $z=3$ critical point, or with a gauge field & $T^{2/3}$ & $\tfrac25$ & \ref{sec:nfl} \\
+marginal Fermi liquid; metal at a critical point with $d=z$ & $T\ln(1/T)$ & $\tfrac12$, logarithm & \ref{sec:nfl} \\
+Sachdev--Ye--Kitaev model & $T$, with $\lds_0>0$ & $\tfrac12$ & \ref{sec:nfl} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 In the present terms, a non-Fermi liquid is a metal whose level count above
 the ground state has another form. Three forms occur.
@@ -3747,9 +3776,9 @@ the ground state has another form. Three forms occur.
   \]
   in agreement with $\sigma=d/(d+z)$, Eq.~\eqref{eq:filt_qcp}, for $d=2$
   and $z=3$: there are more low-lying levels than in any Fermi liquid. Two
-  counts give this exponent: that of the bosons ($\theta=0$, $z=3$) and
-  that of the fermions near the Fermi surface, whose self-energy
-  $\propto\omega^{2/3}$ gives $\theta=1$ and $z=\tfrac32$.
+  counts give this exponent: that of the bosons ($d_{\rm eff}=2$, $z=3$)
+  and that of the fermions near the Fermi surface, whose self-energy
+  $\propto\omega^{2/3}$ gives $d_{\rm eff}=1$ and $z=\tfrac32$.
 \item \emph{A logarithmic factor.} For the marginal Fermi liquid,
   $c_\mu=\mathcal C_0\,T\ln(T_0/T)$, the integrals of
   Section~\ref{sec:filt_power_mb} give, to leading logarithmic order,
