@@ -870,7 +870,7 @@ energy are the conjugates of its two arguments,
 \begin{equation}\label{eq:filt_gibbs}
   \frac{\partial\lds}{\partial\varepsilon}\bigg|_{\varepsilon_*}=\frac1T ,
   \qquad
-  \frac{\partial\lds}{\partial\hfield}\bigg|_{\varepsilon_*}=\frac aT ,
+  \frac{\partial\lds}{\partial\hfield}\bigg|_{\varepsilon_*}=\frac{\mdensity}{T} ,
   \qquad\text{i.e.}\qquad
   T\,d\lds=d\varepsilon+\mdensity\,d\hfield ,
 \end{equation}
@@ -943,7 +943,7 @@ independent variables $\varepsilon$ and $\hfield$.}
 Quantity & Relation & Eq. \\
 \midrule
 density of states, level count &
-$\rho(\enrg)=\sum_{\mdensity}\delta(\enrg-\enrg_{\mdensity})$,\quad $\cN(\enrg)=\int_{-\infty}^{\enrg}d\enrg'\,\rho(\enrg')$ & \eqref{eq:filt_gN} \\
+$\rho(\enrg)=\sum_a\delta(\enrg-\enrg_a)$,\quad $\cN(\enrg)=\int_{-\infty}^{\enrg}d\enrg'\,\rho(\enrg')$ & \eqref{eq:filt_gN} \\
 partition function &
 $\Xi=\int d\enrg\,\rho(\enrg)\,e^{-\beta\enrg}=\beta\int d\enrg\,\cN(\enrg)\,e^{-\beta\enrg}$ & \eqref{eq:filt_laplace} \\
 entropy, heat capacity &
@@ -1015,10 +1015,10 @@ levels move in either direction; and it can be discontinuous in
 $\varepsilon$ or in $\hfield$, and non-concave, where $\lds$ is continuous
 and concave. The families of fixed magnetisation of the free spins of a
 paramagnet are an example: each occupies a single energy
-$-\hfield m$, so that $\lds_k$ is $-\infty$ below it and above it the
-constant $s(m)$, the entropy of the configurations of magnetisation $m$: a step in
+$-\hfield\mdensity$, so that $\lds_k$ is $-\infty$ below it and above it the
+constant $\Sigma(\mdensity)$, the logarithm per spin of the number of configurations of magnetisation $\mdensity$: a step in
 $\varepsilon$ whose position moves with $\hfield$, whereas the maximum
-over $m$ is the continuous and concave $\lds$ of the paramagnet.
+over $\mdensity$ is the continuous and concave $\lds$ of the paramagnet.
 Eq.~\eqref{eq:filt_smax} constrains only the maximum: in a family that is
 not a maximiser at a given energy, a jump, a gap or a region of positive
 curvature leaves no trace in $\lds$ until the family becomes the maximiser.
@@ -3091,7 +3091,7 @@ and with an order parameter of density $\mdensity_k$ conjugate to a field
 $\hfield_k$ (Fig.~\ref{fig:frustration}). The families are disjoint sets of
 eigenstates of one system, not independent subsystems, so that
 Eq.~\eqref{eq:filt_smax} applies. To first order in the fields, which shift
-the levels of the family $k$ by $-Vm_k\hfield_k$,
+the levels of the family $k$ by $-V\mdensity_k\hfield_k$,
 \begin{equation}\label{eq:filt_compete}
   \lds(\delta\varepsilon;\{\hfield_k\})
   =\max_k\,\lds_k(\delta\varepsilon-\delta_k+\mdensity_k\hfield_k) .
