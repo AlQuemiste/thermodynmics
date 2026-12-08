@@ -154,11 +154,11 @@ The essay is organised as follows.
   not due to a broken symmetry: competing orders, residual entropy,
   disorder and non-Fermi liquids.
 \end{enumerate}
-Worked examples in which the \lndos{} is known, the ideal quantum gases,
-the Ising model in the mean-field approximation, the
-Sherrington--Kirkpatrick spin glass and the transverse-field Ising chain,
-are collected in Appendix~\ref{sec:examples}; each illustrates one of the
-sections.
+Worked examples in which the \lndos{} is known, the Ising model in the
+mean-field approximation, the Sherrington--Kirkpatrick spin glass and the
+transverse-field Ising chain, are collected in Appendix~\ref{sec:examples};
+each illustrates one of the sections. The ideal quantum gases are treated
+in Section~\ref{sec:ex_gases}.
 
 The contribution of this essay is a reformulation of phase transitions, crossovers and power laws
 directly in terms of the microscopic spectrum, instead of the free energy.
@@ -2202,8 +2202,54 @@ Eq.~\eqref{eq:filt_stretched}; the level count then grows faster than
 $(\enrg-\enrg_0)^{p}$ for every finite $p>0$.
 
 
-As an example, ideal quantum gases, for which both sides of Eq.~\eqref{eq:filt_powerT}
-are known independently, are worked out in Appendix~\ref{sec:ex_gases}.
+\paragraph{Ideal quantum gases.}\label{sec:ex_gases} For non-interacting
+particles both sides of Eq.~\eqref{eq:filt_powerT} are known independently
+(Table~\ref{tab:gases}). With $\varrho(E)$ the single-particle density of
+states per unit volume and $x:=(E-\mu)/2T$, the heat capacities of
+independent fermions and bosons are~\cite[Ch.~4]{Schwabl}
+\begin{equation}\label{eq:filt_cF}
+  c_\mu=\int dE\;\varrho(E)\,\frac{x^{2}}{\cosh^{2}x}
+  \quad\text{(fermions)},
+  \qquad
+  c_\mu=\int dE\;\varrho(E)\,\frac{x^{2}}{\sinh^{2}x}
+  \quad\text{(bosons)},
+\end{equation}
+and $\kappa-1$ is the exponent of $\varrho$ at the chemical potential. If
+$\varrho$ is smooth on the scale $T$ about $\mu$, the fermionic heat capacity
+is the Sommerfeld law
+\begin{equation}\label{eq:filt_sommerfeld}
+  c_\mu=\frac{\pi^{2}}{3}\,\varrho(\mu)\,T ,
+\end{equation}
+and Eq.~\eqref{eq:filt_sinv} with $\kappa=1$ gives
+$\lds=2\sqrt{\pi^{2}\varrho(\mu)\,\delta\varepsilon/6}$, which is Bethe's
+formula for the level density of a Fermi gas~\cite{Bethe1936},
+$\rho\propto e^{2\sqrt{\tilde a(\enrg-\enrg_0)}}$ with
+$\tilde a=\pi^{2}\varrho(\mu)V/6$. The same form,
+$\ln\rho\propto\sqrt{\enrg-\enrg_0}$, holds for every one-dimensional system
+whose low-energy spectrum is conformally invariant (Cardy's
+formula~\cite{Cardy1986}).
+\begin{table}[htbp]
+\centering
+\small
+\caption{Low-temperature heat capacity $c_\mu\propto T^{\kappa}$ of ideal
+quantum gases and the exponent $\sigma=\kappa/(\kappa+1)$ of the \lndos{}
+$\lds\propto(\delta\varepsilon)^{\sigma}$, Eq.~\eqref{eq:filt_powerT};
+$\varrho$ is the single-particle density of states per unit volume,
+$\etaD(s)=(1-2^{1-s})\zeta(s)$, and $v$ the velocity of the mode (of light,
+for photons).}
+\label{tab:gases}
+\begin{tabular}{llccl}
+\toprule
+System & heat capacity (low $T$) & $\kappa$ & $\sigma$ & Ref.~\cite{Schwabl} \\
+\midrule
+degenerate Fermi gas & $c=\tfrac{\pi^{2}}{3}\varrho(\mu)\,T$ & $1$ & $\tfrac12$ & Eq.~(4.3.24a) \\[2pt]
+fermions, $\varrho=B|E-\mu|^{r}$ & $c=2B\,\Gamma(r+3)\,\etaD(r+2)\,T^{r+1}$ & $r+1$ & $\tfrac{r+1}{r+2}$ & --- \\[2pt]
+Bose gas, $T<T_c$, $d=3$ & $c=\tfrac{15}{4}\tfrac{\zeta(5/2)}{\zeta(3/2)}\,n(T/T_c)^{3/2}$ & $\tfrac32$ & $\tfrac35$ & Eq.~(4.4.11) \\[2pt]
+photons & $c=\tfrac{4\pi^{2}}{15}\,(T/v)^{3}$ & $3$ & $\tfrac34$ & Eq.~(4.5.7) \\[2pt]
+acoustic phonons & $c=\tfrac{2\pi^{2}}{5}\,(T/v)^{3}$ & $3$ & $\tfrac34$ & Eq.~(4.6.13) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Scaling above the ground state with a parameter}
 \label{sec:filt_scaling0}
@@ -3604,7 +3650,7 @@ A Fermi liquid has $c_\mu\propto T$, i.e.\ $\kappa=1$ and $\sigma=\tfrac12$ in
 Eq.~\eqref{eq:filt_powerT}: its low-energy many-body spectrum is that of
 independent quasiparticles, and
 $\lds=\sqrt{2\,\mathcal C_0\,\delta\varepsilon}$ (Bethe's formula,
-Appendix~\ref{sec:ex_gases}). This is Eq.~\eqref{eq:filt_qcp} with one
+Section~\ref{sec:ex_gases}). This is Eq.~\eqref{eq:filt_qcp} with one
 effective dimension: the excitations disperse linearly ($z=1$) in the
 single direction normal to the Fermi surface, and the directions along the
 surface only multiply their number. Hence $\kappa=1$ and
@@ -3724,78 +3770,6 @@ instance.
 The examples of this appendix are models in which the \lndos{} is known
 independently of the thermodynamics, exactly or to leading order. Each
 subsection names the section whose statements it illustrates.
-
-\subsection{Ideal quantum gases: low-temperature power laws}
-\label{sec:ex_gases}
-
-This example illustrates Section~\ref{sec:filt_power_mb}. For
-non-interacting particles both sides of Eq.~\eqref{eq:filt_powerT} are
-known independently (Table~\ref{tab:gases}). With
-$\varrho(E)$ the single-particle density of states per unit volume and
-$x:=(E-\mu)/2T$, the heat capacities of independent fermions and bosons
-are
-\begin{equation}\label{eq:filt_cF}
-  c_\mu=\int dE\;\varrho(E)\,\frac{x^{2}}{\cosh^{2}x}
-  \quad\text{(fermions)},
-  \qquad
-  c_\mu=\int dE\;\varrho(E)\,\frac{x^{2}}{\sinh^{2}x}
-  \quad\text{(bosons)},
-\end{equation}
-and for a power law $\varrho=B|E-\mu|^{r}$ they give
-$c_\mu=2B\,\Gamma(r+3)\,\etaD(r+2)\,T^{r+1}$ for fermions and, with
-$\varrho=B(E-\mu)^{r}$ for $E>\mu$,
-$c_\mu=B\,\Gamma(r+3)\,\zeta(r+2)\,T^{r+1}$ for bosons, where
-$\etaD(s)=(1-2^{1-s})\zeta(s)$. In each case $\lds$ follows from
-Eq.~\eqref{eq:filt_sinv}, and $\kappa-1=r$ is the exponent of the
-single-particle density of states.
-\begin{table}[htbp]
-\centering
-\small
-\caption{Low-temperature heat capacity $c_\mu\propto T^{\kappa}$ of ideal
-quantum gases and the exponent $\sigma=\kappa/(\kappa+1)$ of the \lndos{}
-$\lds\propto(\delta\varepsilon)^{\sigma}$, Eq.~\eqref{eq:filt_powerT};
-$\varrho$ is the single-particle density of states per unit volume and $v$
-the velocity of the mode (of light, for photons).}
-\label{tab:gases}
-\begin{tabular}{llccl}
-\toprule
-System & heat capacity (low $T$) & $\kappa$ & $\sigma$ & Ref.~\cite{Schwabl} \\
-\midrule
-degenerate Fermi gas & $c=\tfrac{\pi^{2}}{3}\varrho(\mu)\,T$ & $1$ & $\tfrac12$ & Eq.~(4.3.24a) \\[2pt]
-fermions, $\varrho=B|E-\mu|^{r}$ & $c=2B\,\Gamma(r+3)\,\etaD(r+2)\,T^{r+1}$ & $r+1$ & $\tfrac{r+1}{r+2}$ & --- \\[2pt]
-Bose gas, $T<T_c$, $d=3$ & $c=\tfrac{15}{4}\tfrac{\zeta(5/2)}{\zeta(3/2)}\,n(T/T_c)^{3/2}$ & $\tfrac32$ & $\tfrac35$ & Eq.~(4.4.11) \\[2pt]
-photons & $c=\tfrac{4\pi^{2}}{15}\,(T/v)^{3}$ & $3$ & $\tfrac34$ & Eq.~(4.5.7) \\[2pt]
-acoustic phonons & $c=\tfrac{2\pi^{2}}{5}\,(T/v)^{3}$ & $3$ & $\tfrac34$ & Eq.~(4.6.13) \\
-\bottomrule
-\end{tabular}
-\end{table}
-\begin{itemize}\setlength{\itemsep}{0pt}
-\item \emph{Degenerate Fermi gas.} The Sommerfeld law
-  \begin{equation}\label{eq:filt_sommerfeld}
-    c_\mu=\frac{\pi^{2}}{3}\,\varrho(\mu)\,T
-  \end{equation}
-  holds whenever $\varrho$ is smooth on the scale $T$ about $\mu$. With
-  $\kappa=1$, Eq.~\eqref{eq:filt_sinv} is
-  $\lds = \sqrt{2\,\mathcal C_0\,\delta\varepsilon}
-  = 2\sqrt{\pi^{2}\varrho(\mu)\,\delta\varepsilon/6}$,
-  which is Bethe's formula for the level density of a Fermi
-  gas~\cite{Bethe1936}, $ \rho \propto e^{2\sqrt{\tilde a(\enrg-\enrg_0)}} $
-  with $ \tilde a = \pi^{2}\varrho(\mu)V/6 $.
-  The same form, $\ln\rho\propto\sqrt{\enrg-\enrg_0}$, holds for
-  every one-dimensional system whose low-energy spectrum is conformally
-  invariant (Cardy's formula~\cite{Cardy1986}).
-\item \emph{Fermions at a zero of $ \varrho $.} At a Dirac point,
-  $E=\pm v|\mathbf k|$ in $d$ dimensions, $\varrho\propto|E|^{d-1}$, so
-  that $r=d-1$ and $c\sim T^{d}$.
-\item \emph{Ideal Bose gas below the condensation temperature.} Here
-  $ \mu=0 $ and $ \varrho(E)=BE^{1/2} $; the density
-  $n=B\,\Gamma(\tfrac32)\zeta(\tfrac32)T_c^{3/2}$ eliminates $B$. In $d$
-  dimensions $\kappa=d/2$, for $d>2$ only: for $d\le2$ there is no
-  condensation at a fixed density.
-\item \emph{Photons and phonons.} $\varrho(E)\propto E^{2}$ and $\mu=0$,
-  with two polarisations for photons and three branches for phonons
-  (Debye's law).
-\end{itemize}
 
 \subsection{The Ising model in the mean-field approximation}
 \label{sec:ex_mf}
