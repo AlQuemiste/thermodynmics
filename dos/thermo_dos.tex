@@ -215,6 +215,26 @@ description does not presuppose a broken symmetry or an order parameter, and
 it covers the cases outside Landau's paradigm in the same terms as those
 inside it (Section~\ref{sec:beyond}).
 
+Four results go beyond what the free energy states. First, the levels can
+be divided into families, and the thermodynamics at a temperature is that
+of the family with the largest count at the thermal energy
+(Section~\ref{sec:large_second}). The formulation thus states which levels
+carry the thermodynamics: a transition is an interchange of this family or
+a singular point of its count (Table~\ref{tab:fourcases}), and a glass is
+the case of exponentially many such families
+(Section~\ref{sec:frustration}). Second, the assumptions are stated on a
+count that is defined without a temperature. They can be tested on the
+spectra of finite systems and on calorimetric data, by ratios of measured
+quantities that require no fit (Sections~\ref{sec:filt_power_mb}
+to~\ref{sec:filt_critical}). Third, where the \lndos{} is not concave, as
+for long-range interactions, it contains more information than the
+thermodynamic potential (Section~\ref{sec:large_ext}). Fourth, a power law
+of the count above the ground state requires no tuning of a parameter, and
+its single exponent places Fermi liquids, phonons, two-level systems and
+non-Fermi liquids on one axis (Table~\ref{tab:sigma}); the counts of
+independent parts combine by one rule, which gives the regimes of metals
+at a quantum critical point (Section~\ref{sec:nfl}).
+
 The individual ingredients are known. The reduction of the Laplace transform
 to a Legendre transform (Section~\ref{sec:large}) is the equivalence of the
 ensembles~\cite{Schwabl,Ruelle} and, in the language of probability, a
@@ -3920,6 +3940,21 @@ about the energy involved (Table~\ref{tab:dictionary}), without reference
 to a symmetry, an order parameter or a fixed point; a symmetry, where there
 is one, is a reason for the form.
 
+The formulation adds four statements to those of the free energy. The
+decomposition $\lds=\max_k\lds_k$ (Eq.~\eqref{eq:filt_smax}) identifies
+the family of levels that carries the thermodynamics at each $T$; its
+interchange or a singular point of its count is a transition
+(Table~\ref{tab:fourcases}), and exponentially many maximising families
+are a glass (Eq.~\eqref{eq:filt_complexity}). Landau's theory is the
+special case of families labelled by a local order parameter with a count
+analytic in the label (Section~\ref{sec:landau}). The assumptions concern
+a count defined without temperature and are tested by amplitude-free
+ratios (Eqs.~\eqref{eq:filt_powerT} and~\eqref{eq:filt_gruneisen}). A
+non-concave $\lds$ contains more than $\omega$. And the exponent $\sigma$
+of the count at the lower edge orders the gapless phases on one axis
+(Table~\ref{tab:sigma}), with the composition
+rule~\eqref{eq:filt_compose} for independent parts.
+
 \paragraph{Limits.}\label{sec:scope}
 First, at a critical point the formulation is equivalent to the scaling
 hypothesis and adds no relation among the exponents
@@ -3942,11 +3977,18 @@ $\lds$; where $\lds$ is not concave (long-range
 interactions, Section~\ref{sec:large_ext}) the level
 count carries information that the potential lacks.
 
-\paragraph{Open problems.}
+\paragraph{Outlook.}
 First, the direct computation of $\lds$ and of the exponents
-$(\sigma,b,b_q,b_V)$ from the level count of interacting models, by exact
-enumeration at small sizes and by sampling at large ones, with the
-finite-size form of Assumption~\ref{ass:V} as the tool of extrapolation.
+$(\sigma,b,b_q,b_V)$ from the level count of interacting models: by exact
+diagonalisation of the full spectrum at small sizes, by Wang--Landau or
+multicanonical sampling for classical models~\cite{WangLandau2001}, and by
+thermal pure quantum states at a fixed energy for quantum lattice
+models~\cite{SugiuraShimizu2012}, with the finite-size form of
+Assumption~\ref{ass:V} as the tool of extrapolation. Experimentally, the
+entropy and the energy, both obtained by integrating a measured heat
+capacity, give the graph of $\lds$ directly; at several values of a field
+they give $\lds(\varepsilon;\hfield)$, on which the tests without a fit can
+be carried out.
 Second, the \lndos{} of the separate families of levels of frustrated and
 glassy systems (Section~\ref{sec:frustration}): the configurational term
 $\Sigma$ of Eq.~\eqref{eq:filt_complexity} is defined by a level count, and
@@ -3954,10 +3996,17 @@ its measurement in a model without quenched disorder would test the
 description of a glass as a property of the spectrum. Third, a criterion
 on the Hamiltonian for the form of $\lds$ at the lower edge, i.e.\ for the
 exponent $\sigma$ of a gapless phase without quasiparticles
-(Section~\ref{sec:nfl}). Fourth, the extension to quantities that depend on
-the eigenvectors, by the level count weighted with the matrix elements of
-an observable, of which $\rho_A$ of Eq.~\eqref{eq:filt_gA} is the first
-instance.
+(Section~\ref{sec:nfl}). Fourth, the refinements of the count named in the
+limits above: the terms of order $\ln V$ and $1$ of $\ln\cN_V$ at the lower
+edge, which call for a classification parallel to that of
+Section~\ref{sec:forms} for the leading term; the count resolved by sectors
+of conserved quantities; and the count of pairs of levels weighted with
+the squared matrix elements of an observable, whose homogeneity in the
+excitation energy and in the energy transfer would be dynamic scaling.
+Fifth, several parameters: the matrix of second derivatives of $\lds$ in
+the energy and the parameters gives the stability and the response
+matrices, and tricritical and Lifshitz points are special forms of $\lds$
+in two parameters.
 
 \clearpage
 \appendix
