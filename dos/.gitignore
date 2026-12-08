@@ -1,0 +1,13 @@
+# build products (make main / make suppl, gfortran for code/fig_sk.f90)
+build/
+# LaTeX by-products of builds outside build/ (e.g. from an editor)
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+/thermo_dos*.pdf
+# Python caches
+__pycache__/
