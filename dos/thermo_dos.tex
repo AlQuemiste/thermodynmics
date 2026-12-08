@@ -2026,12 +2026,17 @@ arguments. The condition~\eqref{eq:filt_stat} for the thermal energy then
 maps a change of the temperature onto a dilation of the energy axis
 (Eq.~\eqref{eq:filt_dilate}), so that the thermal energy, and with it
 every observable and the potential, is a power of the temperature times a
-function of one ratio (Lemma~\ref{lem:rescale}). The reference energy is
-the lower edge of the spectrum in
-Sections~\ref{sec:filt_power_mb} and~\ref{sec:filt_scaling0}, where the
-limit is $T\to0$, and an energy in the interior in
-Section~\ref{sec:filt_critical}, where the limit is $T\to T_c$; each part
-states its own assumption.
+function of one ratio (Lemma~\ref{lem:rescale}). The parts
+differ in one property of the reference energy: the slope of $\lds$ there,
+which by Eq.~\eqref{eq:filt_stat} is the inverse of the temperature at
+which the thermal energy reaches it. The slope is infinite in
+Sections~\ref{sec:filt_power_mb} and~\ref{sec:filt_scaling0}; since the
+slope of a concave function does not increase, this is possible only at
+the lower edge of the spectrum, and the limit is $T\to0$. It is finite,
+$1/T_c$, in Section~\ref{sec:filt_critical}, where the limit is $T\to T_c$.
+The conditions $\sigma<1$ and $\sigma>1$ on the exponent of
+$\lds_{\rm sing}$ in the two cases express this property and are not
+separate assumptions; each part states its own assumption.
 In these assumptions the arguments of $\lds$ are
 always dimensionless numbers.\footnote{The energy is measured in units of a
 coupling $J$ of the Hamiltonian, and the size $V$ is the number of
@@ -2440,13 +2445,29 @@ arguments,
 \end{assumption}
 The regular part $\lds_{\rm reg}$ consists of the value and the slope of $\lds$ at $\varepsilon_c$.
 The slope fixes the critical temperature: by Eq.~\eqref{eq:filt_stat} the
-thermal energy reaches $\varepsilon_c$ at $T=T_c$. The condition $\sigma>1$
-makes $\lds_{\rm sing}$ subleading to the linear term for small $|\delta\varepsilon|$. A singular
-part with $\sigma<1$ has a diverging slope at $\delta\varepsilon\to0$; since
-the slope of a concave function does not increase, this occurs only at
-the lower edge (Section~\ref{sec:filt_power_mb}). At an interior energy it
-requires a non-concave $\lds$ and is then a point across which the thermal
-energy jumps (Section~\ref{sec:transitions}), not a critical point. The simplest instance
+thermal energy reaches $\varepsilon_c$ at $T=T_c$. The condition $\sigma>1$ is not a further assumption. A finite $T_c$ means
+that $\lds$ is differentiable at $\varepsilon_c$ with the slope $1/T_c$;
+$\lds_{\rm reg}$ is its tangent there, and what remains of a differentiable
+function after the subtraction of its tangent vanishes faster than
+$|\delta\varepsilon|$. For a homogeneous remainder
+$\propto|\delta\varepsilon|^{\sigma}$ this is $\sigma>1$: the slope
+$\propto|\delta\varepsilon|^{\sigma-1}$ of $\lds_{\rm sing}$ vanishes at
+$\varepsilon_c$, and the thermal energy passes through $\varepsilon_c$ at
+the single temperature $T_c$. For $\sigma<1$ the slope of $\lds_{\rm sing}$
+diverges at $\varepsilon_c$, and the temperature there is zero and not
+$T_c$: for a concave $\lds$ this is the lower edge
+(Section~\ref{sec:filt_power_mb}), and for a non-concave $\lds$ an interior
+energy across which the thermal energy jumps
+(Section~\ref{sec:transitions}). For $\sigma=1$ the singular part is linear
+on each side of $\varepsilon_c$. With equal slopes it is part of the
+tangent. With different slopes $\lds$ has a kink, and
+Eq.~\eqref{eq:filt_legendre} is minimised at $\varepsilon_c$ for every
+temperature between the inverse slopes on the two sides: the thermal
+energy stays at $\varepsilon_c$ in this interval, where $c_\mu=0$.
+The energy $\varepsilon_c$ may also coincide with the lower edge
+$\varepsilon_0$. Then only $\delta\varepsilon>0$ occurs, and the thermal
+energy stays at $\varepsilon_0$ for $T<T_c$ and leaves it continuously for
+$T>T_c$. The simplest instance
 is $\lds_{\rm sing}(\delta\varepsilon;0)=-B_\pm|\delta\varepsilon|^{\sigma}$
 with amplitudes $B_\pm>0$ for $\delta\varepsilon\gtrless0$. The graph of $\lds$ lies on or below its tangent at the thermal
 energy (Section~\ref{sec:large_laplace}), so that the deviation of $\lds$ from the
