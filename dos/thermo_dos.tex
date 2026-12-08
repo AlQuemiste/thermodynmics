@@ -1019,13 +1019,13 @@ Appendix~\ref{sec:tools}.
   the graph of $\lds$ over the energy axis has a linear or a non-concave
   stretch, or a point of vanishing, discontinuous or singular curvature, at
   an energy $\varepsilon_*$; $\omega$ is then non-analytic in $T$ at the
-  temperature that selects $\varepsilon_*$ (cases~(a) and~(b) of
+  temperature that selects $\varepsilon_*$ (cases~(A) and~(B) of
   Section~\ref{sec:transitions}). The lower edge $\varepsilon_0$ belongs to
   this class as the energy selected by $T\to0$.
 \item \emph{Non-analyticity in the parameter.} At a fixed energy, or at
   the lower edge, $\lds$ or $\varepsilon_0$ is non-analytic in $\hfield$
   at some $\hfield^\star$; $\omega$ is non-analytic in $\hfield$ at a fixed
-  temperature, including $T=0$ (cases~(c) and~(d)).
+  temperature, including $T=0$ (cases~(C) and~(D)).
 \end{enumerate}
 A homogeneity of $\lds$ in both arguments combines the two: the
 non-analytic point in the energy carries a field exponent $b$.
@@ -1091,6 +1091,11 @@ interchanged, kink of $\varepsilon_0(\hfield)$
 (Section~\ref{sec:qtransition}, Appendix~\ref{sec:fkm_ground}) &
 quantum critical point; exponents $(\sigma,b)$ at the edge
 (Section~\ref{sec:filt_scaling0}) \\
+\midrule
+Analytic change of form &
+\multicolumn{2}{p{0.76\linewidth}}{crossover at $T>0$ or quantum crossover
+at $T=0$; $\omega$ analytic (Sections~\ref{sec:crossover}
+and~\ref{sec:qcrossover})} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1271,7 +1276,7 @@ features.
 At a regular point (Section~\ref{sec:forms_regular}) $\omega$ is analytic.
 It is therefore non-analytic in the following cases, which are the two
 classes of Section~\ref{sec:forms_classes} in detail (see Fig.~\ref{fig:transitions}):
-\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
 \item the minimiser $\varepsilon_*$ jumps between two (or more) separate minima of $\Fen$; \emph{discontinuous transition}.
 \item the minimiser $\varepsilon_*$ is unique and $\lds$ is non-analytic at
   $\varepsilon_*$: its curvature vanishes there
@@ -1367,7 +1372,7 @@ discontinuous or divergent.} of the transition.
 
 \vspace{1mm}
 
-% ---------------- middle row: psi_T = eps - T s(eps) at three temperatures
+% ---------------- lower row: psi_T = eps - T s(eps) at three temperatures
 \begin{tikzpicture}[psigraph]
   % (a): T = 1.5, 2 (= T_1), 2.6
   \draw[->] (-0.3,0) -- (4.4,0) node[above left]{$\varepsilon$};
@@ -1423,63 +1428,9 @@ discontinuous or divergent.} of the transition.
   \node[lbl,anchor=north west] at (2.9,-2.15) {$T>T_\times$};
 \end{tikzpicture}
 
-\vspace{3mm}
-
-% ---------------- lower row: quantum transition
-\begin{tikzpicture}[ldsgraph]
-  % panel (d): the lower edge of the spectrum as a function of a parameter;
-  % two branches of different slopes, 1.1 + 0.25 x and 1.1 - 0.5 x
-  \node[font=\normalsize] at (-2.5,2.5) {(d)};
-  \draw[->] (-2.2,1.4) -- (2.3,1.4) node[above left]{$\hfield$};
-  \draw[->] (0,-0.2) -- (0,2.4) node[right]{$\varepsilon_0(\hfield)$};
-  % the ground-state energy: lower envelope of the two branches (wide grey band);
-  % the branches cross at (0,0.7), below the axis of the parameter
-  \draw[line width=5pt,black!22,line join=round] (-2,0.2) -- (0,0.7) -- (1.8,-0.2);
-  % the two branches: lowest levels of two different families of eigenstates
-  \draw[very thick,figred] (-2,0.2) -- (2,1.2);
-  \draw[very thick,figblue,densely dashed] (-2,1.7) -- (1.8,-0.2);
-  % the gap per unit volume between the two lowest levels, |eps_0^+ - eps_0^-| = 0.75 |x|,
-  % measured from the horizontal axis as in panel (e)
-  \draw[edge] (-1.2,2.3) -- (0,1.4) -- (1.2,2.3);
-  \draw[guide] (0,0.7) -- (0,1.4);
-  \fill (0,0.7) circle (1.5pt);
-  \node[lbl,anchor=north west] at (0.05,1.37) {$\hfield_c$};
-  \node[lbl,anchor=west] at (2.03,1.15) {$\varepsilon_0^{-}$};
-  \node[lbl,anchor=east] at (-2.03,1.7) {$\varepsilon_0^{+}$};
-  \node[lbl,anchor=west] at (1.22,2.3) {gap $\Delta/V$};
-  \node[lbl,anchor=west] at (-2.0,-0.1) {$V\to\infty$: kink};
-\end{tikzpicture}\hfill
-\begin{tikzpicture}[ldsgraph]
-  % panel (e): continuous quantum transition; the lower edge has a continuous slope,
-  % eps_0 = 0.4 - 0.05 x - 0.1 [x]_+^{5/2}, and the gap above it closes at h_c
-  \node[font=\normalsize] at (-2.5,2.5) {(e)};
-  \draw[->] (-2.2,0.9) -- (2.3,0.9) node[above left]{$\hfield$};
-  \draw[->] (0,-0.2) -- (0,2.4);
-  \draw[lds] (-2,0.5) -- (0,0.4);
-  \draw[lds,domain=0:1.9,samples=50,smooth] plot (\x,{0.4-0.05*\x-0.1*\x^2.5});
-  \draw[edge] (-2,1.8) -- (0,0.9);
-  \draw[edge,dashed] (0,0.9) -- (2,1.8);
-  \fill (0,0.9) circle (1.5pt);
-  \node[lbl,anchor=north west] at (0.03,0.87) {$\hfield_c$};
-  \node[lbl,anchor=south west] at (-1.75,1.85) {gap $\Delta(\hfield)$};
-  \node[lbl,anchor=north west] at (-2.0,0.4) {$\varepsilon_0(\hfield)$};
-\end{tikzpicture}\hfill
-\begin{tikzpicture}[ldsgraph]
-  % panel (f): the logdos above the lower edge for three values of the parameter
-  \node[font=\normalsize] at (-0.5,2.5) {(f)};
-  \draw[->] (-0.3,0) -- (4.4,0) node[below left]{$\varepsilon$};
-  \draw[->] (0,-0.2) -- (0,2.4) node[above]{$\lds$};
-  \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({0.3+3.8*\t*\t},{0.75*sqrt(3.8)*\t});
-  \draw[alt,domain=0.95:4.1,samples=60,smooth] plot (\x,{0.55*(\x-0.95)^0.75});
-  \draw[third,very thick,variable=\t,domain=0:1,samples=60,smooth] plot ({1.7+2.4*\t^2.5},{0.95*(2.4)^0.4*\t});
-  \node[lbl,below] at (1.7,0) {$\varepsilon_0(\hfield_c)$};
-  \draw[lds] (2.7,0.66) -- (3.2,0.66) node[right,lbl]{$\hfield<\hfield_c$};
-  \draw[third,very thick] (2.7,0.42) -- (3.2,0.42) node[right,lbl]{$\hfield=\hfield_c$};
-  \draw[alt] (2.7,0.18) -- (3.2,0.18) node[right,lbl]{$\hfield>\hfield_c$};
-\end{tikzpicture}
 \caption{The \lndos{} and the transitions of Section~\ref{sec:transitions}.
 Upper row: $\lds(\varepsilon)$ (blue) and the tangent of slope $1/T$
-(yellow). Middle row:
+(yellow). Lower row:
 $\Fen(\varepsilon)=\varepsilon-T\lds(\varepsilon)$ at three temperatures
 (blue, red and yellow in the order of increasing temperature); the
 dot marks its minimum, at $\varepsilon_*(T)$ with the value $\omega(T)$.
@@ -1492,21 +1443,7 @@ energy $\varepsilon_c$, where the graph touches its tangent to a higher
 order than at any other energy (drawn for $\sigma=3$ in
 Assumption~\ref{ass:crit}).
 (c)~Crossover: $\lds$ changes its form smoothly about $\varepsilon_\times$
-(grey), and $\omega(T)$ is analytic.
-(d)~Discontinuous quantum transition: the lowest levels
-$\varepsilon_0^{-}$ (red, solid) and $\varepsilon_0^{+}$ (blue, dashed) of two families of
-eigenstates, of different slopes, are interchanged at $\hfield_c$; the ground-state
-energy $\varepsilon_0(\hfield)$ (grey band) is the lower of the two and has
-a kink for $V\to\infty$. The gap between the two lowest levels,
-$\Delta=V|\varepsilon_0^{+}-\varepsilon_0^{-}|$ (yellow, per unit volume),
-closes linearly at $\hfield_c$.
-(e)~Continuous quantum transition: the slope of $\varepsilon_0(\hfield)$
-(blue) is continuous at $\hfield_c$, a higher derivative is singular, and
-the gap $\Delta$ above the ground state (yellow) closes at $\hfield_c$; for
-$\hfield>\hfield_c$ the spectrum is gapped or gapless (dashed).
-(f)~Continuous quantum transition: the \lndos{} above the lower edge for
-$\hfield<\hfield_c$ (blue), $\hfield=\hfield_c$ (yellow) and
-$\hfield>\hfield_c$ (red, dashed).}
+(grey), and $\omega(T)$ is analytic.}
 \label{fig:transitions}
 \end{figure}
 
@@ -1717,7 +1654,7 @@ $\mdensity_\mp=\mp\mdensity_{\rm s}$.}
 
 \paragraph{Kink in the parameter.} The conjugate density also jumps while
 the thermal energy is continuous, if $\lds$ has a kink in $\hfield$ at a
-fixed energy (case~(d)). Let, for a range of energies,
+fixed energy (case~(D)). Let, for a range of energies,
 \begin{equation}\label{eq:filt_kink}
   \lds(\varepsilon;\hfield)=\lds(\varepsilon;\hfield^\star)
   +(\hfield-\hfield^\star)\,\lds_\hfield^{\pm}(\varepsilon)
@@ -1790,6 +1727,7 @@ merge, $\varepsilon_+-\varepsilon_-\to0$, and with them $\mdensity_+-\mdensity_-
 (Eq.~\eqref{eq:filt_apm}).
 
 \subsection{Crossover}
+\label{sec:crossover}
 A crossover is the image of a regular stretch of the graph
 (Section~\ref{sec:forms_regular}). Let $\lds$ have two different forms below
 and above an energy $\varepsilon_\times$ (e.g., two power laws, or an
@@ -1809,7 +1747,7 @@ transition in a finite system (Section~\ref{sec:filt_size}).
 At $T=0$, the thermal energy is the ground-state energy $\varepsilon_0(\hfield)$,
 the lower edge of the \lndos{}, and a transition as a function
 of a parameter $\hfield$ is a non-analyticity of $\varepsilon_0(\hfield)$ at
-some $\hfield^\star$ (case~(c)). At a \emph{finite} size the eigenvalues of
+some $\hfield^\star$ (case~(C)). At a \emph{finite} size the eigenvalues of
 $\hat{\mathcal H}(\hfield)$ can be followed as analytic functions of
 $\hfield$, and the lowest eigenvalue $\enrg_0(\hfield)$ is non-analytic only
 where two (or more) of them become degenerate. Near such a point the two eigenvalues
@@ -1846,15 +1784,15 @@ $\varepsilon_0=\lim_{V\to\infty}\enrg_0/V$ is
 $\min(\varepsilon_0^{+},\varepsilon_0^{-})$ in both cases. Then
 $\varepsilon_0(\hfield)$ has a kink at $\hfield^\star$, and the conjugate density
 $\mdensity=-\partial\varepsilon_0/\partial\hfield$ jumps from $\mdensity_-$ to $\mdensity_+$
-(Figs.~\ref{fig:transitions}d and~\ref{fig:qtransition}a). This point is the end at $T=0$ of the line
+(Fig.~\ref{fig:qtransition}a). This point is the end at $T=0$ of the line
 $\hfield^\star(T)$ of discontinuous transitions in the parameter. In the
 Falicov--Kimball model every such crossing is exact at every size
 (Appendix~\ref{sec:fkm_ground}).
 \item \emph{Continuous.} The conjugate density $\mdensity$ is continuous at
 $\hfield^\star = \hfield_c$ and a higher derivative of $\varepsilon_0$ is singular
-(Figs.~\ref{fig:transitions}e and~\ref{fig:qtransition}b). The finite-size gap above the ground state closes at
+(Fig.~\ref{fig:qtransition}b). The finite-size gap above the ground state closes at
 $\hfield_c$ for $V\to\infty$, and the form of the \lndos{} above the lower
-edge $\varepsilon_0(\hfield)$ changes there (Fig.~\ref{fig:transitions}f). If this form is
+edge $\varepsilon_0(\hfield)$ changes there (Fig.~\ref{fig:qtransition}c). If this form is
 scale-free, the thermodynamics at $T>0$ near $\hfield_c$ is that of
 Section~\ref{sec:filt_scaling0}.
 \end{itemize}
@@ -1907,6 +1845,19 @@ Section~\ref{sec:filt_scaling0}.
   \node[lbl,below] at (2,0) {$\hfield_c$};
   \node[lbl,anchor=south west] at (3.4,0.80) {$\varepsilon_1$};
   \node[lbl,anchor=north east] at (3.0,0.50) {$\varepsilon_0$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[>=Stealth,font=\small,x=0.9cm,y=1.4cm]
+  % (c): the logdos above the lower edge for three values of the parameter
+  \node[font=\normalsize] at (-0.8,2.4) {(c)};
+  \draw[->] (-0.3,0) -- (4.4,0) node[below left]{$\varepsilon$};
+  \draw[->] (0,-0.2) -- (0,2.4) node[above]{$\lds$};
+  \draw[very thick,figblue,variable=\t,domain=0:1,samples=60,smooth] plot ({0.3+3.8*\t*\t},{0.75*sqrt(3.8)*\t});
+  \draw[alt,domain=0.95:4.1,samples=60,smooth] plot (\x,{0.55*(\x-0.95)^0.75});
+  \draw[very thick,figyellow,variable=\t,domain=0:1,samples=60,smooth] plot ({1.7+2.4*\t^2.5},{0.95*(2.4)^0.4*\t});
+  \node[lbl,below] at (1.7,0) {$\varepsilon_0(\hfield_c)$};
+  \draw[very thick,figblue] (2.7,0.66) -- (3.2,0.66) node[right,lbl]{$\hfield<\hfield_c$};
+  \draw[very thick,figyellow] (2.7,0.42) -- (3.2,0.42) node[right,lbl]{$\hfield=\hfield_c$};
+  \draw[alt] (2.7,0.18) -- (3.2,0.18) node[right,lbl]{$\hfield>\hfield_c$};
 \end{tikzpicture}
 \caption{The ground-state energy as a function of the parameter.
 (a)~Discontinuous: the lowest levels $\varepsilon_-$ (blue, dashed) and
@@ -1920,11 +1871,15 @@ enlarged), and the kink is rounded over a width that vanishes with the gap.
 slope at $\hfield_c$ and a singular higher derivative. The first excited
 level $\varepsilon_1$ (red, dashed; the gap, which vanishes per unit
 volume, is drawn enlarged) closes on the ground state at $\hfield_c$ for
-$V\to\infty$.}
+$V\to\infty$.
+(c)~Continuous: the \lndos{} above the lower edge for
+$\hfield<\hfield_c$ (blue), $\hfield=\hfield_c$ (yellow) and
+$\hfield>\hfield_c$ (red, dashed).}
 \label{fig:qtransition}
 \end{figure}
 
 \subsection{Quantum crossover}
+\label{sec:qcrossover}
 The criterion that separates a crossover from a transition applies
 at $T=0$ unchanged, with the parameter in the
 place of the temperature. If $\varepsilon_0(\hfield)$ is analytic at
