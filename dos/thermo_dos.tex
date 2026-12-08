@@ -1080,16 +1080,18 @@ disordered and non-Fermi-liquid systems (Section~\ref{sec:beyond}).
 \label{sec:forms_regular}
 
 The \lndos{} is non-negative, non-decreasing and, for short-range
-interactions, concave (Section~\ref{sec:large_ext}). A concave function
-is continuous and differentiable except at countably many points, so that
-$\lds$ is a well-behaved function with isolated singular points, together
-with a lower edge $\varepsilon_0(\hfield)$ at which it starts. The
+interactions, concave (Section~\ref{sec:large_ext}), and it starts at a
+lower edge $\varepsilon_0(\hfield)$. A concave function is continuous in the
+interior of its domain and differentiable except at countably many points;
+concavity does not exclude points at which $\lds$ is not analytic, and
+these points are the subject of this section. The
 minimisation~\eqref{eq:filt_legendre} is a map from the form of $\lds$
 to the form of $\omega$.
 
-\paragraph{Regular points.} The map preserves analyticity. If $\lds$ is
-analytic at $\varepsilon_*$ with $\lds_{\varepsilon\varepsilon}<0$, and
-analytic in $\hfield$ there, the stationarity
+\paragraph{Regular points.} The map preserves analyticity. If
+$\varepsilon_*$ is the unique minimiser of $\Fen$, and $\lds$ is analytic in
+both arguments at $(\varepsilon_*,\hfield)$ with
+$\lds_{\varepsilon\varepsilon}<0$, the stationarity
 condition~\eqref{eq:filt_stat} can be solved for an analytic
 $\varepsilon_*(T,\hfield)$ by the implicit-function
 theorem (Appendix~\ref{sec:tools_power}), and $\omega$
@@ -2347,7 +2349,8 @@ At $y=0$ these relations are Eqs.~\eqref{eq:filt_lowT} and~\eqref{eq:filt_lowTw}
 $\Phi_\varepsilon(0)=(\sigma\cA)^{1/(1-\sigma)}$. The susceptibility follows by
 one more derivative,
 $\chi=\partial \mdensity/\partial\hfield|_{T}=T^{(1-2b)/(1-\sigma)}\,\Phi_{\mdensity}'(y)+d\mdensity_0/d\hfield$.
-No property of the Hamiltonian is used beyond Eq.~\eqref{eq:filt_shom0}:
+No property of the Hamiltonian is used beyond Eq.~\eqref{eq:filt_shom0},
+the existence of the limit $V\to\infty$ and the uniqueness of the minimiser:
 the scaling functions of the observables are the singular part of the
 \lndos{} and its derivatives, evaluated at the thermal energy corresponding to $T = 1$.
 
@@ -2403,11 +2406,12 @@ critical point, is worked out in Appendix~\ref{sec:ex_tfim}.
 \label{sec:filt_critical}
 
 \paragraph{Definitions.} Throughout this section the critical point lies
-at $\hfield=0$ and the spectrum is even in $\hfield$
-(Section~\ref{sec:forms_classes}), so that the field enters only through
-$\lds_{\rm sing}$; a critical point at a finite field, as in the
-liquid--gas transition, mixes the variables $t$ and
-$\hfield$~\cite{RehrMermin1973} and is not treated here. Near a critical
+at $\hfield=0$ and the level count is even in the parameter,
+$\cN(\enrg;-\hfield)=\cN(\enrg;\hfield)$ (Section~\ref{sec:forms_classes}),
+so that the field enters only through $\lds_{\rm sing}$. At a critical
+point at $\hfield^\star\neq0$ the parameter is measured from
+$\hfield^\star$, and the scaling variables are in general linear
+combinations of $t$ and $\hfield-\hfield^\star$. Near a critical
 point at finite $T_c$, with the reduced
 temperature $t:=(T-T_c)/T_c$ and the field $\hfield$ conjugate to the order
 parameter of density $\mdensity=-\partial\omega/\partial\hfield$, the \emph{critical
