@@ -44,7 +44,7 @@
 \newcommand{\enrg}{\mathcal{E}}  % energy eigenvalue of H - mu N
 \newcommand{\cE}{\mathcal{E}_{\rm x}}  % many-body excitation energy, E - E_0
 \newcommand{\Fen}[1][T]{\mathscr{F}_{#1}}  % F_T(eps) = eps - T s(eps): free energy per unit volume at a prescribed energy
-\newcommand{\lds}{\mathscr{s}}  % the logarithmic density of states (microcanonical entropy density) as a function of the energy
+\newcommand{\lds}{\mathscr{s}}  % the logarithmic density of states: logarithm of the level count per unit volume, as a function of the energy
 \newcommand{\Tmax}{T_{\max}}  % limiting temperature of the linear bound on the logdos
 \newcommand{\etaD}{\eta_{\rm D}}  % Dirichlet eta function (eta is the anomalous exponent)
 
@@ -78,10 +78,9 @@ the energy minus the temperature times the logarithm of the level count,
 both per unit volume. This logarithm, the
 \emph{logarithmic density of states} (hereafter \emph{\lndos}), is the
 logarithm of the number of levels \emph{up to} the energy, per unit volume:
-Gibbs' volume entropy~\cite[Ch.~XIV]{Gibbs1902}, which agrees with
-Boltzmann's entropy of the levels in a shell at the energy wherever the
-level count grows with the energy, and is the microcanonical entropy per
-unit volume.\footnote{Natural units are used throughout: the Planck and
+Gibbs' volume entropy~\cite[Ch.~XIV]{Gibbs1902}, which agrees to
+logarithmic accuracy with Boltzmann's entropy of the levels in a shell at
+the energy wherever the level count grows with the energy.\footnote{Natural units are used throughout: the Planck and
 Boltzmann constants and the speed of light are set to one, so that a
 temperature is an energy and an entropy is a pure number.} The second step
 is the equivalence of the ensembles.
@@ -400,7 +399,9 @@ $\rho\mapsto\Xi(\beta)$ has four properties.
   The reconstruction of $\rho$
   from $\Xi(\beta)$ at real $\beta$ is unique but unstable: the inverse
   Laplace transform requires the analytic continuation of $\Xi$ to complex
-  $\beta$, which small errors of $\Xi$ spoil.
+  $\beta$, which small errors of $\Xi$ spoil. At logarithmic accuracy the
+  inversion is instead the Legendre transform of Section~\ref{sec:large},
+  which is stable and returns the concave hull of $\lds$.
 \item \emph{Finite resolution.} The test functions $\enrg^{n}e_\beta$ vary on
   the scale $T$. Thermodynamics at temperature $T$ does not resolve
   structure of $\rho$ finer than $T$; otherwise test functions are required that
@@ -524,7 +525,8 @@ $\cN_V(\enrg)-\cN_V(\enrg-\Delta) \sim \cN_V(\enrg)\,(1-e^{-\Delta/T_\varepsilon
 which differs from $\cN_V$ by a factor that is not exponential in $V$.
 Boltzmann's entropy $\ln W$, with $W$ the number of levels in a shell, is
 therefore $V\lds(\varepsilon)+O(1)$ for every width of the
-shell~\cite[Sec.~2.3]{Schwabl}: the logarithmic density of states is the microcanonical entropy per unit volume.
+shell~\cite[Sec.~2.3]{Schwabl}: the count up to the energy and the count
+in a shell give the same \lndos.
 For a Hamiltonian that is a sum of local terms, the bulk of the levels is
 distributed as a Gaussian of variance $\propto V$ about the mean
 energy~\cite{Hartmann2004}: near its maximum $\lds$ is a
@@ -550,7 +552,18 @@ Eq.~\eqref{eq:filt_NA}, at $\enrg=V\varepsilon$,
 \end{equation}
 for $V\to\infty$, with $\rho_A$ the derivative of the smooth function that
 replaces $\int^{\enrg}\rho_A$, as for $\rho_V$ in
-Eq.~\eqref{eq:filt_rhosmooth}.
+Eq.~\eqref{eq:filt_rhosmooth}. Let $\bar\mdensity(\varepsilon;\hfield)$ be
+the mean of $A_{aa}/V=-V^{-1}\partial\enrg_a/\partial\hfield$
+(Eq.~\eqref{eq:filt_HF}) over the levels at $\enrg=V\varepsilon$, so that
+$\rho_A=V\bar\mdensity\,\rho_V$. With $\rho_V/\cN_V=1/T_\varepsilon$
+(Eq.~\eqref{eq:filt_rhosmooth}),
+\begin{equation}\label{eq:filt_shbar}
+  \frac{\partial\lds}{\partial\hfield}\bigg|_{\varepsilon}
+  =\frac{\bar\mdensity(\varepsilon;\hfield)}{T_\varepsilon} :
+\end{equation}
+the explicit dependence of $\lds$ on the parameter is the mean of
+$-V^{-1}\partial\enrg_a/\partial\hfield$ over the levels at $\varepsilon$,
+divided by $T_\varepsilon$.
 
 \subsection{The thermodynamic potential as a Legendre transform}
 \label{sec:large_laplace}
@@ -802,8 +815,8 @@ $C_\mu=\partial\langle\hat{\mathcal H}\rangle/\partial T$
 (Appendix~\ref{sec:filt_mb}).
 The minimiser is the thermodynamic energy (per volume), and the
 \lndos{} at the minimiser is the thermodynamic entropy (per volume):
-Eq.~\eqref{eq:filt_legendre} is $\Omega=U-TS-\mu N$ with $S$ the
-microcanonical entropy at the mean energy, the equivalence of the ensembles.
+Eq.~\eqref{eq:filt_legendre} is $\Omega=U-TS-\mu N$ with $S/V$ the
+\lndos{} at the mean energy, the equivalence of the ensembles.
 The derivative of Eq.~\eqref{eq:filt_stat} with respect to $T$ is
 $\lds_{\varepsilon\varepsilon}(\varepsilon_*)\,\partial\varepsilon_*/\partial T=-1/T^{2}$,
 with
@@ -861,7 +874,10 @@ the density conjugate to the field is therefore
 The dependence of $\omega$ on the field through the thermal energy
 $\varepsilon_*(T,\hfield)$ drops out by Eq.~\eqref{eq:filt_stat}; what remains
 is the explicit dependence of $\lds$ on $\hfield$ at the energy
-$\varepsilon_*$; without the explicit dependence, the response would vanish.
+$\varepsilon_*$. By Eq.~\eqref{eq:filt_shbar} with
+$T_{\varepsilon_*}=T$, $\mdensity=\bar\mdensity(\varepsilon_*;\hfield)$: the
+conjugate density is the mean of $-V^{-1}\partial\enrg_a/\partial\hfield$
+over the levels at the thermal energy.
 
 Eq.~\eqref{eq:filt_dwdh} is the analogue of the stationarity
 condition~\eqref{eq:filt_stat} with the roles of $\varepsilon$ and $\hfield$
