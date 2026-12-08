@@ -4575,6 +4575,39 @@ degeneracy of the ordered phase, which is invisible for $V\to\infty$: it is
 seen in the response to the conjugate field, not in the thermodynamic
 potential at zero field.
 
+Fig.~\ref{fig:tfim_s} shows the \lndos{} computed from the
+levels~\eqref{eq:tfim_levels} for $V\to\infty$, parametrically in $T$ as
+the Legendre transform of the exact potential (the \lndos{} is concave).
+Near the transition it rises as $\sqrt{\delta\varepsilon}$; at a distance
+$\hfield$ the rise starts more slowly, within the excitation energy
+$\propto J\hfield^{2}$ (panel~a). Plotted as $\lds/|\hfield|$ against
+$\delta\varepsilon/\hfield^{2}$ the curves for different $\hfield$ fall on
+one curve (panel~b): Assumption~\ref{ass:hom0} with $\sigma=b=\tfrac12$,
+tested on the level count itself. The deviations at $|\hfield|=0.2$ are
+the corrections from the curvature of $\epsilon_k$ beyond
+$\sqrt{\Delta^{2}+(vk)^{2}}$.
+
+\begin{figure}[htbp]
+\centering
+\tikzset{
+  lds/.style={very thick,figblue},
+  alt/.style={very thick,figred,dashed},
+  third/.style={line width=1pt,figyellow},
+  guide/.style={thin,dotted,black!70},
+  lbl/.style={font=\scriptsize,text=black},
+}
+\input{fig_tfim_s}
+\caption{The \lndos{} of the transverse-field Ising chain, $V\to\infty$,
+$\hfield=g-1$. (a)~$\lds(\delta\varepsilon;g)$ at $g=1$ (blue, solid),
+$0.9$ (red, dashed) and $0.8$ (yellow). (b)~The same at $|\hfield|=0.05$
+(blue), $0.1$ (red, dashed) and $0.2$ (yellow), scaled as
+Eq.~\eqref{eq:tfim_hom} requires; dotted: the critical form
+$\lds=\sqrt{\pi\,\delta\varepsilon/3v}$ of Eq.~\eqref{eq:tfim_crit}. The
+duality~\eqref{eq:tfim_duality} maps the curves at $g>1$ onto those at
+$1/g$.}
+\label{fig:tfim_s}
+\end{figure}
+
 \begin{figure}[htbp]
 \centering
 \tikzset{
