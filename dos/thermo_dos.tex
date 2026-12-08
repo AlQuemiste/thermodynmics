@@ -158,7 +158,9 @@ Worked examples in which the \lndos{} is known, the Ising model in the
 mean-field approximation, the Sherrington--Kirkpatrick spin glass and the
 transverse-field Ising chain, are collected in Appendix~\ref{sec:examples};
 each illustrates one of the sections. The ideal quantum gases are treated
-in Section~\ref{sec:ex_gases}.
+in Section~\ref{sec:ex_gases}. Appendix~\ref{app:fkm} applies the
+formulation to the Falicov--Kimball model on the triangular lattice, the
+example of quantum transitions.
 
 The contribution of this essay is a reformulation of phase transitions, crossovers and power laws
 directly in terms of the microscopic spectrum, instead of the free energy.
@@ -1086,7 +1088,7 @@ critical point; exponents $(\sigma,b)$ about $\varepsilon_c$
 Lower edge, $T\to0$ &
 discontinuous quantum transition; the lowest levels of two families are
 interchanged, kink of $\varepsilon_0(\hfield)$
-(Section~\ref{sec:transitions}) &
+(Section~\ref{sec:qtransition}, Appendix~\ref{sec:fkm_ground}) &
 quantum critical point; exponents $(\sigma,b)$ at the edge
 (Section~\ref{sec:filt_scaling0}) \\
 \bottomrule
@@ -1803,6 +1805,7 @@ group of levels (Section~\ref{sec:frustration}), and the rounding of a
 transition in a finite system (Section~\ref{sec:filt_size}).
 
 \subsection{Quantum transition}
+\label{sec:qtransition}
 At $T=0$, the thermal energy is the ground-state energy $\varepsilon_0(\hfield)$,
 the lower edge of the \lndos{}, and a transition as a function
 of a parameter $\hfield$ is a non-analyticity of $\varepsilon_0(\hfield)$ at
@@ -1844,7 +1847,9 @@ $\min(\varepsilon_0^{+},\varepsilon_0^{-})$ in both cases. Then
 $\varepsilon_0(\hfield)$ has a kink at $\hfield^\star$, and the conjugate density
 $\mdensity=-\partial\varepsilon_0/\partial\hfield$ jumps from $\mdensity_-$ to $\mdensity_+$
 (Figs.~\ref{fig:transitions}d and~\ref{fig:qtransition}a). This point is the end at $T=0$ of the line
-$\hfield^\star(T)$ of discontinuous transitions in the parameter.
+$\hfield^\star(T)$ of discontinuous transitions in the parameter. In the
+Falicov--Kimball model every such crossing is exact at every size
+(Appendix~\ref{sec:fkm_ground}).
 \item \emph{Continuous.} The conjugate density $\mdensity$ is continuous at
 $\hfield^\star = \hfield_c$ and a higher derivative of $\varepsilon_0$ is singular
 (Figs.~\ref{fig:transitions}e and~\ref{fig:qtransition}b). The finite-size gap above the ground state closes at
@@ -2365,6 +2370,8 @@ Assumption~\ref{ass:hom0} may still hold, but the relation between $b$ and $\nu$
 
 The transverse-field Ising chain, the standard example of a quantum
 critical point, is worked out in Appendix~\ref{sec:ex_tfim}.
+Appendix~\ref{sec:fkm_liquid} states the tests of the quantum critical
+point reported in the Falicov--Kimball model.
 
 \subsection{Critical point at a finite temperature}
 \label{sec:filt_critical}
@@ -5205,8 +5212,55 @@ independent fermions although each term is.
   occupation.
 \end{itemize}
 
+\subsection{The lowest level as a function of the coupling}
+\label{sec:fkm_ground}
+
+This subsection illustrates Section~\ref{sec:qtransition}.
+
+\paragraph{Exact crossings.} Every $f_i$ commutes with $\hat{\mathcal H}$,
+so that $\hat{\mathcal H}$ has no matrix element between eigenstates of
+different configurations: the off-diagonal element $W$ of
+footnote~\ref{fn:crossing} vanishes identically, and every crossing of the
+lowest levels of two configurations, as functions of $U$, is exact at every
+size. The lowest level, $\min_{\mathbf f}E_0[\mathbf f](U)$, is the lower
+envelope of the lowest levels of the configurations, and a discontinuous
+quantum transition is a value of $U$ at which the minimising configuration
+changes; the kink of the lowest level is present at every size.
+
+\paragraph{Concavity (exact).} Let $F$ be the diagonal matrix of the $f_i$,
+so that $K=K_0+UF$ with $K_0$ the hopping matrix. The sum of the $k$ lowest
+eigenvalues of $K$ is the minimum of $\Tr[PK]$ over the orthogonal
+projectors $P$ of rank $k$, i.e.\ a minimum of functions linear in $U$, and
+therefore concave in $U$. At fixed $\mu_c$,
+$\sum_k\min(E_k[\mathbf f]-\mu_c,0)$ is the minimum over $k$ of these sums
+less $k\mu_c$, again concave. Hence $E_0[\mathbf f](U)$ is concave for every
+configuration, and so is $\varepsilon_0(U)=\min_{\mathbf f}E_0[\mathbf f]/V$.
+By Eq.~\eqref{eq:filt_HF}, $d\varepsilon_0/dU$ is the density $n_{cf}$ of
+doubly occupied sites in the ground state, which therefore does not
+increase with $U$ and jumps downward at a discontinuous quantum transition.
+The same holds at every temperature and size for the sampled
+$n_{cf}(T,U)=\partial\omega/\partial U$, since $\ln\Xi$ is convex in the
+parameter (Eq.~\eqref{eq:filt_chibound}): an exact test of the data.
+
+\paragraph{Continuous quantum transition (conditional).} A continuous
+quantum transition requires a level count above the lowest level that
+changes its form at $U_c$ (Assumption~\ref{ass:hom0} for a scale-free form).
+The levels above the lowest one are of two kinds: the excitations of the
+itinerant fermions within the ground configuration, whose count has
+$\sigma=(r+1)/(r+2)$ if the single-particle density of states of that
+configuration is $\varrho\propto|E-\mu_c|^{r}$ at $\mu_c$
+(Table~\ref{tab:gases}); and the other configurations, whose count is
+$\Sigma_0$ (Eq.~\eqref{eq:fkm_sigma0}). Their heat capacities are
+$C_{\rm in}$ and $C_{\rm ex}$ of Eq.~\eqref{eq:fkm_C}, which are measured
+separately; of two power laws of $T$ the smaller exponent dominates at low
+$T$. In the transverse-field Ising chain the low-lying levels are of the
+first kind alone (Appendix~\ref{sec:ex_tfim}).
+
 \subsection{Question (i): the charge liquid}
 \label{sec:fkm_liquid}
+
+This subsection illustrates Sections~\ref{sec:filt_power_mb}
+and~\ref{sec:filt_scaling0}.
 
 The charge liquid is the set of the states $(U,T)$ in which no structure
 factor grows with the size: $S(\mathbf q)/V\to0$ for $V\to\infty$ at every
@@ -5407,6 +5461,8 @@ chain ($\sigma=b=\tfrac12$, Appendix~\ref{sec:ex_tfim}).
 \subsection{Question (ii): the transition to the charge-density wave}
 \label{sec:fkm_transition}
 
+This subsection illustrates Section~\ref{sec:transitions}.
+
 Let $\mathbf Q$ be an ordering wave vector and
 $\phi_{\mathbf Q}^{2}:=\lim_{V\to\infty}S(\mathbf Q)/V>0$ in the ordered phase.
 The two phases are the sets of families
@@ -5554,6 +5610,8 @@ gives the extent of the region.
 
 \subsection{Question (iii): a charge glass}
 \label{sec:fkm_glass}
+
+This subsection illustrates Section~\ref{sec:frustration}.
 
 A \emph{charge glass} is a state in which the charges are arrested in one of
 many disordered arrangements although the Hamiltonian contains no quenched
