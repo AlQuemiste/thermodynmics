@@ -4812,17 +4812,6 @@ are the regimes of Fig.~\ref{fig:tfim}b.
   $c=\tfrac12$, the central charge of a free Majorana fermion.
 \end{itemize}
 
-%% ---------------------------------------------------------------------------
-%% This appendix is a self-contained suggestion. It can be deleted as a whole (down to the line "END
-%% OF THE APPENDIX ON THE FALICOV--KIMBALL MODEL"), together with the
-%% bibliography entries NejatiLenk2026, Oliveira2019,
-%% FerrenbergSwendsen1989, SchmalianWolynes2000, Kagawa2013, Mahmoudian2015,
-%% EdwardsAnderson1975, BunchNielsenSorensen1978 and
-%% LeeKosterlitz1990, which are cited only here. The main text refers to
-%% this appendix once, at the end of the paragraph "Exponentially many
-%% competing states" (Eq. fkm_C).
-%% ---------------------------------------------------------------------------
-
 \section{The Falicov--Kimball model on the triangular lattice: three questions and their tests}
 \label{app:fkm}
 
@@ -4864,36 +4853,36 @@ conditions and repel localised particles, whose occupation $f_i\in\{0,1\}$
 of the site $i$ is conserved. The two particle numbers are conserved
 separately, each with its chemical potential:
 \begin{equation}\label{eq:fkm_H}
-  \hat{\mathcal H}=-t\sum_{\langle ij\rangle}\big(\hat c_i^{\dagger}\hat c_j+{\rm h.c.}\big)
+  \hat{\mathcal H}=-t_{\rm h}\sum_{\langle ij\rangle}\big(\hat c_i^{\dagger}\hat c_j+{\rm h.c.}\big)
   +U\sum_i f_i\,\hat c_i^{\dagger}\hat c_i
   -\mu_c\sum_i\hat c_i^{\dagger}\hat c_i-\mu_f\sum_i f_i .
 \end{equation}
 The densities are $n_f=V^{-1}\langle\sum_if_i\rangle$ and
 $n_c=V^{-1}\langle\sum_i\hat c_i^{\dagger}\hat c_i\rangle$; the allowed wave
-vectors are $(h_1\mathbf b_1+h_2\mathbf b_2)/L$ with integers $h_{1,2}$ and
+vectors are $(j_1\mathbf b_1+j_2\mathbf b_2)/L$ with integers $j_{1,2}$ and
 the reciprocal-lattice vectors $\mathbf b_{1,2}$. Two studies are referred
 to.
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item Ref.~\cite{NejatiLenk2026}: Monte Carlo sampling of the configurations
-  with single-site changes, for $L=8,10,12$ and $0.01\le T/t\le0.15$, in
+  with single-site changes, for $L=8,10,12$ and $0.01\le T/t_{\rm h}\le0.15$, in
   three cases: fixed chemical potentials $\mu_c=\mu_f=U/2$, and the fixed
   densities $(n_f,n_c)=(\tfrac13,\tfrac23)$ and $(\tfrac12,\tfrac12)$. A
   charge-density wave is found at low temperature and large $U$. The
   criteria of a continuous transition with universal scaling (maxima of the
   susceptibilities of both species at the same temperature, growing with
   $L$, and the corresponding behaviour of the Binder cumulant) are met above
-  $U\simeq2.3\,t$, $4.8\,t$ and $6.1\,t$ in the three cases. Below these
+  $U\simeq2.3\,t_{\rm h}$, $4.8\,t_{\rm h}$ and $6.1\,t_{\rm h}$ in the three cases. Below these
   couplings the susceptibility has maxima at several wave vectors, among
   them $\tfrac12(\mathbf b_1\pm\mathbf b_2)$,
   $\tfrac13(\mathbf b_1\pm\mathbf b_2)$ and
   $\tfrac14(\mathbf b_1\pm\mathbf b_2)$, and none of them grows with $L$ as
   a Bragg peak. At $(n_f,n_c)=(\tfrac13,\tfrac23)$ the maxima are at
-  $\tfrac12(\mathbf b_1\pm\mathbf b_2)$ near $U\simeq4.8\,t$ and at
-  $\tfrac13(\mathbf b_1\pm\mathbf b_2)$ for $U\gtrsim6.1\,t$. The order of the transition was not determined, and no
+  $\tfrac12(\mathbf b_1\pm\mathbf b_2)$ near $U\simeq4.8\,t_{\rm h}$ and at
+  $\tfrac13(\mathbf b_1\pm\mathbf b_2)$ for $U\gtrsim6.1\,t_{\rm h}$. The order of the transition was not determined, and no
   exponent of the heat capacity was extracted.
 \item Ref.~\cite{Oliveira2019}: for $(n_f,n_c)=(\tfrac13,\tfrac23)$ the
   configurations remain disordered down to the lowest temperatures for
-  $U<U_c\simeq5.2\,t$ (a \emph{charge liquid}), with a discontinuous
+  $U<U_c\simeq5.2\,t_{\rm h}$ (a \emph{charge liquid}), with a discontinuous
   transition to the charge-density wave; the heat capacity of the charge
   liquid follows power laws other than the linear law of a Fermi liquid; and
   a crossover line divides the charge liquid and ends at $T=0$ in a quantum
@@ -4905,7 +4894,7 @@ to.
 \label{sec:fkm_exact}
 
 \paragraph{Families of levels.} For a fixed configuration
-$\mathbf f=(f_1,\dots,f_V)$ the itinerant fermions are independent. Let $h$
+$\mathbf f=(f_1,\dots,f_V)$ the itinerant fermions are independent. Let $K$
 be the $V\times V$ matrix of the hopping term with the potential $Uf_i$ on
 its diagonal, $E_k[\mathbf f]$ and $\psi_k$ ($k=1,\dots,V$) its eigenvalues
 and orthonormal real eigenvectors, and $n_k\in\{0,1\}$ the occupations. The
@@ -5053,7 +5042,7 @@ $J_{ij}[\mathbf f]:=-U^{2}\chi^{\mathbf f}_{ij}$ ($i\neq j$) is the pair
 interaction between changes at the sites $i$ and $j$ that the itinerant
 fermions mediate in the configuration $\mathbf f$. The expansion is exact to
 this order; for the changes $\delta f_i=\pm1$ of the model it is the leading
-term for $U\ll t$, where $\chi^{\mathbf f}$ is the susceptibility
+term for $U\ll t_{\rm h}$, where $\chi^{\mathbf f}$ is the susceptibility
 $\chi_0(\mathbf q)$ of free fermions at the density $n_c$ and
 $E_0[\mathbf f]={\rm const}-(U^{2}/2V)\sum_{\mathbf q}\chi_0(\mathbf q)\,|\delta f_{\mathbf q}|^{2}+O(U^{3})$.
 The \emph{range} of the mediated interaction in the configuration
@@ -5076,45 +5065,45 @@ two-dimensional lattice.
 simulation proposes the change of one occupation, $f_i\to f_i'$, and accepts
 it with the probability $\min(1,\Xi_{\mathbf f'}/\Xi_{\mathbf f})$, which
 requires the single-particle energies of the new family. A diagonalisation
-of $h$ costs $O(V^{3})$ operations for every proposal. The new energies
+of $K$ costs $O(V^{3})$ operations for every proposal. The new energies
 follow from the old ones in $O(V^{2})$ operations, without approximation,
 because the two matrices differ at one diagonal element (a modification of
 rank one~\cite{BunchNielsenSorensen1978}). Let
 \[
-  h'=h+\varrho_i\,|i\rangle\langle i| ,\qquad
-  \varrho_i:=U\,(f_i'-f_i)=\pm U ,\qquad
+  K'=K+u_i\,|i\rangle\langle i| ,\qquad
+  u_i:=U\,(f_i'-f_i)=\pm U ,\qquad
   z_k:=\psi_k(i) ,\qquad \sum_kz_k^{2}=1 ,
 \]
 where $|i\rangle$ is the state at the site $i$ and $z_k$ the amplitude of
-the eigenstate $k$ at that site. An eigenvector $\psi'$ of $h'$ with the
+the eigenstate $k$ at that site. An eigenvector $\psi'$ of $K'$ with the
 eigenvalue $\lambda$ satisfies
-$(\lambda-h)\,\psi'=\varrho_i\,|i\rangle\,\psi'(i)$. If $\lambda$ is not an
-eigenvalue of $h$, then
-$\psi'=\varrho_i\,\psi'(i)\,(\lambda-h)^{-1}|i\rangle$, and the component of
+$(\lambda-K)\,\psi'=u_i\,|i\rangle\,\psi'(i)$. If $\lambda$ is not an
+eigenvalue of $K$, then
+$\psi'=u_i\,\psi'(i)\,(\lambda-K)^{-1}|i\rangle$, and the component of
 this equation at the site $i$, with $\psi'(i)\neq0$, is
 \begin{equation}\label{eq:fkm_secular}
-  1=\varrho_i\,G_{ii}(\lambda) ,\qquad
-  G_{ii}(\lambda):=\langle i|(\lambda-h)^{-1}|i\rangle=\sum_k\frac{z_k^{2}}{\lambda-E_k} :
+  1=u_i\,G_{ii}(\lambda) ,\qquad
+  G_{ii}(\lambda):=\langle i|(\lambda-K)^{-1}|i\rangle=\sum_k\frac{z_k^{2}}{\lambda-E_k} :
 \end{equation}
 the new energies are the roots of one equation in one unknown, the
 \emph{secular equation}, whose only input is the old energies and the row
 $i$ of the matrix of the eigenvectors. It is the equation for the levels of
-a lattice with one impurity of strength $\varrho_i$, with $G_{ii}$ the local
+a lattice with one impurity of strength $u_i$, with $G_{ii}$ the local
 Green function of the family. Three properties make its solution direct.
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \emph{One root between two neighbouring old energies.} Between two
   poles, $G_{ii}(\lambda)$ decreases monotonically from $+\infty$ to
   $-\infty$, since $dG_{ii}/d\lambda=-\sum_kz_k^{2}/(\lambda-E_k)^{2}<0$. With
   the energies in increasing order, the new energies therefore alternate
-  with the old ones: $E_k<\lambda_k<E_{k+1}$ for $\varrho_i>0$, with
-  $E_V<\lambda_V<E_V+\varrho_i$ for the highest, and
-  $E_{k-1}<\lambda_k<E_k$ for $\varrho_i<0$, with
-  $E_1-|\varrho_i|<\lambda_1<E_1$ for the lowest. Each root is found in its
+  with the old ones: $E_k<\lambda_k<E_{k+1}$ for $u_i>0$, with
+  $E_V<\lambda_V<E_V+u_i$ for the highest, and
+  $E_{k-1}<\lambda_k<E_k$ for $u_i<0$, with
+  $E_1-|u_i|<\lambda_1<E_1$ for the lowest. Each root is found in its
   interval by a one-dimensional root search, each step of which costs $O(V)$
   operations: $O(V^{2})$ for all levels.
 \item \emph{Sum rule.} The trace gives
-  $\sum_k(\lambda_k-E_k)=\varrho_i$, a test of the solution. To first order
-  in $\varrho_i$, $\lambda_k-E_k=\varrho_i\,z_k^{2}$, which is
+  $\sum_k(\lambda_k-E_k)=u_i$, a test of the solution. To first order
+  in $u_i$, $\lambda_k-E_k=u_i\,z_k^{2}$, which is
   Eq.~\eqref{eq:filt_HF}: a level moves by the weight of its eigenstate at
   the site.
 \item \emph{Levels that do not move.} If $z_k=0$, the level $E_k$ and its
@@ -5138,7 +5127,7 @@ eigenvectors are replaced by
   \qquad
   \mathcal N_k^{2}=\sum_l\frac{z_l^{2}}{(\lambda_k-E_l)^{2}}=-\frac{dG_{ii}}{d\lambda}\bigg|_{\lambda_k} ,
 \end{equation}
-which is $(\lambda_k-h)^{-1}|i\rangle$ normalised: one product of two
+which is $(\lambda_k-K)^{-1}|i\rangle$ normalised: one product of two
 $V\times V$ matrices, $O(V^{3})$ operations, for each accepted change only.
 The eigenvalues and the eigenvectors of the current family are thus both
 available at every step, for the next proposal and for the measurement of
@@ -5151,7 +5140,7 @@ Two precautions are required. The
 eigenvectors~\eqref{eq:fkm_newvec} lose their orthogonality by rounding
 where a root lies close to a pole; the remedy is to replace the $z_l$ in
 Eq.~\eqref{eq:fkm_newvec} by the values
-$\hat z_l^{2}=\prod_k(\lambda_k-E_l)\big/\varrho_i\prod_{k\neq l}(E_k-E_l)$
+$\hat z_l^{2}=\prod_k(\lambda_k-E_l)\big/u_i\prod_{k\neq l}(E_k-E_l)$
 for which the computed $\lambda_k$ are the exact roots.
 And the rounding errors of successive changes accumulate, so that the
 spectrum is recomputed by a full diagonalisation at regular intervals, which
@@ -5180,7 +5169,7 @@ independent fermions although each term is.
   propagator is local, $\langle\hat f_i(t)\,\hat f_j^{\dagger}(0)\rangle=0$
   for $i\neq j$. The operator $\hat f_i^{\dagger}$ changes the family: it
   adds the potential $U$ at the site $i$, so that the itinerant fermions
-  evolve with $h$ before and with $h_i^{+}:=h+U|i\rangle\langle i|$ after.
+  evolve with $K$ before and with $K_i^{+}:=K+U|i\rangle\langle i|$ after.
   The trace over the itinerant fermions of a product of exponentials of
   quadratic operators is a determinant of $V\times V$ matrices, and
   \begin{equation}\label{eq:fkm_Gf}
@@ -5188,15 +5177,15 @@ independent fermions although each term is.
     G_f^{>}(i,t)&:=-i\,\langle\hat f_i(t)\,\hat f_i^{\dagger}(0)\rangle
     =-i\,e^{i\mu_ft}\sum_{\mathbf f}P_T(\mathbf f)\,(1-f_i)\,D_i^{+}[\mathbf f](t) ,
     \\
-    D_i^{+}[\mathbf f](t)&=\det\Big[1-\bar n+\bar n\,e^{iht}\,e^{-ih_i^{+}t}\Big] ,
-    \qquad \bar n:=\big(e^{\beta(h-\mu_c)}+1\big)^{-1} ,
+    D_i^{+}[\mathbf f](t)&=\det\Big[1-\bar n+\bar n\,e^{iKt}\,e^{-iK_i^{+}t}\Big] ,
+    \qquad \bar n:=\big(e^{\beta(K-\mu_c)}+1\big)^{-1} ,
   \end{aligned}
   \end{equation}
-  with $\bar n$ the matrix of the Fermi function of $h$. Likewise
+  with $\bar n$ the matrix of the Fermi function of $K$. Likewise
   $G_f^{<}(i,t):=i\,\langle\hat f_i^{\dagger}(0)\,\hat f_i(t)\rangle
   =i\,e^{i\mu_ft}\sum_{\mathbf f}P_T(\mathbf f)\,f_i\,
-  \det[1-\bar n+\bar n\,e^{ih_i^{-}t}e^{-iht}]$ with
-  $h_i^{-}:=h-U|i\rangle\langle i|$. In the eigenbasis of $h$ the matrix in
+  \det[1-\bar n+\bar n\,e^{iK_i^{-}t}e^{-iKt}]$ with
+  $K_i^{-}:=K-U|i\rangle\langle i|$. In the eigenbasis of $K$ the matrix in
   Eq.~\eqref{eq:fkm_Gf} has the elements
   \[
     (1-\bar n_k)\,\delta_{kl}+\bar n_k\,e^{iE_kt}\sum_mW_{km}\,e^{-i\lambda_mt}\,W_{lm} ,
@@ -5227,6 +5216,16 @@ the exponent $\sigma=\kappa/(\kappa+1)$ of the total level count
 (Proposition~\ref{prop:power}) and nothing else. Eq.~\eqref{eq:fkm_C} gives
 more, because its two terms count different levels and are measured
 separately.
+
+\paragraph{Range of temperatures (exact).} The single-particle levels of a
+family on $V$ sites have the mean spacing $9t_{\rm h}/V$ (the band of the triangular
+lattice has the width $9t_{\rm h}$). For $T$ below this spacing $C_{\rm in}$ is
+activated in every family and imitates a large exponent. An exponent of
+$C_{\rm in}$, and the fan, can be resolved only for
+$T>9t_{\rm h}/L^{2}$: above $0.063\,t_{\rm h}$ for $L=12$, $0.016\,t_{\rm h}$ for $L=24$ and
+$0.007\,t_{\rm h}$ for $L=36$. The first value lies within the range of
+temperatures of Ref.~\cite{NejatiLenk2026}. $C_{\rm ex}$ is affected by the
+spacing only through the weights.
 
 \paragraph{Lower bound (exact).} Both terms of Eq.~\eqref{eq:fkm_C} are
 non-negative, so that $C_\mu\ge C_{\rm in}$ at every size. If
@@ -5350,7 +5349,11 @@ levels~\eqref{eq:fkm_levels} this requires the following.
 \paragraph{The quantum critical fan (conditional).} \emph{Assumption:}
 Assumption~\ref{ass:hom0} holds about the lowest level at $U_{\rm QCP}$, with
 the parameter $\hfield:=U-U_{\rm QCP}$. Proposition~\ref{prop:scaling0} then
-determines the fan and the means to measure it.
+determines the fan and the means to measure it. The assumption is the
+central open test of this subsection: the quantum critical point is
+reported in Ref.~\cite{Oliveira2019}, not verified, and in this essay
+Assumption~\ref{ass:hom0} is verified only for the transverse-field Ising
+chain ($\sigma=b=\tfrac12$, Appendix~\ref{sec:ex_tfim}).
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item \emph{Shape.} The fan is the region
   $|\hfield|\lesssim T^{\,b/(1-\sigma)}$. Its two boundaries are
@@ -5401,23 +5404,13 @@ determines the fan and the means to measure it.
   collapse on the variable $y$ distinguishes the two cases.
 \end{itemize}
 
-\paragraph{Range of temperatures (exact).} The single-particle levels of a
-family on $V$ sites have the mean spacing $9t/V$ (the band of the triangular
-lattice has the width $9t$). For $T$ below this spacing $C_{\rm in}$ is
-activated in every family and imitates a large exponent. An exponent of
-$C_{\rm in}$, and the fan, can be resolved only for
-$T>9t/L^{2}$: above $0.063\,t$ for $L=12$, $0.016\,t$ for $L=24$ and
-$0.007\,t$ for $L=36$. The first value lies within the range of
-temperatures of Ref.~\cite{NejatiLenk2026}. $C_{\rm ex}$ is affected by the
-spacing only through the weights.
-
 \subsection{Question (ii): the transition to the charge-density wave}
 \label{sec:fkm_transition}
 
 Let $\mathbf Q$ be an ordering wave vector and
-$m_{\mathbf Q}^{2}:=\lim_{V\to\infty}S(\mathbf Q)/V>0$ in the ordered phase.
+$\phi_{\mathbf Q}^{2}:=\lim_{V\to\infty}S(\mathbf Q)/V>0$ in the ordered phase.
 The two phases are the sets of families
-$\mathcal S_{\rm CDW}:=\{\mathbf f:\ |\delta f_{\mathbf Q}|^{2}/V^{2}>m_{\mathbf Q}^{2}/2
+$\mathcal S_{\rm CDW}:=\{\mathbf f:\ |\delta f_{\mathbf Q}|^{2}/V^{2}>\phi_{\mathbf Q}^{2}/2
 \text{ for some }\mathbf Q\}$ and its complement $\mathcal S_{\rm CL}$, with
 the potentials $\omega_{\rm CDW}$ and $\omega_{\rm CL}$ of
 Section~\ref{sec:fkm_exact}, and $\omega=\min(\omega_{\rm CL},\omega_{\rm CDW})$.
@@ -5527,15 +5520,15 @@ lower edge can change between the two states at $T=0$
   every $T>0$, and equal to $\kappa_c$ at $U_c$.
 \item \emph{Quantum crossover.} A smooth variation of $\kappa_{\rm eff}$
   with $U$ at every $T$, without the collapse on $y$ and without a line of
-  jumps, is excluded between a state with $m_{\mathbf Q}=0$ and a state with
-  $m_{\mathbf Q}>0$: a function of $U$ that vanishes on an interval and is
+  jumps, is excluded between a state with $\phi_{\mathbf Q}=0$ and a state with
+  $\phi_{\mathbf Q}>0$: a function of $U$ that vanishes on an interval and is
   analytic vanishes everywhere. It is possible within the charge liquid,
   between two regimes of different exponents, and it is what a lattice of
   finite size shows in every case, since $S(\mathbf Q)/V$ is then analytic
   in $U$.
 \end{itemize}
 The three cases are distinguished by $\kappa_{\rm eff}$ on a grid of $U$
-and $T$ at increasing $L$, above the temperature $9t/L^{2}$ of
+and $T$ at increasing $L$, above the temperature $9t_{\rm h}/L^{2}$ of
 Section~\ref{sec:fkm_liquid}: a jump whose position follows
 Eq.~\eqref{eq:fkm_boundary} and sharpens with $L$; a collapse on $y$ with
 the exponents $\sigma$ and $b$ of the fan; or neither.
@@ -5572,8 +5565,8 @@ Hamiltonian~\eqref{eq:fkm_H} has only the local coupling $U$; the
 interaction among the localised particles is the mediated one,
 $J_{ij}[\mathbf f]$ of Eq.~\eqref{eq:fkm_pair}. The region to be examined
 is that in which Ref.~\cite{NejatiLenk2026} finds competing wave vectors
-without a Bragg peak at $(n_f,n_c)=(\tfrac13,\tfrac23)$: $U\lesssim4.8\,t$,
-up to the boundary of the charge-density wave ($U_c\simeq5.2\,t$ in
+without a Bragg peak at $(n_f,n_c)=(\tfrac13,\tfrac23)$: $U\lesssim4.8\,t_{\rm h}$,
+up to the boundary of the charge-density wave ($U_c\simeq5.2\,t_{\rm h}$ in
 Ref.~\cite{Oliveira2019}), at temperatures below the maximum of the heat
 capacity. Since the densities are fixed, the coexistence of
 Section~\ref{sec:fkm_transition} is to be excluded first.
@@ -5583,22 +5576,22 @@ Section~\ref{sec:fkm_transition} is to be excluded first.
 \begin{equation}\label{eq:fkm_comp}
   P_T(\mathbf f)=\sum_{\mathfrak g}w_{\mathfrak g}\,P_{\mathfrak g}(\mathbf f) ,
   \qquad \sum_{\mathfrak g}w_{\mathfrak g}=1 ,\qquad
-  m_i^{\mathfrak g}:=\langle f_i\rangle_{\mathfrak g}-n_f ,
+  \phi_i^{\mathfrak g}:=\langle f_i\rangle_{\mathfrak g}-n_f ,
 \end{equation}
 where a component $P_{\mathfrak g}$ is a distribution in which the
 covariance of $f_i$ and $f_j$ vanishes for $|\mathbf r_i-\mathbf r_j|\to\infty$,
-and $m_i^{\mathfrak g}$ are its site means. With
-$m^{\mathfrak g}_{\mathbf q}:=\sum_ie^{-i\mathbf q\cdot\mathbf r_i}m_i^{\mathfrak g}$,
+and $\phi_i^{\mathfrak g}$ are its site means. With
+$\phi^{\mathfrak g}_{\mathbf q}:=\sum_ie^{-i\mathbf q\cdot\mathbf r_i}\phi_i^{\mathfrak g}$,
 the variance in Eq.~\eqref{eq:fkm_Sq} divides, as the energy in
 Eq.~\eqref{eq:fkm_C}, into the mean of the variances within the components
 and the variance of the means,
 \begin{equation}\label{eq:fkm_S}
 \begin{gathered}
   S(\mathbf q)=S_{\rm in}(\mathbf q)+S_{\rm ex}(\mathbf q) ,\qquad
-  S_{\rm ex}(\mathbf q)=\frac1V\sum_{\mathfrak g}w_{\mathfrak g}\,|m^{\mathfrak g}_{\mathbf q}|^{2} ,
+  S_{\rm ex}(\mathbf q)=\frac1V\sum_{\mathfrak g}w_{\mathfrak g}\,|\phi^{\mathfrak g}_{\mathbf q}|^{2} ,
   \\
   \frac1V\sum_{\mathbf q}S_{\rm ex}(\mathbf q)
-  =\sum_{\mathfrak g}w_{\mathfrak g}\,\frac1V\sum_i\big(m_i^{\mathfrak g}\big)^{2}=:q_{\rm EA} .
+  =\sum_{\mathfrak g}w_{\mathfrak g}\,\frac1V\sum_i\big(\phi_i^{\mathfrak g}\big)^{2}=:q_{\rm EA} .
 \end{gathered}
 \end{equation}
 The last relation is Parseval's identity for the sum over the $V$ allowed
@@ -5610,9 +5603,9 @@ limits $V\to\infty$ of two numbers:
 \toprule
 State & $q_{\rm EA}$ & $\max_{\mathbf q}S_{\rm ex}(\mathbf q)/V$ & components \\
 \midrule
-charge liquid & $0$ & $0$ & one, $m_i=0$ \\
-charge-density wave & $>0$ & $>0$ & finitely many, $m_i^{\mathfrak g}$ periodic \\
-charge glass & $>0$ & $0$ & $e^{V\Sigma_{\rm G}}$, $m_i^{\mathfrak g}$ not periodic \\
+charge liquid & $0$ & $0$ & one, $\phi_i=0$ \\
+charge-density wave & $>0$ & $>0$ & finitely many, $\phi_i^{\mathfrak g}$ periodic \\
+charge glass & $>0$ & $0$ & $e^{V\Sigma_{\rm G}}$, $\phi_i^{\mathfrak g}$ not periodic \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -5653,12 +5646,12 @@ uses the weights alone.
 
 \paragraph{Estimators.} Let $R$ independent runs $r=1,\dots,R$ of $n$
 measurements each be given, with the run means
-$m_i^{(r)}:=n^{-1}\sum_\tau f_i(\tau)-n_f$ and their Fourier transforms
-$m^{(r)}_{\mathbf q}$.
+$\phi_i^{(r)}:=n^{-1}\sum_\tau f_i(\tau)-n_f$ and their Fourier transforms
+$\phi^{(r)}_{\mathbf q}$.
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item \emph{Between the components.}
   $\hat S_{\rm ex}(\mathbf q)=(RV)^{-1}\sum_r{\rm Re}\,
-  \big[m^{(r,1)}_{\mathbf q}\,m^{(r,2)*}_{\mathbf q}\big]$, with the means over
+  \big[\phi^{(r,1)}_{\mathbf q}\,\phi^{(r,2)*}_{\mathbf q}\big]$, with the means over
   the first and the second half of each run. The product of the two halves
   removes the contribution $S_{\rm in}(\mathbf q)\,O(\tau_{\mathbf q}/n)$ of
   the fluctuations within the run, with $\tau_{\mathbf q}$ the correlation
@@ -5672,7 +5665,7 @@ $m^{(r)}_{\mathbf q}$.
   one component responds with $S_{\rm in}(\mathbf q)/T$, which does not
   exceed $\chi^{f}(\mathbf q)$.
 \item \emph{Overlap.} For two independent runs,
-  $q^{(12)}:=V^{-1}\sum_im_i^{(1)}m_i^{(2)}$ has the mean $q_{\rm EA}$ if the
+  $q^{(12)}:=V^{-1}\sum_i\phi_i^{(1)}\phi_i^{(2)}$ has the mean $q_{\rm EA}$ if the
   runs lie in the same component and vanishes for $V\to\infty$ otherwise.
   Its distribution over pairs of runs has a single maximum at zero in the
   charge liquid, maxima at the finitely many values allowed by the symmetry
@@ -5694,7 +5687,7 @@ transition requires no state between the two phases: at $T_\times$ the
 equilibrium states between $\varepsilon_-$ and $\varepsilon_+$ are the
 phase-separated ones (Section~\ref{sec:transitions}). Let
 $\mathcal S_{\rm G}$ be the set of the families of the components with
-$m_i^{\mathfrak g}\neq0$ that are not periodic, and $\omega_{\rm G}$ its
+$\phi_i^{\mathfrak g}\neq0$ that are not periodic, and $\omega_{\rm G}$ its
 potential, in addition to $\omega_{\rm CL}$ and $\omega_{\rm CDW}$. Two cases
 are to be distinguished.
 \begin{enumerate}[label=(\alph*),itemsep=0pt]
@@ -5772,7 +5765,7 @@ $\theta=1$, gives the linear law of the structural glasses
   (Section~\ref{sec:fkm_transition}): to be excluded by runs at fixed
   chemical potentials across the same region.
 \item \emph{Unequal weights.} With single-site changes the acceptance rate
-  falls steeply near $T\simeq0.01\,t$~\cite{NejatiLenk2026}. An exchange
+  falls steeply near $T\simeq0.01\,t_{\rm h}$~\cite{NejatiLenk2026}. An exchange
   of configurations between runs at neighbouring temperatures is required
   for the weights $w_{\mathfrak g}$, and with them for $q_{\rm EA}$ and
   $\Sigma_{\rm G}$.
@@ -5837,7 +5830,6 @@ $\mu_f$ at each temperature and evaluates the fluctuation of
 $\hat{\mathcal H}$ measures $C_\mu$ at those chemical potentials; the three
 derivatives in Eq.~\eqref{eq:fkm_CN} are covariances of the sampled
 quantities, $\partial N_a/\partial T|_\mu=\Cov(N_a,\hat{\mathcal H})/T^{2}$.
-%% ---------- END OF THE APPENDIX ON THE FALICOV--KIMBALL MODEL ----------
 
 \bibliographystyle{plain}
 \bibliography{thermo_dos}
