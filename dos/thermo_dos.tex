@@ -1850,6 +1850,17 @@ $\mdensity=-\partial\varepsilon_0/\partial\hfield$ jumps from $\mdensity_-$ to $
 $\hfield^\star(T)$ of discontinuous transitions in the parameter. In the
 Falicov--Kimball model every such crossing is exact at every size
 (Appendix~\ref{sec:fkm_ground}).
+
+The condition that the gap be $o(V)$ concerns only the energy per volume.
+Spontaneous order at $\hfield^\star=0$ is the case in which the two lowest
+levels of a finite system mix the two families with equal weights, and it
+requires a finer ordering of the levels: the gap $2|W|$ must vanish faster
+than the lowest excitation above the pair, so that the mixed levels form
+one family at low $T$. For two families in $d\ge2$ dimensions the gap vanishes as
+$e^{-\textrm{const}\cdot L^{d-1}}$, with $L$ the linear size. For a continuum of families labelled by the direction
+of $\mdensity$ the lowest levels of the families form a tower spaced by
+$\propto1/V$, below the excitations $\propto1/L$ of the long-wavelength
+modes~\cite{Anderson1952}.
 \item \emph{Continuous.} The conjugate density $\mdensity$ is continuous at
 $\hfield^\star = \hfield_c$ and a higher derivative of $\varepsilon_0$ is singular
 (Fig.~\ref{fig:qtransition}b). The finite-size gap above the ground state closes at
@@ -3820,15 +3831,20 @@ hypothesis and adds no relation among the exponents
 spectrum but does not compute the spectrum: $(\sigma,b,b_q,b_V)$ must be
 obtained from the Hamiltonian, exactly or numerically, and the fact that
 different Hamiltonians share them is explained by the renormalisation
-group. Third, $\lds$ is the level count to logarithmic accuracy.
-Properties of the eigenvectors, and of the spectrum on the scale of the
-level spacing, are invisible to it: localisation, which requires the
-inverse participation ratio or the statistics of the level spacings
-(Section~\ref{sec:disorder}); a ground-state degeneracy that is not
-exponential in the size (topological order); and all dynamical
-quantities. Fourth, the thermodynamic potential determines only the concave hull of
-$\lds$; where $\lds$ is not concave (long-range interactions) the
-microcanonical and the canonical descriptions differ~\cite{Campa2009}.
+group. Third, $\lds$ is the level count to logarithmic accuracy, and three
+classes of properties require a refinement of the count. A ground-state
+degeneracy that is not exponential in the size (topological order) and the
+tower of states of Section~\ref{sec:qtransition} are terms of order
+$\ln V$ and $1$ in $\ln\cN_V=V\lds+O(\ln V)$, and they appear in the count
+resolved by sectors of a conserved quantity or of a topological label
+(Eq.~\eqref{eq:filt_smax} with these sectors as families). Properties of
+the eigenvectors, such as localisation (Section~\ref{sec:disorder}), and
+the dynamical quantities require the count weighted with matrix elements,
+of which $\rho_A$ of Eq.~\eqref{eq:filt_gA} is the first instance.
+Fourth, the thermodynamic potential determines only the concave hull of
+$\lds$; where $\lds$ is not concave (long-range
+interactions, Section~\ref{sec:large_ext}) the level
+count carries information that the potential lacks.
 
 \paragraph{Open problems.}
 First, the direct computation of $\lds$ and of the exponents
