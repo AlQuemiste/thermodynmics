@@ -34,6 +34,7 @@
 !! written.
 !!
 !! Build (from dos/): gfortran -O2 -fwrapv -fopenmp -Jbuild -o build/fig_sk_mc code/fig_sk.f90
+!! The output (standard output) is kept as code/results/fig_sk_N<N>.txt.
 
 module sk_thermo
   implicit none

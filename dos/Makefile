@@ -1,6 +1,7 @@
 DOC   := thermo_dos
 SUPPL := thermo_dos_suppl
 BUILD := build
+FIGS  := $(addprefix code/results/,fig_ising2d.tex fig_sk.tex fig_fkm.tex fig_tfim_s.tex)
 TEX   := pdflatex -interaction=nonstopmode -halt-on-error -output-directory=$(BUILD)
 
 .PHONY: all main suppl view clean
@@ -13,7 +14,7 @@ $(BUILD):
 	mkdir -p $(BUILD)
 
 # pass 1 writes the .aux for bibtex; passes 2 and 3 settle citations and references
-$(BUILD)/$(DOC).pdf: $(DOC).tex $(DOC).bib fig_ising2d.tex fig_sk.tex fig_fkm.tex fig_tfim_s.tex | $(BUILD)
+$(BUILD)/$(DOC).pdf: $(DOC).tex $(DOC).bib $(FIGS) | $(BUILD)
 	$(TEX) $(DOC).tex
 	BIBINPUTS=.: bibtex $(BUILD)/$(DOC)
 	$(TEX) $(DOC).tex

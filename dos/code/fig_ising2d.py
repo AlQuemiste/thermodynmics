@@ -13,7 +13,7 @@ Infinite size: Onsager's solution gives u(T), f(T) and c(T); the logdos is
 the parametric curve (u, (u - f)/T), and its curvature is -1/(T^2 c).
 
 Only the standard library is used.
-Output: fig_ising2d.tex (TikZ pictures read by thermo_dos.tex) and
+Output, in results/: fig_ising2d.tex (TikZ pictures read by thermo_dos.tex) and
 fig_ising2d_L<L>.txt (the exact g_k, one per line).
 
 usage: fig_ising2d.py [L ...]      (default: 16 32 64; L even)
@@ -23,7 +23,7 @@ import sys
 import math
 from multiprocessing import Pool
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # dos/: data and figures
+RESULTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")  # data and generated figures
 
 # ------------------------------------------------- fixed-point complex numbers
 P = 0   # number of fractional bits, set by exact_g
@@ -153,7 +153,7 @@ def fft(a, W, stride):
 def exact_g(L, here=None):
     global P
     N = L * L
-    fn = os.path.join(here or ROOT, f"fig_ising2d_L{L}.txt")
+    fn = os.path.join(here or RESULTS, f"fig_ising2d_L{L}.txt")
     if os.path.exists(fn):
         return [int(v) for v in open(fn).read().split()]
     P = int(2.6 * N) + 256
@@ -397,7 +397,7 @@ def main():
     w(r"  \draw[lds] (0.3,3.25) -- (0.8,3.25) node[right,lbl]{$\delta\varepsilon>0$};")
     w(r"  \draw[alt] (0.3,2.9) -- (0.8,2.9) node[right,lbl]{$\delta\varepsilon<0$};")
     w(r"\end{tikzpicture}")
-    open(os.path.join(ROOT, "fig_ising2d.tex"), "w").write("\n".join(o) + "\n")
+    open(os.path.join(RESULTS, "fig_ising2d.tex"), "w").write("\n".join(o) + "\n")
 
 
 if __name__ == "__main__":
