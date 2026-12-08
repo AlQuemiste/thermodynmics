@@ -2663,7 +2663,7 @@ $\lds_{\rm reg}$ at $\varepsilon_c$.
   Eq.~\eqref{eq:filt_curvmain} $\lds_{\rm reg}$ contains the term $-(\delta\varepsilon)^{2}/2T_c^{2}c_{\rm reg}$ in addition to those
   of Eq.~\eqref{eq:filt_gcrit}, and a singular term with $\sigma>2$ is
   subleading to it. The quadratic term then fixes the minimiser
-  (Lemma~\ref{lem:sublead}), $\delta\varepsilon_*=c_{\rm reg}T_c\,t$ to
+  (Eq.~\eqref{eq:tools_msub}), $\delta\varepsilon_*=c_{\rm reg}T_c\,t$ to
   leading order, and
   $\omega_{\rm sing}(t,\hfield)\simeq-T_c\,\lds_{\rm sing}(c_{\rm reg}T_c\,t;\hfield)$:
   the exponents of the spectrum are transmitted unchanged,
@@ -4598,57 +4598,40 @@ Steps (i)--(iii) give Eq.~\eqref{eq:filt_chiq}.
 \section{The minimum of a function near a singular point}
 \label{sec:tools}
 
-Every result of Sections~\ref{sec:transitions} and~\ref{sec:filt_lowenergy}
-is obtained by one operation: the function
-$\Fen(\varepsilon)=\varepsilon-T\,\lds(\varepsilon)$ is minimised over the
-energy, and the minimum value $\omega$ and the minimiser $\varepsilon_*$ are
-differentiated with respect to $T$ and to the parameters of the
-Hamiltonian. This appendix collects, in a form that does not refer to
-thermodynamics, the elementary facts about such minima. Throughout, $x$ is the distance from the singular point, $\tau$ the
-small parameter that drives the minimiser towards it, $g(x;\tau)$ the
-function to be minimised, $x_*(\tau)$ its minimiser and
-\begin{equation}\label{eq:tools_m}
-  m(\tau):=\min_{x}g(x;\tau)=g\big(x_*(\tau);\tau\big)
-\end{equation}
-its minimum value. Subscripts denote partial derivatives.
+The results of Sections~\ref{sec:transitions} and~\ref{sec:filt_lowenergy}
+are obtained by minimising $\Fen(\varepsilon)=\varepsilon-T\,\lds(\varepsilon)$
+over the energy and differentiating the minimum value $\omega$ and the
+minimiser $\varepsilon_*$ with respect to $T$ and to the parameters. This
+appendix states the facts used, without reference to thermodynamics:
+$x$ is the distance from the singular point, $\tau$ a small parameter,
+$g(x;\tau)$ the function to be minimised, $x_*(\tau)$ its minimiser and
+$m(\tau):=g(x_*(\tau);\tau)$ its minimum value. Subscripts denote partial
+derivatives.
 
 \subsection{Power laws and analyticity}
 \label{sec:tools_power}
 
-For two functions of $x\to0$, $f\simeq g$ means $f/g\to1$ (\emph{equality to
-leading order}). A statement ``$\lds=\cA\,x^{\sigma}$ for $x\to0^{+}$'' is
-meant to leading order, $\lds=\cA\,x^{\sigma}\,[1+o(1)]$; two functions that
-agree to leading order give observables that agree to leading order.
-For Assumption~\ref{ass:power}, for instance,
-$\lds(\varepsilon)-\lds_0=\cA\,(\delta\varepsilon)^{\sigma}\,[1+o(1)]$ means
-that for every $\eta>0$,
-$\cA(1-\eta)(\delta\varepsilon)^{\sigma}\le\lds-\lds_0\le\cA(1+\eta)(\delta\varepsilon)^{\sigma}$
-at sufficiently small $\delta\varepsilon$. Since
-$\min_\varepsilon[\varepsilon-T\lds(\varepsilon)]$ decreases when $\lds$ is
-increased, $\omega$ lies between the values obtained with the amplitudes
-$\cA(1\pm\eta)$, and the results of Proposition~\ref{prop:power} hold to
-leading order for $T\to0$.
+For $x\to0$, $f\simeq g$ means $f/g\to1$ (\emph{equality to leading
+order}). Thus $\lds-\lds_0=\cA\,(\delta\varepsilon)^{\sigma}\,[1+o(1)]$
+(Assumption~\ref{ass:power}) means that for every $\eta>0$ the difference
+lies between $\cA(1\mp\eta)(\delta\varepsilon)^{\sigma}$ at sufficiently
+small $\delta\varepsilon$. Since $\min_\varepsilon[\varepsilon-T\lds]$
+decreases when $\lds$ increases, $\omega$ lies between the values for the
+amplitudes $\cA(1\pm\eta)$, and the results derived for the pure power hold
+to leading order.
 
-The function $f(x)=x^{\sigma}$, $x>0$, is up to a constant factor the only
-one that satisfies
+Up to a constant factor, $f(x)=x^{\sigma}$ ($x>0$) is the only function with
 \begin{equation}\label{eq:tools_hom1}
   f(\lambda x)=\lambda^{\sigma}f(x)\qquad\text{for all }\lambda>0
 \end{equation}
-(set $x=1$): a power law is the statement that the function has no intrinsic
-scale.
-A function is \emph{analytic} at a point if it equals its Taylor series in a
-neighbourhood of that point. A power series can be differentiated term by
-term within its radius of convergence, and the result has the same radius;
-hence every derivative of an analytic function is analytic at the same
-point. Conversely, if some derivative of a function is non-analytic at a
-point, so is the function.
-The $k$th derivative of
-$x^{\sigma}$ is $\propto x^{\sigma-k}$; for $x\to0^{+}$ it vanishes if
-$k<\sigma$ and diverges if $k>\sigma$, unless $\sigma$ is an integer. Hence
-$x^{\sigma}$ is analytic at $x=0$ only if $\sigma$ is a non-negative
-integer, and $|x|^{\sigma}$ only if $\sigma$ is an even integer. Near a point
-$x=0$ at which it is not analytic, every function considered in this essay
-has the local form
+(set $x=1$). A function is \emph{analytic} at a point if it equals its
+Taylor series in a neighbourhood of the point; its derivatives are then
+analytic as well, so that a function with a non-analytic derivative is
+non-analytic. Since the $k$th derivative of $x^{\sigma}$ is
+$\propto x^{\sigma-k}$, $x^{\sigma}$ is analytic at $0$ only for a
+non-negative integer $\sigma$, and $|x|^{\sigma}$ only for an even integer.
+Near a point $x=0$ at which it is not analytic, every function considered in
+this essay has the local form
 \begin{equation}\label{eq:tools_local}
   f(x)=\underbrace{f_0+f_1x+\tfrac12f_2x^{2}+\dots}_{\text{regular part}}
   +\underbrace{B_\pm|x|^{\sigma}\,[1+o(1)]}_{\text{singular part}} ,
@@ -4657,161 +4640,89 @@ with $\sigma$ not an even integer (or $\sigma=2$ with $B_+\neq B_-$). The
 singular term is \emph{subleading} to the regular term $f_kx^{k}$ if
 $\sigma>k$ and $f_k\neq0$, and \emph{leading} otherwise.
 
-If $g$ is analytic in $(x,\tau)$ near $(x_*,\tau)$ and
-$g_{xx}(x_*;\tau)\neq0$, the stationarity condition $g_x(x_*;\tau)=0$ can be
-solved for an analytic $x_*(\tau)$ by the implicit-function theorem, and
-the minimum $m(\tau)$ is analytic. The theorem states: let $F(x,p)$ be
-analytic near $(x_0,p_0)$, with $F(x_0,p_0)=0$ and
-$\partial F/\partial x\neq0$ there. Then the equation $F(x,p)=0$ has, for
-$p$ near $p_0$, exactly one solution $x(p)$ near $x_0$; it is analytic, and
-$dx/dp=-(\partial F/\partial p)/(\partial F/\partial x)$. Here $F=g_x$ and
-$p=\tau$; in the main text $F=\partial\lds/\partial\varepsilon-1/T$,
-$x=\varepsilon$, the parameters $p$ are $T$ and $\hfield$, and
-$\partial F/\partial x=\lds_{\varepsilon\varepsilon}\neq0$. A non-analytic dependence of the minimum value on the
-parameter therefore requires that $g$ be non-analytic at $x_*$, that
-$g_{xx}=0$ at $x_*$, or that the minimiser be not unique.
+\paragraph{Implicit-function theorem.} Let $F(x,p)$ be analytic near
+$(x_0,p_0)$, with $F(x_0,p_0)=0$ and $F_x\neq0$ there. Then $F(x,p)=0$ has,
+for $p$ near $p_0$, exactly one solution $x(p)$ near $x_0$; it is analytic,
+and $dx/dp=-F_p/F_x$. With $F=g_x$: if $g$ is analytic near $(x_*,\tau)$ and
+$g_{xx}(x_*;\tau)\neq0$, then $x_*(\tau)$ and $m(\tau)$ are analytic. (In the
+main text $F=\lds_\varepsilon-1/T$, $x=\varepsilon$, $p=T$ or $\hfield$, and
+$F_x=\lds_{\varepsilon\varepsilon}$.) A non-analytic minimum value therefore
+requires that $g$ be non-analytic at $x_*$, that $g_{xx}=0$ at $x_*$, or that
+the minimiser be not unique.
 
-\subsection{The minimum of two competing powers}
-\label{sec:tools_min}
+\subsection{Minima and their derivatives}
+\label{sec:tools_min}\label{sec:tools_env}
 
 \begin{lemma}[Balance of two powers]\label{lem:balance}
 Let $\lambda,\Lambda>0$ and $0<p<q$. The function
-\begin{equation}\label{eq:tools_g2}
-  g(x)=-\lambda\,x^{p}+\Lambda\,x^{q} , \qquad x\ge0 ,
-\end{equation}
-has a unique minimum, at
+$g(x)=-\lambda\,x^{p}+\Lambda\,x^{q}$, $x\ge0$, has a unique minimum, at
 \begin{equation}\label{eq:tools_xstar}
   x_*=\left(\frac{p\,\lambda}{q\,\Lambda}\right)^{1/(q-p)} ,
   \qquad
-  m=g(x_*)=-\frac{q-p}{q}\,\lambda\,x_*^{\,p}
+  m=-\frac{q-p}{q}\,\lambda\,x_*^{\,p}
   \propto-\lambda^{\,q/(q-p)} .
 \end{equation}
 \end{lemma}
 \begin{proof}
-$g'(x)=x^{p-1}\big(-p\lambda+q\Lambda x^{q-p}\big)$. The factor $x^{p-1}$ is
-positive, and the bracket increases with $x$ because $q>p$: it is negative
-for $x<x_*$, zero at $x_*$ and positive for $x>x_*$. Hence $g$ decreases
-below $x_*$ and increases above it, and $x_*$ is the unique minimum; no
-convexity of $g$ is required.
-There $\Lambda x_*^{q}=(p/q)\lambda x_*^{p}$, which gives $m$.
+$g'(x)=x^{p-1}\big(-p\lambda+q\Lambda x^{q-p}\big)$, and the bracket
+increases with $x$ and vanishes at $x_*$; hence $g$ decreases below $x_*$
+and increases above it. At $x_*$, $\Lambda x_*^{q}=(p/q)\lambda x_*^{p}$.
 \end{proof}
-As $\lambda \to 0^+$ the minimiser moves to the singular point as
-$\lambda^{1/(q-p)}$, and the minimum value vanishes as $\lambda^{q/(q-p)}$.
-Two instances cover the applications.
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item \emph{Power against a linear term} ($p=\sigma<1$, $q=1$, $\Lambda=1$):
-  $g=x-\lambda x^{\sigma}$, with
-  \begin{equation}\label{eq:tools_edge}
-    x_*=(\sigma\lambda)^{1/(1-\sigma)} ,\qquad
-    m=-\frac{1-\sigma}{\sigma}\,x_*\propto-\lambda^{1/(1-\sigma)} .
-  \end{equation}
-  This is the low-temperature case, $\lambda=T\cA$. For $\sigma\ge1$ the
-  minimum stays at $x=0$ for small $\lambda$.
-\item \emph{Linear term against a power} ($p=1$, $q=\sigma>1$): for $x$ of
-  either sign, $g=-\lambda x+\Lambda_\pm|x|^{\sigma}$ has its minimum at
-  $x_*>0$ if $\lambda>0$ and at $x_*<0$ if $\lambda<0$, since the term
-  $-\lambda x$ is negative only for $x$ of the sign of $\lambda$. With the
-  upper signs for $\lambda>0$ and the lower ones for $\lambda<0$,
-  \begin{equation}\label{eq:tools_crit}
-    x_*=\pm\left(\frac{|\lambda|}{\sigma\Lambda_\pm}\right)^{1/(\sigma-1)} ,\qquad
-    m=-\frac{\sigma-1}{\sigma}\,|\lambda|\,|x_*|\propto-|\lambda|^{\sigma/(\sigma-1)} .
-  \end{equation}
-  This is the critical case, $\lambda=t$. The exponents $\sigma$ of $g$ and
-  $\sigma'=\sigma/(\sigma-1)$ of $m$ are conjugate,
-  $1/\sigma+1/\sigma'=1$: the Legendre transform of $|x|^{\sigma}/\sigma$ is
-  $|\lambda|^{\sigma'}/\sigma'$.
-\end{itemize}
-The lemma locates the minimum of the local form~\eqref{eq:tools_local},
-which is valid for small $x$ only. It is the global minimum if, as
-$\lambda\to0$, the full function stays positive for $|x|\ge x_1$, while the
-local minimum value is negative. When
-the condition fails, two separate minima can interchange their roles: a
-discontinuous transition.
-
-\subsection{Derivatives of a minimum value}
-\label{sec:tools_env}
+Two instances occur.
+(a)~$p=\sigma<1$, $q=\Lambda=1$ (the low-temperature case, $\lambda=T\cA$):
+\begin{equation}\label{eq:tools_edge}
+  g=x-\lambda x^{\sigma} ,\qquad
+  x_*=(\sigma\lambda)^{1/(1-\sigma)} ,\qquad
+  m=-\frac{1-\sigma}{\sigma}\,x_*\propto-\lambda^{1/(1-\sigma)} ;
+\end{equation}
+for $\sigma\ge1$ the minimum stays at $x=0$.
+(b)~$p=1$, $q=\sigma>1$, $x$ of either sign (the critical case, $\lambda=t$):
+$g=-\lambda x+\Lambda_\pm|x|^{\sigma}$ has its minimum on the side of the
+sign of $\lambda$, where $-\lambda x<0$; with the upper (lower) signs for
+$\lambda>0$ ($\lambda<0$),
+\begin{equation}\label{eq:tools_crit}
+  x_*=\pm\left(\frac{|\lambda|}{\sigma\Lambda_\pm}\right)^{1/(\sigma-1)} ,\qquad
+  m=-\frac{\sigma-1}{\sigma}\,|\lambda|\,|x_*|\propto-|\lambda|^{\sigma/(\sigma-1)} .
+\end{equation}
+The lemma gives the minimum of the local form~\eqref{eq:tools_local}. It is
+the global minimum if the full function stays positive outside a fixed
+neighbourhood of $x=0$ as $\lambda\to0$; otherwise a distant minimum can
+take over: a discontinuous transition.
 
 \begin{lemma}[Envelope theorem]\label{lem:envelope}
-Let $g(x;\tau)$ be twice differentiable, and let $x_*(\tau)$ be a minimiser
-in the interior of the range of $x$, with $g_{xx}(x_*;\tau)>0$. Then
+Let $g(x;\tau)$ be twice differentiable and $x_*(\tau)$ an interior
+minimiser with $g_{xx}(x_*;\tau)>0$. Then
 \begin{equation}\label{eq:tools_env}
   \frac{dm}{d\tau}=g_\tau\Big|_{x_*} ,\qquad
   \frac{dx_*}{d\tau}=-\frac{g_{x\tau}}{g_{xx}}\Big|_{x_*} ,\qquad
-  \frac{d^{2}m}{d\tau^{2}}=\left[g_{\tau\tau}-\frac{g_{x\tau}^{2}}{g_{xx}}\right]_{x_*} ,
+  \frac{d^{2}m}{d\tau^{2}}=\left[g_{\tau\tau}-\frac{g_{x\tau}^{2}}{g_{xx}}\right]_{x_*} .
 \end{equation}
-and likewise for a second parameter.
 \end{lemma}
 \begin{proof}
-$dm/d\tau=g_x\,dx_*/d\tau+g_\tau$, and $g_x=0$ at $x_*$. Differentiating
-$g_x(x_*(\tau);\tau)=0$ gives $g_{xx}\,dx_*/d\tau+g_{x\tau}=0$, and
-differentiating $dm/d\tau=g_\tau(x_*(\tau);\tau)$ once more gives
-$d^{2}m/d\tau^{2}=g_{\tau x}\,dx_*/d\tau+g_{\tau\tau}$.
+$dm/d\tau=g_x\,dx_*/d\tau+g_\tau$ with $g_x=0$ at $x_*$. The derivative of
+$g_x(x_*(\tau);\tau)=0$ is $g_{xx}\,dx_*/d\tau+g_{x\tau}=0$, and that of
+$dm/d\tau=g_\tau(x_*(\tau);\tau)$ is $g_{\tau x}\,dx_*/d\tau+g_{\tau\tau}$.
 \end{proof}
-A parameter enters the first derivative of the minimum value only through
-its \emph{explicit} presence in $g$; the minimiser responds to the parameter in
-inverse proportion to the curvature of $g$ at the minimum. With $g=\Fen$ the
-lemma gives Eqs.~\eqref{eq:filt_SI}, \eqref{eq:filt_curvmain},
-\eqref{eq:filt_dwdh} and~\eqref{eq:filt_chis}. Applied to a small term,
-$g=g_0+\eta\,g_1$ with $x_0$ the minimiser of $g_0$, it gives
+With $g=\Fen$ the lemma gives Eqs.~\eqref{eq:filt_SI},
+\eqref{eq:filt_curvmain}, \eqref{eq:filt_dwdh} and~\eqref{eq:filt_chis}.
+For $g=g_0+\eta\,g_1$, with $x_0$ the minimiser of $g_0$, it gives
 \begin{equation}\label{eq:tools_pert}
-  m=m_0+\eta\,g_1(x_0)+O(\eta^{2}) :
+  m=m_0+\eta\,g_1(x_0)+O(\eta^{2}) .
 \end{equation}
-to first order the minimum value changes by the perturbation evaluated at
-the unperturbed minimiser.
 
-\begin{lemma}[Subleading singular term]\label{lem:sublead}
-Let $\Lambda_2>0$, $\sigma>2$ and
-\begin{equation}\label{eq:tools_gsub}
-  g(x;\tau)=-\tau\,x+\Lambda_2\,x^{2}+\Lambda_\pm|x|^{\sigma} .
-\end{equation}
-Then, for $\tau\to0$,
+\paragraph{Subleading singular term.} For
+$g=-\tau x+\Lambda_2x^{2}+\Lambda_\pm|x|^{\sigma}$ with $\Lambda_2>0$ and
+$\sigma>2$, Eq.~\eqref{eq:tools_pert} with $g_0=-\tau x+\Lambda_2x^{2}$,
+$x_0=\tau/2\Lambda_2$, gives for $\tau\to0$
 \begin{equation}\label{eq:tools_msub}
-  x_*=\frac{\tau}{2\Lambda_2}\,\big[1+O(|\tau|^{\sigma-2})\big] ,\qquad
+  x_*\simeq\frac{\tau}{2\Lambda_2} ,\qquad
   m(\tau)=-\frac{\tau^{2}}{4\Lambda_2}
-  +\Lambda_\pm\Big|\frac{\tau}{2\Lambda_2}\Big|^{\sigma}\big[1+O(|\tau|^{\sigma-2})\big] .
+  +\Lambda_\pm\Big|\frac{\tau}{2\Lambda_2}\Big|^{\sigma}\big[1+O(|\tau|^{\sigma-2})\big] ,
 \end{equation}
-\end{lemma}
-\begin{proof}
-Eq.~\eqref{eq:tools_pert} with $g_0=-\tau x+\Lambda_2x^{2}$,
-$x_0=\tau/2\Lambda_2$, $m_0=-\tau^{2}/4\Lambda_2$ and
-$\eta\,g_1=\Lambda_\pm|x|^{\sigma}$; the term of second order in
-$\Lambda_\pm$ is smaller than the first-order one by a factor
-$O(|x_0|^{\sigma-2})$.
-\end{proof}
-When the singular term is leading, Eq.~\eqref{eq:tools_crit}, the minimiser
-scales as $|\tau|^{1/(\sigma-1)}$ and the minimum value as
-$|\tau|^{\sigma/(\sigma-1)}$: the exponent is transformed. When it is
-subleading to a quadratic term, the minimiser is fixed by the quadratic
-term and the singular part of the minimum value is the singular term itself
-at $x_*$: the exponent is transmitted unchanged. The quadratic term is the
-lowest regular term of Eq.~\eqref{eq:tools_local} beyond the linear one and
-is present whenever the curvature $f_2$ does not vanish. If the lowest
-regular term is instead $\Lambda_nx^{n}$ with an even $n>2$ and $\sigma>n$,
-the same argument gives $x_*\propto\tau^{1/(n-1)}$ and a singular part
-$\propto|\tau|^{\sigma/(n-1)}$ of the minimum value, in addition to the
-term $\propto-|\tau|^{n/(n-1)}$ that the regular term itself produces
-(Eq.~\eqref{eq:tools_crit} with $n$ in the place of $\sigma$). Both cases occur at
-critical points (Section~\ref{sec:filt_critical}). The regimes are collected
-in Table~\ref{tab:tools_regimes}.
-\begin{table}[htbp]
-\centering
-\small
-\caption{The minimum of $g(x;\tau)$ near a singular term
-$\Lambda|x|^{\sigma}$ of $g$ at $x=0$, for $\tau\to0$. The last column is the
-second derivative of the minimum value, which gives the heat capacity in the
-applications.}
-\label{tab:tools_regimes}
-\begin{tabular}{lllll}
-\toprule
-exponent & $g(x;\tau)$ & $x_*$ & singular part of $m$ & $d^{2}m/d\tau^{2}$ \\
-\midrule
-$0<\sigma<1$ & $x-\tau\Lambda x^{\sigma}$ & $\propto\tau^{1/(1-\sigma)}$ & $\propto-\tau^{1/(1-\sigma)}$ & $\propto\tau^{(2\sigma-1)/(1-\sigma)}$ \\[2pt]
-$1<\sigma<2$ & $-\tau x+\Lambda|x|^{\sigma}$ & $\propto|\tau|^{1/(\sigma-1)}$ & $\propto-|\tau|^{\sigma/(\sigma-1)}$ & vanishes as $|\tau|^{(2-\sigma)/(\sigma-1)}$ \\[2pt]
-$\sigma>2$ & $-\tau x+\Lambda|x|^{\sigma}$ & $\propto|\tau|^{1/(\sigma-1)}$ & $\propto-|\tau|^{\sigma/(\sigma-1)}$ & diverges as $|\tau|^{-(\sigma-2)/(\sigma-1)}$ \\[2pt]
-$\sigma>2$ & $-\tau x+\Lambda_2x^{2}+\Lambda|x|^{\sigma}$ & $\simeq\tau/2\Lambda_2$ & $\simeq\Lambda|\tau/2\Lambda_2|^{\sigma}$ & finite; singular part $\propto|\tau|^{\sigma-2}$ \\
-\bottomrule
-\end{tabular}
-\end{table}
+since the second-order term is smaller than the first-order one by
+$O(|x_0|^{\sigma-2})$. A leading singular term transforms the exponent,
+$\sigma\to\sigma/(\sigma-1)$ (Eq.~\eqref{eq:tools_crit}); a singular term
+subleading to a quadratic one is transmitted unchanged.
 
 \subsection{Scaling functions}
 \label{sec:tools_scaling}
@@ -4822,74 +4733,61 @@ and fixed exponents $a$, $b$, $c$,
 \begin{equation}\label{eq:tools_ghom}
   g(\lambda x;\lambda^{a}\tau,\lambda^{b}h)=\lambda^{c}\,g(x;\tau,h) .
 \end{equation}
-Then the minimum value and the minimiser satisfy
+Then
 \begin{equation}\label{eq:tools_mhom}
   m(\lambda^{a}\tau,\lambda^{b}h)=\lambda^{c}\,m(\tau,h) ,\qquad
   x_*(\lambda^{a}\tau,\lambda^{b}h)=\lambda\,x_*(\tau,h) .
 \end{equation}
 \end{lemma}
 \begin{proof}
-Substitute $x=\lambda x'$ in the minimisation:
+With $x=\lambda x'$,
 $m(\lambda^{a}\tau,\lambda^{b}h)=\min_{x'}g(\lambda x';\lambda^{a}\tau,\lambda^{b}h)
-=\lambda^{c}\min_{x'}g(x';\tau,h)$, and the minimiser of the right-hand side
-is $x'=x_*(\tau,h)$.
+=\lambda^{c}\min_{x'}g(x';\tau,h)$, minimised at $x'=x_*(\tau,h)$.
 \end{proof}
-The homogeneity of $g$ is inherited by the minimum value, with the same
-degree $c$ and the same exponents of the parameters; further parameters are
-treated in the same way. The function $g=x-\tau\,\lds(x;h)$ with $\lds$ as in
+The function $g=x-\tau\,\lds(x;h)$ with $\lds$ as in
 Eq.~\eqref{eq:filt_shom0} satisfies Eq.~\eqref{eq:tools_ghom} with
 $a=1-\sigma$, $c=1$, and $g=-\tau x-T_c\lds_{\rm sing}(x;h)$ with
-Eq.~\eqref{eq:filt_shom} satisfies it with $a=\sigma-1$, $c=\sigma$.
-
-\paragraph{Scaling form.} The choice $\lambda=|\tau|^{-1/a}$ in
-Eq.~\eqref{eq:tools_mhom} gives
+Eq.~\eqref{eq:filt_shom} with $a=\sigma-1$, $c=\sigma$. The choice
+$\lambda=|\tau|^{-1/a}$ in Eq.~\eqref{eq:tools_mhom} gives the
+\emph{scaling form}
 \begin{equation}\label{eq:tools_scalingform}
   m(\tau,h)=|\tau|^{c/a}\,\Phi_\pm(y) ,\qquad
   y:=\frac{h}{|\tau|^{b/a}} ,\qquad
   \Phi_\pm(y):=m(\pm1,y) ,
 \end{equation}
-with one function for $\tau>0$ and one for $\tau<0$: the function of two
-variables reduces to a power of $\tau$ times a function of one ratio.
-
-\paragraph{Exponents by differentiation.} Each derivative of
-Eq.~\eqref{eq:tools_mhom} with respect to $\tau$ or $h$ lowers the degree by
-the exponent of that variable. Hence
+and each derivative with respect to $\tau$ or $h$ lowers the degree $c$ by
+$a$ or $b$:
 \begin{equation}\label{eq:tools_expo}
   \frac{\partial^{\,j+k}m}{\partial\tau^{j}\,\partial h^{k}}\bigg|_{h=0}
   \propto|\tau|^{(c-ja-kb)/a} ,
-  \qquad
-  \frac{\partial^{k}m}{\partial h^{k}}\bigg|_{\tau=0}
-  \propto|h|^{(c-kb)/b} ,
 \end{equation}
-provided that the corresponding derivative of the scaling function is finite
-and non-zero. Every exponent of a derivative of $m$ is a linear function of
-the two ratios $c/a$ and $b/a$. Four exponents therefore satisfy two linear
-relations identically, whatever the values of $\sigma$ and $b$.
+provided that the corresponding derivative of $\Phi_\pm$ at $y=0$ is finite
+and non-zero. Every exponent is thus a linear function of $c/a$ and $b/a$,
+and any four exponents satisfy two linear relations.
 
-\paragraph{Scaling function at large argument.} If $m(\tau=0,h)$ is finite and
-non-zero for $h\neq0$, the factor $|\tau|^{c/a}=|h|^{c/b}\,|y|^{-c/b}$ in
+\paragraph{Large argument.} If $m(0,h)$ is finite and non-zero for
+$h\neq0$, the factor $|\tau|^{c/a}=|h|^{c/b}\,|y|^{-c/b}$ in
 Eq.~\eqref{eq:tools_scalingform} must be compensated:
 \begin{equation}\label{eq:tools_match}
   \Phi_\pm(y)\simeq\Phi_\infty\,|y|^{c/b}\quad(|y|\to\infty) ,
   \qquad m(0,h)=\Phi_\infty|h|^{c/b} .
 \end{equation}
-This argument gives $\delta$ in Proposition~\ref{prop:crit}, the Fisher
-relation in Section~\ref{sec:filt_length} (with $q$ in the role of $h$) and
-the finite-size behaviour of the susceptibility in
-Section~\ref{sec:filt_size} (with $V^{-1}$ in the role of $h$).
+This gives $\delta$ (Proposition~\ref{prop:crit}), the Fisher relation
+(Section~\ref{sec:filt_length}, $q$ in the role of $h$) and the finite-size
+susceptibility (Section~\ref{sec:filt_size}, $V^{-1}$ in the role of $h$).
 
 \subsection{Logarithmic corrections}
 \label{sec:tools_logs}
 
 A singular term $\Lambda|x|^{\sigma}L(x)$ with a \emph{slowly varying}
-factor, $L(\lambda x)/L(x)\to1$ for $x\to0$ at every fixed $\lambda$ (a power
-of $\ln(1/x)$, for instance), satisfies Eq.~\eqref{eq:tools_hom1} only in the
+factor, $L(\lambda x)/L(x)\to1$ for $x\to0$ at fixed $\lambda$ (a power of
+$\ln(1/x)$, for instance), satisfies Eq.~\eqref{eq:tools_hom1} only in the
 limit. Lemma~\ref{lem:balance} then holds with $\Lambda$ replaced by
-$\Lambda L(x_*)$, and in $L(x_*)$ the argument may be replaced by its
-power-law estimate. For $L=\ln^{\theta}(1/x)$ this gives
+$\Lambda L(x_*)$, with the power-law estimate of $x_*$ in the argument of
+$L$. For $L=\ln^{\theta}(1/x)$,
 $|x_*|\propto\big[|\lambda|/\ln^{\theta}(1/|\lambda|)\big]^{1/(\sigma-1)}$ and
-$m\propto-|\lambda|\,|x_*|$. The case $\sigma=2$, $L=1/\ln(1/x)$ gives
-$x_*\propto\lambda\ln(1/|\lambda|)$ and a second derivative of $m$ that
+$m\propto-|\lambda|\,|x_*|$. For $\sigma=2$ and $L=1/\ln(1/x)$,
+$x_*\propto\lambda\ln(1/|\lambda|)$, and the second derivative of $m$
 diverges as $\ln(1/|\lambda|)$: the logarithmic heat capacity of
 Section~\ref{sec:filt_nonpower}. An essential singularity,
 $e^{-1/|x|^{\theta}}$, has no exponent, and the minimum value inherits an
