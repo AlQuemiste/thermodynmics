@@ -2109,7 +2109,7 @@ $\delta\varepsilon_*$; eliminating $T$,
 \end{equation}
 which is Eq.~\eqref{eq:filt_stretched}.
 
-As a test of the assumption, the ratios
+\paragraph{Test without a fit.} The ratios
 $(S-V\lds_0)/C_\mu=1/\kappa$, $(u-\mu n-\varepsilon_0)/Tc_\mu=1/(\kappa+1)$
 and $-\omega_{\rm sing}/Tc_\mu=1/\kappa(\kappa+1)$
 (Eqs.~\eqref{eq:filt_lowT} and~\eqref{eq:filt_lowTw})
@@ -2396,6 +2396,33 @@ coupling\footnote{A coupling that vanishes under the rescaling but on which
 the scaling function depends singularly.}~\cite{Lohneysen2007}:
 Assumption~\ref{ass:hom0} may still hold, but the relation between $b$ and $\nu$ does not.}
 
+\paragraph{Tests without a fit.} Three consequences of
+Proposition~\ref{prop:scaling0} contain no amplitude.
+(1)~At $\hfield=0$ the ratios of Section~\ref{sec:filt_power_mb} give
+$\kappa$, hence $\sigma$. (2)~The ratio
+$(S/V-\lds_0)/c_\mu=\Phi_s(y)/\Phi_c(y)$ depends on $(T,\hfield)$ only
+through $y$: plotted against $\hfield/T^{\,b/(1-\sigma)}$, the data at all
+temperatures fall on one curve for a single value of $b$. (3)~Let the phase
+at fixed $\hfield\neq0$ have $c_\mu\propto T^{\kappa'}$ for $T\to0$
+($\kappa'=1$ for a Fermi liquid), so that the $T$-dependent part of
+$\omega_{\rm sing}$ is $-g(\hfield)\,T^{\kappa'+1}/\kappa'(\kappa'+1)$ to
+leading order and $c_\mu=g\,T^{\kappa'}$. Eq.~\eqref{eq:filt_scalingform}
+requires this term to be of the form $T^{1/(1-\sigma)}\Phi_\omega(y)$, i.e.\
+$g\propto|\hfield|^{[1-(\kappa'+1)(1-\sigma)]/b}$. With
+$\mdensity=-\partial\omega/\partial\hfield$, the ratio
+$\Gamma:=(\partial\mdensity/\partial T)_\hfield/c_\mu$, which equals
+$-T^{-1}(\partial T/\partial\hfield)_S$ by
+$(\partial S/\partial\hfield)_T=V(\partial\mdensity/\partial T)_\hfield$, is
+then
+\begin{equation}\label{eq:filt_gruneisen}
+  \Gamma=\frac{1}{\kappa'}\,\frac{d\ln g}{d\hfield}
+  =\frac{1-(\kappa'+1)(1-\sigma)}{\kappa'\,b}\;\frac{1}{\hfield}
+  \qquad(T\to0) :
+\end{equation}
+it diverges as $1/\hfield$, changes sign at the critical point, and its
+prefactor is fixed by the exponents~\cite{Zhu2003}; for $\kappa'=1$ it is
+$(2\sigma-1)/b=\nu(d-z)$ by Eq.~\eqref{eq:filt_qcp}.
+
 The transverse-field Ising chain, the standard example of a quantum
 critical point, is worked out in Appendix~\ref{sec:ex_tfim}.
 Appendix~\ref{sec:fkm_liquid} states the tests of the quantum critical
@@ -2637,7 +2664,12 @@ of $t$,
 \end{equation}
 and the amplitude ratio of the heat capacity above and below $T_c$ is
 $(B_-/B_+)^{1/(\sigma-1)}$, the ratio of the amplitudes of the spectrum on
-the two sides of $\varepsilon_c$. Since
+the two sides of $\varepsilon_c$. The ratio
+$\delta\varepsilon_*/(T_c\,t\,c_\mu)=\sigma-1$ on both sides at $\hfield=0$
+($\sigma>2$, below), by
+$c_\mu=\partial\varepsilon_*/\partial T=T_c^{-1}\partial\delta\varepsilon_*/\partial t$
+and $\delta\varepsilon_*\propto|t|^{1/(\sigma-1)}$: it gives $\sigma$
+without a fit. Since
 $|\delta\varepsilon_*|\propto|t|^{1/(\sigma-1)}=|t|^{1-\alpha}$, the
 observables as functions of the energy have the exponents of
 Eq.~\eqref{eq:filt_critexp} divided by $1-\alpha$, e.g.\
