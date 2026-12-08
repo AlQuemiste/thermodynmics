@@ -33,7 +33,7 @@
 !! the identity  u = -(beta/2) (1 - [<q^2>])  at every N; both sides are
 !! written.
 !!
-!! Build: gfortran -O2 -fwrapv -fopenmp -Jbuild -o build/fig_sk_mc fig_sk.f90
+!! Build (from dos/): gfortran -O2 -fwrapv -fopenmp -Jbuild -o build/fig_sk_mc code/fig_sk.f90
 
 module sk_thermo
   implicit none
