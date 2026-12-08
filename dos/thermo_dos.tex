@@ -5351,6 +5351,47 @@ The same holds at every temperature and size for the sampled
 $n_{cf}(T,U)=\partial\omega/\partial U$, since $\ln\Xi$ is convex in the
 parameter (Eq.~\eqref{eq:filt_chibound}): an exact test of the data.
 
+\paragraph{Lowest levels of selected configurations (computed).} At
+$(n_f,n_c)=(\tfrac13,\tfrac23)$, $E_0[\mathbf f](U)$ is the sum of the
+$N_c=2V/3$ lowest eigenvalues of $K$, up to the constant $-\mu_fN_f$. It has
+been computed (script \texttt{fig\_fkm.py}) for $L=12$, $18$ and $24$,
+$0\le U\le10\,t_{\rm h}$, and four kinds of configuration: the
+$\sqrt3\times\sqrt3$ configuration, in which one of the three sublattices is
+occupied; stripes on every third row; a strip of $L/3$ rows (phase
+separation); and ten random configurations. For $U\gtrsim3.3\,t_{\rm h}$ the
+$\sqrt3\times\sqrt3$ configuration has the lowest $E_0$ of this set at all
+three sizes ($E_0/V=-0.2554\,t_{\rm h}$ at $U=5\,t_{\rm h}$, against
+$-0.2370\,t_{\rm h}$ for the stripes and $-0.2252\,t_{\rm h}$ for the mean
+of the random configurations at $L=24$). Its itinerant fermions fill the
+honeycomb lattice of the empty sites, with the gap $U-3\,t_{\rm h}$ above
+the lowest level for $U>3\,t_{\rm h}$ and no gap below. For smaller $U$ the
+random configurations lie below the three ordered ones, so that the set
+does not contain the ground configuration there: the lower envelope of the
+set is an upper bound on $\varepsilon_0(U)$, and its crossings do not locate
+$U_c$. Fig.~\ref{fig:fkm} shows the \lndos{} of two families on either side
+of their crossing: the family with the lowest level is interchanged, and
+with it the form of the level count above the lower edge.
+
+\begin{figure}[htbp]
+\centering
+\tikzset{
+  lds/.style={very thick,figblue},
+  alt/.style={very thick,figred,dashed},
+  lbl/.style={font=\scriptsize,text=black},
+}
+\input{fig_fkm}
+\caption{The \lndos{} $\lds_{\mathbf f}(\varepsilon)$ of two families of the
+Falicov--Kimball model, $L=24$, $(n_f,n_c)=(\tfrac13,\tfrac23)$: the
+$\sqrt3\times\sqrt3$ configuration (blue, solid) and a random configuration
+(red, dashed). (a)~$U=2\,t_{\rm h}$: the random configuration has the lower
+lowest level; the $\sqrt3\times\sqrt3$ configuration has a partly filled
+degenerate level at this size, whence $\lds_{\mathbf f}>0$ at its lowest
+level. (b)~$U=6\,t_{\rm h}$: the $\sqrt3\times\sqrt3$ configuration has the
+lower lowest level, and the levels above it are excitations across the gap
+$U-3\,t_{\rm h}$, of the form $-x\ln x$ of Table~\ref{tab:dictionary}.}
+\label{fig:fkm}
+\end{figure}
+
 \paragraph{Continuous quantum transition (conditional).} A continuous
 quantum transition requires a level count above the lowest level that
 changes its form at $U_c$ (Assumption~\ref{ass:hom0} for a scale-free form).

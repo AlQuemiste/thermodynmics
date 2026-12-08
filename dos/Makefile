@@ -13,7 +13,7 @@ $(BUILD):
 	mkdir -p $(BUILD)
 
 # pass 1 writes the .aux for bibtex; passes 2 and 3 settle citations and references
-$(BUILD)/$(DOC).pdf: $(DOC).tex $(DOC).bib | $(BUILD)
+$(BUILD)/$(DOC).pdf: $(DOC).tex $(DOC).bib fig_ising2d.tex fig_sk.tex fig_fkm.tex | $(BUILD)
 	$(TEX) $(DOC).tex
 	BIBINPUTS=.: bibtex $(BUILD)/$(DOC)
 	$(TEX) $(DOC).tex
