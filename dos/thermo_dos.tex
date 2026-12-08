@@ -105,7 +105,7 @@ subject of Section~\ref{sec:transitions}.} part is a
 generalised homogeneous function, and Landau's theory expands it in an order
 parameter.
 
-The aim of this article is to formulate thermodynamics, in a systematic
+The aim of this essay is to formulate thermodynamics, in a systematic
 manner, on the foundation of the microscopic \emph{spectrum} and its
 \emph{geometry}: the assumptions are made on the spectrum, and the
 thermodynamic statements are derived from them. The thermodynamic
@@ -153,7 +153,7 @@ The essay is organised as follows.
   finite-size scaling and hyperscaling.
 \item \emph{Applications} (Section~\ref{sec:beyond}) to spectra whose form is
   not due to a broken symmetry: competing orders, residual entropy,
-  disorder, non-Fermi liquids, and power laws that require no tuning.
+  disorder and non-Fermi liquids.
 \end{enumerate}
 Worked examples in which the \lndos{} is known, the ideal quantum gases,
 the Ising model in the mean-field approximation, the
@@ -161,7 +161,7 @@ Sherrington--Kirkpatrick spin glass and the transverse-field Ising chain,
 are collected in Appendix~\ref{sec:examples}; each illustrates one of the
 sections.
 
-The contribution of this note is a reformulation of phase transitions, crossovers and power laws
+The contribution of this essay is a reformulation of phase transitions, crossovers and power laws
 directly in terms of the microscopic spectrum, instead of the free energy.
 The objects of the description are the features of the graph of the
 \lndos{} over the energy axis: its slope, its curvature, its lower edge, the
@@ -1325,7 +1325,7 @@ finite-size scaling; hyperscaling if $b_V=\sigma$ & \ref{sec:filt_size} \\
 non-analytic lower edge $\varepsilon_0(\hfield)$ &
 quantum transition & \ref{sec:transitions} \\
 $-x\ln x$ at the lower edge, $x\propto\delta\varepsilon$ &
-gap, activated $c_\mu$ & \ref{sec:filt_power_mb} \\
+gap, activated $c_\mu$ & \ref{sec:frustration} \\
 $\lds_0>0$ at the lower edge &
 residual entropy & \ref{sec:frustration} \\
 finite slope $1/T_K$ at the lower edge &
@@ -1591,7 +1591,7 @@ $\hfield>\hfield_c$ (red, dashed).}
 \label{fig:transitions}
 \end{figure}
 
-\subsubsection{Discontinuous transition in temperature}
+\subsection{Discontinuous transition in temperature}
 The minimisation (Eq.~\eqref{eq:filt_legendre}) has multiple solutions and
 the minimiser jumps at a temperature $T_1$ from $\varepsilon_-$ to $\varepsilon_+>\varepsilon_-$
 (Fig.~\ref{fig:transitions}a). At $T_1$ both energies are minimisers of
@@ -1672,7 +1672,7 @@ Between $\varepsilon_-$ and $\varepsilon_+$ two forms of $\lds$ occur.
   $\lds_{\varepsilon\varepsilon}>0$.
 \end{enumerate}
 
-\subsubsection{Discontinuous transition in a parameter}
+\subsection{Discontinuous transition in a parameter}
 A transition also occurs as a function of a parameter $\hfield$ at a fixed
 temperature $T>0$. The slope $1/T$ of the tangent is then fixed, and the
 parameter changes the graph of $\lds(\varepsilon;\hfield)$ over the energy
@@ -1835,7 +1835,7 @@ below: the line $\hfield^\star=0$, $T<T_c$, of discontinuous transitions
 ends at the critical point. As an example, the Ising model in the
 mean-field approximation is worked out in Appendix~\ref{sec:ex_mf}.
 
-\subsubsection{Continuous transition at finite temperature}
+\subsection{Continuous transition at finite temperature}
 The curvature of the \lndos{} vanishes at a \emph{single} energy $\varepsilon_c$,
 $\lds_{\varepsilon\varepsilon}(\varepsilon_c)=0$, while the minimiser remains
 unique (Fig.~\ref{fig:transitions}b). The slope at this energy defines the
@@ -1870,7 +1870,7 @@ such a point: the two points of contact of Eq.~\eqref{eq:filt_equalh}
 merge, $\varepsilon_+-\varepsilon_-\to0$, and with them $\mdensity_+-\mdensity_-\to0$
 (Eq.~\eqref{eq:filt_apm}).
 
-\subsubsection{Crossover}
+\subsection{Crossover}
 A crossover is the image of a regular stretch of the graph
 (Section~\ref{sec:forms_regular}). Let $\lds$ have two different forms below
 and above an energy $\varepsilon_\times$ (e.g., two power laws, or an
@@ -1885,7 +1885,7 @@ to the Dulong--Petit value, the maximum of the heat capacity of a narrow
 group of levels (Section~\ref{sec:frustration}), and the rounding of a
 transition in a finite system (Section~\ref{sec:filt_size}).
 
-\subsubsection{Quantum transition}
+\subsection{Quantum transition}
 At $T=0$, the thermal energy is the ground-state energy $\varepsilon_0(\hfield)$,
 the lower edge of the \lndos{}, and a transition as a function
 of a parameter $\hfield$ is a non-analyticity of $\varepsilon_0(\hfield)$ at
@@ -2002,7 +2002,7 @@ $V\to\infty$.}
 \label{fig:qtransition}
 \end{figure}
 
-\subsubsection{Quantum crossover}
+\subsection{Quantum crossover}
 The criterion that separates a crossover from a transition applies
 at $T=0$ unchanged, with the parameter in the
 place of the temperature. If $\varepsilon_0(\hfield)$ is analytic at
@@ -2047,7 +2047,7 @@ The exponents are properties of the spectrum and have to be obtained from
 the Hamiltonian; they are not the engineering dimensions of the
 quantities, which the choice of units has removed.}
 
-\subsection{Power law in the energy above the ground state at vanishing temperature}
+\subsection{Power law above the ground state}
 \label{sec:filt_power_mb}
 
 The simplest case is a homogeneity in the energy alone above the lower
@@ -2187,7 +2187,7 @@ $(\enrg-\enrg_0)^{p}$ for every finite $p>0$.
 As an example, ideal quantum gases, for which both sides of Eq.~\eqref{eq:filt_powerT}
 are known independently, are worked out in Appendix~\ref{sec:ex_gases}.
 
-\subsection{Scaling in the energy and a parameter above the ground state at vanishing temperature}
+\subsection{Scaling above the ground state with a parameter}
 \label{sec:filt_scaling0}
 
 Assumption~\ref{ass:power} is a homogeneity of the \lndos{} in the energy alone, at constant $\hfield$.
@@ -3468,7 +3468,7 @@ $(\delta\varepsilon)^{\theta/(\theta+1)}$ for a power-law $P(\Delta)$.}
   $\lds_{\rm av}$ is analytic: a transition at the temperature
   $1/T_c=\partial\lds/\partial\varepsilon|_{\varepsilon_c}$ that the
   average count does not contain. In the random-energy model
-  (Section~\ref{sec:frustration}) $\lds=\lds_{\rm av}$ down to the energy
+  (Appendix~\ref{sec:ex_sk}) $\lds=\lds_{\rm av}$ down to the energy
   at which $\lds_{\rm av}$ vanishes, which is the lower edge; in the
   Sherrington--Kirkpatrick model the two separate at an interior energy,
   where the spin glass forms (Appendix~\ref{sec:ex_sk}).
@@ -4336,7 +4336,7 @@ the equilibrium quantities as derivatives of $\ln\Xi$, i.e.\ as pairings of
 $\rho$ or of its derivatives with the Boltzmann factor: the energy, the
 entropy and the heat capacity, and the static response to fields, including
 the susceptibility at a wave vector $\mathbf q$. Only the \emph{static}
-response is considered in this article: the derivative of an equilibrium
+response is considered in this essay: the derivative of an equilibrium
 mean with respect to a field that does not depend on time. The response to
 a time-dependent field requires the quantum theory of linear response and
 is not needed here.
@@ -4791,7 +4791,7 @@ $x^{\sigma}$ is $\propto x^{\sigma-k}$; for $x\to0^{+}$ it vanishes if
 $k<\sigma$ and diverges if $k>\sigma$, unless $\sigma$ is an integer. Hence
 $x^{\sigma}$ is analytic at $x=0$ only if $\sigma$ is a non-negative
 integer, and $|x|^{\sigma}$ only if $\sigma$ is an even integer. Near a point
-$x=0$ at which it is not analytic, every function considered in this note
+$x=0$ at which it is not analytic, every function considered in this essay
 has the local form
 \begin{equation}\label{eq:tools_local}
   f(x)=\underbrace{f_0+f_1x+\tfrac12f_2x^{2}+\dots}_{\text{regular part}}
