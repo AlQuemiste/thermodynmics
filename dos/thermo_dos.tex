@@ -1975,24 +1975,19 @@ the parameter.
 \end{assumption}
 At $ \hfield=0 $ this is Assumption~\ref{ass:power} with $ \cA = \lds_{\rm sing}(1;0) $. The homogeneity is a property of the singular part: the regular part $\lds_{\rm reg}$, of which the constant $\lds_0$ is the simplest instance, does not take part in the rescaling.
 With $\lambda=|\hfield|^{-1/b}$, the parameter enters $\lds_{\rm sing}$ only through the
-ratio $x:=\delta\varepsilon/|\hfield|^{1/b}$: in terms of the level count,
-%DO: give also $\lds_{\rm sing} = |\hfield|^{\sigma/b}\,  \Psi_\pm \Big(\frac{\delta\varepsilon}{|\hfield|^{1/b}}\Big) $
+ratio $x:=\delta\varepsilon/|\hfield|^{1/b}$:
 \begin{equation}\label{eq:filt_Nhom0}
-  \cN(\enrg;\hfield)\asymp\exp\Big[V\lds_0+V\,|\hfield|^{\sigma/b}\,
-  \Psi_\pm\Big(\frac{\delta\varepsilon}{|\hfield|^{1/b}}\Big)\Big] ,
+  \lds_{\rm sing}(\delta\varepsilon;\hfield)=|\hfield|^{\sigma/b}\,
+  \Psi_\pm\Big(\frac{\delta\varepsilon}{|\hfield|^{1/b}}\Big) ,
   \qquad \Psi_\pm(x):=\lds_{\rm sing}(x;\pm1) ,
 \end{equation}
-with the sign of $\hfield$ and
-$\delta\varepsilon=\enrg/V-\varepsilon_0(\hfield)$.
-%DO: instead of this argument, we can simply use the fact that $\lds_{\rm sing}$ for $\hfield \to 0$ or $\delta \varepsilon \gg |h|^(1/b) $ must be _continuous_, and hence $ \Psi_\pm(x) \to x^b $ for $x \to \infty$
-{
-The ratio of the singular part at the parameter $\hfield$ to that at
-$\hfield=0$, at the same $\delta\varepsilon$, is
-$\lds_{\rm sing}(\delta\varepsilon;\hfield)/\lds_{\rm sing}(\delta\varepsilon;0)=\Psi_\pm(x)/\cA\,x^{\sigma}$,
-a function of $x$ alone. Since the count at $\hfield=0$ is recovered for
-$\delta\varepsilon\gg|\hfield|^{1/b}$, the ratio tends to $1$ for
+with the sign of $\hfield$; the level count is
+$\cN(\enrg;\hfield)\asymp\exp[V\lds_0+V\lds_{\rm sing}(\delta\varepsilon;\hfield)]$
+with $\delta\varepsilon=\enrg/V-\varepsilon_0(\hfield)$.
+Since $\lds_{\rm sing}$ is continuous in $\hfield$ at $\hfield=0$, where it
+equals $\cA\,(\delta\varepsilon)^{\sigma}$, Eq.~\eqref{eq:filt_Nhom0} at a
+fixed $\delta\varepsilon>0$ requires $\Psi_\pm(x)\to\cA\,x^{\sigma}$ for
 $x\to\infty$.
-}
 
 \begin{proposition}[Scaling of the observables]\label{prop:scaling0}
 Under Assumption~\ref{ass:hom0}, with
@@ -2071,18 +2066,35 @@ $S/V-\lds_0=\lds_{\rm sing}(\delta\varepsilon_*;\hfield)$, which is
 $T^{\kappa}\,\lds_{\rm sing}(\Phi_\varepsilon(y);y)$ by
 Eq.~\eqref{eq:filt_shom0} with $\lambda=T^{1/(1-\sigma)}$.
 
-%DO: In the proof of {Conjugate density.}, it is still unclear how the terms $ \varepsilon_0(h) $ and $ \delta\varepsilon(h) $ is treated: my derivation based on differentiating $ \varepsilon_0(\hfield) + \delta\varepsilon(\hfield) - T \lds(\varepsilon_0(\hfield) + \delta\varepsilon(\hfield); \hfield)$ does not reproduced the given result. Redo the calculation carefully.
-\emph{Conjugate density.} By Eq.~\eqref{eq:filt_dwdh},
-$\mdensity=T\,\partial\lds/\partial\hfield|_{\varepsilon}$ at the thermal energy. At a
-fixed $\varepsilon$ the argument
-$\delta\varepsilon=\varepsilon-\varepsilon_0(\hfield)$ changes with the
-parameter, so that
-$\partial\lds/\partial\hfield|_{\varepsilon}=\lds_{{\rm sing},\hfield}-(d\varepsilon_0/d\hfield)\,\lds_{{\rm sing},\varepsilon}$.
-With $\lds_{{\rm sing},\varepsilon}=1/T$ (Eq.~\eqref{eq:filt_theta}),
+\emph{Conjugate density.} The \lndos{} is
+$\lds(\varepsilon;\hfield)=\lds_0+\lds_{\rm sing}(\varepsilon-\varepsilon_0(\hfield);\hfield)$,
+so that the potential at the minimiser
+$\varepsilon_*=\varepsilon_0(\hfield)+\delta\varepsilon_*(T,\hfield)$ is
+\[
+  \omega(T,\hfield)=\varepsilon_0(\hfield)+\delta\varepsilon_*-T\lds_0
+  -T\,\lds_{\rm sing}(\delta\varepsilon_*;\hfield) .
+\]
+The parameter enters in three places: the lower edge $\varepsilon_0$, the
+thermal excitation energy $\delta\varepsilon_*$, and the second argument
+of $\lds_{\rm sing}$. The derivative at a fixed $T$ is
+\[
+  \frac{\partial\omega}{\partial\hfield}\bigg|_{T}
+  =\frac{d\varepsilon_0}{d\hfield}
+  +\big[1-T\,\lds_{{\rm sing},\varepsilon}(\delta\varepsilon_*;\hfield)\big]\,
+  \frac{\partial\delta\varepsilon_*}{\partial\hfield}\bigg|_{T}
+  -T\,\lds_{{\rm sing},\hfield}(\delta\varepsilon_*;\hfield) ,
+\]
+and the bracket vanishes by Eq.~\eqref{eq:filt_theta}. With
+$\mdensity=-\partial\omega/\partial\hfield|_{T}$ and
+$\mdensity_0=-d\varepsilon_0/d\hfield$,
 $\mdensity-\mdensity_0=T\,\lds_{{\rm sing},\hfield}(\delta\varepsilon_*;\hfield)$,
 which is $T\cdot T^{(\sigma-b)/(1-\sigma)}\,\lds_{{\rm sing},\hfield}(\Phi_\varepsilon(y);y)$
 by the second relation of Eq.~\eqref{eq:filt_shomd} with
-$\lambda=T^{1/(1-\sigma)}$.
+$\lambda=T^{1/(1-\sigma)}$. The same follows from
+Eq.~\eqref{eq:filt_dwdh}: at a fixed $\varepsilon$ the first argument
+$\varepsilon-\varepsilon_0(\hfield)$ depends on the parameter, so that
+$\partial\lds/\partial\hfield|_{\varepsilon}=\lds_{{\rm sing},\hfield}-(d\varepsilon_0/d\hfield)\,\lds_{{\rm sing},\varepsilon}
+=\lds_{{\rm sing},\hfield}+\mdensity_0/T$ at the thermal energy.
 
 \emph{Heat capacity.} By Eq.~\eqref{eq:filt_SI},
 $c_\mu=\partial\varepsilon_*/\partial T|_{\hfield}$; with
@@ -2102,9 +2114,12 @@ $(T,\hfield)$ and at $(T=1, h=y)$. It is one where $\lds_{\rm sing}(x';y)$ is
 strictly concave in $x'$, in particular at $\hfield=0$. If the tangent of
 slope $1$ (for $T = 1$) touches the graph of $\lds_{\rm sing}(x';y_1)$ at two energies,
 there are two minimisers on the whole curve
-$\hfield=y_1T^{\,b/(1-\sigma)}$: a line of discontinuous transitions, at
-%DO: "$\Phi_\omega$ has a kink": why a kink like the discontinuous case?
-which $\Phi_\omega$ has a kink.
+$\hfield=y_1T^{\,b/(1-\sigma)}$: a line of discontinuous transitions.
+At $y_1$ the two minimisers give the same value of
+$x'-\lds_{\rm sing}(x';y_1)$, so that $\Phi_\omega$ is continuous, whereas
+$\Phi_\omega'=-\Phi_{\mdensity}$ is $-\lds_{{\rm sing},\hfield}$ at one
+minimiser for $y<y_1$ and at the other for $y>y_1$
+(cf.\ Eq.~\eqref{eq:filt_apm}): $\Phi_\omega$ has a kink at $y_1$.
 At $y=0$ these relations are Eqs.~\eqref{eq:filt_lowT} and~\eqref{eq:filt_lowTw}, with
 $\Phi_\varepsilon(0)=(\sigma\cA)^{1/(1-\sigma)}$. The susceptibility follows by
 one more derivative,
@@ -2119,44 +2134,40 @@ the ground state at $\hfield_c$, with $\hfield$ measured from $\hfield_c$.
 The observables depend on $\hfield$ only through $y$. For $|y|\ll1$, they have
 the temperature dependence of the critical point,
 $c_\mu\propto T^{\sigma/(1-\sigma)}$; for $|y|\gg1$, they have that of the
-phase at $\hfield\gtrless0$. The two regimes are those of the level
-count~\eqref{eq:filt_Nhom0}:
-%DO: unclear statement:
-{
-the thermal excitation energy
-$\delta\varepsilon_*\propto T^{1/(1-\sigma)}$ (Eq.~\eqref{eq:filt_lowT})
-equals the energy $|\hfield|^{1/b}$ within which the parameter acts
-precisely at $|y|\sim1$, so that for $|y|\ll1$,
-the levels selected by the temperature have the level count of the critical point, $\hfield=0$, and for
-$|y|\gg1$, the count of the phase at the given $\hfield$.
-}
+phase at $\hfield\gtrless0$. The two regimes are those of the argument of
+$\Psi_\pm$ in Eq.~\eqref{eq:filt_Nhom0} at the thermal energy,
+$x_*=\delta\varepsilon_*/|\hfield|^{1/b}=\Phi_\varepsilon(y)/|y|^{1/b}$
+(Eq.~\eqref{eq:filt_scalingobs}). For $|y|\ll1$, $x_*\gg1$ and
+$\lds_{\rm sing}\simeq\cA\,(\delta\varepsilon)^{\sigma}$, the level count
+of the critical point; for $|y|\gg1$, $x_*\ll1$ and $\lds_{\rm sing}$ has
+the form of $\Psi_\pm$ at small argument, the level count of the phase.
 The region $|\hfield|\lesssim T^{\,b/(1-\sigma)}$
 is the \emph{quantum critical fan}. Unless $\Phi_\omega$ is singular at a finite
 $y$, its boundaries are crossovers, and the actual transition is confined to $T=0$.
-For $T\to0$ at a fixed $\hfield\neq0$,
-%DO: For $T\to0$, $\omega\to\varepsilon_0(\hfield)$.
-$\omega\to\varepsilon_0(\hfield)-T\lds_0$,
-so that $\Phi_\omega(y)=o(|y|^{1/b})$ for $|y|\to\infty$ for $\Phi_\omega$ to be continuous;
-%DO: explain why "if the phase at $\hfield$ has a gap $\Delta(\hfield)$, then $\omega_{\rm sing}$ requires $\Phi_\omega(y)\propto\exp(-c|y|^{(1-\sigma)/b})$"?
-if the phase at $\hfield$ has a gap $\Delta(\hfield)$, then $\omega_{\rm sing}$
-requires $\Phi_\omega(y)\propto\exp(-c|y|^{(1-\sigma)/b})$, i.e.\
-$\Delta\propto|\hfield|^{(1-\sigma)/b}$.
-%DO: Very unclear statement:
-{
-The ground-state energy, which
-$\omega_{\rm sing}$ leaves out, is displaced by the parameter within the same
-energy $|\hfield|^{1/b}$ in which the parameter changes the level
-count~\eqref{eq:filt_Nhom0}: its singular part is $\propto|\hfield|^{1/b}$.
-This displacement is homogeneous of degree one and could be kept in
-$\lds_{\rm sing}$ without spoiling Eq.~\eqref{eq:filt_shom0}, whereas a
-regular displacement, analytic in $\hfield$, could not.
-}
-%DO: add ref {eq:filt_scalingform}
-The standard scaling form $f_{\rm sing}=T^{(d+z)/z}\,\Phi_\omega(\hfield/T^{1/\nu z})$ of a
-quantum critical point in $d$ dimensions, with the dynamical exponent $z$
-and the correlation-length exponent $\nu$~\cite{Lohneysen2007}, which
-includes the singular part of the ground-state energy, is
-Proposition~\ref{prop:scaling0} with
+For $T\to0$ at a fixed $\hfield\neq0$, $\omega\to\varepsilon_0(\hfield)$,
+i.e.\ $\omega_{\rm sing}=\omega-\varepsilon_0(\hfield)+T\lds_0\to0$. Since
+$T^{1/(1-\sigma)}=(|\hfield|/|y|)^{1/b}$,
+Eq.~\eqref{eq:filt_scalingform} is
+$\omega_{\rm sing}=|\hfield|^{1/b}\,|y|^{-1/b}\,\Phi_\omega(y)$, and this
+requires $\Phi_\omega(y)=o(|y|^{1/b})$ for $|y|\to\infty$.
+If the phase at $\hfield$ has a gap $\Delta(\hfield)$, its potential is
+activated, $\omega_{\rm sing}\propto e^{-\Delta/T}$ up to powers of $T$
+(Section~\ref{sec:frustration}). This is a power of $T$ times a function
+of $y$ only if $\Delta/T$ is a function of $y$ alone,
+$\Delta/T=c\,|y|^{p}=c\,|\hfield|^{p}\,T^{-pb/(1-\sigma)}$, i.e.\
+$p=(1-\sigma)/b$: hence $\Delta=c\,|\hfield|^{(1-\sigma)/b}$ and
+$\Phi_\omega(y)\propto\exp(-c\,|y|^{(1-\sigma)/b})$.
+
+The ground-state energy $\varepsilon_0(\hfield)$ is not part of
+$\omega_{\rm sing}$. The standard scaling form of a quantum critical point
+in $d$ dimensions,
+$f_{\rm sing}=T^{(d+z)/z}\,\Phi_\omega(\hfield/T^{1/\nu z})$ with the
+dynamical exponent $z$ and the correlation-length exponent
+$\nu$~\cite{Lohneysen2007}, includes its singular part, on the further
+assumption that this part obeys the same homogeneity,
+$\varepsilon_{0,\rm sing}(\lambda^{b}\hfield)=\lambda\,\varepsilon_{0,\rm sing}(\hfield)$,
+i.e.\ $\varepsilon_{0,\rm sing}\propto|\hfield|^{1/b}$. It is
+Eq.~\eqref{eq:filt_scalingform} with
 \begin{equation}\label{eq:filt_qcp}
   \sigma=\frac{d}{d+z} ,\qquad b=\frac{1}{\nu\,(d+z)} ,
   \qquad\text{i.e.}\qquad
@@ -2164,44 +2175,24 @@ Proposition~\ref{prop:scaling0} with
 \end{equation}
 The gap exponent is $(1-\sigma)/b=\nu z$, and the ground-state exponent
 $1/b=\nu(d+z)$. Eq.~\eqref{eq:filt_qcp} presupposes hyperscaling
-(Section~\ref{sec:filt_size}).\footnote{%
-%DO: is this caveat apply also to the original scaling equation  $f_{\rm sing}=T^{(d+z)/z}\,\Phi_\omega(\hfield/T^{1/\nu z})$?
-Above the upper critical dimension, $d+z>4$ for an order parameter with a quartic interaction,
-the dependence on $\hfield$ involves a dangerously irrelevant
-coupling\footnote{A coupling that vanishes under the rescaling but on which
-the scaling function depends singularly.}~\cite{Lohneysen2007}:
-Assumption~\ref{ass:hom0} may still hold, but the relation between $b$ and $\nu$ does not.}
+(Section~\ref{sec:filt_size}), as does the standard form itself.\footnote{%
+Above the upper critical dimension, $d+z>4$ for an order parameter with a
+quartic interaction, the dependence on $\hfield$ involves a dangerously
+irrelevant coupling (one that vanishes under the rescaling but on which
+the scaling function depends singularly), and $f_{\rm sing}$ is not a
+function of $\hfield/T^{1/\nu z}$ alone~\cite{Lohneysen2007}.
+Assumption~\ref{ass:hom0} may still hold, but with a $b$ that is not
+$1/\nu(d+z)$.}
 
 \paragraph{Tests without a fit.} The following consequences of
 Proposition~\ref{prop:scaling0} contain no amplitude.
-(1)~At $\hfield=0$ the ratios of Section~\ref{sec:filt_power_mb} give
-$\kappa$, hence $\sigma$. %DO: refers to which equation?
+(1)~At $\hfield=0$ the ratio $(S-V\lds_0)/C_\mu=1/\kappa$
+(Eq.~\eqref{eq:filt_powerT}), and the two further ratios that follow from
+Eqs.~\eqref{eq:filt_lowT} and~\eqref{eq:filt_lowTw}, give $\kappa$, hence
+$\sigma=\kappa/(\kappa+1)$.
 (2)~The ratio $(S/V-\lds_0)/c_\mu=\Phi_s(y)/\Phi_c(y)$ depends on $(T,\hfield)$ only
 through $y$: plotted against $\hfield/T^{\,b/(1-\sigma)}$, the data at all
 temperatures fall on one curve for a single value of $b$.
-%DO: discard this part:
-{
-(3)~Let the phase
-at fixed $\hfield\neq0$ have $c_\mu\propto T^{\kappa'}$ for $T\to0$
-($\kappa'=1$ for a Fermi liquid), so that the $T$-dependent part of
-$\omega_{\rm sing}$ is $-g(\hfield)\,T^{\kappa'+1}/\kappa'(\kappa'+1)$ to
-leading order and $c_\mu=g\,T^{\kappa'}$. Eq.~\eqref{eq:filt_scalingform}
-requires this term to be of the form $T^{1/(1-\sigma)}\Phi_\omega(y)$, i.e.\
-$g\propto|\hfield|^{[1-(\kappa'+1)(1-\sigma)]/b}$. With
-$\mdensity=-\partial\omega/\partial\hfield$, the ratio
-$\Gamma:=(\partial\mdensity/\partial T)_\hfield/c_\mu$, which equals
-$-T^{-1}(\partial T/\partial\hfield)_S$ by
-$(\partial S/\partial\hfield)_T=V(\partial\mdensity/\partial T)_\hfield$, is
-then
-\begin{equation}\label{eq:filt_gruneisen}
-  \Gamma=\frac{1}{\kappa'}\,\frac{d\ln g}{d\hfield}
-  =\frac{1-(\kappa'+1)(1-\sigma)}{\kappa'\,b}\;\frac{1}{\hfield}
-  \qquad(T\to0) :
-\end{equation}
-it diverges as $1/\hfield$, changes sign at the critical point, and its
-prefactor is fixed by the exponents~\cite{Zhu2003}; for $\kappa'=1$ it is
-$(2\sigma-1)/b=\nu(d-z)$ by Eq.~\eqref{eq:filt_qcp}.
-}
 
 The transverse-field Ising chain, the standard example of a quantum
 critical point, is worked out in Appendix~\ref{sec:ex_tfim}.
@@ -2707,7 +2698,7 @@ common classes.
 \begin{table}[htbp]
 \centering
 \small
-%DO: mention the reference for data of Ising d = 2 and transverse-field Ising model
+
 \caption{Exponents of the level count and the conventional exponents.
 Top: critical points at an interior energy $\varepsilon_c$, with
 $\sigma=(2-\alpha)/(1-\alpha)$, $b=\Delta_\hfield/(1-\alpha)$,
@@ -2717,7 +2708,11 @@ $b_q=\nu$ for $\alpha\le0$ (Eq.~\eqref{eq:filt_critexp2});
 $\Delta_\hfield=\tilde\beta+\gamma$. Hyperscaling is $\sigma=d\,b_q$; the
 mean-field values satisfy it only at $d=4$. Bottom: quantum critical point,
 $\sigma=d/(d+z)$ and $b=1/\nu(d+z)$ (Eq.~\eqref{eq:filt_qcp}). Values of
-the three-dimensional classes from Ref.~\cite{PelissettoVicari2002}.}
+the three-dimensional classes from Ref.~\cite{PelissettoVicari2002}, of the
+two-dimensional Ising model from the exact
+solution~\cite{Onsager1944}, \cite[Ch.~7]{Schwabl}, and of the
+transverse-field Ising chain from Ref.~\cite{Pfeuty1970}
+(Appendix~\ref{sec:ex_tfim}).}
 \label{tab:exponents}
 \begin{tabular}{lcccccccccc}
 \toprule
@@ -2769,9 +2764,8 @@ and~\eqref{eq:filt_chiqscal} identifies
   d=\frac{\sigma}{b_q} ,
 \]
 the last being hyperscaling, $b_V=\sigma=b_q \, d$.
-%DO: unsubstantiated and probably wrong statement: "The renormalisation-group eigenvalues are ratios of the exponents of the many-body spectrum"
-The renormalisation-group eigenvalues are ratios of the exponents of the
-many-body spectrum, and the thermal energy scales as
+These relations follow from the comparison of the two scaling forms alone
+and hold where hyperscaling does. With them the thermal energy scales as
 $|\delta\varepsilon_*|\propto\ell_c^{-1/b_q}=\ell_c^{-(d-y_t)}$, with $d-y_t$
 the scaling dimension of the energy density. A fixed point corresponds to a
 Hamiltonian for which the homogeneity~\eqref{eq:filt_shom} holds exactly,
@@ -3712,7 +3706,7 @@ are a glass (Eq.~\eqref{eq:filt_complexity}). Landau's theory is the
 special case of families labelled by a local order parameter with a count
 analytic in the label (Section~\ref{sec:landau}). The assumptions concern
 a count defined without temperature and are tested by amplitude-free
-ratios (Eqs.~\eqref{eq:filt_powerT} and~\eqref{eq:filt_gruneisen}). A
+ratios (Eq.~\eqref{eq:filt_powerT}). A
 non-concave $\lds$ contains more than $\omega$. And the exponent $\sigma$
 of the count at the lower edge orders the gapless phases on one axis
 (Table~\ref{tab:sigma}).
