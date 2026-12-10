@@ -1095,8 +1095,15 @@ transition is therefore a property of the spectrum in this sense: a feature of t
 of $\lds$ at the thermal energy that makes the minimum value depend
 non-analytically on $T$ or on $\hfield$
 (Appendix~\ref{sec:tools_power}).
-%DO: The intuitive idea is clear and simple as thermodynamic potential is an affine transform of $\lds$. But it should be explicitly formulated. $\lds$ is more fundamental than any thermodynamic potential.
-The singularity of the thermodynamic potential is its image, and the kinds of transition are the kinds of such features.
+Explicitly, by Eq.~\eqref{eq:filt_legendre},
+$\omega(T,\hfield)=\varepsilon_*-T\,\lds(\varepsilon_*;\hfield)$: at a
+fixed energy the function $\Fen$ is linear in $T$ and depends on $\hfield$
+only through $\lds$. Hence $\omega$ can be non-analytic only through $\lds$
+at the thermal energy, or through the thermal energy
+$\varepsilon_*(T,\hfield)$, which the graph of $\lds$ determines. The
+\lndos{} is the primary object, a property of the Hamiltonian alone, and
+every singularity of a thermodynamic potential is the image of a feature
+of its graph.
 At a regular point (Section~\ref{sec:forms_regular}) $\omega$ is analytic.
 It is therefore non-analytic in the following cases, which are the two
 classes of Section~\ref{sec:forms_classes} in detail (see Fig.~\ref{fig:transitions},~\ref{fig:families}~and~\ref{fig:qtransition}):
@@ -1301,9 +1308,17 @@ between two energies; they differ in the connecting piece. However at a crossove
 $\lds$ is \emph{strictly concave}, the thermal energy moves through it continuously.
 At a discontinuous transition $\lds$ is \emph{exactly linear},
 or non-concave, and the thermal energy jumps across it.
-%DO: explain the reason for this in footnote: "In a finite system the distribution $P_{T}(\varepsilon)$ has two maxima, at $\varepsilon_-$ and $\varepsilon_+$, of equal weight at $T_1$."
 In a finite system the distribution $P_{T}(\varepsilon)$ has two maxima,
-at $\varepsilon_-$ and $\varepsilon_+$, of equal weight at $T_1$.
+at $\varepsilon_-$ and $\varepsilon_+$, of equal weight at
+$T_1$.\footnote{By Eq.~\eqref{eq:filt_laplace_log},
+$P_T(\varepsilon)\propto\exp[-V\Fen(\varepsilon)/T]$: the maxima of $P_T$
+are the minima of $\Fen$. At $T_1$ the two minima have the same value
+(Eq.~\eqref{eq:filt_equal}), so that the two maxima have the same weight to
+logarithmic accuracy; at $T\neq T_1$ the ratio of the weights,
+$\exp\{-V[\Fen(\varepsilon_+)-\Fen(\varepsilon_-)]/T\}$, is exponentially
+small or large in $V$. In case~(i) below $\Fen$ is constant between the
+two energies in the limit $V\to\infty$, and the minimum of $P_T$ between
+the maxima is due to the energy of the interface, which is not extensive.}
 
 Between $\varepsilon_-$ and $\varepsilon_+$ two forms of $\lds$ occur.
 \begin{enumerate}[label=(\roman*),itemsep=2pt]
@@ -1362,9 +1377,9 @@ strictly concave at the point of contact, $\varepsilon_*$ and $\mdensity$ are
 analytic in $\hfield$ (Section~\ref{sec:forms_regular}). The conjugate
 density jumps at a value $\hfield_*(T)$ in one of two ways.
 
-%DO: "at each $\hfield$": at which $\hfield$ values?
-\paragraph{Jump of the thermal energy.} Let the graph of $\lds$ at each
-$\hfield$ have two strictly concave stretches, joined by a linear or a
+\paragraph{Jump of the thermal energy.} Let the graph of $\lds$, at every
+$\hfield$ of an interval that contains $\hfield_*$, have two strictly
+concave stretches, joined by a linear or a
 non-concave one as in cases~(i) and~(ii) above, with a common tangent of
 slope $1/T_1(\hfield)$. The slope of $\lds$ is larger than $1/T_1(\hfield)$
 on the lower stretch and smaller on the upper one. Let $T_1(\hfield)$
@@ -1373,8 +1388,11 @@ $\hfield<\hfield_*$, $1/T>1/T_1(\hfield)$ and the tangent of slope
 $1/T$ touches the lower stretch; for $\hfield>\hfield_*$ it touches the
 upper stretch (Fig.~\ref{fig:families}a). At $\hfield_*$ it is the
 common tangent and touches the graph at two energies
-$\varepsilon_-<\varepsilon_+$:
-%DO: need proof for {eq:filt_equalh}
+$\varepsilon_-<\varepsilon_+$. Both are minimisers of
+$\Fen(\varepsilon)=\varepsilon-T\,\lds(\varepsilon;\hfield_*)$ with the
+same value,
+$\varepsilon_--T\,\lds(\varepsilon_-;\hfield_*)=\varepsilon_+-T\,\lds(\varepsilon_+;\hfield_*)$,
+i.e.
 \begin{equation}\label{eq:filt_equalh}
   \lds(\varepsilon_+;\hfield_*)-\lds(\varepsilon_-;\hfield_*)
   =\frac{\varepsilon_+-\varepsilon_-}{T} ,
@@ -1394,34 +1412,21 @@ differently by the parameter, and the temperature selects the former for
 $\hfield<\hfield_*$ and the latter for $\hfield>\hfield_*$. The
 susceptibility at fixed $T$, $\chi=\partial \mdensity/\partial\hfield$, contains the term
 $(\mdensity_+-\mdensity_-)\,\delta(\hfield-\hfield_*)$.
-%DO: discard this part:
-{
-The two jumps fix the slope of
-the line $\hfield_*(T)$: on it the values of $\Fen$ at the two points of
-contact are equal, and the derivative of this equality along the line, with
-$\partial\omega/\partial T=-\lds(\varepsilon_*)$ and
-$\partial\omega/\partial\hfield=-\mdensity$ on each side
-(Eqs.~\eqref{eq:filt_dwdT} and~\eqref{eq:filt_dwdh}), is
-\begin{equation}\label{eq:filt_cc}
-  \frac{d\hfield_*}{dT}
-  =-\frac{\lds(\varepsilon_+;\hfield_*)-\lds(\varepsilon_-;\hfield_*)}{\mdensity_+-\mdensity_-} ,
-\end{equation}
-the Clausius--Clapeyron relation.
-}
 In the terms of Section~\ref{sec:large_second}, the levels at
 $\varepsilon_-$ and at $\varepsilon_+$ belong to two different families, and
 the transition is the interchange of the family that the temperature
 selects; the argument uses only $\lds$.
 
 \begin{figure}[htbp]
-%DO: in panel (b), plot also the susceptibility with a different colour
+
 \centering
 % (a) the logdos over the energy axis at two values of the parameter, h_- < h* (blue)
 %     and h_+ > h* (red), both solid. each graph: a concave stretch whose slope falls from 2.2 to m,
 %     a linear stretch of slope m, a concave stretch whose slope falls from m to 0.1;
 %     m = 0.35 (h_-), m = 1.1 (h_+). Tangents of the same slope 1/T = 0.8 (thick black)
 %     touch at x = 1.06 (h_-, lower stretch) and x = 2.71 (h_+, upper stretch)
-% (b) the logdos at a fixed energy as a function of the parameter, with a kink at h*
+% (b) the logdos at a fixed energy as a function of the parameter, with a kink at h* (blue),
+%     and the susceptibility at fixed T (red): regular parts and a delta function at h* (arrow)
 \tikzset{
   lds/.style={very thick,figblue},
   alt/.style={very thick,figred},
@@ -1455,9 +1460,15 @@ selects; the argument uses only $\lds$.
 \begin{tikzpicture}[>=Stealth,font=\small,x=1.1cm,y=1.25cm]
   \node[font=\normalsize] at (-0.8,3.4) {(b)};
   \draw[->] (-0.2,0) -- (4.4,0) node[below left]{$\hfield$};
-  \draw[->] (0,-0.2) -- (0,3.4) node[above]{$\lds(\varepsilon;\hfield)$};
+  \draw[->] (0,-0.2) -- (0,3.4);
   \draw[lds] (0.3,1.0) -- (2,1.4) -- (3.8,2.7);
-  \draw[guide] (2,0) -- (2,1.4);
+  \node[lbl,anchor=south west] at (0.3,1.2) {$\lds(\varepsilon;\hfield)$};
+  % susceptibility: regular parts and the delta function at h*
+  \draw[alt] (0.3,0.25) .. controls (1.2,0.28) and (1.7,0.34) .. (2,0.42);
+  \draw[alt] (2,0.55) .. controls (2.4,0.42) and (3.0,0.36) .. (3.8,0.33);
+  \draw[alt,->] (2,0) -- (2,3.1);
+  \node[lbl,anchor=west] at (2.08,3.0) {$(\mdensity_+-\mdensity_-)\,\delta(\hfield-\hfield_*)$};
+  \node[lbl,anchor=south] at (3.5,0.38) {$\chi$};
   \fill (2,1.4) circle (1.6pt);
   \node[lbl,below] at (2,0) {$\hfield_*$};
   \node[lbl,anchor=north west] at (0.3,0.95) {slope $\mdensity_-/T$};
@@ -1473,52 +1484,43 @@ touches both, at $\varepsilon_-$ and $\varepsilon_+$
 (Eq.~\eqref{eq:filt_equalh}), and the thermal energy and the conjugate
 density jump (Eq.~\eqref{eq:filt_apm}).
 (b)~Kink in the parameter. The \lndos{} at a fixed energy as a function of
-the parameter; the slopes on the two sides of $\hfield_*$ are
-$\mdensity_\mp/T$ at the thermal energy (Eq.~\eqref{eq:filt_kink}). If the level
-count is even in $\hfield$, then $\hfield_*=0$ and $\mdensity_\mp=\mp\mdensity_{\rm s}$.}
+the parameter (blue); the slopes on the two sides of $\hfield_*$ are
+$\mdensity_\mp/T$ at the thermal energy. The susceptibility
+$\chi=\partial\mdensity/\partial\hfield$ at the fixed $T$ (red) contains
+the term $(\mdensity_+-\mdensity_-)\,\delta(\hfield-\hfield_*)$ (arrow). If
+the level count is even in $\hfield$, then $\hfield_*=0$ and
+$\mdensity_\mp=\mp\mdensity_{\rm s}$ (Eq.~\eqref{eq:filt_kink}).}
 \label{fig:families}
 \end{figure}
 
-%DO: This part is extra and unneeded; "conjugate density also jumps while the thermal energy is continuous" is unclear and not necessary. It is not clear even if this is continuous.
-\paragraph{Kink in the parameter.} The conjugate density also jumps while
-the thermal energy is continuous, if $\lds$ has a kink in $\hfield$ at a
-fixed energy (case~(D)). Let, for a range of energies,
+\paragraph{Kink in the parameter.} The two energies of
+Eq.~\eqref{eq:filt_apm} may coincide: $\mdensity$ then jumps because
+$\partial\lds/\partial\hfield$ itself is discontinuous in $\hfield$ at the
+thermal energy, i.e.\ $\lds$ has a kink in $\hfield$ at a fixed energy
+(Fig.~\ref{fig:families}b). The thermal energy is continuous only if the
+position $\hfield_*$ of the kink does not depend on the energy; otherwise
+$\lds$ has a kink over the energy axis as well, at which its slope
+increases, and the thermal energy jumps as above. The position is
+independent of the energy, with $\hfield_*=0$, if the level count is even
+in the parameter, $\cN(\enrg;-\hfield)=\cN(\enrg;\hfield)$, whether by a
+symmetry of the Hamiltonian or by an accidental degeneracy. Then
+$\lds(\varepsilon;-\hfield)=\lds(\varepsilon;\hfield)$ and
 \begin{equation}\label{eq:filt_kink}
-  \lds(\varepsilon;\hfield)=\lds(\varepsilon;\hfield_*)
-  +(\hfield-\hfield_*)\,\lds_\hfield^{\pm}(\varepsilon)
-  +O\big((\hfield-\hfield_*)^{2}\big)
-  \qquad(\hfield\gtrless\hfield_*) ,
-\end{equation}
-with different one-sided derivatives,
-$\lds_\hfield^{+}\neq\lds_\hfield^{-}$ (Fig.~\ref{fig:families}b). The
-graph of $\lds$ over the energy axis is the same for
-$\hfield\to\hfield_*$ from either side, so that the thermal energy and
-the entropy are continuous at $\hfield_*$: there is no latent heat. By
-Eq.~\eqref{eq:filt_dwdh} the conjugate density jumps from
-$\mdensity_-=T\lds_\hfield^{-}(\varepsilon_*)$ to
-$\mdensity_+=T\lds_\hfield^{+}(\varepsilon_*)$, at every temperature whose thermal
-energy lies in the range of energies with the kink; by
-Eq.~\eqref{eq:filt_cc} the line of these transitions is
-$\hfield_*(T)=\text{const}$.
-
-Spontaneous order is the instance $\hfield_*=0$. Let the level count be
-even in the parameter, $\cN(\enrg;-\hfield)=\cN(\enrg;\hfield)$
-(Section~\ref{sec:forms_classes}). %DO: This can be due to a symmetry of the Hamiltonian or an accidental degeneracy.
-Then $\lds(\varepsilon;-\hfield)=\lds(\varepsilon;\hfield)$, so that
-$\lds_\hfield^{-}=-\lds_\hfield^{+}$ and
-%DO: Is this discontinuous? why not at a finite $\hfield_*$?
-\[
   \lds(\varepsilon;\hfield)=\lds(\varepsilon;0)
-  +|\hfield|\,\lds_\hfield^{+}(\varepsilon)+O(\hfield^{2}) :
-\]
-the conjugate density is $\mdensity=\pm\mdensity_{\rm s}$ for $\hfield\to0^{\pm}$, with
-the spontaneous value
-$\mdensity_{\rm s}(T):=T\,\lds_\hfield^{+}(\varepsilon_*(T))$. The onset of
-the order with decreasing $T$ at $\hfield=0$, where $\mdensity_{\rm s}(T)$
-vanishes continuously at $T_c$, is the continuous transition described
-below: the line $\hfield_*=0$, $T<T_c$, of discontinuous transitions
-ends at the critical point. As an example, the Ising model in the
-mean-field approximation is worked out in Appendix~\ref{sec:ex_mf}.
+  +|\hfield|\,\lds_\hfield^{+}(\varepsilon)+O(\hfield^{2}) ,
+  \qquad
+  \lds_\hfield^{+}(\varepsilon):=\frac{\partial\lds}{\partial\hfield}\bigg|_{\varepsilon,\,\hfield\to0^{+}} .
+\end{equation}
+The graph of $\lds$ over the energy axis is the same for
+$\hfield\to0^{\pm}$, so that the thermal energy and the entropy are
+continuous: there is no latent heat. If $\lds_\hfield^{+}\neq0$, the
+conjugate density jumps from $-\mdensity_{\rm s}$ to $\mdensity_{\rm s}$
+(Eq.~\eqref{eq:filt_dwdh}), with the spontaneous value
+$\mdensity_{\rm s}(T):=T\,\lds_\hfield^{+}(\varepsilon_*(T))$. Its onset,
+where $\mdensity_{\rm s}(T)$ vanishes continuously at $T_c$, is the
+continuous transition described below: the line $\hfield_*=0$, $T<T_c$,
+of discontinuous transitions ends at the critical point (Ising model in
+the mean-field approximation: Appendix~\ref{sec:ex_mf}).
 
 \subsubsection{Continuous transition at finite temperature}
 The curvature of the \lndos{} vanishes at a \emph{single} energy $\varepsilon_c$,
@@ -1545,9 +1547,7 @@ The same singular point is reached by varying the parameter at a fixed
 temperature. The singular energy and the slope of $\lds$, $\partial{\lds}/\partial{\varepsilon}$, there depend on
 the parameter, $\varepsilon_c(\hfield)$ and $1/T_c(\hfield)$, and the
 thermal energy $\varepsilon_*(T,\hfield)$ passes through $\varepsilon_c$ at
-the value $\hfield_*$ at which $T_c(\hfield_*)=T$;
-%DO: this sentence "this value is in general finite." does not make any sense
-this value is in general finite.
+the value $\hfield_*$ at which $T_c(\hfield_*)=T$.
 The thermal energy, the entropy and the conjugate density
 $\mdensity=T\,\partial\lds/\partial\hfield|_{\varepsilon_*}$ are continuous at
 $\hfield_*$, and the non-analyticity appears in the susceptibility
@@ -1582,9 +1582,8 @@ some $\hfield_*$ (case~(C)). At a \emph{finite} size the eigenvalues of
 $\hat{\mathcal H}(\hfield)$ can be followed as analytic functions of
 $\hfield$, and the lowest eigenvalue $\enrg_0(\hfield)$ is non-analytic only
 where two (or more) of them become degenerate.
-%DO: in the simplest case, "near such a point the two eigenvalues"
-%DO: a condition is that a gap must exist above the two eigenvalues
-Near such a point the two eigenvalues
+In the simplest case two eigenvalues are involved, separated from the
+others by a gap; near such a point they
 either cross or approach each other to a smallest distance $2|W|$ (an
 \emph{avoided crossing})\footnote{\label{fn:crossing}In the subspace of the
 two eigenstates $|1\rangle$ and $|2\rangle$ at a nearby value of the
@@ -1621,20 +1620,6 @@ $\mdensity=-\partial\varepsilon_0/\partial\hfield$ jumps from $\mdensity_-$ to $
 $\hfield_*(T)$ of discontinuous transitions in the parameter. In the
 Falicov--Kimball model every such crossing is exact at every size
 (Appendix~\ref{sec:fkm_ground}).
-
-%DO: discard this part:
-{
-The condition that the gap be $o(V)$ concerns only the energy per volume.
-Spontaneous order at $\hfield_*=0$ is the case in which the two lowest
-levels of a finite system mix the two families with equal weights, and it
-requires a finer ordering of the levels: the gap $2|W|$ must vanish faster
-than the lowest excitation above the pair, so that the mixed levels form
-one family at low $T$. For two families in $d\ge2$ dimensions the gap vanishes as
-$e^{-\textrm{const}\cdot L^{d-1}}$, with $L$ the linear size. For a continuum of families labelled by the direction
-of $\mdensity$ the lowest levels of the families form a tower spaced by
-$\propto1/V$, below the excitations $\propto1/L$ of the long-wavelength
-modes~\cite{Anderson1952}.
-}
 
 \item \emph{Continuous.} The conjugate density $\mdensity$ is continuous at
 $\hfield_* = \hfield_c$ and a higher derivative of $\varepsilon_0$ is singular
@@ -3742,7 +3727,8 @@ different Hamiltonians share them is explained by the renormalisation
 group. Third, $\lds$ is the level count to logarithmic accuracy, and three
 classes of properties require a refinement of the count. A ground-state
 degeneracy that is not exponential in the size (topological order) and the
-tower of states of Section~\ref{sec:qtransition} are terms of order
+tower of low-lying levels of a state with spontaneous
+order~\cite{Anderson1952} are terms of order
 $\ln V$ and $1$ in $\ln\cN_V=V\lds+O(\ln V)$, and they appear in the count
 resolved by sectors of a conserved quantity or of a topological label
 (Eq.~\eqref{eq:filt_smax} with these sectors as families). Properties of
