@@ -599,30 +599,6 @@ $\partial\lds/\partial\hfield|_{\varepsilon}$, is its \emph{explicit}
 dependence on the parameter: the levels $\enrg_a(\hfield)$ move along the
 energy axis, and the number of levels below the fixed energy $\varepsilon$
 changes.
-%DO: This part is not needed:
-{
-By the definition~\eqref{eq:filt_sdefh} and
-Eq.~\eqref{eq:filt_NA}, at $\enrg=V\varepsilon$,
-\begin{equation}\label{eq:filt_sh}
-  \frac{\partial\lds}{\partial\hfield}\bigg|_{\varepsilon}
-  =\frac1V\,\frac{1}{\cN_V}\,\frac{\partial\cN_V}{\partial\hfield}\bigg|_{\enrg}
-  =\frac1V\,\frac{\rho_A(\enrg)}{\cN_V(\enrg)}
-\end{equation}
-for $V\to\infty$, with $\rho_A$ the derivative of the smooth function that
-replaces $\int^{\enrg}\rho_A$, as for $\rho_V$ in
-Eq.~\eqref{eq:filt_rhosmooth}. Let $\bar\mdensity(\varepsilon;\hfield)$ be
-the mean of $A_{aa}/V=-V^{-1}\partial\enrg_a/\partial\hfield$
-(Eq.~\eqref{eq:filt_HF}) over the levels at $\enrg=V\varepsilon$, so that
-$\rho_A=V\bar\mdensity\,\rho_V$. With $\rho_V/\cN_V=1/T_\varepsilon$
-(Eq.~\eqref{eq:filt_rhosmooth}),
-\begin{equation}\label{eq:filt_shbar}
-  \frac{\partial\lds}{\partial\hfield}\bigg|_{\varepsilon}
-  =\frac{\bar\mdensity(\varepsilon;\hfield)}{T_\varepsilon} :
-\end{equation}
-the explicit dependence of $\lds$ on the parameter is the mean of
-$-V^{-1}\partial\enrg_a/\partial\hfield$ over the levels at $\varepsilon$,
-divided by $T_\varepsilon$.
-}
 
 \subsection{The thermodynamic potential as a Legendre transform}
 \label{sec:large_laplace}
@@ -662,10 +638,10 @@ $\partial\Fen/\partial\varepsilon=0$, is
 \end{equation}
 the temperature is the inverse slope of the \lndos{} at the thermal energy.
 Geometrically (Fig.~\ref{fig:transitions}), the tangent to the graph of
-$\lds$ at the thermal energy has the slope $1/T$, and
-%DO: for concave or non-concave \lndos{}, the graph lies on or below this tangent?
-the graph lies on or below this tangent, because
-$\Fen(\varepsilon)\ge\Fen(\varepsilon_*)$ is the inequality
+$\lds$ at the thermal energy has the slope $1/T$, and the whole graph lies
+on or below this tangent, whether or not $\lds$ is concave: $\varepsilon_*$
+is the global minimiser, and $\Fen(\varepsilon)\ge\Fen(\varepsilon_*)$ is
+the inequality
 $\lds(\varepsilon)\le\lds(\varepsilon_*)+(\varepsilon-\varepsilon_*)/T$. With
 increasing $T$ the point of contact moves from the ground state ($T\to0$) to
 the energy at which $\lds$ reaches its maximum ($T\to\infty$).
@@ -801,9 +777,12 @@ energy are the conjugates of its two arguments,
   \qquad\text{i.e.}\qquad
   T\,d\lds=d\varepsilon+\mdensity\,d\hfield ,
 \end{equation}
-%DO: unclear: "energy includes the field term $-\hfield\hat A$"
-the Gibbs relation of the entropy, in which the energy includes
-the field term $-\hfield\hat A$ of Eq.~\eqref{eq:filt_param}.
+the Gibbs relation of the entropy. Here $\varepsilon$ is the eigenvalue per
+unit volume of the full Hamiltonian
+$\hat{\mathcal H}-\hfield\hat A$ (Eq.~\eqref{eq:filt_param}); in terms of
+the energy without the field term, $\varepsilon+\hfield\mdensity$, the
+relation reads
+$T\,d\lds=d(\varepsilon+\hfield\mdensity)-\hfield\,d\mdensity$.
 
 For the static susceptibility, Eqs.~\eqref{eq:filt_stat} and~\eqref{eq:filt_dwdh},
 written as $\lds_\varepsilon(\varepsilon_*(T,\hfield);\hfield)=1/T$ and
@@ -834,8 +813,10 @@ $\mathbf q$, $\hfield_i=\hfield_{\mathbf q}\cos(\mathbf q\cdot\mathbf r_i)$,
 the amplitude $\hfield_{\mathbf q}$ takes the place of $\hfield$ in
 Eq.~\eqref{eq:filt_chis}, and the mixed derivative
 $\lds_{\varepsilon\hfield_{\mathbf q}}$ vanishes at $\hfield_{\mathbf q}=0$
-%DO: only for a "translation-invariant system"?
-for a translation-invariant system (Appendix~\ref{sec:filt_chiq_large}).
+if the mean of the modulated density over the levels at each energy
+vanishes there. Translation invariance is sufficient for this, not
+necessary; with quenched disorder it holds for the average over the sites
+(Appendix~\ref{sec:filt_chiq_large}).
 Hence
 \begin{equation}\label{eq:filt_chiq}
   \chi(\mathbf q)=-2\,\frac{\partial^{2}\omega}{\partial \hfield_{\mathbf q}^{2}}
@@ -844,10 +825,12 @@ Hence
   \bigg|_{\hfield_{\mathbf q}=0,\;\varepsilon=\varepsilon_*} .
 \end{equation}
 The uniform susceptibility is the limit
-$\chi=\lim_{\mathbf q\to0}\chi(\mathbf q)$, taken after the limit of large size;
-%DO: this is true not just for short-range interactions
-for short-range interactions it coincides with
-Eq.~\eqref{eq:filt_chis} for a uniform field.
+$\chi=\lim_{\mathbf q\to0}\chi(\mathbf q)$, taken after the limit of large size.
+It coincides with Eq.~\eqref{eq:filt_chis} for a uniform field if and only
+if $\chi(\mathbf q)$ is continuous at $\mathbf q=0$. Short-range
+interactions are sufficient for this, not necessary; for the Coulomb
+interaction or an interaction of infinite range
+(Appendix~\ref{sec:ex_mf}) the two differ.
 
 In summary, every thermodynamic quantity at $(T,\hfield)$ is a function of
 $\lds$ and of its derivatives at the single point $(\varepsilon_*,\hfield)$
@@ -905,10 +888,9 @@ $\chi(\mathbf q)=2T\,\partial^{2}\lds/\partial \hfield_{\mathbf q}^{2}$ & \eqref
 
 The second law, that the entropy of an isolated system does not
 decrease when an internal constraint is
-removed, can be restated as a property of the level count.
-%DO: it is very intuitive based on microscopic level counts only
-The derivation uses the spectrum alone: no assumption on the dynamics and no
-probability of the microscopic states enters.
+removed, follows from the counting of the levels alone, without an
+assumption on the dynamics or on the probabilities of the microscopic
+states.
 
 \paragraph{Families.} At the size $V$ let a complete set of eigenstates of
 $\hat{\mathcal H}(\hfield)$ be divided into $K_V$ \emph{families}, i.e.\
@@ -945,18 +927,6 @@ below $\varepsilon$, but it is not monotone in $\hfield$, along which the
 levels move in either direction; and it can be discontinuous in
 $\varepsilon$ or in $\hfield$, and non-concave, where $\lds$ is continuous
 and concave.
-%DO: discard this part
-{
-The families of fixed magnetisation of the free spins of a
-paramagnet are an example: each occupies a single energy
-$-\hfield\mdensity$, so that $\lds_k$ is $-\infty$ below it and above it the
-constant $\Sigma(\mdensity)$, the logarithm per spin of the number of configurations of magnetisation $\mdensity$: a step in
-$\varepsilon$ whose position moves with $\hfield$, whereas the maximum
-over $\mdensity$ is the continuous and concave $\lds$ of the paramagnet.
-Eq.~\eqref{eq:filt_smax} constrains only the maximum: in a family that is
-not a maximiser at a given energy, a jump, a gap or a region of positive
-curvature leaves no trace in $\lds$ until the family becomes the maximiser.
-}
 With the entropy $S/V=\lds(\varepsilon_*)$
 (Eq.~\eqref{eq:filt_SI}), Eq.~\eqref{eq:filt_smax} has the following
 consequences.
@@ -972,32 +942,6 @@ consequences.
   maximum entropy.
 \end{enumerate}
 
-%DO: discard this part:
-{
-\paragraph{Independent parts.} Let the system consist of two parts without
-mutual interaction, with the \lndos{} $\lds_1$ and $\lds_2$. Its levels are
-the sums $\enrg^{(1)}_{a_1}+\enrg^{(2)}_{a_2}$, and its families may be
-labelled by the energy $V\varepsilon_1$ of the part~$1$, in intervals of a
-small width $V\delta$. To logarithmic accuracy the family at $\varepsilon_1$
-contains $e^{V\lds_1(\varepsilon_1)}$ levels of the part~$1$ (where $\lds_1$
-increases, Section~\ref{sec:large_ext}) times the $e^{V\lds_2(\varepsilon-\varepsilon_1)}$
-levels of the part~$2$ below the remaining energy. The number of families
-is proportional to $1/\delta$, not exponential in $V$, and
-Eq.~\eqref{eq:filt_smax} gives the \emph{composition rule}
-\begin{equation}\label{eq:filt_compose}
-  \lds(\varepsilon)=\max_{\varepsilon_1}\big[\lds_1(\varepsilon_1)+\lds_2(\varepsilon-\varepsilon_1)\big] .
-\end{equation}
-At an interior maximiser the slopes of $\lds_1$ and $\lds_2$ are equal, and
-equal to $1/T$ at the thermal energy; the inverse curvatures add, i.e.\ the
-heat capacities add, as in Eq.~\eqref{eq:filt_cadd}; and the potentials
-add, $\omega=\omega_1+\omega_2$, which is the product $\Xi=\Xi_1\Xi_2$ of
-Section~\ref{sec:filt_dist}. Conversely, a potential that is a sum of two
-terms is the Legendre transform of the sup-convolution~\eqref{eq:filt_compose}
-of their \lndos. If $\lds_i\simeq\cA_i(\delta\varepsilon)^{\sigma_i}$ at the
-lower edge, $c_i\propto T^{\sigma_i/(1-\sigma_i)}$, and for $T\to0$ the part
-with the smaller exponent, i.e.\ with more low-lying levels, dominates the
-heat capacity.
-}
 
 \section{The geometry of the level count}
 \label{sec:forms}
@@ -3904,10 +3848,10 @@ there, and the steepest-descent method does not need it.
 theory~\cite{Lohneysen2007} the potential is the sum of that of the
 fermions and that of the overdamped fluctuations of the order parameter,
 with the dynamical exponent $z$ ($z=3$ for a ferromagnet, $z=2$ for an
-antiferromagnet). By the composition rule~\eqref{eq:filt_compose} the
-\lndos{} is the sup-convolution of $\lds_F\propto(\delta\varepsilon)^{1/2}$
-and $\lds_B\propto(\delta\varepsilon)^{d/(d+z)}$, and for $T\to0$ the part
-with the smaller exponent dominates:
+antiferromagnet). The heat capacities of the two parts add, with the
+exponents $\sigma_F=\tfrac12$ and $\sigma_B=d/(d+z)$ of their level counts
+(Proposition~\ref{prop:power}, Eq.~\eqref{eq:filt_qcp}), and for $T\to0$
+the part with the smaller exponent dominates:
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item $d<z$: $\sigma=d/(d+z)<\tfrac12$, and $c_\mu\propto T^{d/z}$
   (two-dimensional ferromagnet: $T^{2/3}$);
@@ -3953,8 +3897,7 @@ a count defined without temperature and are tested by amplitude-free
 ratios (Eqs.~\eqref{eq:filt_powerT} and~\eqref{eq:filt_gruneisen}). A
 non-concave $\lds$ contains more than $\omega$. And the exponent $\sigma$
 of the count at the lower edge orders the gapless phases on one axis
-(Table~\ref{tab:sigma}), with the composition
-rule~\eqref{eq:filt_compose} for independent parts.
+(Table~\ref{tab:sigma}).
 
 \paragraph{Limits.}\label{sec:scope}
 First, at a critical point the formulation is equivalent to the scaling
@@ -4942,8 +4885,11 @@ $-\partial^{2}\omega/\partial\hfield_{\mathbf q}^{2}
 -\lds_{\varepsilon\hfield_{\mathbf q}}^{2}/\lds_{\varepsilon\varepsilon}]$ at
 $\varepsilon_*$.
 (iii)~The mixed derivative $\lds_{\varepsilon\hfield_{\mathbf q}}$ vanishes at
-$\hfield_{\mathbf q}=0$. By Eq.~\eqref{eq:filt_sh},
-$\partial\lds/\partial\hfield_{\mathbf q}|_{\varepsilon}$ is proportional to
+$\hfield_{\mathbf q}=0$. By Eqs.~\eqref{eq:filt_sdefh}
+and~\eqref{eq:filt_NA},
+$\partial\lds/\partial\hfield_{\mathbf q}|_{\varepsilon}
+=V^{-1}\cN_V^{-1}\,\partial\cN_V/\partial\hfield_{\mathbf q}|_{\enrg}$ is
+proportional to
 $\rho_{M_{\mathbf q}}$, with
 $\langle\rho_{M_{\mathbf q}},\varphi\rangle
 =\sum_i\cos(\mathbf q\cdot\mathbf r_i)\,\Tr[\hat m_i\,\varphi(\hat{\mathcal H})]$
