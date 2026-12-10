@@ -172,10 +172,9 @@ The essay is organised as follows.
 \item \emph{The geometry of the \lndos} (Section~\ref{sec:forms}). The
   thermodynamics is the image of the geometry of the graph of the \lndos{}
   at the thermal energy; the ways in which the \lndos{} can be non-analytic
-  in the energy and in a parameter are categorised, and the following
-  sections are their instances.
-\item \emph{Transitions and crossovers} (Section~\ref{sec:transitions}) are
-  classified by the relocation of the thermal energy through the spectrum.
+  in the energy and in a parameter are categorised, and the transitions
+  and crossovers (Section~\ref{sec:transitions}) are classified by the
+  relocation of the thermal energy through the spectrum.
 \item \emph{Power laws and exponents} (Section~\ref{sec:filt_lowenergy}). A
   power law of the \lndos{} above the ground state
   (Assumption~\ref{ass:power}) gives power laws in the temperature;
@@ -219,7 +218,7 @@ be divided into families, and the thermodynamics at a temperature is that
 of the family with the largest count at the thermal energy
 (Section~\ref{sec:large_second}). The formulation thus states which levels
 carry the thermodynamics: a transition is an interchange of this family or
-a singular point of its count (Table~\ref{tab:fourcases}), and a glass is
+a singular point of its count (Section~\ref{sec:forms_classes}), and a glass is
 the case of exponentially many such families
 (Section~\ref{sec:frustration}). Second, the assumptions are stated on a
 count that is defined without a temperature. They can be tested on the
@@ -956,11 +955,11 @@ the intervals on which it is linear, and the points at which it is not
 analytic. This section states the principle in general: at which points of the graph the thermodynamics
 is singular (Section~\ref{sec:forms_regular}); in which variable the
 singularity lies, and where (Section~\ref{sec:forms_classes}); and which
-phenomenon each form of the graph produces
-(Fig.~\ref{fig:where}).
-The following sections elaborate on the instances: phase transitions and
-crossovers (Section~\ref{sec:transitions}), power laws and exponents
-(Section~\ref{sec:filt_lowenergy}), and the spectra of frustrated,
+phenomenon each form of the graph produces (Table~\ref{tab:dictionary}),
+with the phase transitions and crossovers in
+Section~\ref{sec:transitions}.
+The following sections elaborate on power laws and exponents
+(Section~\ref{sec:filt_lowenergy}) and on the spectra of frustrated,
 disordered and non-Fermi-liquid systems (Section~\ref{sec:beyond}).
 
 \subsection{Regular and singular points}
@@ -1017,8 +1016,7 @@ A homogeneity of $\lds$ in both arguments combines the two: the
 non-analytic point in the energy carries a field exponent.
 
 \paragraph{The position of the singularity.} A second distinction cuts
-across both classes: where the singular point lies in each variable
-(Fig.~\ref{fig:where}).
+across both classes: where the singular point lies in each variable.
 
 In the energy, the singularity lies either at the lower edge,
 $\delta\varepsilon=\varepsilon-\varepsilon_0=0$, or in the interior of the
@@ -1027,179 +1025,15 @@ At the edge the slope of $\lds$ may diverge, so
 that the exponent of a power law is $\sigma<1$ and the singular term is
 leading; in the interior, the slope is finite, $\sigma>1$, and the
 singular term is subleading to the linear tangent (Section~\ref{sec:filt_lowenergy}).
-In terms of the parameter $\hfield$, the singularity lies either at
-$\hfield=0$ or at some finite $\hfield \neq 0$. The singular value $\hfield_*$ has to be located.
-%DO: discard this part
-{
-The value $\hfield=0$ is distinguished if the Hamiltonians
-$\hat{\mathcal H}(\hfield)$ and $\hat{\mathcal H}(-\hfield)$ have the same
-eigenvalues with the same degeneracies, as for the field conjugate to an
-order parameter. The level count is then even in the parameter,
-$\cN(\enrg;-\hfield)=\cN(\enrg;\hfield)$, and so is
-$\lds(\varepsilon;-\hfield)=\lds(\varepsilon;\hfield)$: a non-analyticity at
-$\hfield=0$ is a kink $\propto|\hfield|$ or a scaling in $|\hfield|$.
-Without this property the singular value $\hfield_*$ has to be located.
-}
+In the parameter, the singular value $\hfield_*$ is in general non-zero
+and has to be located.
 
-The four combinations are the four kinds of singular point that the
-following sections treat (Fig.~\ref{fig:where}).
-
-Table~\ref{tab:fourcases} gives the conventional names of the corresponding
-transitions, by the position of the singular point in the energy and by the
-change of the level count there: either the family of levels that attains
-the maximum of Eq.~\eqref{eq:filt_smax} is interchanged with another one, or
-the same family remains the maximiser and its \lndos{} is non-analytic at a
-point.
-The number of the families that take part is
-a further property of the spectrum: two families or a few, as in the
-table, or a number that is exponential in the size, which is the case of a
+At a singular point either the family of levels that attains the maximum
+of Eq.~\eqref{eq:filt_smax} is interchanged with another one, or the same
+family remains the maximiser and its \lndos{} is non-analytic. The number
+of the families that take part is a further property of the spectrum: a
+few, or a number that is exponential in the size, which is the case of a
 glass (Section~\ref{sec:frustration}).
-
-%DO: discard this table
-\begin{table}[htbp]
-\centering
-\small
-\caption{The singular points of $\lds$ by their position in the energy and
-by the change of the level count there, with the conventional names of the
-corresponding transitions.}
-\label{tab:fourcases}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{p{0.16\linewidth}p{0.37\linewidth}p{0.37\linewidth}}
-\toprule
- & Interchange of the maximising family &
- Singular point of one family \\
-\midrule
-Interior of the spectrum, $T>0$ &
-discontinuous transition; latent heat $\varepsilon_+-\varepsilon_-$, or a
-jump of $\mdensity$ (Section~\ref{sec:transitions}) &
-critical point; exponents $(\sigma,b)$ about $\varepsilon_c$
-(Section~\ref{sec:filt_critical}) \\
-Lower edge, $T\to0$ &
-discontinuous quantum transition; the lowest levels of two families are
-interchanged, kink of $\varepsilon_0(\hfield)$
-(Section~\ref{sec:qtransition}, Appendix~\ref{sec:fkm_ground}) &
-quantum critical point; exponents $(\sigma,b)$ at the edge
-(Section~\ref{sec:filt_scaling0}) \\
-\midrule
-Analytic change of form &
-\multicolumn{2}{p{0.76\linewidth}}{crossover at $T>0$ or quantum crossover
-at $T=0$; $\omega$ analytic (Sections~\ref{sec:crossover}
-and~\ref{sec:qcrossover})} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-%DO: discard this figure
-\begin{figure}[htbp]
-\centering
-% the four kinds of singular point. rows: position in the
-% energy (lower edge, interior); columns: position in the parameter (h = 0,
-% h^\star != 0). in each panel, the logdos over the energy axis at the
-% singular value of the parameter, the singular point marked by a dot;
-% the lower edge of every curve is at the origin
-\tikzset{
-  ldsgraph/.style={>=Stealth,font=\small,x=0.95cm,y=1.25cm},
-  lds/.style={very thick,figblue},
-  edge/.style={line width=1pt,figyellow},
-  guide/.style={thin,dotted,black!60},
-  alt/.style={very thick,figred,dashed},
-  lbl/.style={font=\scriptsize,text=black},
-}
-\makebox[0.5\linewidth]{\small at $\hfield = 0$}%
-\makebox[0.5\linewidth]{\small at $\hfield \neq 0$}
-
-\vspace{1mm}
-
-% ---------------- upper row: singular point at the lower edge
-\makebox[0.5\linewidth]{%
-\begin{tikzpicture}[ldsgraph]
-  % panel (a): power law s = A (delta eps)^sigma with sigma = 1/2 at the edge
-  \node[font=\normalsize] at (-0.5,2.3) {(a)};
-  \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
-  \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
-  \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({3.2*\t*\t},{1.1*sqrt(3.2)*\t});
-  % tangent at a small excitation energy: a steep slope 1/T, T -> 0
-  \draw[edge] (0,0.246) -- (1.3,1.845);
-  \node[lbl,anchor=south west] at (0.75,2.0) {slope $1/T$, $T\to0$};
-  \fill (0,0) circle (1.8pt);
-  \node[lbl,below left] at (0,0) {$\varepsilon_0$};
-  \node[lbl,anchor=north west] at (1.6,0.9) {$\propto(\delta\varepsilon)^{\sigma}$, $\sigma<1$};
-\end{tikzpicture}}%
-\makebox[0.5\linewidth]{%
-\begin{tikzpicture}[ldsgraph]
-  % panel (b): quantum critical point; at h = h^\star a power law at the edge (sigma = 2/3),
-  % at h != h^\star another form, whose logdos lies below it near the edge
-  \node[font=\normalsize] at (-0.5,2.3) {(b)};
-  \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
-  \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
-  \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({3.2*\t*\t*\t},{0.95*(3.2)^(2/3)*\t*\t});
-  \draw[alt,domain=0:3.2,samples=60,smooth] plot (\x,{0.95*(\x)^(2/3)*sqrt(\x/(\x+0.7))});
-  \fill (0,0) circle (1.8pt);
-  \node[lbl,below left] at (0,0) {$\varepsilon_0$};
-  \draw[lds] (1.5,0.6) -- (2.0,0.6) node[right,lbl]{$\hfield=\hfield_*$};
-  \draw[alt] (1.5,0.3) -- (2.0,0.3) node[right,lbl]{$\hfield\neq\hfield_*$};
-\end{tikzpicture}}
-
-\vspace{2mm}
-
-% ---------------- lower row: singular point in the interior of the spectrum
-\makebox[0.5\linewidth]{%
-\begin{tikzpicture}[ldsgraph]
-  % panel (c): thermal transition point at h = 0; s = s^\star + du/T^\star - B|du|^3 (sigma = 3),
-  % the constant chosen so that s = 0 at the lower edge
-  \node[font=\normalsize] at (-0.5,2.3) {(c)};
-  \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
-  \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
-  \draw[lds,domain=0:3.4,samples=80,smooth] plot (\x,{1.096+0.5*(\x-1.7)-0.05*abs(\x-1.7)^3});
-  \draw[edge] (0.1,0.296) -- (3.3,1.896);
-  \node[lbl,anchor=south east] at (2.7,1.896) {slope $1/T^\star$};
-  \fill (1.7,1.096) circle (1.8pt);
-  \draw[guide] (1.7,0) -- (1.7,1.096);
-  \node[lbl,below] at (1.7,0) {$\varepsilon^\star$};
-  \fill (0,0) circle (1.8pt);
-  \node[lbl,below left] at (0,0) {$\varepsilon_0$};
-\end{tikzpicture}}%
-\makebox[0.5\linewidth]{%
-\begin{tikzpicture}[ldsgraph]
-  % panel (d): transition in the parameter at a fixed T > 0, drawn for the discontinuous
-  % case: at h = h^\star the logdos is linear between eps_- and eps_+ (eps_- = eps_+ in
-  % the continuous case)
-  \node[font=\normalsize] at (-0.5,2.3) {(d)};
-  \draw[->] (-0.3,0) -- (3.6,0) node[below left]{$\varepsilon$};
-  \draw[->] (0,-0.2) -- (0,2.3) node[above]{$\lds$};
-  \draw[lds,variable=\t,domain=0:1,samples=40,smooth] plot ({0.9*\t*\t},{1.05*sqrt(0.9)*\t});
-  \draw[lds] (0.9,1.0) -- (2.0,1.55);
-  \draw[lds,domain=2.0:3.4,samples=40,smooth] plot (\x,{1.55+0.5*(\x-2.0)-0.12*(\x-2.0)^2});
-  \draw[edge] (0.1,0.6) -- (3.0,2.05);
-  \node[lbl,anchor=south east] at (2.6,2.05) {slope $1/T$};
-  \fill (0.9,1.0) circle (1.8pt); \fill (2.0,1.55) circle (1.8pt);
-  \draw[guide] (0.9,0) -- (0.9,1.0); \draw[guide] (2.0,0) -- (2.0,1.55);
-  \node[lbl,below] at (0.9,0) {$\varepsilon_-$};
-  \node[lbl,below] at (2.0,0) {$\varepsilon_+$};
-  \fill (0,0) circle (1.8pt);
-  \node[lbl,below left] at (0,0) {$\varepsilon_0$};
-\end{tikzpicture}}
-\caption{The four kinds of singular point of $\lds$.
-Rows: the position in the energy, at the lower edge (upper row) or in
-the interior of the spectrum (lower row). Columns: the position in the
-parameter, at $\hfield=0$ (left) or at $\hfield_*\neq0$ (right). Each
-panel shows $\lds$ over the energy axis at the singular value of the
-parameter, with the lower edge $\varepsilon_0$ at the origin, the singular
-point marked by a dot and the tangent of slope $1/T$ in yellow.
-(a)~A power law with $\sigma<1$ at the edge, reached by $T\to0$.
-(b)~Quantum critical point: at $\hfield_*$ a power law at the edge
-(blue, solid), at $\hfield\neq\hfield_*$ a different form
-(red, dashed), Section~\ref{sec:filt_scaling0}.
-(c)~Thermal transition point at $\hfield=0$: the curvature of
-$\lds$ vanishes at an interior energy $\varepsilon^\star$, selected at
-$T^\star$.
-(d)~Transition in the parameter at a fixed $T>0$: at $\hfield_*$,
-$\lds$ is non-analytic in $\hfield$ at the thermal energy. Drawn is the
-discontinuous case, in which the graph is linear between $\varepsilon_-$
-and $\varepsilon_+$; in the continuous case $\varepsilon_-=\varepsilon_+$
-(Section~\ref{sec:transitions}).}
-\label{fig:where}
-\end{figure}
 
 The correspondence between the features of the graph of $\lds$ and the
 thermodynamic phenomena, which the following sections derive, is collected
@@ -1248,8 +1082,7 @@ thermal energy at $\varepsilon_0$ for $T<T_K$ (Kauzmann) & \ref{sec:frustration}
 \end{tabular}
 \end{table}
 
-%DO: demote {sec:transitions} to a subsection of {sec:forms}
-\section{Phase transitions and crossovers}
+\subsection{Phase transitions and crossovers}
 \label{sec:transitions}
 
 For a finite system $\Xi(\beta)$ is a sum of analytic functions, and nothing
@@ -1436,7 +1269,7 @@ Assumption~\ref{ass:crit}).
 \label{fig:transitions}
 \end{figure}
 
-\subsection{Discontinuous transition in temperature}
+\subsubsection{Discontinuous transition in temperature}
 The minimisation (Eq.~\eqref{eq:filt_legendre}) has multiple solutions and
 the minimiser jumps at a temperature $T_1$ from $\varepsilon_-$ to $\varepsilon_+>\varepsilon_-$
 (Fig.~\ref{fig:transitions}a). At $T_1$ both energies are minimisers of
@@ -1516,7 +1349,7 @@ Between $\varepsilon_-$ and $\varepsilon_+$ two forms of $\lds$ occur.
   $\lds_{\varepsilon\varepsilon}>0$.
 \end{enumerate}
 
-\subsection{Discontinuous transition in a parameter}
+\subsubsection{Discontinuous transition in a parameter}
 A transition also occurs as a function of a parameter $\hfield$ at a fixed
 temperature $T>0$. The slope $1/T$ of the tangent is then fixed, and the
 parameter changes the graph of $\lds(\varepsilon;\hfield)$ over the energy
@@ -1578,7 +1411,7 @@ the Clausius--Clapeyron relation.
 In the terms of Section~\ref{sec:large_second}, the levels at
 $\varepsilon_-$ and at $\varepsilon_+$ belong to two different families, and
 the transition is the interchange of the family that the temperature
-selects (Table~\ref{tab:fourcases}); the argument uses only $\lds$.
+selects; the argument uses only $\lds$.
 
 \begin{figure}[htbp]
 %DO: in panel (b), plot also the susceptibility with a different colour
@@ -1687,7 +1520,7 @@ below: the line $\hfield_*=0$, $T<T_c$, of discontinuous transitions
 ends at the critical point. As an example, the Ising model in the
 mean-field approximation is worked out in Appendix~\ref{sec:ex_mf}.
 
-\subsection{Continuous transition at finite temperature}
+\subsubsection{Continuous transition at finite temperature}
 The curvature of the \lndos{} vanishes at a \emph{single} energy $\varepsilon_c$,
 $\lds_{\varepsilon\varepsilon}(\varepsilon_c)=0$, while the minimiser remains
 unique (Fig.~\ref{fig:transitions}b). The slope at this energy defines the
@@ -1724,7 +1557,7 @@ such a point: the two points of contact of Eq.~\eqref{eq:filt_equalh}
 merge, $\varepsilon_+-\varepsilon_-\to0$, and with them $\mdensity_+-\mdensity_-\to0$
 (Eq.~\eqref{eq:filt_apm}).
 
-\subsection{Crossover}
+\subsubsection{Crossover}
 \label{sec:crossover}
 A crossover is the image of a regular stretch of the graph
 (Section~\ref{sec:forms_regular}). Let $\lds$ have two different forms below
@@ -1740,7 +1573,7 @@ to the Dulong--Petit value, the maximum of the heat capacity of a narrow
 group of levels (Section~\ref{sec:frustration}), and the rounding of a
 transition in a finite system (Section~\ref{sec:filt_size}).
 
-\subsection{Quantum transition}
+\subsubsection{Quantum transition}
 \label{sec:qtransition}
 At $T=0$, the thermal energy is the ground-state energy $\varepsilon_0(\hfield)$,
 the lower edge of the \lndos{}, and a transition as a function
@@ -1893,7 +1726,7 @@ $\hfield>\hfield_c$ (red, dashed).}
 \label{fig:qtransition}
 \end{figure}
 
-\subsection{Quantum crossover}
+\subsubsection{Quantum crossover}
 \label{sec:qcrossover}
 The criterion that separates a crossover from a transition applies
 at $T=0$ unchanged, with the parameter in the
@@ -2395,7 +2228,7 @@ point reported in the Falicov--Kimball model.
 
 \paragraph{Definitions.} Throughout this section the critical point lies
 at $\hfield=0$ and the level count is even in the parameter,
-$\cN(\enrg;-\hfield)=\cN(\enrg;\hfield)$ (Section~\ref{sec:forms_classes}),
+$\cN(\enrg;-\hfield)=\cN(\enrg;\hfield)$,
 so that the field enters only through $\lds_{\rm sing}$. At a critical
 point at $\hfield_*\neq0$ the parameter is measured from
 $\hfield_*$, and the scaling variables are in general linear
@@ -3889,7 +3722,7 @@ The formulation adds four statements to those of the free energy. The
 decomposition $\lds=\max_k\lds_k$ (Eq.~\eqref{eq:filt_smax}) identifies
 the family of levels that carries the thermodynamics at each $T$; its
 interchange or a singular point of its count is a transition
-(Table~\ref{tab:fourcases}), and exponentially many maximising families
+(Section~\ref{sec:forms_classes}), and exponentially many maximising families
 are a glass (Eq.~\eqref{eq:filt_complexity}). Landau's theory is the
 special case of families labelled by a local order parameter with a count
 analytic in the label (Section~\ref{sec:landau}). The assumptions concern
