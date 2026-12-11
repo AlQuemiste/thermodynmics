@@ -3520,36 +3520,36 @@ $(\delta\varepsilon)^{\theta/(\theta+1)}$ for a power-law $P(\Delta)$.}
   gap of the clean system, the activated law~\eqref{eq:filt_gap} is replaced
   by the linear law~\eqref{eq:filt_sommerfeld}.
 
-  %DO: revise the part {Local two-level systems.} to make it straight-forward for understandability. Be precise and concise, but clear. Avoid vagueness, unsubstantiated statements/claims, and verbosity.
 \item \emph{Local two-level systems.} Let the low-energy excitations be
   independent local systems with two levels each, such as the two nearly
   degenerate configurations of a small group of atoms in a structural
-  glass~\cite{Anderson1972,Phillips1972}. The energy difference $\Delta$
-  between the two levels, the \emph{splitting},
-  %DO: why the density is $P(\Delta)=P_\theta\,\Delta^{\theta-1}$ and not simply $P(\Delta)=P_\theta$?
-  is distributed with the density $P(\Delta)=P_\theta\,\Delta^{\theta-1}$ per unit volume at small
-  $\Delta$, with $\theta>0$. A many-body level is specified by the set of
-  excited systems. With $n(\Delta)$ the fraction of excited systems of
-  splitting $\Delta$, the logarithm of the number of such sets at a given
-  energy is dominated by its largest term,
-  \begin{gather*}
-    \sdos(\varepsilon)=\max_{n}\;\int_0^{\infty}d\Delta\,P(\Delta)\,
-    \big[-n\ln n-(1-n)\ln(1-n)\big]
-    \\
-    \text{at fixed}\quad
-    \delta\varepsilon=\int_0^{\infty}d\Delta\,P(\Delta)\,\Delta\,n(\Delta) .
-  \end{gather*}
-  With the Lagrange multiplier $1/T=\partial\sdos/\partial\varepsilon$,
-  Eq.~\eqref{eq:filt_stat}, the maximum is at $n=1/(e^{\Delta/T}+1)$. With
+  glass~\cite{Anderson1972,Phillips1972}. Let the number per unit volume of
+  systems whose two levels differ by less than $\Delta$ (the
+  \emph{splitting}) be $\propto\Delta^{\theta}$ at small $\Delta$, i.e.\
+  let the splittings have the density
+  $P(\Delta)=P_\theta\,\Delta^{\theta-1}$, $\theta>0$. The density is
+  constant ($\theta=1$) in structural glasses; the other values occur in
+  disordered magnets (below). A many-body level is a choice of the excited
+  systems. If a fraction $n(\Delta)$ of the $VP(\Delta)\,d\Delta$ systems of
+  splitting $\Delta$ is excited, the energy is
+  $\delta\varepsilon=\int_0^{\infty}d\Delta\,P\,\Delta\,n$, and the number of
+  such levels is a product of binomial coefficients, with the logarithm per
+  unit volume
+  $\int_0^{\infty}d\Delta\,P\,[-n\ln n-(1-n)\ln(1-n)]$ (Stirling's formula).
+  The \lnN{} is the maximum of this expression over $n(\Delta)$ at fixed
+  $\delta\varepsilon$. With a Lagrange multiplier $\lambda$ for the
+  constraint, the maximum is at $\ln[(1-n)/n]=\lambda\Delta$, and
+  $\lambda=\partial\sdos/\partial\varepsilon=1/T$ at the thermal energy
+  (Eq.~\eqref{eq:filt_stat}): $n=1/(e^{\Delta/T}+1)$. With
   $\int_0^{\infty}dx\,x^{\theta}/(e^{x}+1)=\Gamma(\theta+1)\,\etaD(\theta+1)$,
-  the constraint and Eq.~\eqref{eq:filt_SI} give
+  the constraint gives
   \begin{equation}\label{eq:filt_tls}
     \delta\varepsilon_*=P_\theta\,\Gamma(\theta+1)\,\etaD(\theta+1)\,T^{\theta+1} ,\qquad
     c_\mu=\frac{\partial\,\delta\varepsilon_*}{\partial T}\propto T^{\theta} ,\qquad
     \sdos\propto(\delta\varepsilon)^{\theta/(\theta+1)} ,
   \end{equation}
   the last by Eq.~\eqref{eq:filt_powerT}: Assumption~\ref{ass:power} with
-  $\sigma=\theta/(\theta+1)$. For a flat distribution, $\theta=1$ and
+  $\sigma=\theta/(\theta+1)$. For a constant density, $\theta=1$ and
   $P_1=:P_0$,
   \[
     \delta\varepsilon_*=\frac{\pi^{2}}{12}\,P_0\,T^{2} ,\qquad
