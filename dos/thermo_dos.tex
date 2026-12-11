@@ -3047,116 +3047,66 @@ Kosterlitz--Thouless (\ref{sec:filt_nonpower}) \\
 \subsection{Frustration}
 \label{sec:frustration}
 
-%DO: the exposition in {sec:frustration} must follow the exposition in {sec:large_second}. $\sdos_1$ or $\sdos_2$ does not have the good properties of $\sdos$. The section {sec:large_second} does not use these individual functions which might be ill-behaved.
-
 In a frustrated system\footnote{Couplings that cannot all be satisfied at
 once: antiferromagnetic bonds on a triangle, or first- and second-neighbour
-couplings that favour different ordering wavevectors.}, at low temperature,
-several ordering tendencies compete, and the candidate ordered states are quasi degenerate.
-In the spectrum this is a definite statement: an unusually large number of
-many-body levels lies just above the ground state, and the thermodynamics is decided by the form of \lnN{} in this group of levels.
-Three cases are treated: a finite number of competing states, a number of competing states that is exponential in the size (a glass), and a number of degenerate ground states that is exponential in the size.
+couplings that favour different ordering wavevectors.} several orders
+compete at low temperature, and the candidate ordered states are nearly
+degenerate. In the spectrum, an unusually large number of many-body levels
+lies just above the ground state, and the thermodynamics is decided by the
+form of $\sdos$ there. Three cases are treated: a finite number of
+competing states, a number exponential in the size (a glass), and a number
+of degenerate ground states exponential in the size.
 
-\begin{figure}[htbp]
-  % s_1 blue and dashed, s_2 red and dashed (the logdos of a single family may be
-  % discontinuous), common tangent yellow; grey band: the logdos, the larger of the two
-  % (crossing at 0.752)
-\centering
-\tikzset{
-  ldsgraph/.style={>=Stealth,font=\small,x=2.4cm,y=2.4cm},
-  band/.style={line width=5pt,black!22,line join=round,line cap=round},
-  lds/.style={very thick,figblue,dashed},
-  edge/.style={line width=1pt,figyellow},
-  guide/.style={thin,dotted,black!60},
-  alt/.style={very thick,figred,dashed},
-  third/.style={line width=1pt,figyellow},
-  lbl/.style={font=\scriptsize,text=black},
-  leader/.style={thin,black!60},
-}
-\begin{tikzpicture}[ldsgraph]
-  % two competing families and the common tangent of their logdos
-  \draw[->] (-0.15,0) -- (2.5,0) node[below left]{$\delta\varepsilon$};
-  \draw[->] (0,-0.1) -- (0,1.5) node[above]{$\sdos$};
-  % common tangent: touches 0.55 sqrt(x) at x1 and 0.95 sqrt(x-0.5) at x2 with equal slope
-  \draw[band] plot[variable=\t,domain=0:1,samples=40,smooth] ({0.752*\t*\t},{0.55*sqrt(0.752)*\t})
-    -- plot[variable=\t,domain=0.3742:1,samples=40,smooth] ({0.5+1.8*\t*\t},{0.95*sqrt(1.8)*\t});
-  \draw[edge] (0.252,0.276) -- (1.252,0.824);
-  \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({2.3*\t*\t},{0.55*sqrt(2.3)*\t});
-  \draw[alt,variable=\t,domain=0:1,samples=60,smooth] plot ({0.5+1.8*\t*\t},{0.95*sqrt(1.8)*\t});
-  \fill (0.252,0.276) circle (1.4pt);
-  \fill (1.252,0.824) circle (1.4pt);
-  \draw[guide] (0.252,0) -- (0.252,0.276);
-  \draw[guide] (1.252,0) -- (1.252,0.824);
-  \node[lbl,below] at (0.5,0) {$\delta_2$};
-  \node[lbl,below] at (0.252,0) {$\varepsilon_-$};
-  \node[lbl,below] at (1.252,0) {$\varepsilon_+$};
-  \node[lbl,anchor=west] at (2.32,0.834) {$\sdos_1$};
-  \node[lbl,anchor=west] at (2.32,1.24) {$\sdos_2$};
-  \node[lbl,anchor=south] (st) at (0.55,0.9) {slope $1/T_\times$};
-  \draw[leader] (st.south) -- (0.75,0.57);
-  \node[lbl,anchor=north west] (sl) at (1.5,0.62) {$\sdos=\max(\sdos_1,\sdos_2)$};
-  \draw[leader] (sl.north west) -- (1.62,1.0);
-\end{tikzpicture}
-\caption{Two competing families of levels above the ground state: $\sdos_1$
-(blue, dashed) built on the ground state, and $\sdos_2$ (red, dashed), of
-larger amplitude, built on a state that lies higher by $\delta_2$; the
-\lnN{} of a single family may be discontinuous
-(Section~\ref{sec:large_second}). The \lnN{} $\sdos$ (grey band) is the
-larger of the two, Eq.~\eqref{eq:filt_compete}: that of the family~$1$ at
-low energies and that of the family~$2$ at high energies. The common
-tangent of slope
-$1/T_\times$ (yellow) touches the two graphs at $\varepsilon_-$ and
-$\varepsilon_+$: at $T_\times$ the thermal energy jumps from
-$\varepsilon_-$ to $\varepsilon_+$, a discontinuous transition between the
-two orders.}
-\label{fig:frustration}
-\end{figure}
-
-\paragraph{Finite number of competing states.} Let the low-energy spectrum
-consist of $K$ families of levels, $k=1,\dots,K$. The family $k$ is the
-set of eigenstates built on a candidate ordered state of energy
-$\enrg_0+V\delta_k$ ($\delta_1=0\le\delta_k$), with the \lnN{}
-$\sdos_k(\delta\varepsilon-\delta_k)$, $\delta\varepsilon=(\enrg-\enrg_0)/V$,
-and with an order parameter of density $\mdensity_k$ conjugate to a field
-$\hfield_k$ (Fig.~\ref{fig:frustration}). The families are disjoint sets of
-eigenstates of one system, not independent subsystems, so that
-Eq.~\eqref{eq:filt_smax} applies. To first order in the fields, which shift
-the levels of the family $k$ by $-V\mdensity_k\hfield_k$,
+\paragraph{Finite number of competing states.} Let the eigenstates be
+divided into $K$ families (Section~\ref{sec:large_second}), the family $k$
+being the set of levels with the order $k$, of order-parameter density
+$\mdensity_k$ conjugate to a field $\hfield_k$. To first order the fields
+shift the levels of the family $k$ by $-V\mdensity_k\hfield_k$, and
+Eq.~\eqref{eq:filt_smax} reads, with $\delta\varepsilon=(\enrg-\enrg_0)/V$
+and $\sdos_k$ the \lnN{} of the family $k$ at zero fields,
 \begin{equation}\label{eq:filt_compete}
   \sdos(\delta\varepsilon;\{\hfield_k\})
-  =\max_k\,\sdos_k(\delta\varepsilon-\delta_k+\mdensity_k\hfield_k) .
+  =\max_k\,\sdos_k(\delta\varepsilon+\mdensity_k\hfield_k) .
 \end{equation}
-As in Section~\ref{sec:transitions}, one family is the maximiser at the
-thermal energy, and the observables are those of its levels. The slope of
-$\sdos$ there being $1/T$, the order parameter conjugate to $\hfield_k$,
+The single $\sdos_k$ may be discontinuous or non-concave
+(Section~\ref{sec:large_second}); they enter only through the maximum, and
+the statements below are made on $\sdos$. The levels at the thermal energy
+are, up to an exponentially small fraction, those of the maximising family
+(consequence~(ii) of Section~\ref{sec:large_second}). The slope of $\sdos$
+there being $1/T$, the order parameter conjugate to $\hfield_k$,
 $T\,\partial\sdos/\partial\hfield_k|_{\varepsilon_*}$
-(Eq.~\eqref{eq:filt_gibbs}), is $\mdensity_k$ if the family $k$ is the maximiser and
-zero otherwise. A transition between two orders is a change of the maximiser
-at the thermal energy.
+(Eq.~\eqref{eq:filt_gibbs}), is $\mdensity_k$ if the family $k$ is the
+maximiser and zero otherwise. A transition between two orders is a change
+of the maximiser at the thermal energy.
 \begin{itemize}\setlength{\itemsep}{0pt}
-\item \emph{Selection by the level count.} Let the states be exactly
-  degenerate, $\delta_k=0$, without fields, and
-  $\sdos_k=\mathcal{A}_k\,(\delta\varepsilon)^{\sigma_k}$. For
-  $\delta\varepsilon\to0$ the maximiser of Eq.~\eqref{eq:filt_compete} is the
-  family with the smallest $\sigma_k$ and, among equal $\sigma_k$, the largest
-  $\mathcal{A}_k$, i.e.\ the family with the largest number of low-lying
-  levels; it is the maximiser at the thermal energy for $T\to0$. An order is
-  selected at every $T>0$ although no state is preferred at $T=0$
+\item \emph{Selection by the level count.} Let the ground states of the $K$
+  orders be degenerate, at zero fields. For $T\to0$ the thermal energy
+  tends to the lower edge, and the maximiser there is the family with the
+  largest number of levels just above the ground state. Its order is
+  selected at every small $T>0$, although no state is preferred at $T=0$
   (\emph{order by disorder}~\cite{Villain1980}).
-\item \emph{Small temperature scale.} Let the family with more low-lying
-  levels lie higher: $\delta_2>0$, with $\sigma_2=\sigma_1=\sigma$ and
-  $\mathcal{A}_2>\mathcal{A}_1$. Then $\sdos_1$ is the maximiser below the
-  energy at which the two graphs cross and $\sdos_2$ above it, and their
-  slopes differ there. This is the discontinuous case of
-  Section~\ref{sec:transitions}, with the temperature in the place of the
-  parameter: the thermal energy jumps from $\delta\varepsilon_*^{1}$ to
-  $\delta\varepsilon_*^{2}$ at the temperature $T_\times$ at which the tangent
-  of slope $1/T_\times$ touches both graphs (Fig.~\ref{fig:frustration}),
-  $\sdos_2-\sdos_1=(\delta\varepsilon_*^{2}-\delta\varepsilon_*^{1})/T_\times$
-  (Eq.~\eqref{eq:filt_equal}). With
-  $\delta\varepsilon_*^{k}-\delta_k=(\sigma\mathcal{A}_kT)^{1/(1-\sigma)}$ and
-  $\sdos_k=(\delta\varepsilon_*^{k}-\delta_k)/\sigma T$
-  (Eq.~\eqref{eq:filt_lowT}) this condition is
+\item \emph{Small temperature scale.} Let the levels built on the ground
+  state be less numerous than those built on a state that lies higher by
+  $V\delta_2$, $\delta_2>0$ (Fig.~\ref{fig:frustration}):
+  \begin{equation}\label{eq:filt_twoforms}
+    \sdos(\delta\varepsilon)=
+    \begin{cases}
+      \mathcal A_1\,(\delta\varepsilon)^{\sigma} , & \delta\varepsilon\le\varepsilon_- ,\\
+      \mathcal A_2\,(\delta\varepsilon-\delta_2)^{\sigma} , & \delta\varepsilon\ge\varepsilon_+ ,
+    \end{cases}
+    \qquad \mathcal A_2>\mathcal A_1 ,
+  \end{equation}
+  with a linear (or non-concave) stretch between $\varepsilon_-$ and
+  $\varepsilon_+$. This is the discontinuous transition of
+  Section~\ref{sec:transitions}: at the temperature $T_\times$ the tangent of
+  slope $1/T_\times$ touches the graph at $\varepsilon_-$ and at
+  $\varepsilon_+$, and the thermal energy jumps from the one to the other.
+  The slope of $\sdos$ is $1/T_\times$ at both energies, so that
+  $\varepsilon_-=(\sigma\mathcal A_1T_\times)^{1/(1-\sigma)}$,
+  $\varepsilon_+-\delta_2=(\sigma\mathcal A_2T_\times)^{1/(1-\sigma)}$,
+  $\sdos(\varepsilon_-)=\varepsilon_-/\sigma T_\times$ and
+  $\sdos(\varepsilon_+)=(\varepsilon_+-\delta_2)/\sigma T_\times$. Inserted
+  in Eq.~\eqref{eq:filt_equal}, these give
   \[
     \delta_2=\frac{1-\sigma}{\sigma}\,(\sigma T_\times)^{1/(1-\sigma)}
     \Big[\mathcal{A}_2^{1/(1-\sigma)}-\mathcal{A}_1^{1/(1-\sigma)}\Big] ,
@@ -3165,22 +3115,71 @@ at the thermal energy.
   The temperature $T_\times$ is set by the near-degeneracy $\delta_2$, not by
   the couplings, and vanishes with it.
 \item \emph{Coexistence at zero field.} Let the families of a set
-  $\mathcal K$ have the same $\delta_k$ and the same $\sdos_k$ (exact
-  degeneracy with equal spectra). At zero fields each of them is a maximiser
-  of Eq.~\eqref{eq:filt_compete} at every energy. For small fields, the slope
-  of $\sdos$ at the thermal energy being $1/T$,
+  $\mathcal K$ have equal level counts at zero fields (degenerate orders
+  with equal spectra), larger than those of the other families. Each of
+  them is a maximiser at every energy,
+  $\sdos_k=\sdos(\,\cdot\,;0)$ for $k\in\mathcal K$, and
+  Eq.~\eqref{eq:filt_compete} gives, to first order in the fields and with
+  the slope $1/T$ of $\sdos$ at the thermal energy,
   $\sdos(\varepsilon_*;\{\hfield_k\})=\sdos(\varepsilon_*;0)
   +T^{-1}\max_{k\in\mathcal K}\mdensity_k\hfield_k$. As a function of one field
-  $\hfield_k$, the others being zero, $\sdos$ has a kink at $\hfield_k=0$,
-  and the order parameter $T\,\partial\sdos/\partial\hfield_k|_{\varepsilon_*}$
-  jumps from $0$ to $\mdensity_k$, for every $k\in\mathcal K$: an infinitesimal field
-  selects the corresponding order, as in the case of spontaneous order of
-  Section~\ref{sec:transitions}. At zero fields the equilibrium state is
-  the mixture of the families of $\mathcal K$ with equal weights, and no
-  single order parameter characterises it (the ordered phase of the
-  transverse-field Ising chain, Appendix~\ref{sec:ex_tfim}, with
-  $K=2$).
+  $\hfield_k$, the others being zero, $\sdos$ has a kink at $\hfield_k=0$
+  (as in Eq.~\eqref{eq:filt_kink}), and the order parameter
+  $T\,\partial\sdos/\partial\hfield_k|_{\varepsilon_*}$ jumps from $0$ to
+  $\mdensity_k$, for every $k\in\mathcal K$: an infinitesimal field selects
+  the corresponding order. At zero fields the equilibrium state is the
+  mixture of the families of $\mathcal K$ with equal weights, and no single
+  order parameter characterises it (the ordered phase of the
+  transverse-field Ising chain, Appendix~\ref{sec:ex_tfim}, with $K=2$).
 \end{itemize}
+
+\begin{figure}[htbp]
+  % the logdos of two competing orders (blue): 0.55 sqrt(x) up to x = 0.252,
+  % a linear stretch, 0.95 sqrt(x-0.5) from x = 1.252; the tangent (yellow)
+  % touches both stretches with the slope 0.548; dotted: the upper form
+  % continued down to delta_2 = 0.5
+\centering
+\tikzset{
+  ldsgraph/.style={>=Stealth,font=\small,x=2.4cm,y=2.4cm},
+  lds/.style={very thick,figblue},
+  edge/.style={line width=1pt,figyellow},
+  guide/.style={thin,dotted,black!60},
+  lbl/.style={font=\scriptsize,text=black},
+  leader/.style={thin,black!60},
+}
+\begin{tikzpicture}[ldsgraph]
+  \draw[->] (-0.15,0) -- (2.5,0) node[below left]{$\delta\varepsilon$};
+  \draw[->] (0,-0.1) -- (0,1.5) node[above]{$\sdos$};
+  \draw[edge] (-0.1,0.083) -- (1.9,1.179);
+  \draw[guide,variable=\t,domain=0:0.8672,samples=40,smooth] plot ({0.5+\t*\t},{0.95*\t});
+  \draw[lds,variable=\t,domain=0:1,samples=40,smooth] plot ({0.252*\t*\t},{0.55*sqrt(0.252)*\t});
+  \draw[lds] (0.252,0.276) -- (1.252,0.824);
+  \draw[lds,variable=\t,domain=0.8672:1.3416,samples=40,smooth] plot ({0.5+\t*\t},{0.95*\t});
+  \fill (0.252,0.276) circle (1.4pt);
+  \fill (1.252,0.824) circle (1.4pt);
+  \draw[guide] (0.252,0) -- (0.252,0.276);
+  \draw[guide] (1.252,0) -- (1.252,0.824);
+  \node[lbl,below] at (0.56,0) {$\delta_2$};
+  \node[lbl,below] at (0.22,0) {$\varepsilon_-$};
+  \node[lbl,below] at (1.252,0) {$\varepsilon_+$};
+  \node[lbl,anchor=south] (st) at (0.55,0.9) {slope $1/T_\times$};
+  \draw[leader] (st.south) -- (0.75,0.57);
+  \node[lbl,anchor=south west] (lo) at (-0.05,0.5) {$\mathcal A_1(\delta\varepsilon)^{\sigma}$};
+  \draw[leader] (lo.south) -- (0.11,0.2);
+  \node[lbl,anchor=north west] (up) at (1.75,0.95) {$\mathcal A_2(\delta\varepsilon-\delta_2)^{\sigma}$};
+  \draw[leader] (up.north west) -- (1.72,1.03);
+\end{tikzpicture}
+\caption{The \lnN{} of two competing orders, Eq.~\eqref{eq:filt_twoforms}
+(blue): the levels built on the ground state below $\varepsilon_-$, the
+more numerous levels built on a state that lies higher by $\delta_2$ above
+$\varepsilon_+$ (dotted: their form continued down to $\delta_2$), and a
+linear stretch between. The tangent of slope $1/T_\times$ (yellow) touches
+the graph at $\varepsilon_-$ and at $\varepsilon_+$: at $T_\times$ the
+thermal energy jumps from $\varepsilon_-$ to $\varepsilon_+$, a
+discontinuous transition between the two orders.}
+\label{fig:frustration}
+\end{figure}
+
 In the response, competing orders are several maxima of
 $\chi(\mathbf q)=2T\,\partial^{2}\sdos/\partial\hfield_{\mathbf q}^{2}$,
 Eq.~\eqref{eq:filt_chiq}, as a function of $\mathbf q$, and order sets in at
@@ -3198,7 +3197,7 @@ $\enrg_0+V\delta$, with $\Sigma\ge0$ the logarithm of the number of
 families per unit volume (the \emph{configurational
 entropy}~\cite{Monasson1995}), and, for simplicity, let every family have
 the same \lnN{} $\sdos_{\rm in}(\delta\varepsilon-\delta)$ above its lowest
-level. The sum over the families is given by its largest term, as in
+level, concave and twice differentiable as $\Sigma$ is assumed to be. The sum over the families is given by its largest term, as in
 Eq.~\eqref{eq:filt_laplace_log}:
 \begin{equation}\label{eq:filt_complexity}
   \sdos(\delta\varepsilon)=\max_{\delta_{\min}\le\delta\le\delta\varepsilon}
