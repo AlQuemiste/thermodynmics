@@ -2885,8 +2885,6 @@ itself (Assumption~\ref{ass:hom0}, a quantum critical point).
 \subsection{Landau theory as a level count at fixed order parameter}
 \label{sec:landau}
 
-%DO: can we explain why a symmetry would lead to a singularity in $\sdos$?
-%DO: how does a symmetry break, according to the novel perspective of this essay?
 Let the operator $\hat A$ conjugate to the field commute with
 $\hat{\mathcal H}$ (a classical model, or a conserved total moment). Every
 level then has a definite density $\mdensity_a=A_{aa}/V$, and the field
@@ -2961,6 +2959,52 @@ require that the level count at fixed order parameter be non-analytic at
 $(\varepsilon_c,\mdensity=0)$, or that $A_1$ or $B$ vanish (a multicritical
 point). The failure of Landau theory at a critical point is this
 non-analyticity of a level count.
+
+\paragraph{Symmetry and its breaking.} A symmetry enters the argument only
+through the evenness of the count. If a unitary operator $\hat U$ commutes
+with $\hat{\mathcal H}$ at $\hfield=0$ and reverses the conjugate operator,
+$\hat U\hat A\hat U^{\dagger}=-\hat A$, it maps every level of density
+$\mdensity$ onto a level of the same energy and of density $-\mdensity$:
+$\sdos(\varepsilon\,|\,-\mdensity)=\sdos(\varepsilon\,|\,\mdensity)$ and, by
+Eq.~\eqref{eq:landau_s}, $\sdos(\varepsilon;-\hfield)=\sdos(\varepsilon;\hfield)$.
+A count that is even without a symmetry has the same consequences, which
+are two.
+\begin{enumerate}[label=(\roman*),itemsep=0pt]
+\item \emph{Singular point in the energy.} At $\hfield=0$ the density
+  $\mdensity=0$ is a stationary point of the bracket of
+  Eq.~\eqref{eq:landau_sing} at every energy. The maximiser therefore
+  cannot move away from zero analytically: it is $\mdensity=0$ as long as
+  $A(\varepsilon)>0$, and the pair $\pm\mdensity_0(\varepsilon)$,
+  $\mdensity_0=(A_1|\delta\varepsilon|/2B)^{1/2}$, where $A(\varepsilon)<0$.
+  The change of the maximiser at $\varepsilon_c$ is the non-analytic point
+  of $\sdos(\varepsilon;0)$ found above. Evenness alone does not produce
+  it: if $A>0$ at all energies, $\sdos$ is analytic. Conversely, at
+  $\hfield\neq0$ the term linear in $\mdensity$ makes the maximiser of
+  Eq.~\eqref{eq:landau_sing} unique and analytic in $\delta\varepsilon$,
+  and $\sdos$ has no singular point.
+\item \emph{Kink in the parameter.} For $\varepsilon<\varepsilon_c$ the
+  levels below $\varepsilon$ belong, up to an exponentially small fraction,
+  to the two families $\pm\mdensity_0$, in equal numbers
+  (Section~\ref{sec:large_second}). A field shifts their energies in
+  opposite directions, and Eq.~\eqref{eq:landau_s} gives, to first order
+  in $\hfield$ and with $1/T$ the slope of $\sdos$ at $\varepsilon$,
+  \[
+    \sdos(\varepsilon;\hfield)
+    =\max_{\pm}\,\sdos(\varepsilon\pm\hfield\mdensity_0\,|\,\pm\mdensity_0)
+    =\sdos(\varepsilon;0)+\frac{\mdensity_0\,|\hfield|}{T} ,
+  \]
+  which is Eq.~\eqref{eq:filt_kink} with
+  $\mdensity_{\rm s}=\mdensity_0(\varepsilon_*)$.
+\end{enumerate}
+The \emph{breaking} of the symmetry is this kink. The Hamiltonian and its
+level count remain even; the maximisers of the count are not, and the field
+selects one of them. At $\hfield=0$ the equilibrium state is the mixture of
+the two families with equal weights, of density zero. At $\hfield>0$ the
+ratio of the numbers of levels of the two families below $\varepsilon$ is
+$e^{-2V\hfield\mdensity_0/T}$: a field $\hfield\gg T/V\mdensity_0$, which
+vanishes for $V\to\infty$, leaves the family $+\mdensity_0$ alone. The
+limits $V\to\infty$ and then $\hfield\to0^{\pm}$ give the densities
+$\pm\mdensity_0$.
 
 \paragraph{Beyond Landau theory.} Landau theory thus rests on two
 properties of the level count: the maximising families carry the label of a
