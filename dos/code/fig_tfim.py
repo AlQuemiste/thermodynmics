@@ -85,7 +85,7 @@ def main():
     for g, st in zip((1.0, 0.9, 0.8), styles):
         ca.append((st, logdos(g, temps)))
     pa = panel("a", ca, (0.0, 0.04), (0.0, 0.16), 0.01, 0.04,
-               "$\\delta\\varepsilon/J$", "$\\lds$", [],
+               "$\\delta\\varepsilon/J$", "$\\sdos$", [],
                [("lds", "$g=1$"), ("alt", "$g=0.9$"), ("third", "$g=0.8$")])
     # panel (b): collapse
     cb = []
@@ -95,7 +95,7 @@ def main():
     xs = np.linspace(0.0, 10.0, 200)
     cb.append(("guide", np.column_stack((xs, np.sqrt(np.pi * xs / 6.0)))))
     pb = panel("b", cb, (0.0, 10.0), (0.0, 2.4), 2.0, 0.8,
-               "$\\delta\\varepsilon/J\\hfield^{2}$", "$\\lds/|\\hfield|$",
+               "$\\delta\\varepsilon/J\\hfield^{2}$", "$\\sdos/|\\hfield|$",
                [], [("lds", "$|\\hfield|=0.05$"), ("alt", "$|\\hfield|=0.1$"),
                     ("third", "$|\\hfield|=0.2$"), ("guide", "critical")], ly=1.3)
     with open(os.path.join(RESULTS, "fig_tfim_s.tex"), "w") as fh:

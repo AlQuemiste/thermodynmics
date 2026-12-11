@@ -100,7 +100,7 @@ def main():
     w(r"  \node[font=\normalsize] at (-0.85,3.75) {(a)};")
     w(r"  \draw[->] (-0.1,0) -- (4.8,0);")
     w(r"  \node[lbl] at (2.2,-0.8) {$\varepsilon/J$};")
-    w(r"  \draw[->] (0,-0.1) -- (0,3.6) node[above]{$\lds$};")
+    w(r"  \draw[->] (0,-0.1) -- (0,3.6) node[above]{$\sdos$};")
     for e in (-0.8, -0.6, -0.4, -0.2, 0.0):
         w(rf"  \draw ({fx(e):.3f},0) -- ({fx(e):.3f},-0.07);")
     for e in (-0.8, -0.4, 0.0):
@@ -133,7 +133,7 @@ def main():
     w(r"  \node[font=\normalsize] at (-0.85,3.75) {(b)};")
     w(r"  \draw[->] (-0.1,0) -- (4.8,0);")
     w(r"  \node[lbl] at (2.2,-0.8) {$\varepsilon/J$};")
-    w(r"  \draw[->] (0,-0.1) -- (0,3.6) node[above,xshift=6mm]{$-1/J^{2}\lds_{\varepsilon\varepsilon}$};")
+    w(r"  \draw[->] (0,-0.1) -- (0,3.6) node[above,xshift=6mm]{$-1/J^{2}\sdos_{\varepsilon\varepsilon}$};")
     for e in (-0.8, -0.6, -0.4, -0.2, 0.0):
         w(rf"  \draw ({fx(e):.3f},0) -- ({fx(e):.3f},-0.07);")
     for e in (-0.8, -0.4, 0.0):
@@ -228,7 +228,7 @@ def main():
     w(r"  \node[font=\normalsize] at (-0.85,3.75) {(f)};")
     w(r"  \draw[->] (-0.1,0) -- (4.8,0);")
     w(r"  \node[lbl] at (2.2,-0.8) {$(\delta\varepsilon/J)^{2/3}$};")
-    w(r"  \draw[->] (0,-0.1) -- (0,3.6) node[above]{$\lds$};")
+    w(r"  \draw[->] (0,-0.1) -- (0,3.6) node[above]{$\sdos$};")
     for v in (0, 0.1, 0.2, 0.3, 0.4):
         w(rf"  \draw ({v * zx:.3f},0) -- ({v * zx:.3f},-0.07) node[below,lbl]{{${v:g}$}};")
     for v in (0.1, 0.2, 0.3):

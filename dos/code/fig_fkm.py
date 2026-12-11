@@ -116,7 +116,7 @@ def panel(tag, U, curves, xr, yr, step):
     out.append("  \\node[font=\\normalsize] at (-0.85,%.2f) {(%s)};" % (YH + 0.35, tag))
     out.append("  \\draw[->] (-0.1,0) -- (%.2f,0);" % (XW + 0.3))
     out.append("  \\node[lbl] at (%.2f,-0.75) {$\\varepsilon/t_{\\rm h}$};" % (XW / 2))
-    out.append("  \\draw[->] (0,-0.1) -- (0,%.2f) node[above]{$\\lds_{\\mathbf f}$};" % (YH + 0.2))
+    out.append("  \\draw[->] (0,-0.1) -- (0,%.2f) node[above]{$\\sdos_{\\mathbf f}$};" % (YH + 0.2))
     e = np.ceil(xr[0] / step - 1e-9) * step
     while e <= xr[1] + 1e-9:
         out.append("  \\draw (%.3f,0.05) -- (%.3f,-0.05) node[lbl,below]{$%.2f$};"
