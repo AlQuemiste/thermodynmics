@@ -92,8 +92,9 @@ the thermodynamic potential as an envelope of straight lines
 Hamiltonians, for which the many-body filters reduce to single-particle
 ones (Section~\ref{app:quadratic}), and the Lifshitz transition, an
 example of a quantum transition without a change of symmetry
-(Section~\ref{app:lifshitz}). Three further sections, on quantum spin
-liquids (Section~\ref{sec:spinliquids}), on the sum of delta functions
+(Section~\ref{app:lifshitz}). Four further sections, on quantum spin
+liquids (Section~\ref{sec:spinliquids}), on a residual entropy spread over
+a narrow group of levels (Section~\ref{sec:narrowgroup}), on the sum of delta functions
 that encodes a spectrum and its limit for large size
 (Section~\ref{sec:deltas}), and on the level count of
 Goldstone modes and of degenerate manifolds of wave vectors
@@ -2682,6 +2683,66 @@ The statistics of the excitations, the gauge structure and the topological
 order are not properties of the level count, and the formulation makes no
 statement about them.
 %% ------------- END OF THE SECTION ON QUANTUM SPIN LIQUIDS -------------
+
+%% ---------------------------------------------------------------------------
+%% This section (residual entropy spread over a narrow group of levels) was
+%% moved here from Section "Frustration" of the main text. It is not
+%% referenced from any other part of the supplement or of the main text and
+%% can be deleted as a whole, down to the line "END OF THE SECTION ON THE
+%% NARROW GROUP".
+%% ---------------------------------------------------------------------------
+\section{Residual entropy spread over a narrow group of levels}
+\label{sec:narrowgroup}
+
+Section~\ref{M-sec:frustration} of the main text treats $d_0=e^{V\lds_0}$
+exactly degenerate ground states separated by a gap $\Delta$ from the
+next level. Let instead a weak perturbation spread the $d_0$ levels over
+energies $\enrg_j$ within a local scale $W$ above $\enrg_0$, small
+compared with the gap $\Delta$ to the other levels
+(Fig.~\ref{fig:narrowgroup}). For $T\ll\Delta$,
+$e^{\enrg_0/T}\Xi=d_0\,\langle e^{-(\enrg-\enrg_0)/T}\rangle_{\rm b}$, with
+$\langle\cdot\rangle_{\rm b}$ the average over the group with equal weights.
+The expansion of its logarithm in the cumulants of $\enrg$ within the group,
+with the extensive variance $Vv_2$ ($v_2\sim W^{2}$ per component), gives
+\[
+  \frac{S}{V}=\lds_0-\frac{v_2}{2T^{2}}+\dots ,\qquad
+  c_\mu=\frac{v_2}{T^{2}}+\dots \qquad (W\ll T\ll\Delta) .
+\]
+The entropy $\lds_0$ is released below $T\sim W$: $c_\mu(T)$ has a maximum
+at $T\sim W$, with a $T^{-2}$ tail above it, in addition to the maximum
+at the scale of the couplings. Power laws, if any, appear only below $W$ and
+are those of the level count within the group. The exponentially many
+singlet levels of small clusters of the spin-$\tfrac12$ kagome
+antiferromagnet below the lowest triplet~\cite{Waldtmann1998} are a group
+of this kind.
+
+\begin{figure}[htbp]
+\centering
+\tikzset{
+  ldsgraph/.style={>=Stealth,font=\small,x=1.6cm,y=1.6cm},
+  lds/.style={very thick,figblue},
+  guide/.style={thin,dotted,black!60},
+  lbl/.style={font=\scriptsize,text=black},
+}
+\begin{tikzpicture}[ldsgraph]
+  % the degenerate levels spread over a narrow group of width W
+  \draw[->] (-0.15,0) -- (2.5,0) node[below left]{$\delta\varepsilon$};
+  \fill[black!12] (0,0) rectangle (0.15,1.4);
+  \draw[->] (0,-0.1) -- (0,1.5) node[above]{$\lds$};
+  \draw[lds,domain=0:0.15,samples=30,smooth] plot (\x,{0.5*sqrt(\x/0.15)});
+  \draw[lds,domain=0.152:2.3,samples=120,smooth] plot (\x,{0.5+0.8*((\x-0.15)/2.15)*(1-ln((\x-0.15)/2.15))});
+  \draw[guide] (0,0.5) -- (0.15,0.5);
+  \node[lbl,left] at (0,0.5) {$\lds_0$};
+  \node[lbl,anchor=west] at (0.2,1.3) {$\sim W$};
+  \node[lbl,anchor=north west,align=left] at (0.9,0.9) {entropy $\lds_0$ released\\ below $T\sim W$};
+\end{tikzpicture}
+\caption{The \lndos{} above the ground state when $e^{V\lds_0}$ nearly
+degenerate levels are spread over a narrow group of width $W$ (grey):
+$\lds$ rises from $0$ to $\lds_0$ within $\delta\varepsilon\sim W$, and the
+residual entropy is released in a maximum of $c_\mu$ at $T\sim W$.}
+\label{fig:narrowgroup}
+\end{figure}
+%% ------------- END OF THE SECTION ON THE NARROW GROUP -------------
 
 %% ---------------------------------------------------------------------------
 %% This section (the spectrum as a sum of delta functions) expands the remark
