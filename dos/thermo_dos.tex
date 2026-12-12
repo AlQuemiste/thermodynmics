@@ -2893,9 +2893,19 @@ therefore gives
   \sdos(\varepsilon;\hfield)=\max_{\mdensity}\,\sdos(\varepsilon+\hfield\mdensity\,|\,\mdensity) ,
 \end{equation}
 which is Eq.~\eqref{eq:filt_compete} with a continuous label, exact
-rather than to first order in the field. The dependence of $\sdos$ on the
-field, and with it every singularity in $\hfield$ and in $T$, lies in the
-choice of the maximising family.
+rather than to first order in the field. Two facts are implicit in
+Eq.~\eqref{eq:landau_s}. A parameter of the Hamiltonian neither creates nor
+destroys levels, their number being the dimension of the space of states:
+it displaces them (Eq.~\eqref{eq:filt_gA}). And since $\hat A$ commutes
+with $\hat{\mathcal H}$, the field does not transfer levels between the
+families either: every level keeps its density $\mdensity_a$ and moves at
+the constant rate $-V\mdensity_a$ (Eq.~\eqref{eq:filt_HF}). If $\hat A$
+does not commute with $\hat{\mathcal H}$, the density $\mdensity_a(\hfield)$
+of a level changes with the field, levels pass between the families, and
+the shift of the argument holds to first order in $\hfield$ only, as in
+Eq.~\eqref{eq:filt_compete}. The dependence of $\sdos$ on the field, and
+with it every singularity in $\hfield$ and in $T$, lies in the choice of
+the maximising family.
 
 \paragraph{Landau's postulate.} Landau's theory~\cite{LandauLifshitz5}
 postulates a free energy that is an analytic function of the order
@@ -2904,13 +2914,13 @@ the level count at fixed order parameter: near $(\varepsilon_c,\mdensity=0)$
 the function $\sdos(\varepsilon\,|\,\mdensity)$ is analytic in both
 arguments and even in $\mdensity$,
 \begin{equation}\label{eq:landau_expand}
-  \sdos(\varepsilon\,|\,\mdensity)=\sdos(\varepsilon\,|\,0)-A(\varepsilon)\,\mdensity^{2}
+  \sdos(\varepsilon\,|\,\mdensity)=\sdos(\varepsilon\,|\,m=0)-A(\varepsilon)\,\mdensity^{2}
   -B\,\mdensity^{4}+O(\mdensity^{6}) ,\qquad B>0 ,
 \end{equation}
 with $A$ changing sign at an energy $\varepsilon_c$,
 $A(\varepsilon)\simeq A_1\,(\varepsilon-\varepsilon_c)$, $A_1>0$
 (Fig.~\ref{fig:landau}). Each term has a meaning in the spectrum. The
-count $\sdos(\varepsilon\,|\,0)$ is that of the family of zero density,
+count $\sdos(\varepsilon\,|\,m=0)$ is that of the family of zero density,
 analytic and concave in $\varepsilon$; let $1/T_c$ be its slope at
 $\varepsilon_c$. The coefficient $A(\varepsilon)$ ranks the families: for
 $A>0$ the levels below $V\varepsilon$ are most numerous at $\mdensity=0$, for
@@ -2918,9 +2928,9 @@ $A<0$ at $\mdensity\neq0$, so that the family of zero density has the most
 levels above $\varepsilon_c$ and loses this rank below it. The coefficient
 $B>0$ bounds the density of the most numerous family. For fixed
 $\mdensity\neq0$ the graph of $\sdos(\varepsilon\,|\,\mdensity)$ lies below
-that of $\sdos(\varepsilon\,|\,0)$ above the energy
+that of $\sdos(\varepsilon\,|\,m=0)$ above the energy
 $\varepsilon_c-B\mdensity^{2}/A_1$ and above it below this energy, and
-$\sdos(\varepsilon;0)$ is the upper envelope of all these graphs.
+$\sdos(\varepsilon;h=0)$ is the upper envelope of all these graphs.
 
 \begin{figure}[htbp]
   % the level count at fixed order parameter, Eq. (landau_expand), with
@@ -2977,17 +2987,17 @@ Its curvature jumps at $\varepsilon_c$.}
 The field enters Eq.~\eqref{eq:landau_s} through the shift of the
 argument. To leading order in $\delta\varepsilon=\varepsilon-\varepsilon_c$
 and in $\hfield$,
-$\sdos(\varepsilon+\hfield\mdensity\,|\,0)=\sdos(\varepsilon\,|\,0)+\hfield\mdensity/T_c$
+$\sdos(\varepsilon+\hfield\mdensity\,|\,m=0)=\sdos(\varepsilon\,|\,m=0)+\hfield\mdensity/T_c$
 and $A(\varepsilon+\hfield\mdensity)\,\mdensity^{2}=A_1\delta\varepsilon\,\mdensity^{2}+O(\hfield\mdensity^{3})$,
 and Eqs.~\eqref{eq:landau_s} and~\eqref{eq:landau_expand} give
-$\sdos(\varepsilon;\hfield)=\sdos(\varepsilon\,|\,0)+\sdos_{\rm sing}(\delta\varepsilon;\hfield)$
+$\sdos(\varepsilon;\hfield)=\sdos(\varepsilon\,|\,m=0)+\sdos_{\rm sing}(\delta\varepsilon;\hfield)$
 with
 \begin{equation}\label{eq:landau_sing}
   \sdos_{\rm sing}(\delta\varepsilon;\hfield)
   =\max_{\mdensity}\Big[\frac{\hfield\mdensity}{T_c}
   -A_1\,\delta\varepsilon\,\mdensity^{2}-B\,\mdensity^{4}\Big] .
 \end{equation}
-Since $\sdos(\varepsilon\,|\,0)$ is analytic, the singularities of $\sdos$
+Since $\sdos(\varepsilon\,|\,m=0)$ is analytic, the singularities of $\sdos$
 are those of $\sdos_{\rm sing}$, the gain in the level count from the
 choice of a family of non-zero density. It is a homogeneous function: with
 $\mdensity=\lambda^{1/2}\mdensity'$,
