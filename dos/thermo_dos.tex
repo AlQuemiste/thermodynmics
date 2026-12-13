@@ -2848,25 +2848,16 @@ broken symmetry: Fermi and non-Fermi liquids, and glasses.
 \emph{phase} is a connected region of the $(\hfield,T)$ plane
 in which the thermodynamic potential $\omega$ is analytic:
 the thermal energy lies on a \emph{regular} stretch of the graph of $\sdos$
-(Section~\ref{sec:forms_regular}), and the maximiser of
-Eq.~\eqref{eq:filt_smax} does not change. Two phases are distinguished by
-properties of the level count, none of which refers to a symmetry:
-\begin{enumerate}[label=(\roman*),itemsep=0pt]
-\item the families that attain the maximum of Eq.~\eqref{eq:filt_smax} at
-  the thermal energy: a single family, a finite number (coexistence), or a number
-  exponential in the size (a glass, Section~\ref{sec:frustration});
-\item residual entropy: the value $\sdos_0$ of $\sdos$ at the lower edge;
-\item the form of $\sdos$ above the lower edge $\varepsilon_0$: the exponent $\sigma$ of a
-  gapless phase, or a gap;
-\item the slope of $\sdos$ at the lower edge, infinite or finite (the
-  temperature $T_K$ of Section~\ref{sec:frustration}).
-\end{enumerate}
-An order parameter exists in case~(i) if a field coupled to \emph{local}
-operators\footnote{A \emph{local} operator acts on the degrees of freedom
-within a bounded region; the magnetisation $\sum_ix_i$ is a sum of local
-operators.} distinguishes the families, $\mdensity_k \neq \mdensity_{k'} $ or
+(Section~\ref{sec:forms_regular}), and the maximiser of Eq.~\eqref{eq:filt_smax} does not change.
+
+Two phases are distinguished by the maximising families of
+Eq.~\eqref{eq:filt_smax} at the thermal energy (one, a finite number or
+exponentially many), by the residual entropy $\sdos_0$, and by the form of
+$\sdos$ above the lower edge, its exponent $\sigma$ or a gap, and its slope
+there. An order parameter exists if a field coupled to \emph{local}
+operators distinguishes the maximising families, $\mdensity_k \neq \mdensity_{k'} $ or
 $\partial\sdos_k/\partial\hfield\neq\partial\sdos_{k'}/\partial\hfield$;
-the cases (ii)--(iv) have no such property. The following subsections apply these
+the other properties have none. The following subsections apply these
 criteria to frustrated systems, to disordered systems and to metals with
 and without quasiparticles (Fermi and non-Fermi liquids).
 
@@ -2877,42 +2868,32 @@ Let the operator $\hat A$ conjugate to the field commute with
 $\hat{\mathcal H}$ (a classical model, or a conserved total moment).
 Every level then has a definite density $\mdensity_a=A_{aa}/V$, and the field
 shifts it to $\enrg_a-V\hfield\mdensity_a$ (Eq.~\eqref{eq:filt_HF}). The
-levels of equal density form a family in the sense of
+levels of equal density $\mdensity$ form a family in the sense of
 Section~\ref{sec:large_second}, with the density as a continuous label. Let
 $\sdos(\varepsilon\,|\,\mdensity)$ be the level count of this family at
-$\hfield=0$: the logarithm per unit volume of the number of levels with
-density in $[\mdensity,\mdensity+d\mdensity)$ and energy up to
-$V\varepsilon$, for $d\mdensity\to0$ taken after the limit $V\to\infty$.
-The field acts on the family as a shift of the argument of its count: a
-level of density $\mdensity$ lies below $V\varepsilon$ at the field
-$\hfield$ if and only if it lies below $V(\varepsilon+\hfield\mdensity)$ at
-$\hfield=0$, so that the count of the family at the field $\hfield$ is
-$\sdos(\varepsilon+\hfield\mdensity\,|\,\mdensity)$. Eq.~\eqref{eq:filt_smax}
-therefore gives
+$\hfield=0$. The field shifts every level of the family by
+$-V\hfield\mdensity$, so that its count at the field $\hfield$ is
+$\sdos(\varepsilon+\hfield\mdensity\,|\,\mdensity)$, and
+Eq.~\eqref{eq:filt_smax} gives
 \begin{equation}\label{eq:landau_s}
   \sdos(\varepsilon;\hfield)=\max_{\mdensity}\,\sdos(\varepsilon+\hfield\mdensity\,|\,\mdensity) ,
 \end{equation}
-which is Eq.~\eqref{eq:filt_compete} with a continuous label, exact
-rather than to first order in the field. Two facts are implicit in
-Eq.~\eqref{eq:landau_s}. A parameter of the Hamiltonian neither creates nor
-destroys levels, their number being the dimension of the space of states:
-it displaces them (Eq.~\eqref{eq:filt_gA}). And since $\hat A$ commutes
-with $\hat{\mathcal H}$, the field does not transfer levels between the
-families either: every level keeps its density $\mdensity_a$ and moves at
-the constant rate $-V\mdensity_a$ (Eq.~\eqref{eq:filt_HF}). If $\hat A$
-does not commute with $\hat{\mathcal H}$, the density $\mdensity_a(\hfield)$
-of a level changes with the field, levels pass between the families, and
-the shift of the argument holds to first order in $\hfield$ only, as in
-Eq.~\eqref{eq:filt_compete}. The dependence of $\sdos$ on the field, and
-with it every singularity in $\hfield$ and in $T$, lies in the choice of
+which is Eq.~\eqref{eq:filt_compete} with a continuous label.
+The dependence of $\sdos$ on the field,
+and with it every singularity in $\hfield$ and in $T$, lies in the choice of
 the maximising family.
 
 \paragraph{Landau's postulate.} Landau's theory~\cite{LandauLifshitz5}
-postulates a free energy that is an analytic function of the order
-parameter near the transition. In the present terms the postulate concerns
-the level count at fixed order parameter: near $(\varepsilon_c,\mdensity=0)$
-the function $\sdos(\varepsilon\,|\,\mdensity)$ is analytic in both
-arguments and even in $\mdensity$,
+postulates a phenomenological free energy that is an \emph{analytic} function
+of the order parameter near the transition. In the present terms the postulate is
+re-interpreted as a phenomenological form of the level count at fixed
+order parameter, assumed and not derived from a Hamiltonian.
+The count $\sdos(\varepsilon;\hfield)$ has no argument $\mdensity$; it is
+written in terms of $\mdensity$ through Eq.~\eqref{eq:landau_s}, as the
+maximum over the counts of the families labelled by $\mdensity$, and the
+postulate is on these. Suppose, for the sake of demonstration, that near
+$(\varepsilon_c,\mdensity=0)$ the function $\sdos(\varepsilon\,|\,\mdensity)$
+is analytic in both arguments and even in $\mdensity$,
 \begin{equation}\label{eq:landau_expand}
   \sdos(\varepsilon\,|\,\mdensity)=\sdos(\varepsilon\,|\,m=0)-A(\varepsilon)\,\mdensity^{2}
   -B\,\mdensity^{4}+O(\mdensity^{6}) ,\qquad B>0 ,
@@ -2920,30 +2901,44 @@ arguments and even in $\mdensity$,
 with $A$ changing sign at an energy $\varepsilon_c$,
 $A(\varepsilon)\simeq A_1\,(\varepsilon-\varepsilon_c)$, $A_1>0$
 (Fig.~\ref{fig:landau}). Each term has a meaning in the spectrum. The
-count $\sdos(\varepsilon\,|\,m=0)$ is that of the family of zero density,
-analytic and concave in $\varepsilon$; let $1/T_c$ be its slope at
-$\varepsilon_c$. The coefficient $A(\varepsilon)$ ranks the families: for
-$A>0$ the levels below $V\varepsilon$ are most numerous at $\mdensity=0$, for
-$A<0$ at $\mdensity\neq0$, so that the family of zero density has the most
-levels above $\varepsilon_c$ and loses this rank below it. The coefficient
-$B>0$ bounds the density of the most numerous family. For fixed
-$\mdensity\neq0$ the graph of $\sdos(\varepsilon\,|\,\mdensity)$ lies below
-that of $\sdos(\varepsilon\,|\,m=0)$ above the energy
-$\varepsilon_c-B\mdensity^{2}/A_1$ and above it below this energy, and
-$\sdos(\varepsilon;h=0)$ is the upper envelope of all these graphs.
+count $\sdos(\varepsilon\,|\,m=0)$ is that of the family of $\mdensity = 0$ density,
+analytic and concave in $\varepsilon$; let $1/T_c$ be its slope at $\varepsilon_c$.
+At $\hfield=0$, Eq.~\eqref{eq:landau_s} is the maximum of
+Eq.~\eqref{eq:landau_expand} over $\mdensity$. For $\varepsilon>\varepsilon_c$,
+where $A>0$, every term after the first is negative for $\mdensity\neq0$:
+the maximum is at $\mdensity=0$, and $\sdos(\varepsilon;0)=\sdos(\varepsilon\,|\,0)$.
+For $\varepsilon<\varepsilon_c$, where $A<0$, the stationarity condition
+$-2A\mdensity-4B\mdensity^{3}=0$ has the roots
+$\mdensity_\pm=\pm\sqrt{-A(\varepsilon)/2B}$, at which
+\[
+  \sdos(\varepsilon\,|\,\mdensity_\pm)
+  =\sdos(\varepsilon\,|\,0)+\frac{A(\varepsilon)^{2}}{4B}
+  >\sdos(\varepsilon\,|\,0) :
+\]
+the two families $\mdensity_\pm$ have the same count, by the evenness, and
+are the maximisers, $\sdos(\varepsilon;0)=\sdos(\varepsilon\,|\,0)+A^{2}/4B$.
+The ranks are exchanged at $\varepsilon_c$: above it the family of zero
+density has the most levels, below it the pair $\mdensity_\pm$. The graph
+of $\sdos(\varepsilon;0)$ is the upper envelope of the graphs of the family
+counts (Fig.~\ref{fig:landau}).
 
 \begin{figure}[htbp]
   % the level count at fixed order parameter, Eq. (landau_expand), with
-  % A_1 = B = 1: s(e|0) = 1.2 + 0.6 x - 0.1 x^2 (red, dashed), x = e - e_c;
-  % s(e|m) = s(e|0) - x m^2 - m^4 for m = 0.5 and 0.75 (grey); the envelope
-  % max_m s(e|m) = s(e|0) + x^2/4 for x < 0 (blue), tangent to the graph of
-  % the family m at x = -2 m^2, and equal to s(e|0) for x > 0
+  % A_1 = B = 1: s(e|0) = 1.2 + 0.6 x - 0.2 x^2 (red), x = e - e_c;
+  % s(e|m) = s(e|0) - x m^2 - m^4 for m = 0.5 and 0.75 (grey): the pairs
+  % +-m_0(e_1), +-m_0(e_2) that are the maximisers at e_1 = -0.5 and
+  % e_2 = -1.125 (x = -2 m^2); the envelope max_m s(e|m) = s(e|0) + x^2/4
+  % for x < 0 (blue; curvature -0.4 + 0.5 < 0, so that it stays concave),
+  % equal to s(e|0) for x > 0; the tangent of slope 1/T (yellow) touches
+  % the envelope at e_1, slope 0.6 + 0.1 x = 0.55 there; the tangent of
+  % slope 1/T_c = 0.6 (yellow) touches it at e_c
 \centering
 \tikzset{
   ldsgraph/.style={>=Stealth,font=\small,x=2.4cm,y=2.4cm},
   lds/.style={very thick,figblue},
-  zero/.style={very thick,figred,dashed},
-  fam/.style={thin,black!55},
+  zero/.style={thin,figred,dashdotted},
+  fam/.style={thin,black!55,dashdotted},
+  edge/.style={line width=1pt,figyellow},
   guide/.style={thin,dotted,black!60},
   lbl/.style={font=\scriptsize,text=black},
   leader/.style={thin,black!60},
@@ -2953,41 +2948,65 @@ $\sdos(\varepsilon;h=0)$ is the upper envelope of all these graphs.
   \draw[->] (-1.3,-0.1) -- (-1.3,1.8) node[above]{$\sdos$};
   \draw[guide] (0,0) -- (0,1.3);
   \node[lbl,below] at (0,0) {$\varepsilon_c$};
-  % the envelope, drawn first so that the dashed zero-density curve lies on top
-  \draw[lds,domain=-1.25:0,samples=60,smooth] plot (\x,{1.2+0.6*\x-0.1*\x*\x+0.25*\x*\x});
-  \draw[lds,domain=0:0.9,samples=40,smooth] plot (\x,{1.2+0.6*\x-0.1*\x*\x});
+  % the tangents of slope 1/T_c at e_c and of slope 1/T at e_1
+  \draw[edge] (-1.25,0.45) -- (0.9,1.74);
+  \draw[edge] (-1.25,0.5) -- (0.5,1.4625);
+  \draw[guide] (-0.5,0) -- (-0.5,0.9125);
+  \draw[guide] (-1.125,0) -- (-1.125,0.5884);
+  \node[lbl,below] at (-0.5,0) {$\varepsilon_1$};
+  \node[lbl,below] at (-1.125,0) {$\varepsilon_2$};
   % the families of density 0.5 and 0.75
-  \draw[fam,domain=-1.25:0.9,samples=60,smooth] plot (\x,{1.2+0.6*\x-0.1*\x*\x-0.25*\x-0.0625});
-  \draw[fam,domain=-1.25:0.9,samples=60,smooth] plot (\x,{1.2+0.6*\x-0.1*\x*\x-0.5625*\x-0.3164});
+  \draw[fam,domain=-1.25:0.9,samples=60,smooth] plot (\x,{1.2+0.6*\x-0.2*\x*\x-0.25*\x-0.0625});
+  \draw[fam,domain=-1.25:0.9,samples=60,smooth] plot (\x,{1.2+0.6*\x-0.2*\x*\x-0.5625*\x-0.3164});
   % the family of zero density
-  \draw[zero,domain=-1.25:0.9,samples=60,smooth] plot (\x,{1.2+0.6*\x-0.1*\x*\x});
+  \draw[zero,domain=-1.25:0.9,samples=60,smooth] plot (\x,{1.2+0.6*\x-0.2*\x*\x});
+  % the envelope
+  \draw[lds,domain=-1.25:0,samples=60,smooth] plot (\x,{1.2+0.6*\x-0.2*\x*\x+0.25*\x*\x});
+  \draw[lds,domain=0:0.9,samples=40,smooth] plot (\x,{1.2+0.6*\x-0.2*\x*\x});
   % points of contact of the envelope with the two families, x = -2 m^2
-  \fill (-0.5,0.9375) circle (1.4pt);
-  \fill (-1.125,0.7148) circle (1.4pt);
-  \node[lbl,anchor=west] at (0.93,1.66) {$\sdos(\varepsilon\,|\,0)$};
-  \node[lbl,anchor=west] at (0.93,1.37) {$\sdos(\varepsilon\,|\,\mdensity_1)$};
-  \node[lbl,anchor=west] at (0.93,0.84) {$\sdos(\varepsilon\,|\,\mdensity_2)$};
+  \fill (-0.5,0.9125) circle (1.4pt);
+  \fill (-1.125,0.5884) circle (1.4pt);
+  \node[lbl,anchor=west] at (0.93,1.74) {slope $1/T_c$};
+  \node[lbl,anchor=west] at (0.93,1.56) {$\sdos(\varepsilon\,|\,\mdensity=0)$};
+  \node[lbl,anchor=west] at (0.93,1.29) {$\sdos(\varepsilon\,|\,\pm\mdensity_0(\varepsilon_1))$};
+  \node[lbl,anchor=west] at (0.93,0.76) {$\sdos(\varepsilon\,|\,\pm\mdensity_0(\varepsilon_2))$};
   \node[lbl,anchor=south west] (e) at (-1.2,0.95) {$\sdos(\varepsilon;0)$};
-  \draw[leader] (e.south east) -- (-0.8,0.816);
+  \draw[leader] (e.south east) -- (-0.8,0.752);
+  \node[lbl,anchor=north west] (tg) at (0.1,0.55) {slope $1/T$};
+  \draw[leader] (tg.north) -- (0.1,1.243);
 \end{tikzpicture}
 \caption{The level count at fixed order parameter, Eq.~\eqref{eq:landau_expand}
-(schematic). Red, dashed: the family of zero density, $\sdos(\varepsilon\,|\,0)$,
-analytic in $\varepsilon$. Grey: the families of density $\mdensity_1<\mdensity_2$,
-$\sdos(\varepsilon\,|\,\mdensity)=\sdos(\varepsilon\,|\,0)-A(\varepsilon)\mdensity^{2}-B\mdensity^{4}$,
-each below the family of zero density above the energy
-$\varepsilon_c-B\mdensity^{2}/A_1$ and above it below. Blue: the level count
-$\sdos(\varepsilon;0)=\max_\mdensity\sdos(\varepsilon\,|\,\mdensity)$,
+(schematic). Dash-dotted: the counts of single families. Red: the family
+of zero density, $\sdos(\varepsilon\,|\,\mdensity=0)$. Grey: the counts
+$\sdos(\varepsilon\,|\,\mdensity)=\sdos(\varepsilon\,|\,0)-A(\varepsilon)\mdensity^{2}-B\mdensity^{4}$
+of two pairs of families, $\pm\mdensity_0(\varepsilon_1)$ and
+$\pm\mdensity_0(\varepsilon_2)$, $\varepsilon_2<\varepsilon_1<\varepsilon_c$;
+the two families of a pair have the same count, by the evenness, and share
+one curve. Each curve lies below the family of zero density above the
+energy $\varepsilon_c-B\mdensity^{2}/A_1$ and above it below. Blue: the
+level count $\sdos(\varepsilon;0)=\max_\mdensity\sdos(\varepsilon\,|\,\mdensity)$,
 Eq.~\eqref{eq:landau_s}, which coincides with $\sdos(\varepsilon\,|\,0)$ above
-$\varepsilon_c$ and is the envelope of the families of non-zero density below
-it (dots: the points of contact, at $\mdensity^{2}=A_1|\delta\varepsilon|/2B$).
-Its curvature jumps at $\varepsilon_c$.}
+$\varepsilon_c$ and is the envelope of the family counts below it: at
+$\varepsilon_1$ the pair $\pm\mdensity_0(\varepsilon_1)$ is the maximiser,
+at $\varepsilon_2$ the pair $\pm\mdensity_0(\varepsilon_2)$ (dots, at
+$\mdensity_0^{2}=A_1|\delta\varepsilon|/2B$); its curvature jumps at
+$\varepsilon_c$. Yellow: the tangent of slope $1/T_c$ at
+$\varepsilon_c$, and the tangent of slope $1/T$, $T<T_c$, which touches
+$\sdos$ at the thermal energy $\varepsilon_1$: at this temperature the two
+families $\pm\mdensity_0(\varepsilon_1)$ are selected, with equal weights
+at $\hfield=0$; a lower temperature, a steeper tangent, selects a pair of
+larger density.}
 \label{fig:landau}
 \end{figure}
 
 The field enters Eq.~\eqref{eq:landau_s} through the shift of the
 argument. To leading order in $\delta\varepsilon=\varepsilon-\varepsilon_c$
 and in $\hfield$,
-$\sdos(\varepsilon+\hfield\mdensity\,|\,m=0)=\sdos(\varepsilon\,|\,m=0)+\hfield\mdensity/T_c$
+$\sdos(\varepsilon+\hfield\mdensity\,|\,m=0)=\sdos(\varepsilon\,|\,m=0)+\hfield\mdensity/T_c$,
+the first-order Taylor term in $\hfield\mdensity$ with the slope of
+$\sdos(\varepsilon\,|\,0)$ taken at $\varepsilon_c$, where it is $1/T_c$ by
+definition (its value at $\varepsilon$ differs by $O(\delta\varepsilon)$, a
+term of higher order),
 and $A(\varepsilon+\hfield\mdensity)\,\mdensity^{2}=A_1\delta\varepsilon\,\mdensity^{2}+O(\hfield\mdensity^{3})$,
 and Eqs.~\eqref{eq:landau_s} and~\eqref{eq:landau_expand} give
 $\sdos(\varepsilon;\hfield)=\sdos(\varepsilon\,|\,m=0)+\sdos_{\rm sing}(\delta\varepsilon;\hfield)$
@@ -2997,7 +3016,8 @@ with
   =\max_{\mdensity}\Big[\frac{\hfield\mdensity}{T_c}
   -A_1\,\delta\varepsilon\,\mdensity^{2}-B\,\mdensity^{4}\Big] .
 \end{equation}
-Since $\sdos(\varepsilon\,|\,m=0)$ is analytic, the singularities of $\sdos$
+Since $\sdos(\varepsilon\,|\,m=0)$ is analytic in $\varepsilon$ by the
+postulate, the singularities of $\sdos$
 are those of $\sdos_{\rm sing}$, the gain in the level count from the
 choice of a family of non-zero density. It is a homogeneous function: with
 $\mdensity=\lambda^{1/2}\mdensity'$,
@@ -3027,20 +3047,21 @@ well, so that two or more parameters have to be tuned to reach it. For
 $B=0$, with a positive term of order $\mdensity^{6}$, it is the
 \emph{tricritical} point, at which a line of continuous transitions turns
 into a line of discontinuous ones~\cite{LandauLifshitz5}.}).
-The failure of Landau theory at a critical point is hence rooted in the
-non-analyticity of a level count.
+This is not a failure of the theory on its own terms: the exponents
+$(2,\tfrac32)$ are a feature of it, the consequence of the postulated
+analyticity. What fails at such a critical point is the postulate: the
+level count at fixed order parameter of the actual system is not analytic
+at $(\varepsilon_c,\mdensity=0)$.
 
-\paragraph{Symmetry and its spontaneous breaking.} A symmetry enters the
-argument only through the evenness of the count. If a unitary operator
+\paragraph{Symmetry and its spontaneous breaking.} If a unitary operator
 $\hat U$ commutes with $\hat{\mathcal H}$ at $\hfield=0$ and reverses the
 conjugate operator, $\hat U\hat A\hat U^{\dagger}=-\hat A$, it maps every
 level of density $\mdensity$ onto a level of the same energy and of
 density $-\mdensity$:
 $\sdos(\varepsilon\,|\,-\mdensity)=\sdos(\varepsilon\,|\,\mdensity)$ and, by
-Eq.~\eqref{eq:landau_s}, $\sdos(\varepsilon;-\hfield)=\sdos(\varepsilon;\hfield)$.
-This is the simplest case: a scalar order parameter, which the symmetry
-can only reverse, and a group of two elements. The label of a family may
-instead be a vector with $n$ components,
+Eq.~\eqref{eq:landau_s}, $\sdos(\varepsilon;-\hfield)=\sdos(\varepsilon;\hfield)$.\footnote{
+This is the simplest case: a scalar order parameter, and a group of two elements.
+The label of a family may instead be a vector with $n$ components,
 $\boldsymbol{\mdensity}=(\mdensity_1,\dots,\mdensity_n)$, or a complex
 number, as the order parameter $\psi$ of a superfluid or a superconductor,
 and the group a continuous one: the rotations of the $n$ components, or
@@ -3051,77 +3072,59 @@ Eq.~\eqref{eq:landau_expand} holds with $\mdensity^{2}$ replaced by the
 invariant, the maximisers below $\varepsilon_c$ form a continuous manifold
 of degenerate families, the sphere $|\boldsymbol{\mdensity}|=\mdensity_0$
 or the circle $|\psi|=\psi_0$ of all phases, in the place of the pair
-$\pm\mdensity_0$, and the argument below is unchanged: the field selects
-one point of the manifold, and the equilibrium state at zero field is the
+$\pm\mdensity_0$. The argument remains unchanged: the field selects one
+point of the manifold, and the equilibrium state at zero field is the
 mixture over it. The difference from the discrete case lies in the
 excitations of the ordered phase: the slow spatial variations of the label
 along the manifold cost an energy that vanishes with their wavevector, the
-gapless Goldstone modes, whose level count is treated in the supplement.
-A count that is even without a symmetry has the same consequences, which
-are two.
-\begin{enumerate}[label=(\roman*),itemsep=0pt]
-\item \emph{Singular point in the energy.} At $\hfield=0$ the density
-  $\mdensity=0$ is a stationary point of the bracket of
-  Eq.~\eqref{eq:landau_sing} at every energy. The maximiser therefore
-  cannot move away from zero \emph{analytically}: it is $\mdensity=0$ as
-  long as $A(\varepsilon)>0$, i.e.\ $\varepsilon>\varepsilon_c$, and the
-  pair $\pm\mdensity_0(\varepsilon)$,
-  $\mdensity_0=(A_1|\delta\varepsilon|/2B)^{1/2}$, where $A(\varepsilon)<0$,
-  i.e.\ $\varepsilon<\varepsilon_c$. The change of the maximiser at
-  $\varepsilon_c$ is the non-analytic point of $\sdos(\varepsilon;\hfield=0)$
-  found above. Evenness alone does not produce it: if $A>0$ at all
-  energies, every term of Eq.~\eqref{eq:landau_expand} after the first is
-  negative for $\mdensity\neq0$, the maximiser of Eq.~\eqref{eq:landau_s}
-  at $\hfield=0$ is $\mdensity=0$ at every energy, and
-  $\sdos(\varepsilon;0)=\sdos(\varepsilon\,|\,0)$ is analytic by the
-  postulate. Conversely, at $\hfield\neq0$ the term linear in $\mdensity$
-  removes the stationary point at zero, and the maximiser is unique and
-  analytic in $\delta\varepsilon$: it is a root of the stationarity
-  condition $\hfield/T_c-2A_1\delta\varepsilon\,\mdensity-4B\mdensity^{3}=0$
-  at which the second derivative of the bracket,
-  $-2A_1\delta\varepsilon-12B\mdensity^{2}$, is strictly negative, hence a
-  simple root and, by the implicit-function theorem
-  (Appendix~\ref{sec:tools_power}), an analytic function of
-  $(\delta\varepsilon,\hfield)$; and of two local maxima of opposite
-  signs the bracket is larger at the one with $\hfield\mdensity>0$, by
-  $2|\hfield\mdensity|/T_c$ at least, so that the global maximiser never
-  passes from the one to the other. Hence $\sdos(\varepsilon;\hfield)$ has
-  no singular point for $\hfield\neq0$.
-\item \emph{Kink in the parameter.} For $\varepsilon<\varepsilon_c$ the
-  levels below $V\varepsilon$ belong, up to an exponentially small fraction,
-  to the two families $\pm\mdensity_0$, in equal numbers
-  (Section~\ref{sec:large_second}). A conjugate field shifts their energies in
-  opposite directions, and Eq.~\eqref{eq:landau_s} gives, to first order
-  in $\hfield$ and with $1/T$ the slope of $\sdos$ at $\varepsilon$,
-  \[
-    \sdos(\varepsilon;\hfield)
-    =\max_{\pm}\,\sdos(\varepsilon\pm\hfield\mdensity_0\,|\,\pm\mdensity_0)
-    =\sdos(\varepsilon;0)+\frac{\mdensity_0\,|\hfield|}{T} ,
-  \]
-  which is Eq.~\eqref{eq:filt_kink} with
-  $\mdensity_{\rm s}=\mdensity_0(\varepsilon_*)$.
-\end{enumerate}
+gapless Goldstone modes.}
+This property of the level count has two consequences, whether it is due to a
+symmetry or not.
+At $\hfield=0$ the density
+$\mdensity=0$ is a stationary point of the bracket of
+Eq.~\eqref{eq:landau_sing} at every energy. The maximiser therefore
+cannot move away from zero \emph{analytically}: it is $\mdensity=0$ as
+long as $A(\varepsilon)>0$, i.e.\ $\varepsilon>\varepsilon_c$, and the
+pair $\pm\mdensity_0(\varepsilon)$,
+$\mdensity_0=(A_1|\delta\varepsilon|/2B)^{1/2}$, where $A(\varepsilon)<0$,
+i.e.\ $\varepsilon<\varepsilon_c$. The change of the maximiser at
+$\varepsilon_c$ is the non-analytic point of $\sdos(\varepsilon;\hfield=0)$
+found above. Evenness alone does not produce it: if $A>0$ at all
+energies, every term of Eq.~\eqref{eq:landau_expand} after the first is
+negative for $\mdensity\neq0$, the maximiser of Eq.~\eqref{eq:landau_s}
+at $\hfield=0$ is $\mdensity=0$ at every energy, and
+$\sdos(\varepsilon;0)=\sdos(\varepsilon\,|\,\mdensity=0)$ is analytic by the
+postulate. Conversely, at $\hfield\neq0$ the term linear in $\mdensity$
+removes the stationary point at $\mdensity = 0$, and the maximiser is unique and
+analytic in $\delta\varepsilon$: it is a root of the stationarity
+condition $\hfield/T_c-2A_1\delta\varepsilon\,\mdensity-4B\mdensity^{3}=0$
+at which the second derivative of the bracket,
+$-2A_1\delta\varepsilon-12B\mdensity^{2}$, is strictly negative, hence a
+simple root and, by the implicit-function theorem
+(Appendix~\ref{sec:tools_power}), an analytic function of
+$(\delta\varepsilon,\hfield)$; and of two local maxima of opposite
+signs the bracket is larger at the one with $\hfield\mdensity>0$, by
+$2|\hfield\mdensity|/T_c$ at least, so that the global maximiser never
+passes from the one to the other. Hence $\sdos(\varepsilon;\hfield)$ has
+no singular point for $\hfield\neq0$.
+
+For $\varepsilon<\varepsilon_c$ the
+levels below $V\varepsilon$ belong, up to an exponentially small fraction,
+to the two families $\pm\mdensity_0$, in equal numbers
+(Section~\ref{sec:large_second}). A conjugate field shifts their energies in
+opposite directions, and Eq.~\eqref{eq:landau_s} gives, to first order
+in $\hfield$ and with $1/T$ the slope of $\sdos$ at $\varepsilon$,
+\[
+  \sdos(\varepsilon;\hfield)
+  =\max_{\pm}\,\sdos(\varepsilon\pm\hfield\mdensity_0\,|\,\pm\mdensity_0)
+  =\sdos(\varepsilon;0)+\frac{\mdensity_0\,|\hfield|}{T} ,
+\]
+which is Eq.~\eqref{eq:filt_kink} with
+$\mdensity_{\rm s}=\mdensity_0(\varepsilon_*)$.
+
 The symmetry is broken \emph{spontaneously} below $\varepsilon_c$: the
 Hamiltonian and its level count remain even, the maximisers of the count
-are not, and an infinitesimal field selects one of them. The two
-consequences are two aspects of this one change of the maximiser. In the
-thermodynamics the broken symmetry is the kink~(ii): for $T<T_c$ and
-$\hfield\to0^{\pm}$ the density is $\pm\mdensity_{\rm s}(T)\neq0$, although
-the Hamiltonian at $\hfield=0$ is symmetric. The singular point~(i) is the
-onset of the kink at $\varepsilon_c$, where $\mdensity_{\rm s}$ vanishes;
-it is observed at $\hfield=0$, in the energy and the heat capacity, whereas
-the kink requires the field. The selection by the field is a matter of the
-order of two limits. At $\hfield=0$ the equilibrium state is the mixture of
-the two families with equal weights, and the density is zero. At
-$\hfield>0$ the levels of the two families below $V\varepsilon$ number
-$e^{V\sdos(\varepsilon\pm\hfield\mdensity_0\,|\,\pm\mdensity_0)}$, in the
-ratio $e^{2V\hfield\mdensity_0/T}$ to first order in $\hfield$
-(consequence~(ii) of Section~\ref{sec:large_second}). For any fixed
-$\hfield>0$ this ratio diverges with $V$, and the family $+\mdensity_0$
-alone remains in the limit $V\to\infty$; the limit $\hfield\to0^{+}$ taken
-afterwards leaves its density $\mdensity_0$, whereas $\hfield\to0$ at a
-finite size restores the mixture. The spontaneous density is the value in
-the limits $V\to\infty$ and then $\hfield\to0^{\pm}$, in this order.
+are not, and an infinitesimal field selects one of them.
 
 \paragraph{Landau's functional.} The thermodynamic potential follows from
 Eq.~\eqref{eq:landau_s} by Eq.~\eqref{eq:filt_legendre}. With
@@ -3140,15 +3143,8 @@ and $T$ wherever $\sdos(\varepsilon\,|\,\mdensity)$ is analytic and strictly
 concave in $\varepsilon$ at the minimiser: the analyticity of Landau's
 functional is that of the level count at fixed label, and the singularities
 of $\omega$ lie in the minimisation over $\mdensity$, as those of $\sdos$
-lie in the maximisation of Eq.~\eqref{eq:landau_s}.\footnote{%
-In the mean-field Ising model (Appendix~\ref{sec:ex_mf}) all levels of density $\mdensity$ have the energy
-$-\tfrac12J_0\mdensity^{2}$, so that
-$\sdos(\varepsilon\,|\,\mdensity)=\ln2-\mathcal S(\mdensity)$ for
-$\varepsilon\ge-\tfrac12J_0\mdensity^{2}$, and Eq.~\eqref{eq:landau_L} gives
-the Bragg--Williams functional
-$\mathcal L=-\tfrac12J_0\mdensity^{2}-T[\ln2-\mathcal S(\mdensity)]$.}
-\paragraph{Beyond Landau theory.} Landau theory thus rests on two
-properties of the level count: the maximising families carry the label of a
+lie in the maximisation of Eq.~\eqref{eq:landau_s}.
+Landau theory thus rests on two properties of the level count: the maximising families carry the label of a
 \emph{local} order parameter, and the count at fixed label is analytic in it. Each
 situation beyond the theory is the failure of one of them, or a form of
 $\sdos$ that the theory does not consider (Table~\ref{tab:beyond}).
@@ -3203,10 +3199,11 @@ the size.
 \begin{figure}[htbp]
 \centering
 \tikzset{
-  ldsgraph/.style={>=Stealth,font=\small,x=1.6cm,y=1.6cm},
+  ldsgraph/.style={>=Stealth,font=\small,x=1.35cm,y=1.6cm},
   lds/.style={very thick,figblue},
   edge/.style={line width=1pt,figyellow},
-  fam/.style={thin,black!55},
+  fam/.style={thin,black!55,dashdotted},
+  lvl/.style={thin,black},
   guide/.style={thin,dotted,black!60},
   lbl/.style={font=\scriptsize,text=black},
   leader/.style={thin,black!60},
@@ -3214,17 +3211,20 @@ the size.
 \begin{tikzpicture}[ldsgraph]
   % panel (a): three competing orders, the lowest level of the family k at
   % delta_k = 0, 0.5, 0.9; counts 0.55 sqrt(x), 0.95 sqrt(x - 0.5),
-  % 0.75 sqrt(x - 0.9); the maximum changes from family 1 to family 2 at
-  % x = 0.752, the crossing of the two counts
+  % 0.75 sqrt(x - 0.9); the counts 1 and 2 cross at x = 0.752, and the
+  % concave s follows the count 1 up to x = 0.252, the common tangent of
+  % slope 0.548 up to x = 1.252 and the count 2 above (as in fig:frustration)
   \node[font=\normalsize] at (-0.55,1.55) {(a)};
   \draw[->] (-0.15,0) -- (2.5,0) node[below left]{$\delta\varepsilon$};
   \draw[->] (0,-0.1) -- (0,1.5) node[above]{$\sdos$};
   \draw[fam,variable=\t,domain=0:1.5,samples=40,smooth] plot ({\t*\t},{0.55*\t});
   \draw[fam,variable=\t,domain=0:1.3416,samples=40,smooth] plot ({0.5+\t*\t},{0.95*\t});
   \draw[fam,variable=\t,domain=0:1.1832,samples=40,smooth] plot ({0.9+\t*\t},{0.75*\t});
-  \draw[lds,variable=\t,domain=0:0.8672,samples=40,smooth] plot ({\t*\t},{0.55*\t});
-  \draw[lds,variable=\t,domain=0.502:1.3416,samples=40,smooth] plot ({0.5+\t*\t},{0.95*\t});
-  \fill (0.752,0.477) circle (1.4pt);
+  \draw[lds,variable=\t,domain=0:0.502,samples=40,smooth] plot ({\t*\t},{0.55*\t});
+  \draw[lds] (0.252,0.276) -- (1.252,0.824);
+  \draw[lds,variable=\t,domain=0.8672:1.3416,samples=40,smooth] plot ({0.5+\t*\t},{0.95*\t});
+  \fill (0.252,0.276) circle (1.4pt);
+  \fill (1.252,0.824) circle (1.4pt);
   \node[lbl,below] at (0.5,0) {$\delta_2$};
   \node[lbl,below] at (0.9,0) {$\delta_3$};
   \node[lbl,anchor=north west] (s1) at (1.45,0.5) {$\sdos_1$};
@@ -3233,8 +3233,20 @@ the size.
   \draw[leader] (s3.north) -- (2.1,0.82);
   \node[lbl,anchor=south east] (s2) at (1.1,1.2) {$\sdos_2$};
   \draw[leader] (s2.east) -- (1.35,0.876);
-  \node[lbl,anchor=south west] (mx) at (0.1,0.95) {$\max_k\sdos_k$};
-  \draw[leader] (mx.south) -- (0.752,0.477);
+  \node[lbl,anchor=south west] (mx) at (0.1,0.95) {$\sdos$};
+  \draw[leader] (mx.south) -- (0.75,0.549);
+  % the spectrum: the levels of the three families in three columns, the
+  % lowest level of the family k at delta_k, the spacing decreasing upwards
+  \draw[->] (2.75,-0.05) -- (2.75,1.5) node[above]{$\delta\varepsilon$};
+  \foreach \y in {0,0.2,0.33,0.43,0.51,0.58,0.64,0.69,0.74,0.78,0.82,0.86,0.89,0.92,0.95,0.98,1.0,1.02,1.04}
+    \draw[lvl] (2.82,\y) -- (2.96,\y);
+  \foreach \y in {0.5,0.62,0.7,0.76,0.81,0.85,0.88,0.91,0.94,0.96,0.98,1.0,1.02,1.04,1.06,1.08,1.1,1.12,1.14,1.16,1.18,1.2}
+    \draw[lvl] (3.02,\y) -- (3.16,\y);
+  \foreach \y in {0.9,1.05,1.15,1.22,1.28,1.33,1.37,1.4,1.43}
+    \draw[lvl] (3.22,\y) -- (3.36,\y);
+  \node[lbl,below] at (2.89,-0.02) {$1$};
+  \node[lbl,below] at (3.09,-0.02) {$2$};
+  \node[lbl,below] at (3.29,-0.02) {$3$};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
   % panel (b): exponentially many families, the lowest level of a family
@@ -3252,6 +3264,13 @@ the size.
   \draw[leader] (env.east) -- (1.3,1.233);
   \node[lbl,anchor=north west,align=left,fill=white,inner sep=1pt] (one) at (1.3,0.45) {$\sdos_{\rm in}$,\\ one family};
   \draw[leader] (one.west) -- (1.25,0.585);
+  % the spectrum: exponentially many families, their lowest levels spread
+  % over delta, a few levels above each
+  \draw[->] (2.75,-0.05) -- (2.75,1.5) node[above]{$\delta\varepsilon$};
+  \foreach \d/\xx in {0/2.82,0.06/2.88,0.11/2.94,0.17/3.0,0.24/3.06,0.32/3.12,0.41/3.18,0.52/3.24,0.65/3.30,0.8/3.36}
+    \foreach \u in {0,0.14,0.24,0.32,0.39,0.45,0.5,0.54,0.58}
+      \draw[lvl] (\xx,\d+\u) -- (\xx+0.05,\d+\u);
+  \node[lbl,below] at (3.1,-0.02) {$e^{V\Sigma}$ families};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
   % panel (c): exponentially many ground states, gap above them
@@ -3266,18 +3285,30 @@ the size.
   \draw[lds] (0,0.5) -- ({2.3*0.0001},{0.5+2.84*0.00023*ln(1+0.3/0.00023)});
   \fill (0,0.5) circle (1.4pt);
   \node[lbl,left] at (0,0.5) {$\sdos_0$};
-  \node[lbl,anchor=west,align=left] at (0.75,0.55) {vertical tangent at $\sdos_0$:\\ activated, gap $\Delta$};
+  \node[lbl,anchor=west,align=left] at (0.75,0.55) {vertical tangent\\ at $\sdos_0$: gap $\Delta$};
   \draw[leader] (0.75,0.55) -- (0.05,0.6);
+  % the spectrum: d_0 degenerate ground states, a gap Delta, the levels of
+  % the two-level systems at multiples of Delta
+  \draw[->] (2.75,-0.05) -- (2.75,1.5) node[above]{$\delta\varepsilon$};
+  \draw[lvl,line width=1.6pt] (2.9,0) -- (3.2,0);
+  \draw[lvl,line width=1pt] (2.9,0.45) -- (3.2,0.45);
+  \draw[lvl,line width=1.3pt] (2.9,0.9) -- (3.2,0.9);
+  \draw[lvl,line width=1.6pt] (2.9,1.35) -- (3.2,1.35);
+  \draw[<->,thin] (3.3,0) -- (3.3,0.45);
+  \node[lbl,right] at (3.3,0.225) {$\Delta$};
+  \node[lbl,below] at (3.05,-0.02) {$d_0$};
 \end{tikzpicture}
-\caption{The \lnN{} above the ground state in the three cases of this
+\caption{The level count above the ground state in the three cases of this
 section (schematic).
 (a)~A finite number of competing orders: the counts $\sdos_k$ of the
-families (grey; the lowest level of the family $k$ lies at $\delta_k$,
-$\delta_1=0$) and $\sdos=\max_k\sdos_k$ (blue), which follows the family
-with the most levels at each energy. Where two counts cross (dot) the
-maximiser changes: a transition (Fig.~\ref{fig:frustration}).
+families (dash-dotted; the lowest level of the family $k$ lies at
+$\delta_k$, $\delta_1=0$) and $\sdos$ (blue), which follows the family with
+the most levels at each energy, Eq.~\eqref{eq:filt_compete}, and is linear
+between the two points of contact of the common tangent (dots), where the
+two orders coexist and the maximiser changes: a transition
+(Fig.~\ref{fig:frustration}).
 (b)~Exponentially many competing states: the counts of single families
-(grey), each $\sdos_{\rm in}$ above its lowest level, and
+(dash-dotted), each $\sdos_{\rm in}$ above its lowest level, and
 $\sdos=\max_\delta[\Sigma(\delta)+\sdos_{\rm in}(\delta\varepsilon-\delta)]$
 (blue), Eq.~\eqref{eq:filt_complexity}, which exceeds every single family
 by the configurational entropy $\Sigma$.
@@ -3285,7 +3316,13 @@ by the configurational entropy $\Sigma$.
 the residual entropy $\sdos_0$ and rises with a logarithmically divergent
 slope (yellow; drawn with an enlarged prefactor),
 $\sdos-\sdos_0\propto-x\ln x$ with $x\propto\delta\varepsilon/\Delta$, which
-gives the activated law~\eqref{eq:filt_gap}.}
+gives the activated law~\eqref{eq:filt_gap}. Right of each panel, the
+spectrum that gives the count (schematic), the levels of a family in a
+column: (a)~three families with their lowest levels at $0$, $\delta_2$ and
+$\delta_3$, the family~$2$ with the densest levels; (b)~exponentially many
+families, their lowest levels spread in $\delta$; (c)~$d_0$ degenerate
+ground states, a gap $\Delta$, and the levels of the two-level systems at
+multiples of $\Delta$ with growing degeneracy.}
 \label{fig:frustration_cases}
 \end{figure}
 
@@ -3307,7 +3344,7 @@ The levels at the thermal energy are, up to an exponentially small fraction, tho
 there being $1/T$, the order parameter conjugate to $\hfield_k$,
 $T\,\partial\sdos/\partial\hfield_k|_{\varepsilon_*}$
 (Eq.~\eqref{eq:filt_gibbs}), is $\mdensity_k$ if the family $k$ is the
-maximiser and zero if it is not.
+maximiser and zero if the family $k$ is not the maximiser.
 A transition between two orders is a change of the maximiser at the thermal energy.
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \emph{Selection by the level count.} Let the ground states of the $K$
@@ -3406,7 +3443,7 @@ A transition between two orders is a change of the maximiser at the thermal ener
   \node[lbl,anchor=north west] (up) at (1.75,0.95) {$\mathcal A_2(\delta\varepsilon-\delta_2)^{\sigma}$};
   \draw[leader] (up.north west) -- (1.72,1.03);
 \end{tikzpicture}
-\caption{The \lnN{} of two competing orders, Eq.~\eqref{eq:filt_twoforms}
+\caption{The level count of two competing orders, Eq.~\eqref{eq:filt_twoforms}
 (blue): the levels of the family that contains the ground state below
 $\varepsilon_-$, the more numerous levels of the family whose lowest level
 lies higher by $\delta_2$ above $\varepsilon_+$ (dotted: their count
@@ -3449,8 +3486,9 @@ exponentially small fraction of the families whose lowest level lies at
 $\delta$ have the same level count $\sdos_{\rm in}(\delta\varepsilon-\delta)$
 above it.\footnote{The count $\sdos_{\rm in}$ is the count $\sdos_k$ of a
 single family (Section~\ref{sec:large_second}) and may be discontinuous or
-non-concave, as may $\Sigma$; no concavity is used below until it is
-stated. Families at the same $\delta$ with a different count form groups
+non-concave, as may $\Sigma$; nothing below assumes the continuity, the
+differentiability or the concavity of either. Families at the same
+$\delta$ with a different count form groups
 of their own, with their own $\Sigma$, over which the maximum of
 Eq.~\eqref{eq:filt_complexity} then also runs; one group suffices for the
 argument.} The sum of the counts of the families is then a sum over
@@ -3462,39 +3500,47 @@ Eq.~\eqref{eq:filt_laplace_log}:
   \big[\Sigma(\delta)+\sdos_{\rm in}(\delta\varepsilon-\delta)\big] ,
 \end{equation}
 the count of the families added to the count of the levels within a
-family. Where $\Sigma$ and $\sdos_{\rm in}$ are twice differentiable at a
-maximiser $\delta_*$ above $\delta_{\min}$, the slopes of $\Sigma$ and of
-$\sdos_{\rm in}$ equal that of $\sdos$, which is $1/T$ at the thermal energy
-(Eq.~\eqref{eq:filt_stat}), and the inverse curvatures add
-(Eq.~\eqref{eq:filt_curvmain}):
-\begin{equation}\label{eq:filt_cadd}
-  \frac{1}{\sdos_{\varepsilon\varepsilon}}
-  =\frac{1}{\Sigma''}+\frac{1}{\sdos_{\rm in}''} ,
-  \qquad\text{i.e.}\qquad
-  c_\mu=c_\Sigma+c_{\rm in} ,\qquad
-  c_\Sigma:=-\frac{1}{T^{2}\,\Sigma''(\delta_*)} ,\quad
-  c_{\rm in}:=-\frac{1}{T^{2}\,\sdos_{\rm in}''} :
-\end{equation}
-the heat capacity is that of the levels within a family plus that of the
-redistribution of the weight among the families. Two cases follow.
+family. Let $\delta_*(\delta\varepsilon)$ be a maximiser. The levels below
+$V\varepsilon$ belong, up to an exponentially small fraction, to the
+$e^{V\Sigma(\delta_*)}$ families whose lowest level lies at $\delta_*$
+(consequence~(ii) of Section~\ref{sec:large_second}, applied to the groups),
+and $\sdos$ exceeds the count $\sdos_{\rm in}(\delta\varepsilon-\delta_*)$ of
+each of them by $\Sigma(\delta_*)$: the entropy per unit volume at the
+thermal energy is $\Sigma(\delta_*)+\sdos_{\rm in}$, the configurational
+entropy added to the entropy within a family. Two cases follow, by the
+position of the maximiser.
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \emph{Maximiser above the edge.} If $\Sigma(\delta_*)>0$, the
   equilibrium state is the mixture of $e^{V\Sigma(\delta_*)}$ families with
   the weight $e^{-V\Sigma(\delta_*)}$ each: no finite set of families
-  carries a non-vanishing weight, and the entropy per unit volume is
-  $\Sigma(\delta_*)+\sdos_{\rm in}$.
-\item \emph{Maximiser at the edge.} Let $\Sigma$ and $\sdos_{\rm in}$ be
-  concave. If $\Sigma$ vanishes at $\delta_{\min}$ with a finite slope, the
-  maximiser is $\delta_{\min}$ wherever $\Sigma'(\delta_{\min})<1/T$: the
-  levels are those of the lowest families, whose number is not exponential
-  in the size, and $\Sigma$ does not contribute to the entropy. The
-  temperature $T_K$ at which the maximiser reaches the edge on cooling is
-  a transition (Kauzmann's temperature~\cite{Kauzmann1948}): the
-  configurational entropy vanishes continuously, and $c_\mu$ drops by
-  $c_\Sigma(T_K)$, without a latent heat and without an order parameter.
-  This case requires a finite slope of $\sdos$ at the lower edge, which
-  Assumption~\ref{ass:power} excludes; the simplest instance is the
-  random-energy model (Appendix~\ref{sec:ex_sk}).
+  carries a non-vanishing weight. As $T$ changes, $\delta_*$ moves and the
+  maximising set is replaced by another; the heat capacity contains, with
+  the contribution of the levels within a family, that of this
+  redistribution of the weight among the families (Eq.~\eqref{eq:fkm_C} of
+  Appendix~\ref{app:fkm} separates the two at a finite size, without any
+  assumption on the counts).
+\item \emph{Maximiser at the edge.} If the families whose lowest level is
+  the lowest of all are not exponentially many, $\Sigma(\delta_{\min})=0$,
+  and if $\delta_*=\delta_{\min}$, the levels at the thermal energy are
+  those of these lowest families, $\sdos=\sdos_{\rm in}(\delta\varepsilon-\delta_{\min})$,
+  and $\Sigma$ does not contribute to the entropy. The maximiser can lie at
+  the edge only if $\Sigma$ rises from $\delta_{\min}$ no faster than
+  $\sdos_{\rm in}$ falls when its argument is reduced by the same amount,
+  i.e.\ if $\Sigma(\delta)\le\sdos_{\rm in}(\delta\varepsilon-\delta_{\min})-\sdos_{\rm in}(\delta\varepsilon-\delta)$
+  for all $\delta$. An energy $\varepsilon_K$ at which this condition sets
+  in as the energy is lowered is a change of the form of $\sdos$, from the
+  sum of Eq.~\eqref{eq:filt_complexity} to the count of a single family,
+  and the temperature $T_K$ at which the thermal energy passes it on
+  cooling is a transition (Kauzmann's temperature~\cite{Kauzmann1948})
+  without an order parameter: the configurational entropy $\Sigma(\delta_*)$
+  vanishes at $T_K$, continuously if $\delta_*$ reaches the edge
+  continuously, as in the random-energy model (Appendix~\ref{sec:ex_sk}),
+  where the heat capacity drops at $T_K$ without a latent heat, and with a
+  latent heat if $\delta_*$ jumps to the edge, the slope of $\sdos$ then
+  increasing at $\varepsilon_K$ (Section~\ref{sec:transitions}). In the
+  random-energy model, where $\sdos_{\rm in}=0$ and $\sdos=\Sigma$, the
+  condition is a finite slope of $\sdos$ at the lower edge, which
+  Assumption~\ref{ass:power} excludes.
 \end{itemize}
 A \emph{glass} is, in these terms, a system whose equilibrium weight is
 divided among exponentially many families that no symmetry of the
@@ -3519,17 +3565,18 @@ metallic glasses): the Hamiltonian is translation invariant, and the
 frustration is geometric, between the locally preferred packing and the
 filling of space. Kauzmann's temperature was introduced for structural
 glasses~\cite{Kauzmann1948}.} The two terms of
-Eq.~\eqref{eq:filt_complexity} separate the two descriptions of a glass in
-this essay: $\Sigma$ counts the families, and $\sdos_{\rm in}$ is the level
+Eq.~\eqref{eq:filt_complexity} separate the two descriptions of a glass:
+$\Sigma$ counts the families, and $\sdos_{\rm in}$ is the level
 count within one of them, whose low-lying excitations are the local
 two-level systems of Section~\ref{sec:disorder}. The level count gives the
 equilibrium properties, $\Sigma$, $T_K$ if there is one and
 $\sdos_{\rm in}$; whether a sample passes between families within the time
 of observation is a property of the dynamics, on which the formulation
 makes no statement. If it does not, the sample is confined to one family:
-its entropy is $\sdos_{\rm in}$ at the thermal energy, and its heat capacity
-is $c_{\rm in}$ (Eq.~\eqref{eq:fkm_C} of Appendix~\ref{app:fkm} for
-families with different spectra). The usual criterion for a glass is this
+its entropy is $\sdos_{\rm in}$ at the thermal energy, without the
+configurational entropy, and its heat capacity is that of the levels of
+this family, without the redistribution of the weight among the families
+(Eq.~\eqref{eq:fkm_C} of Appendix~\ref{app:fkm}). The usual criterion for a glass is this
 confinement, and it is dynamical: the Edwards--Anderson order
 parameter~\cite{EdwardsAnderson1975},
 $q_{\rm EA}=\lim_{t\to\infty}\overline{\langle x_i(0)\,x_i(t)\rangle}$ for
@@ -4378,8 +4425,9 @@ Eq.~\eqref{eq:filt_sk}. For $T<T_K$ the slope of the concave $\sdos$ is
 nowhere as large as $1/T$, $\Fen$ increases with the energy on the whole
 spectrum, and $\varepsilon_*=\varepsilon_0$: $\omega=\varepsilon_0$, $S=0$
 and $c_\mu=0$. At $T_K$ the heat capacity drops from $2\ln2$ to zero
-without a latent heat: Eq.~\eqref{eq:filt_cadd} with
-$\Sigma''=-2/J^{2}$ and $c_{\rm in}=0$.
+without a latent heat: Eq.~\eqref{eq:filt_curvmain} with
+$\sdos_{\varepsilon\varepsilon}=-2/J^{2}$ for $T>T_K$, the whole count being
+the configurational entropy, $\sdos=\Sigma$, with $\sdos_{\rm in}=0$.
 
 \paragraph{The overlap.} The division of the weight among the families is measured by the
 \emph{overlap} of two independent copies of the system at the same
