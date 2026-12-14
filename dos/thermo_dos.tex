@@ -190,7 +190,7 @@ The essay is organised as follows.
   not due to a broken symmetry: competing orders, residual entropy,
   disorder, non-Fermi liquids and the collapse of quasiparticles (Mott,
   Kondo); the BCS superconductor supplies Landau's count at fixed order
-  parameter from a Hamiltonian.
+  parameter from an effective Hamiltonian.
 \end{enumerate}
 Worked examples in which the level count is known, the Ising model in the
 mean-field approximation, the two-dimensional Ising model, the
@@ -2918,7 +2918,8 @@ criteria to frustrated systems, to disordered systems, to metals with
 and without quasiparticles (Fermi and non-Fermi liquids) and to the loss
 of the quasiparticles without a broken symmetry
 (Section~\ref{sec:qpcollapse}); Section~\ref{sec:bcs} supplies Landau's
-count at fixed order parameter from a Hamiltonian, the BCS superconductor.
+count at fixed order parameter from an effective Hamiltonian, the BCS
+superconductor.
 
 \subsection{Landau theory as a level count at fixed order parameter}
 \label{sec:landau}
@@ -3311,9 +3312,9 @@ Kondo lattice (\ref{sec:qpcollapse}) \\
 \label{sec:bcs}
 
 Landau's count at fixed label is postulated. The mean-field theory of
-superconductivity~\cite{BCS1957,deGennes1966} supplies one from a
-Hamiltonian, and it shows what the closing of the gap at $T_c$ is in terms
-of the spectrum. The label of a family must be a property of each state,
+superconductivity~\cite{BCS1957,deGennes1966} supplies one from an
+effective Hamiltonian, and it shows what the closing of the gap at $T_c$
+is in terms of the spectrum. The label of a family must be a property of each state,
 as the density $\mdensity$ is. For the superconductor it is the pair
 amplitude $\psi=V^{-1}\sum_{\mathbf k}\langle c_{-\mathbf k\downarrow}c_{\mathbf k\uparrow}\rangle$,
 the order parameter (for an eigenstate of the particle number, the
@@ -3342,7 +3343,10 @@ for $E>\Delta$ and zero below. Hence $\sdos(\varepsilon\,|\,\psi)$ is a
 free-fermion count (Section~\ref{sec:ex_gases}) above the edge
 $\varepsilon_0(\psi)$, with a gap $g|\psi|$: the gap is the image of the
 label in the count of the family, which is what the mean-field theory
-establishes. The two dependences on the label compete: a smaller $|\psi|$
+establishes. Eq.~\eqref{eq:bcs_H} is an effective Hamiltonian, one for
+each value of the label, and not a microscopic description: its
+eigenstates are not those of $\hat{\mathcal H}$, and it serves only to
+count the family. At fixed $\psi$ it contains no temperature. The two dependences on the label compete: a smaller $|\psi|$
 raises the edge, which is lowest at the ground-state value $\psi_0$, and
 lowers the quasiparticle energies, so that more levels lie within a given
 distance of the edge.
@@ -3373,6 +3377,11 @@ energy $\varepsilon$ has the amplitude $\psi(\varepsilon)$ and its count the
 gap $g|\psi(\varepsilon)|$, which decreases from $g\psi_0$ at the lower edge
 to zero at $\varepsilon_c$, where the normal family has the most levels;
 the gap measured at the temperature $T$ is $g|\psi(\varepsilon_*(T))|$.
+The temperature-dependent effective Hamiltonian of the usual presentation,
+Eq.~\eqref{eq:bcs_H} with the self-consistent $\psi(T)$, is thus
+$\hat{\mathcal H}_{\rm MF}(\psi(\varepsilon_*(T)))$, the one that counts the
+family selected at the thermal energy: its dependence on $T$ is the
+selection of the family, not a property of any Hamiltonian.
 Below $\varepsilon_c$ the circle of phases of $\psi$ is the degenerate
 manifold of the footnote in Section~\ref{sec:landau}; the field conjugate
 to $\psi$ is a pair field, which no laboratory field provides, and the
@@ -4265,8 +4274,8 @@ interchange or a singular point of its count is a transition
 (Section~\ref{sec:forms_classes}), and exponentially many maximising families
 are a glass (Eq.~\eqref{eq:filt_complexity}). Landau's theory is the
 special case of families labelled by a local order parameter with a count
-analytic in the label (Section~\ref{sec:landau}), realised from a
-Hamiltonian by the BCS superconductor (Section~\ref{sec:bcs}). The assumptions concern
+analytic in the label (Section~\ref{sec:landau}), realised by the
+mean-field superconductor (Section~\ref{sec:bcs}). The assumptions concern
 a count defined without temperature and are tested by amplitude-free
 ratios (Eq.~\eqref{eq:filt_powerT}). A
 non-concave $\sdos$ contains more than $\omega$. And the exponent $\sigma$
