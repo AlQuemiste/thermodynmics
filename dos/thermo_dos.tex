@@ -2900,17 +2900,14 @@ Kosterlitz--Thouless transition), to frustrated systems, in which several
 orders compete, and to gapless phases whose power laws are not due to a
 broken symmetry: Fermi and non-Fermi liquids, and glasses.
 
-\paragraph{Phases without an order parameter.} In these terms a
-\emph{phase} is a connected region of the $(\hfield,T)$ plane
-in which the thermodynamic potential $\omega$ is analytic:
-the thermal energy lies on a \emph{regular} stretch of the graph of $\sdos$
+A thermodynamic \emph{phase} is a connected region of the $(\hfield,T)$ plane
+in which the thermodynamic potential $\omega$ is analytic.
+In terms of the level count, the thermal energy lies on a \emph{regular} stretch of the graph of $\sdos$
 (Section~\ref{sec:forms_regular}), and the maximiser of Eq.~\eqref{eq:filt_smax} does not change.
-
 Two phases are distinguished by the maximising families of
-Eq.~\eqref{eq:filt_smax} at the thermal energy (one, a finite number or
-exponentially many), by the residual entropy $\sdos_0$, and by the form of
+Eq.~\eqref{eq:filt_smax} at the thermal energy, by the residual entropy $\sdos_0$, and by the form of
 $\sdos$ above the lower edge, its exponent $\sigma$ or a gap, and its slope
-there. An order parameter exists if a field coupled to \emph{local}
+there. An `order parameter' exists if a field coupled to \emph{local}
 operators distinguishes the maximising families, $\mdensity_k \neq \mdensity_{k'} $ or
 $\partial\sdos_k/\partial\hfield\neq\partial\sdos_{k'}/\partial\hfield$;
 the other properties have none. The following subsections apply these
@@ -2929,16 +2926,15 @@ $\hat{\mathcal H}$ (a classical model, or a conserved total moment).
 Every level then has a definite density $\mdensity_a=A_{aa}/V$, and the field
 shifts it to $\enrg_a-V\hfield\mdensity_a$ (Eq.~\eqref{eq:filt_HF}). The
 levels of equal density $\mdensity$ form a family in the sense of
-Section~\ref{sec:large_second}, with the density as a continuous label. Let
+Section~\ref{sec:large_second}, with the density as a label. Let
 $\sdos(\varepsilon\,|\,\mdensity)$ be the level count of this family at
 $\hfield=0$. The field shifts every level of the family by
 $-V\hfield\mdensity$, so that its count at the field $\hfield$ is
 $\sdos(\varepsilon+\hfield\mdensity\,|\,\mdensity)$, and
 Eq.~\eqref{eq:filt_smax} gives
 \begin{equation}\label{eq:landau_s}
-  \sdos(\varepsilon;\hfield)=\max_{\mdensity}\,\sdos(\varepsilon+\hfield\mdensity\,|\,\mdensity) ,
+  \sdos(\varepsilon;\hfield)=\max_{\mdensity}\,\sdos(\varepsilon+\hfield\mdensity\,|\,\mdensity) .
 \end{equation}
-which is Eq.~\eqref{eq:filt_compete} with a continuous label.
 The dependence of $\sdos$ on the field,
 and with it every singularity in $\hfield$ and in $T$, lies in the choice of
 the maximising family.
@@ -2946,13 +2942,9 @@ the maximising family.
 \paragraph{Landau's postulate.} Landau's theory~\cite{LandauLifshitz5}
 postulates a phenomenological free energy that is an \emph{analytic} function
 of the order parameter near the transition. In the present terms the postulate is
-re-interpreted as a phenomenological form of the level count at fixed
-order parameter, assumed and not derived from a Hamiltonian.
-The count $\sdos(\varepsilon;\hfield)$ has no argument $\mdensity$; it is
-written in terms of $\mdensity$ through Eq.~\eqref{eq:landau_s}, as the
-maximum over the counts of the families labelled by $\mdensity$, and the
-postulate is on these. Suppose, for the sake of demonstration, that near
-$(\varepsilon_c,\mdensity=0)$ the function $\sdos(\varepsilon\,|\,\mdensity)$
+re-interpreted as a phenomenological form of the level count at fixed order parameter.
+Suppose, for the sake of demonstration, that $\mdensity$ is a continuous label,
+and near $(\varepsilon_c,\mdensity=0)$ the function $\sdos(\varepsilon\,|\,\mdensity)$
 is analytic in both arguments and even in $\mdensity$,
 \begin{equation}\label{eq:landau_expand}
   \sdos(\varepsilon\,|\,\mdensity)=\sdos(\varepsilon\,|\,m=0)-A(\varepsilon)\,\mdensity^{2}
@@ -2960,8 +2952,8 @@ is analytic in both arguments and even in $\mdensity$,
 \end{equation}
 with $A$ changing sign at an energy $\varepsilon_c$,
 $A(\varepsilon)\simeq A_1\,(\varepsilon-\varepsilon_c)$, $A_1>0$
-(Fig.~\ref{fig:landau}). Each term has a meaning in the spectrum. The
-count $\sdos(\varepsilon\,|\,m=0)$ is that of the family of $\mdensity = 0$ density,
+(Fig.~\ref{fig:landau}).
+The count $\sdos(\varepsilon\,|\,m=0)$ is that of the family of $\mdensity = 0$ density,
 analytic and concave in $\varepsilon$; let $1/T_c$ be its slope at $\varepsilon_c$.
 At $\hfield=0$, Eq.~\eqref{eq:landau_s} is the maximum of
 Eq.~\eqref{eq:landau_expand} over $\mdensity$. For $\varepsilon>\varepsilon_c$,
@@ -2972,15 +2964,13 @@ $-2A\mdensity-4B\mdensity^{3}=0$ has the roots
 $\mdensity_\pm=\pm\sqrt{-A(\varepsilon)/2B}$, at which
 \[
   \sdos(\varepsilon\,|\,\mdensity_\pm)
-  =\sdos(\varepsilon\,|\,0)+\frac{A(\varepsilon)^{2}}{4B}
-  >\sdos(\varepsilon\,|\,0) :
+  =\sdos(\varepsilon\,|\,m=0)+\frac{A(\varepsilon)^{2}}{4B}
+  >\sdos(\varepsilon\,|\,m=0) ;
 \]
 the two families $\mdensity_\pm$ have the same count, by the evenness, and
-are the maximisers, $\sdos(\varepsilon;0)=\sdos(\varepsilon\,|\,0)+A^{2}/4B$.
-The ranks are exchanged at $\varepsilon_c$: above it the family of zero
-density has the most levels, below it the pair $\mdensity_\pm$. The graph
-of $\sdos(\varepsilon;0)$ is the upper envelope of the graphs of the family
-counts (Fig.~\ref{fig:landau}).
+are the maximisers, $\sdos(\varepsilon;h=0)=\sdos(\varepsilon\,|\,m=0)+A^{2}/4B$.
+The ranks are exchanged at $\varepsilon_c$: above it the family of $\mdensity = 0$
+has the most levels, below it the pair of finite $\mdensity_\pm$ (Fig.~\ref{fig:landau}).
 
 \begin{figure}[htbp]
   % the level count at fixed order parameter, Eq. (landau_expand), with
@@ -3055,7 +3045,8 @@ $\varepsilon_c$, and the tangent of slope $1/T$, $T<T_c$, which touches
 $\sdos$ at the thermal energy $\varepsilon_1$: at this temperature the two
 families $\pm\mdensity_0(\varepsilon_1)$ are selected, with equal weights
 at $\hfield=0$; a lower temperature, a steeper tangent, selects a pair of
-larger density.}
+larger density.
+The graph of $\sdos(\varepsilon;0)$ is the upper envelope of the graphs of the family counts.}
 \label{fig:landau}
 \end{figure}
 
@@ -3064,7 +3055,7 @@ argument. To leading order in $\delta\varepsilon=\varepsilon-\varepsilon_c$
 and in $\hfield$,
 $\sdos(\varepsilon+\hfield\mdensity\,|\,m=0)=\sdos(\varepsilon\,|\,m=0)+\hfield\mdensity/T_c$,
 the first-order Taylor term in $\hfield\mdensity$ with the slope of
-$\sdos(\varepsilon\,|\,0)$ taken at $\varepsilon_c$, where it is $1/T_c$ by
+$\sdos(\varepsilon\,|\,m=0)$ taken at $\varepsilon_c$, where it is $1/T_c$ by
 definition (its value at $\varepsilon$ differs by $O(\delta\varepsilon)$, a
 term of higher order),
 and $A(\varepsilon+\hfield\mdensity)\,\mdensity^{2}=A_1\delta\varepsilon\,\mdensity^{2}+O(\hfield\mdensity^{3})$,
@@ -3084,7 +3075,7 @@ $\mdensity=\lambda^{1/2}\mdensity'$,
 \[
   \sdos_{\rm sing}(\lambda\delta\varepsilon;\lambda^{3/2}\hfield)
   =\max_{\mdensity'}\Big[\lambda^{3/2}\lambda^{1/2}\frac{\hfield\mdensity'}{T_c}
-  -\lambda\,\lambda\,A_1\,\delta\varepsilon\,\mdensity'^{2}-\lambda^{2}B\,\mdensity'^{4}\Big]
+  -\lambda^2\,A_1\,\delta\varepsilon\,\mdensity'^{2}-\lambda^{2}B\,\mdensity'^{4}\Big]
   =\lambda^{2}\,\sdos_{\rm sing}(\delta\varepsilon;\hfield) ,
 \]
 the three terms of the bracket scaling with the same power $\lambda^{2}$.
@@ -3107,13 +3098,9 @@ well, so that two or more parameters have to be tuned to reach it. For
 $B=0$, with a positive term of order $\mdensity^{6}$, it is the
 \emph{tricritical} point, at which a line of continuous transitions turns
 into a line of discontinuous ones~\cite{LandauLifshitz5}.}).
-What fails at such a critical point is the postulate: the
-level count at fixed order parameter of the actual system is not analytic
-at $(\varepsilon_c,\mdensity=0)$.
 
-\paragraph{The failure of the postulate as a restructuring of the count.}
-The failure is conventionally attributed to the fluctuations of the order
-parameter, which Landau's theory neglects and which grow without bound
+The failure (or breakdown of Landau's theory) is conventionally attributed to the
+fluctuations of the order parameter, which Landau's theory neglects and which grow without bound
 at a critical point (Ginzburg's criterion~\cite{Ginzburg1960},
 \cite[Ch.~7]{Schwabl}). In the present terms the count
 $\sdos(\varepsilon\,|\,\mdensity)$ neglects nothing: it counts every level
