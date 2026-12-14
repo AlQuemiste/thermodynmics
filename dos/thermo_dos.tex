@@ -118,10 +118,10 @@ with respect to the parameter (Fig.~\ref{fig:idea},
 Table~\ref{tab:relations}). Each of
 them is the image of a property of the spectrum at the energy that the
 temperature selects, and every singularity, power law and exponent of the
-thermodynamics is a property of the form of the \lnN{} near that energy.
+thermodynamics is a property of the form of the level count near that energy.
 Read in the opposite direction, the same relations make
 thermodynamics a method of investigating the spectrum: a measurement of a
-thermodynamic quantity at a temperature determines the \lnN{} and its
+thermodynamic quantity at a temperature determines the level count and its
 derivatives at the corresponding thermal energy.
 
 \begin{figure}[htbp]
@@ -169,14 +169,14 @@ The essay is organised as follows.
 \item \emph{Large size} (Section~\ref{sec:large}). The Legendre transform
   gives the entropy, the heat capacity and the responses in terms of the
   \lnN{} and its derivatives at the thermal energy.
-\item \emph{The geometry of the \lnN} (Section~\ref{sec:forms}). The
-  thermodynamics is the image of the geometry of the graph of the \lnN{}
-  at the thermal energy; the ways in which the \lnN{} can be non-analytic
+\item \emph{The geometry of the level count} (Section~\ref{sec:forms}). The
+  thermodynamics is the image of the geometry of the graph of the level count
+  at the thermal energy; the ways in which the level count can be non-analytic
   in the energy and in a parameter are categorised, and the transitions
   and crossovers (Section~\ref{sec:transitions}) are classified by the
   relocation of the thermal energy through the spectrum.
-\item \emph{Power laws and exponents} (Section~\ref{sec:filt_lowenergy}). A
-  power law of the \lnN{} above the ground state
+\item \emph{Power laws and exponents} (Section~\ref{sec:filt_lowenergy}).
+  A power law of the level count above the ground state
   (Assumption~\ref{ass:power}) gives power laws in the temperature;
   homogeneity in energy and field
   (Assumption~\ref{ass:hom0}) gives the scaling functions of a quantum
@@ -188,9 +188,11 @@ The essay is organised as follows.
   finite-size scaling and hyperscaling.
 \item \emph{Applications} (Section~\ref{sec:beyond}) to spectra whose form is
   not due to a broken symmetry: competing orders, residual entropy,
-  disorder and non-Fermi liquids.
+  disorder, non-Fermi liquids and the collapse of quasiparticles (Mott,
+  Kondo); the BCS superconductor supplies Landau's count at fixed order
+  parameter from a Hamiltonian.
 \end{enumerate}
-Worked examples in which the \lnN{} is known, the Ising model in the
+Worked examples in which the level count is known, the Ising model in the
 mean-field approximation, the two-dimensional Ising model, the
 Sherrington--Kirkpatrick spin glass and the transverse-field Ising chain,
 are collected in Appendix~\ref{sec:examples};
@@ -202,11 +204,10 @@ example of quantum transitions.
 The contribution of this essay is a reformulation of phase transitions, crossovers and power laws
 directly in terms of the microscopic spectrum, instead of the free energy.
 The objects of the description are the features of the graph of the
-\lnN{} over the energy axis: its slope, its curvature, its lower edge, the
+level count over the energy axis: its slope, its curvature, its lower edge, the
 intervals on which it is linear and the points at which it is non-analytic.
-They constitute the \emph{geometry} of the \lnN{}, also called its
-\emph{form} below; a
-thermodynamic phenomenon is a property of this geometry at the thermal
+They constitute the \emph{geometry} of the level count, also called its \emph{form} below;
+a thermodynamic phenomenon is a property of this geometry at the thermal
 energy, and the thermodynamic quantity in which it is observed is its
 image. Since the geometry is defined for every Hamiltonian, the
 description does not presuppose a broken symmetry or an order parameter, and
@@ -317,7 +318,62 @@ the ground state, and if $\Xi$ converges at some $T'>T$ (always,
 for a finite Fock space), the $\cN(\enrg)$ levels below $\enrg$ contribute at
 least $\cN(\enrg)e^{-\enrg/T'}$ to $\Xi(T')$, so that
 $\cN(\enrg)e^{-\enrg/T}\le\Xi(T')e^{-(1/T-1/T')\enrg}\to0$ for
-$\enrg\to\infty$.}. The probability density of the energy in equilibrium is
+$\enrg\to\infty$.}.
+\paragraph{Inversion of the Laplace transform.} Eq.~\eqref{eq:filt_laplace}
+can be inverted. As a function of the complex variable $\beta=1/T$,
+$\Xi(\beta)=\int d\enrg\,\rho(\enrg)e^{-\beta\enrg}$ converges and is
+analytic in a half-plane $\operatorname{Re}\beta>\beta_{\min}$ (the whole
+plane for a Fock space of finite dimension, $\Xi$ being a finite sum of
+exponentials), and the Bromwich integral along a line
+$\operatorname{Re}\beta=c>\max(\beta_{\min},0)$ returns the spectrum,
+\begin{equation}\label{eq:filt_bromwich}
+  \cN(\enrg)=\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}d\beta\;
+  \frac{\Xi(\beta)}{\beta}\,e^{\beta\enrg} ,
+  \qquad
+  \rho(\enrg)=\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}d\beta\;\Xi(\beta)\,e^{\beta\enrg} ,
+\end{equation}
+the first from the second form of Eq.~\eqref{eq:filt_laplace},
+$\int d\enrg\,\cN(\enrg)e^{-\beta\enrg}=\Xi(\beta)/\beta$, at every energy
+at which $\cN$ is continuous (at a level it gives the mean of the two
+adjacent values), the second in the sense of distributions
+(Section~\ref{sec:filt_dist}). The inversion is exact, and the level count it
+returns is the step function~\eqref{eq:filt_gN}: nothing is smoothed as
+long as the whole line is used. On the line, $\beta=c+i\tau$, the weight
+$e^{-\beta\enrg}$ is the Boltzmann factor at the temperature $1/c$ times
+the phase $e^{-i\tau\enrg}$, and
+$\Xi(c+i\tau)=\Tr[e^{-c\hat{\mathcal H}}e^{-i\tau\hat{\mathcal H}}]$ is a
+trace of the time-evolution operator over the time $\tau$: the exact
+inversion requires the partition function at complex temperature, i.e.\
+the dynamics, and not the thermodynamics at real $T$ alone. A continuous
+level count is obtained in two ways. First, by restricting the line to
+$|\tau|\le\Lambda$, which replaces $\cN(\enrg)e^{-c\enrg}$ by its
+convolution with the kernel $\sin(\Lambda\enrg)/\pi\enrg$: the step
+function smoothed over an energy of order $1/\Lambda$, the resolution
+that the available times permit. Second, for a large system, by the
+steepest-descent evaluation of Eq.~\eqref{eq:filt_bromwich}, the method
+of Darwin and Fowler~\cite{DarwinFowler1922,Schroedinger1952}. On the
+real axis the exponent $\beta\enrg+\ln\Xi(\beta)$ is a convex function
+of $\beta$, since $d^{2}\ln\Xi/d\beta^{2}=\Var(\hat{\mathcal H})>0$
+(Eq.~\eqref{eq:filt_mb}), with the unique stationary point
+$\beta_*(\enrg)$ at which $-d\ln\Xi/d\beta=\langle\hat{\mathcal H}\rangle=\enrg$,
+the inverse temperature at which the mean energy is $\enrg$. The line
+through $\beta_*$ parallel to the imaginary axis crosses a saddle of
+the integrand, whose modulus is largest at $\beta_*$, and for
+$\enrg=V\varepsilon$ with $\ln\Xi=O(V)$ the integral is dominated by the
+neighbourhood of the saddle:
+\begin{equation}\label{eq:filt_darwin}
+  \ln\cN(\enrg)=\beta_*\enrg+\ln\Xi(\beta_*)+O(\ln V)
+  =\min_{\beta}\big[\beta\enrg+\ln\Xi(\beta)\big]+O(\ln V) .
+\end{equation}
+The right-hand side is the entropy $S=(U-\mu N-\Omega)/T$ of the
+equilibrium state at the temperature $1/\beta_*$, a smooth function of
+$\enrg$: the smooth level count of Section~\ref{sec:large}, to
+logarithmic accuracy, and Eq.~\eqref{eq:filt_legendre} read in the
+inverse direction, from $\omega$ to $\sdos$. This form of the inversion
+uses $\Xi$ at real temperatures only; it is the smooth count, not the
+steps, that the thermodynamics determines.
+
+The probability density of the energy in equilibrium is
 the density of states weighted by the Boltzmann factor,
 \[
   P_T(\enrg) := \frac{\rho(\enrg)\,e^{-\enrg/T}}{\Xi} .
@@ -477,7 +533,7 @@ completeness, the derivations are given in Appendix~\ref{app:derivatives}.
 
 For a macroscopic system the Laplace transform~\eqref{eq:filt_laplace}
 simplifies, because the number of levels is exponential in the size: the
-thermodynamic potential becomes the Legendre transform of the \lnN. This
+thermodynamic potential becomes the Legendre transform of the level count. This
 section restates the equivalence of the microcanonical and the grand
 canonical ensembles~\cite[Ch.~2]{Schwabl}, \cite{Ruelle} in the parlance of
 Section~\ref{sec:filters}, so that the observables can be expressed through
@@ -2858,8 +2914,11 @@ there. An order parameter exists if a field coupled to \emph{local}
 operators distinguishes the maximising families, $\mdensity_k \neq \mdensity_{k'} $ or
 $\partial\sdos_k/\partial\hfield\neq\partial\sdos_{k'}/\partial\hfield$;
 the other properties have none. The following subsections apply these
-criteria to frustrated systems, to disordered systems and to metals with
-and without quasiparticles (Fermi and non-Fermi liquids).
+criteria to frustrated systems, to disordered systems, to metals with
+and without quasiparticles (Fermi and non-Fermi liquids) and to the loss
+of the quasiparticles without a broken symmetry
+(Section~\ref{sec:qpcollapse}); Section~\ref{sec:bcs} supplies Landau's
+count at fixed order parameter from a Hamiltonian, the BCS superconductor.
 
 \subsection{Landau theory as a level count at fixed order parameter}
 \label{sec:landau}
@@ -3047,11 +3106,62 @@ well, so that two or more parameters have to be tuned to reach it. For
 $B=0$, with a positive term of order $\mdensity^{6}$, it is the
 \emph{tricritical} point, at which a line of continuous transitions turns
 into a line of discontinuous ones~\cite{LandauLifshitz5}.}).
-This is not a failure of the theory on its own terms: the exponents
-$(2,\tfrac32)$ are a feature of it, the consequence of the postulated
-analyticity. What fails at such a critical point is the postulate: the
+What fails at such a critical point is the postulate: the
 level count at fixed order parameter of the actual system is not analytic
 at $(\varepsilon_c,\mdensity=0)$.
+
+\paragraph{The failure of the postulate as a restructuring of the count.}
+The failure is conventionally attributed to the fluctuations of the order
+parameter, which Landau's theory neglects and which grow without bound
+at a critical point (Ginzburg's criterion~\cite{Ginzburg1960},
+\cite[Ch.~7]{Schwabl}). In the present terms the count
+$\sdos(\varepsilon\,|\,\mdensity)$ neglects nothing: it counts every level
+of density $\mdensity$, including those in which the density departs
+from $\mdensity$ over regions of every size. What the postulate asserts is
+a structure of this count. If the system were divided into
+non-interacting parts of a fixed size $\ell^{d}$, the levels of a given
+total energy and density would be the sums of the levels of the parts,
+and the count at fixed $(\varepsilon,\mdensity)$ would be the rate
+function of a sum of $V/\ell^{d}$ independent variables: the Legendre
+transform, in both arguments, of the logarithm of the partition function
+of one part with a field coupled to its density, which is a finite sum of
+exponentials, analytic and strictly convex in the inverse temperature and
+in the field, so that the transform is analytic (Cram\'er's
+theorem~\cite{Touchette2009}; Appendix~\ref{sec:tools_power}). The
+mean-field count of Appendix~\ref{sec:ex_mf} is of this kind, with parts
+of one site that interact only through the mean density. The postulate
+is thus satisfied by a count of independent parts of a fixed size,
+coupled at most through their mean: this is the content of the mean-field
+approximation. The size of the regions over which the levels are not of
+this form is the correlation length $\ell_c$ of
+Section~\ref{sec:filt_length}, and at a critical point it grows without
+bound, $\ell_c\propto|\delta\varepsilon|^{-b_q}$ (Assumption~\ref{ass:q}):
+the levels at the distance $\delta\varepsilon$ from $\varepsilon_c$ are
+those of parts of the size $\ell_c(\delta\varepsilon)^{d}$, and no division
+of a fixed size counts them. The count is restructured in the approach to
+$\varepsilon_c$. The levels of density $\mdensity$ that dominate it are
+those in which the density is modulated on all scales up to $\ell_c$;
+their number is homogeneous in $(\delta\varepsilon,\mdensity)$ with the
+exponents of the class (Assumption~\ref{ass:crit}, with $b_qd=\sigma$ under
+hyperscaling, Section~\ref{sec:filt_size}), and these exponents replace
+$(2,\tfrac32)$. The `fluctuations' of the conventional account are these
+levels; they are not an addition to the count at fixed order parameter
+but the count itself near $\varepsilon_c$. Whether they change the leading
+form is a comparison of two counts. To Gaussian order the levels of
+modulated density contribute to the potential a term
+$\propto|t|^{d/2}$, their heat capacity being
+$\propto|t|^{-(4-d)/2}$~\cite[Ch.~7]{Schwabl}, i.e.\ to $\sdos$ at the
+thermal energy a term $\propto|\delta\varepsilon|^{d/2}$, the thermal
+energy of Landau's form being linear in $t$ on either side of $T_c$; it
+competes with the term $A_1^{2}(\delta\varepsilon)^{2}/4B$ of
+Eq.~\eqref{eq:landau_sing}. For $d>4$ the former is subleading, the
+postulate holds to leading order, and the exponents $(2,\tfrac32)$ are
+exact. For $d<4$ it is the leading term within a distance of
+$\varepsilon_c$ that is Ginzburg's criterion in the present terms, and the
+count at fixed density cannot be analytic there. The exponents
+$(2,\tfrac32)$ are therefore a feature of the postulated form, not of
+the actual count near $\varepsilon_c$, which has the exponents
+$(\sigma,b)$ of its class.
 
 \paragraph{Symmetry and its spontaneous breaking.} If a unitary operator
 $\hat U$ commutes with $\hat{\mathcal H}$ at $\hfield=0$ and reverses the
@@ -3177,9 +3287,164 @@ Fermi to non-Fermi liquid (\ref{sec:nfl}) \\
 singularity of $\sdos$ that is not a power, no local order parameter &
 essential singularity of $\sdos$ &
 Kosterlitz--Thouless (\ref{sec:filt_nonpower}) \\
+interchange, at the lower edge, of a quasiparticle family and a family of
+localised spins, same symmetry on both sides &
+$c_\mu/T$ diverging; entropy $\ln2$ per site at $T\sim J$; edge linear in
+$\mu$ &
+Mott transition (\ref{sec:qpcollapse}) \\
+same form $\sigma=\tfrac12$, amplitude set by a small scale $\Delta_{\rm K}$ &
+$c_\mu/T\propto1/\Delta_{\rm K}$, crossover &
+Kondo lattice (\ref{sec:qpcollapse}) \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{A microscopic count at fixed order parameter: the superconducting gap}
+\label{sec:bcs}
+
+Landau's count at fixed label is postulated. The Bardeen--Cooper--Schrieffer
+(BCS) theory of superconductivity~\cite{BCS1957}, in the form of Bogoliubov
+and de Gennes~\cite{deGennes1966}, supplies one from a Hamiltonian, with
+the gap as the label, and shows what the closing of the gap at $T_c$ is in
+terms of the spectrum.
+
+\paragraph{The count at fixed gap.} Electrons with the kinetic energies
+$\xi_{\mathbf k}=E_{\mathbf k}-\mu$ attract each other within a shell
+$|\xi_{\mathbf k}|<\omega_{\rm D}$ about the Fermi surface, with the reduced
+Hamiltonian
+$\hat{\mathcal H}=\sum_{\mathbf k\sigma}\xi_{\mathbf k}c^{\dagger}_{\mathbf k\sigma}c_{\mathbf k\sigma}
+-(g/V)\sum_{\mathbf k\mathbf k'}c^{\dagger}_{\mathbf k\uparrow}c^{\dagger}_{-\mathbf k\downarrow}c_{-\mathbf k'\downarrow}c_{\mathbf k'\uparrow}$,
+$g>0$. The mean-field Hamiltonian at a prescribed gap $\Delta$ (real, by
+the choice of the phase) replaces the pair operator by its mean,
+\begin{equation}\label{eq:bcs_H}
+\begin{aligned}
+  \hat{\mathcal H}_{\rm MF}(\Delta)
+  &=V\varepsilon_0(\Delta)+\sum_{\mathbf k\sigma}E_{\mathbf k}\,
+  \gamma^{\dagger}_{\mathbf k\sigma}\gamma_{\mathbf k\sigma} ,
+  \qquad
+  E_{\mathbf k}=\sqrt{\xi_{\mathbf k}^{2}+\Delta^{2}} , \\
+  \varepsilon_0(\Delta)&=\frac1V\sum_{\mathbf k}(\xi_{\mathbf k}-E_{\mathbf k})+\frac{\Delta^{2}}{g} ,
+\end{aligned}
+\end{equation}
+where the $\gamma_{\mathbf k\sigma}$, the Bogoliubov quasiparticles, are
+linear combinations of an electron and a hole with the fermionic
+algebra. The spectrum of Eq.~\eqref{eq:bcs_H} is that of independent
+fermions: its levels are
+$V\varepsilon_0(\Delta)+\sum_{\mathbf k\sigma}n_{\mathbf k\sigma}E_{\mathbf k}$
+with occupation numbers $n_{\mathbf k\sigma}\in\{0,1\}$, and its ground
+state, all $n_{\mathbf k\sigma}=0$, is the condensate of pairs. Its level
+count $\sdos(\varepsilon\,|\,\Delta)$ is the free-fermion count of
+Section~\ref{sec:ex_gases} above the edge $\varepsilon_0(\Delta)$, with the
+single-particle density of states of the quasiparticles,
+\begin{equation}\label{eq:bcs_dos}
+  \varrho_\Delta(E)=\varrho(\mu)\,\frac{E}{\sqrt{E^{2}-\Delta^{2}}}\quad(E>\Delta) ,
+  \qquad
+  \varrho_\Delta(E)=0\quad(E<\Delta) ,
+\end{equation}
+for a $\varrho$ constant on the scale of $\Delta$ about $\mu$. Each family
+labelled by $\Delta$ is a gapped spectrum: no level within $\Delta$ of its
+edge, the count of a dilute gas of quasiparticles of energy $\Delta$ just
+above it (the activated law~\eqref{eq:filt_gap} at low $T$), and the
+Fermi-liquid form $\sqrt{2\mathcal C_0\delta\varepsilon}$ far above it. The
+two dependences on the label compete. A smaller $\Delta$ raises the edge,
+since $\varepsilon_0(\Delta)$ has its minimum, the ground-state energy, at
+$\Delta_0=2\omega_{\rm D}\,e^{-2/g\varrho(\mu)}$; and it lowers the
+energies of the quasiparticles, so that more levels lie within a given
+distance of the edge.
+
+\paragraph{Self-consistency as the choice of the family.} The gap is
+fixed by the maximisation of Eq.~\eqref{eq:landau_s} at $\hfield=0$,
+\begin{equation}\label{eq:bcs_s}
+  \sdos(\varepsilon)=\max_{\Delta}\,\sdos(\varepsilon\,|\,\Delta) ,
+  \qquad
+  \Delta(\varepsilon):=\text{the maximiser} .
+\end{equation}
+By Eq.~\eqref{eq:landau_L} the stationarity condition
+$\partial\sdos(\varepsilon\,|\,\Delta)/\partial\Delta=0$ at fixed
+$\varepsilon$ is $\partial\Omega_{\rm MF}(\Delta;T)/\partial\Delta=0$ at
+the temperature $T$ at which the thermal energy of the family is
+$\varepsilon$, with $\Omega_{\rm MF}$ the grand potential of
+Eq.~\eqref{eq:bcs_H}; this is the BCS gap equation,
+$1=(g/V)\sum_{\mathbf k}\tanh(E_{\mathbf k}/2T)/2E_{\mathbf k}$~\cite{BCS1957}.
+The self-consistency of the mean-field theory is thus the selection of
+the family with the most levels at the energy $\varepsilon$. Two remarks
+fix the status of Eq.~\eqref{eq:bcs_s}. The pair operator does not
+commute with $\hat{\mathcal H}$, so that the families are not sets of
+eigenstates of one Hamiltonian, as in Section~\ref{sec:landau}, but the
+spectra of the Hamiltonians $\hat{\mathcal H}_{\rm MF}(\Delta)$: the label
+is a mean, not an eigenvalue. For the reduced Hamiltonian, whose pairing
+term couples every pair to every other, the mean-field potential is
+nevertheless exact for $V\to\infty$~\cite{BZT1961,Haag1962}, as the
+Curie--Weiss count is for the infinite-range Ising model
+(Appendix~\ref{sec:ex_mf}), and Eq.~\eqref{eq:bcs_s} is the level count of
+the reduced Hamiltonian to logarithmic accuracy. For a short-ranged
+attraction it neglects the levels in which $\Delta$ is modulated in
+space, the levels of the preceding paragraph; their window about $T_c$
+has the relative width $(T_c/E_F)^{4}$ in three
+dimensions~\cite{LarkinVarlamov2005}, the narrowest of the known
+transitions, because the pairs overlap over a coherence length
+$\xi_0\sim v_F/\Delta_0$ that contains many other pairs.
+
+\paragraph{The closing of the gap.} Near $(\varepsilon_c,\Delta=0)$ the
+count at fixed gap is analytic in $\varepsilon$ and in $\Delta^{2}$
+(the quasiparticle energies depend on $\Delta^{2}$, and the free-fermion
+integrals at a finite temperature are analytic in it), so that its
+expansion is of Landau's form~\eqref{eq:landau_expand} with $\Delta$ as
+the label. The coefficients follow from Gor'kov's expansion of the
+mean-field potential~\cite{Gorkov1959},
+$(\Omega_{\rm MF}-\Omega_{\rm n})/V=\tfrac12\varrho(\mu)\big[\ln(T/T_c)\,\Delta^{2}+7\zeta(3)\,\Delta^{4}/16\pi^{2}T_c^{2}\big]$,
+through Eq.~\eqref{eq:landau_L}:
+\begin{equation}\label{eq:bcs_AB}
+  A_1=\frac{3}{2\pi^{2}T_c^{3}} ,\qquad
+  B=\frac{12+7\zeta(3)}{32\pi^{2}}\,\frac{\varrho(\mu)}{T_c^{3}} ,\qquad
+  T_c=\frac{e^{\gamma_{\rm E}}}{\pi}\,\Delta_0\simeq0.57\,\Delta_0 .
+\end{equation}
+Here $A(\varepsilon)$ is the quadratic coefficient of the potential at the
+temperature $T_\varepsilon$ at which the normal family has the energy
+$\varepsilon$, divided by $T_\varepsilon$ (Lemma~\ref{lem:envelope}), so
+that $A_1=\varrho/2T_c^{2}c_{\rm n}$ with $c_{\rm n}=\pi^{2}\varrho T_c/3$
+the normal heat capacity; and $B$ is the quartic coefficient divided by
+$T_c$ plus the term $T_c^{2}c_{\rm n}A_1^{2}/2$ from the shift of the
+minimiser of Eq.~\eqref{eq:landau_L} at second order in $\Delta^{2}$.
+Eq.~\eqref{eq:landau_sing} gives the maximising gap
+$\Delta(\varepsilon)^{2}=A_1|\delta\varepsilon|/2B$ below $\varepsilon_c$
+and the jump $A_1^{2}/2B$ of the curvature of $\sdos$ at $\varepsilon_c$;
+with $\delta\varepsilon_*=c_{\rm s}(T-T_c)$ and
+Eq.~\eqref{eq:filt_curvmain},
+\begin{equation}\label{eq:bcs_gap}
+  \Delta(T)^{2}=\frac{8\pi^{2}}{7\zeta(3)}\,T_c\,(T_c-T) ,
+  \qquad
+  \frac{c_{\rm s}-c_{\rm n}}{c_{\rm n}}\bigg|_{T_c}
+  =\frac{T_c^{2}c_{\rm n}A_1^{2}}{2B-T_c^{2}c_{\rm n}A_1^{2}}
+  =\frac{12}{7\zeta(3)}\simeq1.43 ,
+\end{equation}
+the results of BCS~\cite{BCS1957}. The exponent $\beta=\tfrac12$ of the gap
+and the jump of the heat capacity are the images of the jump of the
+curvature at $\varepsilon_c$ (Fig.~\ref{fig:landau}); the ratio is
+universal because $\sdos(\varepsilon\,|\,\Delta)$ is a free-fermion count
+with a constant $\varrho$, which cancels in $T_c^{2}c_{\rm n}A_1^{2}/B$.
+
+In these terms the closing of the gap is not a change of the spectrum,
+which does not depend on $T$: it is the relocation of the thermal energy
+through the families. The family selected at the energy $\varepsilon$ has
+the gap $\Delta(\varepsilon)$, which decreases from $\Delta_0$ at the lower
+edge to zero at $\varepsilon_c$, where the ranks are exchanged and the
+normal family, $\Delta=0$, has the most levels; the gap measured at the
+temperature $T$, by tunnelling or by the activated heat capacity, is
+$\Delta(\varepsilon_*(T))$. The families with a smaller gap win with
+increasing energy because the loss of condensation energy,
+$\varepsilon_0(\Delta)-\varepsilon_0(\Delta_0)$, is paid once, while the
+gain in levels from the quasiparticle states that move down to the
+smaller gap grows with the excitation energy. Every quantity of the
+mean-field theory, $T_c$, the exponent of the gap, the jump and the ratio
+$2\Delta_0/T_c=2\pi e^{-\gamma_{\rm E}}\simeq3.53$, is thereby a property
+of the family of counts $\sdos(\varepsilon\,|\,\Delta)$ computed from
+$\hat{\mathcal H}$, with nothing postulated. Below $\varepsilon_c$ the
+circle of phases of $\Delta$ is the degenerate manifold of maximisers of
+the footnote in Section~\ref{sec:landau}, and the field that selects one
+of them is a pair field, which no laboratory field provides: the broken
+symmetry is observed through the gap and the Meissner response, not
+through a conjugate density.
 
 \subsection{Frustration}
 \label{sec:frustration}
@@ -3984,6 +4249,115 @@ the part with the smaller exponent dominates:
 \end{itemize}
 The three regimes of the heat capacity are thus one rule on the level count.
 
+\subsection{The collapse of quasiparticles without an order parameter: Mott and Kondo}
+\label{sec:qpcollapse}
+
+A quasiparticle is a property of the levels, not of the count. In a Fermi
+liquid~\cite{Landau1957} the levels within $\delta\varepsilon$ of the lower
+edge are, to leading order in $\delta\varepsilon$, sums of single-particle
+energies,
+$\enrg_a-\enrg_0=\sum_{\mathbf k\sigma}\tilde\epsilon_{\mathbf k}\,\delta n_{\mathbf k\sigma}+O(\delta n^{2})$,
+with $\delta n_{\mathbf k\sigma}=0,\pm1$ the change of the occupation of
+the quasiparticle state $\mathbf k\sigma$ and $\tilde\epsilon_{\mathbf k}$
+a dispersion that crosses $\mu$ with the velocity $v_Fm/m^{*}$: the
+levels are labelled by occupation numbers, and the labelling is continuous
+in the interaction strength $U$ over a range of $U$, by adiabatic
+continuity from $U=0$. Of this structure the count retains the exponent
+$\sigma=\tfrac12$ and the amplitude,
+$\sdos=\sqrt{2\mathcal C_0\delta\varepsilon}$ with
+$\mathcal C_0=\pi^{2}\varrho^{*}(\mu)/3$ and $\varrho^{*}=(m^{*}/m)\varrho$,
+Bethe's formula with the renormalised density of states
+(Section~\ref{sec:nfl}); and of the dependence on the parameters it
+retains the lower edge $\varepsilon_0(\mu,\hfield)$, whose curvatures are
+the compressibility $\partial n/\partial\mu=-\partial^{2}\varepsilon_0/\partial\mu^{2}$
+and the spin susceptibility in the Zeeman field $\hfield$, both finite in a
+Fermi liquid. The weight $Z$ of the quasiparticle in the single-particle
+spectral function is a matrix element (Section~\ref{sec:scope}) and is not
+in the count. The collapse of the quasiparticles with increasing $U$ is
+therefore seen by the thermodynamics through its images alone: the
+amplitude, the lower edge and the form of the count above it. Two cases
+show that these images suffice and that no broken symmetry is involved:
+the phases on the two sides have the same symmetry.
+
+\paragraph{Mott transition.} In the Hubbard model at half filling, with
+the bandwidth $W$ and the on-site repulsion
+$U$~\cite{Mott1949,Hubbard1963}, on a frustrated lattice or with the
+magnetic order suppressed, so that the two phases have the same symmetry,
+the quasiparticle count holds for $U<U_c$ with an amplitude that grows with
+$U$: in the Gutzwiller approximation of Brinkman and
+Rice~\cite{BrinkmanRice1970}, $m^{*}/m=[1-(U/U_c)^{2}]^{-1}$ with $U_c$ of
+order $W$, so that $\mathcal C_0$ diverges at $U_c$, and the form
+$\sqrt{2\mathcal C_0\delta\varepsilon}$ holds up to a quasiparticle
+bandwidth $\propto1/\mathcal C_0$ that shrinks to zero: the levels crowd
+towards the lower edge. For $U>U_c$ the lowest levels are of another
+kind. A doubly occupied site costs an energy of order $U-W$, and below
+that energy the levels are those of the spins of the singly occupied
+sites, for $U\gg W$ the Heisenberg model with the exchange $J=4t^{2}/U$
+($t$ the hopping), whose count rises from the lower edge to $\ln2$ per
+site over an energy of order $J$; the charge levels enter the count only
+at $\delta\varepsilon\gtrsim U-W$. Three images follow. The entropy
+reaches $\ln2$ per site at $T\sim J$, instead of growing linearly in $T$
+on the scale $1/\varrho^{*}$. The lower edge $\varepsilon_0(\mu)$ is
+linear in $\mu$ on an interval of width equal to the gap of the charge
+excitations, the density $n=-\partial\varepsilon_0/\partial\mu$ being
+pinned at one: the compressibility vanishes, a linear stretch of the edge
+in the parameter. And at $T=0$ the transition at $U_c$ is a non-analytic
+point of $\varepsilon_0(U)$, case~(C) of Section~\ref{sec:transitions}:
+in the Brinkman--Rice solution
+$\varepsilon_0(U)=-\bar\epsilon\,(1-U/U_c)^{2}$ for $U<U_c$ and $0$ above,
+with $\bar\epsilon$ the magnitude of the kinetic energy per site at $U=0$,
+so that the double occupancy, the density conjugate to $U$
+(Eq.~\eqref{eq:filt_HF}), vanishes linearly at $U_c$ and the second
+derivative of the edge jumps: a continuous quantum transition between two
+phases of the same symmetry. At a finite temperature the dynamical
+mean-field theory~\cite{Georges1996} gives a line $U_c(T)$ of discontinuous
+transitions that ends at a critical point: a jump of the thermal energy
+between the quasiparticle family and the spin family
+(Section~\ref{sec:transitions}, Fig.~\ref{fig:families}a), at which the
+double occupancy jumps (Eq.~\eqref{eq:filt_apm}), as the density does at
+the liquid--gas transition. The line bends towards smaller $U$ with
+increasing $T$ because the spin family has the larger count just above
+its edge, $\ln2$ per site within $J$ against
+$\sqrt{2\mathcal C_0\delta\varepsilon}$: the selection by the level count
+of Section~\ref{sec:frustration}, which here favours the insulator at a
+finite $T$. The density that distinguishes the two families is non-zero
+on both sides, and the two phases are connected around the endpoint: it
+is a conjugate density in the sense of Section~\ref{sec:beyond}, not the
+order parameter of a broken symmetry.
+
+\paragraph{Kondo lattice.} In a lattice of local moments of density $n_f$
+coupled to a conduction band by the exchange $J_{\rm K}$~\cite{Hewson1993},
+the levels near the edge are of two kinds on the two sides of a scale
+$\Delta_{\rm K}$ per moment, exponentially small in $1/\varrho(\mu)J_{\rm K}$
+(the Kondo temperature). For $\delta\varepsilon\gg n_f\Delta_{\rm K}$ the
+count is that of the conduction electrons plus the free moments,
+$\sdos\simeq n_f\ln2+\sqrt{2\mathcal C_0\delta\varepsilon}$; for
+$\delta\varepsilon\ll n_f\Delta_{\rm K}$ it is again a Fermi-liquid count,
+$\sqrt{2\mathcal C_{\rm K}\delta\varepsilon}$, with no residual term. The
+amplitude follows from the count alone: the two forms join at
+$\delta\varepsilon\sim n_f\Delta_{\rm K}$, so that
+$\mathcal C_{\rm K}\sim n_f(\ln2)^{2}/2\Delta_{\rm K}$, i.e.\
+$c_\mu/T\propto1/\Delta_{\rm K}$, the heavy Fermi liquid: the entropy
+$\ln2$ of each moment has to be released within $\Delta_{\rm K}$, and a
+count of exponent $\tfrac12$ does so only with an amplitude of order
+$1/\Delta_{\rm K}$. The quasiparticles of the low family are not those
+of the conduction band: their amplitude is set by $\Delta_{\rm K}$ and not
+by $\varrho(\mu)$, their number, the volume of the Fermi surface, includes
+the moments, and their susceptibility is enhanced by the same factor as
+$c_\mu/T$ (a Wilson ratio of order one). Of this the count sees the
+amplitude and, through the Zeeman field, the susceptibility; the Fermi
+volume is a property of the single-particle spectral function, outside
+the count. The passage between the two forms at
+$\delta\varepsilon\sim n_f\Delta_{\rm K}$ is a crossover
+(Section~\ref{sec:crossover}): $\sdos$ is analytic there, and the heat
+capacity has a maximum near $\Delta_{\rm K}$ without a singularity. By the
+criteria of Section~\ref{sec:beyond} the heavy and the light Fermi liquid
+are one phase, distinguished by an amplitude: a change of the nature of
+the quasiparticles without a change of the form of the count is not a
+transition. It becomes one where the amplitude diverges or the exponent
+changes at a value of a parameter, as in the metals at a quantum critical
+point above and at the Mott point $U_c$.
+
 
 \section{Conclusion}
 \label{sec:principle}\label{sec:summary}
@@ -4013,7 +4387,8 @@ interchange or a singular point of its count is a transition
 (Section~\ref{sec:forms_classes}), and exponentially many maximising families
 are a glass (Eq.~\eqref{eq:filt_complexity}). Landau's theory is the
 special case of families labelled by a local order parameter with a count
-analytic in the label (Section~\ref{sec:landau}). The assumptions concern
+analytic in the label (Section~\ref{sec:landau}), realised from a
+Hamiltonian by the BCS superconductor (Section~\ref{sec:bcs}). The assumptions concern
 a count defined without temperature and are tested by amplitude-free
 ratios (Eq.~\eqref{eq:filt_powerT}). A
 non-concave $\sdos$ contains more than $\omega$. And the exponent $\sigma$
@@ -4025,8 +4400,9 @@ symmetry, with four consequences. First, a broken symmetry is one cause of
 a singular point of $\sdos$ (Section~\ref{sec:landau}) and not a condition
 for it: the continuous transitions without a broken symmetry, i.e.\ the
 Kosterlitz--Thouless transition (Section~\ref{sec:filt_nonpower}), the
-transition at $T_K$ (Section~\ref{sec:frustration}) and the change of the
-exponent $\sigma$ between two metals (Section~\ref{sec:nfl}), are described
+transition at $T_K$ (Section~\ref{sec:frustration}), the change of the
+exponent $\sigma$ between two metals (Section~\ref{sec:nfl}) and the Mott
+transition (Section~\ref{sec:qpcollapse}), are described
 in the same terms as the Ising transition. Second, phenomena that the
 free-energy language treats separately (thermal and quantum transitions,
 crossovers, gapless phases, glasses, residual entropy) are classified by
@@ -4302,11 +4678,11 @@ $6J$~\cite{PelissettoVicari2002}, and the exponents of the spectrum are
 $(\sigma,b)\simeq(2.12,1.76)$ (Section~\ref{sec:filt_critical}) instead of
 $(2,\tfrac32)$.
 
-\subsection{The two-dimensional Ising model: an exact \lnN}
+\subsection{The two-dimensional Ising model: an exact level count}
 \label{sec:ex_ising2d}
 
 This example illustrates Sections~\ref{sec:filt_critical}
-and~\ref{sec:filt_nonpower} with a \lnN{} that is known exactly, at a
+and~\ref{sec:filt_nonpower} with a level count that is known exactly, at a
 finite size and for $V\to\infty$. For the Ising model on the square lattice
 of $V=L^{2}$ sites with periodic boundary conditions,
 $\hat H=-J\sum_{\langle ij\rangle}x_ix_j$, the levels are
