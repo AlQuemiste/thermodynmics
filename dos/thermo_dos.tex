@@ -2909,20 +2909,41 @@ Eq.~\eqref{eq:filt_smax} at the thermal energy, by the residual entropy $\sdos_0
 $\sdos$ above the lower edge, its exponent $\sigma$ or a gap, and its slope
 there. An `order parameter' exists if a field coupled to \emph{local}
 operators distinguishes the maximising families, $\mdensity_k \neq \mdensity_{k'} $ or
-$\partial\sdos_k/\partial\hfield\neq\partial\sdos_{k'}/\partial\hfield$;
-the other properties have none. The following subsections apply these
+$\partial\sdos_k/\partial\hfield\neq\partial\sdos_{k'}/\partial\hfield$.
+The following subsections apply these
 criteria to frustrated systems, to disordered systems, to metals with
 and without quasiparticles (Fermi and non-Fermi liquids) and to the loss
 of the quasiparticles without a broken symmetry
-(Section~\ref{sec:qpcollapse}); Section~\ref{sec:bcs} supplies Landau's
-count at fixed order parameter from an effective Hamiltonian, the BCS
-superconductor.
+(Section~\ref{sec:qpcollapse}).
 
 \subsection{Landau theory as a level count at fixed order parameter}
 \label{sec:landau}
 
 Let the operator $\hat A$ conjugate to the field commute with
-$\hat{\mathcal H}$ (a classical model, or a conserved total moment).
+$\hat{\mathcal H}$ (a classical model, or a conserved total moment).\footnote{%
+If a unitary operator $\hat U$ commutes with $\hat{\mathcal H}$ at $\hfield=0$
+and reverses the conjugate operator, $\hat U\hat A\hat U^{\dagger}=-\hat A$, it maps every
+level of density $\mdensity$ onto a level of the same energy and of density $-\mdensity$:
+$\sdos(\varepsilon\,|\,-\mdensity)=\sdos(\varepsilon\,|\,\mdensity)$ and, by
+Eq.~\eqref{eq:landau_s}, $\sdos(\varepsilon;-\hfield)=\sdos(\varepsilon;\hfield)$.
+This is the simplest case: a scalar order parameter, and a group of two elements.
+The label of a family may instead be a vector with $n$ components,
+$\boldsymbol{\mdensity}=(\mdensity_1,\dots,\mdensity_n)$, or a complex
+number, as the order parameter $\psi$ of a superfluid or a superconductor,
+and the group a continuous one: the rotations of the $n$ components, or
+the phase rotations $\psi\to e^{i\theta}\psi$ of the superfluid. The
+count at fixed label then depends on the label through the invariants of
+the group, $|\boldsymbol{\mdensity}|^{2}$ or $|\psi|^{2}$:
+Eq.~\eqref{eq:landau_expand} holds with $\mdensity^{2}$ replaced by the
+invariant, the maximisers below $\varepsilon_c$ form a continuous manifold
+of degenerate families, the sphere $|\boldsymbol{\mdensity}|=\mdensity_0$
+or the circle $|\psi|=\psi_0$ of all phases, in the place of the pair
+$\pm\mdensity_0$. The argument remains unchanged: the field selects one
+point of the manifold, and the equilibrium state at zero field is the
+mixture over it. The difference from the discrete case lies in the
+excitations of the ordered phase: the slow spatial variations of the label
+along the manifold cost an energy that vanishes with their wavevector, the
+gapless Goldstone modes.}
 Every level then has a definite density $\mdensity_a=A_{aa}/V$, and the field
 shifts it to $\enrg_a-V\hfield\mdensity_a$ (Eq.~\eqref{eq:filt_HF}). The
 levels of equal density $\mdensity$ form a family in the sense of
@@ -3070,138 +3091,30 @@ with
 Since $\sdos(\varepsilon\,|\,m=0)$ is analytic in $\varepsilon$ by the
 postulate, the singularities of $\sdos$
 are those of $\sdos_{\rm sing}$, the gain in the level count from the
-choice of a family of non-zero density. It is a homogeneous function: with
-$\mdensity=\lambda^{1/2}\mdensity'$,
+choice of a family of density $\mdensity \neq 0$. It is a homogeneous
+function in the sense of Eq.~\eqref{eq:filt_shom}, which involves
+$\delta\varepsilon$ and $\hfield$ alone: $\mdensity$ is the variable of
+the maximisation, not an argument of $\sdos_{\rm sing}$, and it is not
+scaled but renamed, $\mdensity=\lambda^{1/2}\mdensity'$, which leaves the
+value of the maximum unchanged; the power $\tfrac12$ is the one for which
+the three terms of the bracket scale with the same power $\lambda^{2}$,
 \[
   \sdos_{\rm sing}(\lambda\delta\varepsilon;\lambda^{3/2}\hfield)
   =\max_{\mdensity'}\Big[\lambda^{3/2}\lambda^{1/2}\frac{\hfield\mdensity'}{T_c}
   -\lambda^2\,A_1\,\delta\varepsilon\,\mdensity'^{2}-\lambda^{2}B\,\mdensity'^{4}\Big]
-  =\lambda^{2}\,\sdos_{\rm sing}(\delta\varepsilon;\hfield) ,
+  =\lambda^{2}\,\sdos_{\rm sing}(\delta\varepsilon;\hfield) .
 \]
-the three terms of the bracket scaling with the same power $\lambda^{2}$.
 This is Eq.~\eqref{eq:filt_shom} with $\sigma=2$ and $b=\tfrac32$, and
 Eq.~\eqref{eq:filt_critexp} gives the mean-field exponents
-$\alpha=0$, $\beta=\tfrac12$, $\gamma=1$, $\delta=3$. At $\hfield=0$
-the maximum is at $\mdensity=0$ for $\delta\varepsilon>0$ and at
-$\mdensity^{2}=A_1|\delta\varepsilon|/2B$ for $\delta\varepsilon<0$, where
+$\alpha=0$, $\beta=\tfrac12$, $\gamma=1$, $\delta=3$; the renaming also
+states that the maximiser scales as $\lambda^{1/2}$, which is $\beta=\tfrac12$. At $\hfield=0$
+the maximum is at $\mdensity=0$ for $\delta\varepsilon>0$,
+and at $\mdensity^{2}=A_1|\delta\varepsilon|/2B$ for $\delta\varepsilon<0$, where
 $\sdos_{\rm sing}=A_1^{2}(\delta\varepsilon)^{2}/4B$: the curvature of $\sdos$,
 and with it the heat capacity, jumps at $\varepsilon_c$
 (Eq.~\eqref{eq:filt_curvmain}).
-
-Exponents other than these, such as $(\sigma,b)\simeq(2.12,1.76)$ of the
-three-dimensional Ising class (Section~\ref{sec:filt_critical}), therefore
-require that the level count at fixed order parameter be non-analytic at
-$(\varepsilon_c,\mdensity=0)$, or that $A_1$ or $B$ vanish (a multicritical
-point\footnote{A critical point at which a coefficient of
-Eq.~\eqref{eq:landau_expand} that is generically non-zero vanishes as
-well, so that two or more parameters have to be tuned to reach it. For
-$B=0$, with a positive term of order $\mdensity^{6}$, it is the
-\emph{tricritical} point, at which a line of continuous transitions turns
-into a line of discontinuous ones~\cite{LandauLifshitz5}.}).
-
-The failure (or breakdown of Landau's theory) is conventionally attributed to the
-fluctuations of the order parameter, which Landau's theory neglects and which grow without bound
-at a critical point (Ginzburg's criterion~\cite{Ginzburg1960},
-\cite[Ch.~7]{Schwabl}). In the present terms the count
-$\sdos(\varepsilon\,|\,\mdensity)$ neglects nothing: it counts every level
-of density $\mdensity$, including those in which the density departs
-from $\mdensity$ over regions of every size. What the postulate asserts is
-a structure of this count. If the system were divided into
-non-interacting parts of a fixed size $\ell^{d}$, the levels of a given
-total energy and density would be the sums of the levels of the parts,
-and the count at fixed $(\varepsilon,\mdensity)$ would be the rate
-function of a sum of $V/\ell^{d}$ independent variables: the Legendre
-transform, in both arguments, of the logarithm of the partition function
-of one part with a field coupled to its density, which is a finite sum of
-exponentials, analytic and strictly convex in the inverse temperature and
-in the field, so that the transform is analytic (Cram\'er's
-theorem~\cite{Touchette2009}; Appendix~\ref{sec:tools_power}). The
-mean-field count of Appendix~\ref{sec:ex_mf} is of this kind, with parts
-of one site that interact only through the mean density. The postulate
-is thus satisfied by a count of independent parts of a fixed size,
-coupled at most through their mean: this is the content of the mean-field
-approximation. Conversely, where the count at fixed density is not
-analytic, no division into independent parts of a fixed size counts the
-levels near $(\varepsilon_c,0)$, at any size. This is the statement of
-the failure, and it refers to the count alone: the continuous
-transition is the non-analytic point of $\sdos$ at $\varepsilon_c$
-(Section~\ref{sec:transitions}), and the postulate fails wherever the
-count at fixed label is non-analytic there, whether or not a length
-exists. The infinite-range Ising model has a continuous transition and no
-length (Section~\ref{sec:filt_size}); there the postulate holds, because
-the parts are single sites. In a short-range system the count is
-restructured in the approach to $\varepsilon_c$: the levels of density
-$\mdensity$ that dominate it are those in which the density is modulated
-over regions of all sizes, their number is homogeneous in
-$(\delta\varepsilon,\mdensity)$ with the exponents of the class
-(Assumption~\ref{ass:crit}), and these exponents replace $(2,\tfrac32)$.
-A divergent correlation length is an image of this restructuring, not
-its definition: if the count responds to a modulated field as in
-Assumption~\ref{ass:q}, the size of the regions over which the levels are
-not those of independent parts is $\ell_c\propto|\delta\varepsilon|^{-b_q}$
-(Section~\ref{sec:filt_length}), with $b_qd=\sigma$ under hyperscaling
-(Section~\ref{sec:filt_size}). The `fluctuations' of the conventional
-account are these levels; they are not an addition to the count at fixed
-order parameter but the count itself near $\varepsilon_c$. Whether they change the leading
-form is a comparison of two counts. To Gaussian order the levels of
-modulated density contribute to the potential a term
-$\propto|t|^{d/2}$, their heat capacity being
-$\propto|t|^{-(4-d)/2}$~\cite[Ch.~7]{Schwabl}, i.e.\ to $\sdos$ at the
-thermal energy a term $\propto|\delta\varepsilon|^{d/2}$, the thermal
-energy of Landau's form being linear in $t$ on either side of $T_c$; it
-competes with the term $A_1^{2}(\delta\varepsilon)^{2}/4B$ of
-Eq.~\eqref{eq:landau_sing}. For $d>4$ the former is subleading, the
-postulate holds to leading order, and the exponents $(2,\tfrac32)$ are
-exact. For $d<4$ it is the leading term within a distance of
-$\varepsilon_c$ that is Ginzburg's criterion in the present terms, and the
-count at fixed density cannot be analytic there. The exponents
-$(2,\tfrac32)$ are therefore a feature of the postulated form, not of
-the actual count near $\varepsilon_c$, which has the exponents
-$(\sigma,b)$ of its class.
-
-\paragraph{Symmetry and its spontaneous breaking.} If a unitary operator
-$\hat U$ commutes with $\hat{\mathcal H}$ at $\hfield=0$ and reverses the
-conjugate operator, $\hat U\hat A\hat U^{\dagger}=-\hat A$, it maps every
-level of density $\mdensity$ onto a level of the same energy and of
-density $-\mdensity$:
-$\sdos(\varepsilon\,|\,-\mdensity)=\sdos(\varepsilon\,|\,\mdensity)$ and, by
-Eq.~\eqref{eq:landau_s}, $\sdos(\varepsilon;-\hfield)=\sdos(\varepsilon;\hfield)$.\footnote{
-This is the simplest case: a scalar order parameter, and a group of two elements.
-The label of a family may instead be a vector with $n$ components,
-$\boldsymbol{\mdensity}=(\mdensity_1,\dots,\mdensity_n)$, or a complex
-number, as the order parameter $\psi$ of a superfluid or a superconductor,
-and the group a continuous one: the rotations of the $n$ components, or
-the phase rotations $\psi\to e^{i\theta}\psi$ of the superfluid. The
-count at fixed label then depends on the label through the invariants of
-the group, $|\boldsymbol{\mdensity}|^{2}$ or $|\psi|^{2}$:
-Eq.~\eqref{eq:landau_expand} holds with $\mdensity^{2}$ replaced by the
-invariant, the maximisers below $\varepsilon_c$ form a continuous manifold
-of degenerate families, the sphere $|\boldsymbol{\mdensity}|=\mdensity_0$
-or the circle $|\psi|=\psi_0$ of all phases, in the place of the pair
-$\pm\mdensity_0$. The argument remains unchanged: the field selects one
-point of the manifold, and the equilibrium state at zero field is the
-mixture over it. The difference from the discrete case lies in the
-excitations of the ordered phase: the slow spatial variations of the label
-along the manifold cost an energy that vanishes with their wavevector, the
-gapless Goldstone modes.}
-This property of the level count has two consequences, whether it is due to a
-symmetry or not.
-At $\hfield=0$ the density
-$\mdensity=0$ is a stationary point of the bracket of
-Eq.~\eqref{eq:landau_sing} at every energy. The maximiser therefore
-cannot move away from zero \emph{analytically}: it is $\mdensity=0$ as
-long as $A(\varepsilon)>0$, i.e.\ $\varepsilon>\varepsilon_c$, and the
-pair $\pm\mdensity_0(\varepsilon)$,
-$\mdensity_0=(A_1|\delta\varepsilon|/2B)^{1/2}$, where $A(\varepsilon)<0$,
-i.e.\ $\varepsilon<\varepsilon_c$. The change of the maximiser at
-$\varepsilon_c$ is the non-analytic point of $\sdos(\varepsilon;\hfield=0)$
-found above. Evenness alone does not produce it: if $A>0$ at all
-energies, every term of Eq.~\eqref{eq:landau_expand} after the first is
-negative for $\mdensity\neq0$, the maximiser of Eq.~\eqref{eq:landau_s}
-at $\hfield=0$ is $\mdensity=0$ at every energy, and
-$\sdos(\varepsilon;0)=\sdos(\varepsilon\,|\,\mdensity=0)$ is analytic by the
-postulate. Conversely, at $\hfield\neq0$ the term linear in $\mdensity$
-removes the stationary point at $\mdensity = 0$, and the maximiser is unique and
+At $\hfield\neq0$ the term linear in $\mdensity$ removes
+the stationary point at $\mdensity = 0$, and the maximiser is unique and
 analytic in $\delta\varepsilon$: it is a root of the stationarity
 condition $\hfield/T_c-2A_1\delta\varepsilon\,\mdensity-4B\mdensity^{3}=0$
 at which the second derivative of the bracket,
@@ -3214,99 +3127,182 @@ $2|\hfield\mdensity|/T_c$ at least, so that the global maximiser never
 passes from the one to the other. Hence $\sdos(\varepsilon;\hfield)$ has
 no singular point for $\hfield\neq0$.
 
-For $\varepsilon<\varepsilon_c$ the
-levels below $V\varepsilon$ belong, up to an exponentially small fraction,
-to the two families $\pm\mdensity_0$, in equal numbers
-(Section~\ref{sec:large_second}). A conjugate field shifts their energies in
-opposite directions, and Eq.~\eqref{eq:landau_s} gives, to first order
-in $\hfield$ and with $1/T$ the slope of $\sdos$ at $\varepsilon$,
-\[
-  \sdos(\varepsilon;\hfield)
-  =\max_{\pm}\,\sdos(\varepsilon\pm\hfield\mdensity_0\,|\,\pm\mdensity_0)
-  =\sdos(\varepsilon;0)+\frac{\mdensity_0\,|\hfield|}{T} ,
-\]
-which is Eq.~\eqref{eq:filt_kink} with
-$\mdensity_{\rm s}=\mdensity_0(\varepsilon_*)$.
-
+For $\varepsilon<\varepsilon_c$ the levels below $V\varepsilon$ belong,
+up to an exponentially small fraction, to the two families $\pm\mdensity_0$,
+in equal numbers (Section~\ref{sec:large_second}).
 The symmetry is broken \emph{spontaneously} below $\varepsilon_c$: the
 Hamiltonian and its level count remain even, the maximisers of the count
 are not, and an infinitesimal field selects one of them.
 
-\paragraph{Landau's functional.} The thermodynamic potential follows from
-Eq.~\eqref{eq:landau_s} by Eq.~\eqref{eq:filt_legendre}. With
-$\varepsilon'=\varepsilon+\hfield\mdensity$ in the place of $\varepsilon$,
-\begin{equation}\label{eq:landau_L}
-  \omega(T,\hfield)=\min_{\mdensity}\big[\mathcal L(\mdensity;T)-\hfield\mdensity\big] ,
+Exponents other than these, such as $(\sigma,b)\simeq(2.12,1.76)$ of the
+three-dimensional Ising class (Section~\ref{sec:filt_critical}), therefore
+require that the level count at fixed order parameter be non-analytic at
+$(\varepsilon_c,\mdensity=0)$, or that $A_1$ or $B$ vanish (a multicritical
+point\footnote{A critical point at which a coefficient of
+Eq.~\eqref{eq:landau_expand} that is generically non-zero vanishes as
+well, so that two or more parameters have to be tuned to reach it. For
+$B=0$, with a positive term of order $\mdensity^{6}$, it is the
+\emph{tricritical} point, at which a line of continuous transitions turns
+into a line of discontinuous ones~\cite{LandauLifshitz5}.}).
+
+\paragraph{The failure of the postulate.} The failure (or breakdown) of
+Landau's theory is conventionally attributed to the fluctuations of the
+order parameter, which the theory neglects and which grow without bound
+at a critical point (Ginzburg's criterion~\cite{Ginzburg1960},
+\cite[Ch.~7]{Schwabl}). In the present terms the count
+$\sdos(\varepsilon\,|\,\mdensity)$ neglects nothing: it counts every level
+of density $\mdensity$, including those in which the density departs from
+$\mdensity$ over regions of every size. What the postulate asserts is a
+structure of this count, and the structure can be named. Suppose the
+system consisted of $V/\ell^{d}$ parts of a fixed size $\ell^{d}$ that do
+not interact, or interact only through the mean density, by a term
+$Vg(\mdensity)$ of the energy with $g$ analytic. The energy and the
+density of a level are then sums over the parts, and the count at fixed
+$(\varepsilon,\mdensity)$ is the rate function of a sum of $V/\ell^{d}$
+independent, identically distributed pairs (energy, density) of one part:
+the Legendre transform, in both arguments, of the logarithm of the
+partition function of one part with a field coupled to its density. That
+logarithm is a finite sum of exponentials, analytic and strictly convex
+in the inverse temperature and in the field, so that its transform is
+analytic (Cram\'er's theorem~\cite{Touchette2009};
+Appendix~\ref{sec:tools_power}), and the term $Vg(\mdensity)$ only shifts
+its energy argument by an analytic amount. The Curie--Weiss count of
+Appendix~\ref{sec:ex_mf} is the degenerate case of parts of one site
+without an energy of their own: $\sdos(\varepsilon\,|\,\mdensity)=\ln2-\mathcal S(\mdensity)$
+for $\varepsilon\ge\varepsilon(\mdensity)$, analytic in $\mdensity$. Hence
+the count of independent parts of a fixed size, coupled at most through
+their mean, satisfies the postulate; this is the content of the
+mean-field approximation. Conversely, where the count at fixed density is
+non-analytic at $(\varepsilon_c,0)$, no division into independent parts
+of a fixed size counts the levels there, at any size $\ell$: the levels
+of density $\mdensity$ that dominate the count near $\varepsilon_c$ are
+those in which the density is modulated over regions of all sizes, and
+their number is homogeneous in $(\delta\varepsilon,\hfield)$ with the
+exponents $(\sigma,b)$ of the class (Assumption~\ref{ass:crit}), which
+replace $(2,\tfrac32)$.
+
+This is the statement of the failure, and it refers to the count alone:
+the continuous transition is the non-analytic point of $\sdos$ at
+$\varepsilon_c$ (Section~\ref{sec:transitions}), and the postulate fails
+wherever the count at fixed label is non-analytic there, whether or not a
+length exists. The infinite-range Ising model has a continuous transition
+and no length (Section~\ref{sec:filt_size}); there the postulate holds,
+the parts being single sites. A divergent correlation length is an image
+of the modulated levels, not the definition of the failure: if the count
+responds to a modulated field as in Assumption~\ref{ass:q}, the size of
+the regions over which the levels are not those of independent parts is
+$\ell_c\propto|\delta\varepsilon|^{-b_q}$ (Section~\ref{sec:filt_length}).
+The `fluctuations' of the conventional account are these levels; they are
+not an addition to the count at fixed order parameter but the count
+itself near $\varepsilon_c$. Whether they change the leading form is a
+comparison of two counts. To Gaussian order the levels of modulated
+density contribute to $\sdos$ at the thermal energy a term
+$\propto|\delta\varepsilon|^{d/2}$ (their heat capacity is
+$\propto|t|^{-(4-d)/2}$~\cite[Ch.~7]{Schwabl}, and the thermal energy of
+Landau's form is linear in $t$ on either side of $T_c$), which competes
+with the term $A_1^{2}(\delta\varepsilon)^{2}/4B$ of
+Eq.~\eqref{eq:landau_sing}. For $d>4$ the former is subleading: the
+postulate holds to leading order, and the exponents $(2,\tfrac32)$ are
+exact. For $d<4$ it is the leading term within a distance of
+$\varepsilon_c$, which is Ginzburg's criterion in the present terms, and
+the count at fixed density cannot be analytic there: the exponents
+$(2,\tfrac32)$ are a feature of the postulated form, and the actual count
+near $\varepsilon_c$ has the exponents $(\sigma,b)$ of its class.
+
+Landau theory thus rests on two properties of the level count: the
+maximising families carry the label of a \emph{local} order parameter,
+and the count at fixed label is analytic in it. Each situation beyond the
+theory is the failure of one of them, or a form of $\sdos$ that the
+theory does not consider.
+
+\subsection{The count at fixed order parameter as a partial trace}
+\label{sec:partialtrace}
+
+The families of Section~\ref{sec:landau} have an operator definition,
+which also fixes what `Landau's free energy at a prescribed order
+parameter' is. Let $\hat\phi$ be the operator whose eigenvalue is the
+label ($\phi=\mdensity$ in Section~\ref{sec:landau}), e.g.\
+$\hat\phi=V^{-1}\sum_{i=1}^{V}\hat\sigma_i^{z}$ for the magnetisation per
+site of $V$ sites, and let $\hat P_\phi$ be its spectral projector on the
+eigenvalue $\phi$ (for a dense spectrum of $\hat\phi$, the
+projector-valued density $\delta(\hat\phi-\phi)$, with
+$\int d\phi\,\hat P_\phi=\hat 1$). The count of the family $\phi$ is
+\begin{equation}\label{eq:pt_count}
+  \cN(\enrg\,|\,\phi):=\Tr\big[\hat P_\phi\,\Theta(\enrg-\hat{\mathcal H})\big] ,
   \qquad
-  \mathcal L(\mdensity;T):=\min_{\varepsilon'}\big[\varepsilon'-T\,\sdos(\varepsilon'\,|\,\mdensity)\big] :
+  \sdos(\varepsilon\,|\,\phi):=\lim_{V\to\infty}V^{-1}\ln\cN(V\varepsilon\,|\,\phi) .
+\end{equation}
+It is non-negative, since $\Tr[\hat P\hat Q]=\Tr[\hat P\hat Q\hat P]\ge0$
+for two projectors, non-decreasing in $\enrg$, and the families exhaust
+the spectrum, $\int d\phi\,\cN(\enrg\,|\,\phi)=\cN(\enrg)$, so that
+Eq.~\eqref{eq:filt_smax} holds for it. If $\hat\phi$ commutes with
+$\hat{\mathcal H}$, $\cN(\enrg\,|\,\phi)$ is the number of eigenstates of
+$\hat{\mathcal H}$ below $\enrg$ with the eigenvalue $\phi$ of $\hat\phi$,
+the family of Section~\ref{sec:landau}. If it does not,
+Eq.~\eqref{eq:pt_count} still defines a count, the eigenstates of
+$\hat{\mathcal H}$ being weighted by their overlap with the eigenspace
+$\phi$, but no longer a partition of the eigenstates in the sense of
+Section~\ref{sec:large_second}; the superconductor of
+Section~\ref{sec:bcs}, whose label is an expectation value rather than an
+eigenvalue, is such a case, and its count is supplied by an effective
+Hamiltonian.
+
+The partial trace with the Boltzmann weight in the place of the step
+function,
+\begin{equation}\label{eq:pt_Z}
+  Z(T;\phi):=\Tr\big[\hat P_\phi\,e^{-\hat{\mathcal H}/T}\big]
+  =\int d\cN(\enrg\,|\,\phi)\,e^{-\enrg/T} ,
+\end{equation}
+is the partition function restricted to the family, and the Laplace
+method of Section~\ref{sec:large}, applied to it for any form of
+$\sdos(\varepsilon\,|\,\phi)$, gives
+\begin{equation}\label{eq:landau_L}
+  \mathcal L(\phi;T):=-\lim_{V\to\infty}\frac{T}{V}\ln Z(T;\phi)
+  =\min_{\varepsilon}\big[\varepsilon-T\,\sdos(\varepsilon\,|\,\phi)\big] :
 \end{equation}
 Landau's free energy as a function of the order parameter is the Legendre
-transform, in the energy, of the level count at fixed order parameter, and
-its minimisation over $\mdensity$ is the choice of the maximising family in
-Eq.~\eqref{eq:landau_s}. By the implicit-function theorem
-(Appendix~\ref{sec:tools_power}) $\mathcal L$ is analytic in $\mdensity$
-and $T$ wherever $\sdos(\varepsilon\,|\,\mdensity)$ is analytic and strictly
-concave in $\varepsilon$ at the minimiser: the analyticity of Landau's
-functional is that of the level count at fixed label, and the singularities
-of $\omega$ lie in the minimisation over $\mdensity$, as those of $\sdos$
-lie in the maximisation of Eq.~\eqref{eq:landau_s}.
-Landau theory thus rests on two properties of the level count: the maximising families carry the label of a
-\emph{local} order parameter, and the count at fixed label is analytic in it. Each
-situation beyond the theory is the failure of one of them, or a form of
-$\sdos$ that the theory does not consider (Table~\ref{tab:beyond}).
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Properties of the level count outside Landau's assumptions, their
-thermodynamic signature and examples.}
-\label{tab:beyond}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{p{0.36\linewidth}p{0.30\linewidth}p{0.24\linewidth}}
-\toprule
-Property of the level count & Signature & Example (Section) \\
-\midrule
-$\sdos(\varepsilon\,|\,\mdensity)$ non-analytic at $(\varepsilon_c,0)$ &
-exponents $(\sigma,b)\neq(2,\tfrac32)$ &
-three-dimensional Ising class (\ref{sec:filt_critical}) \\
-exponentially many maximising families, distinguished by random local
-fields &
-order parameter is the overlap, not a field response &
-glass (\ref{sec:frustration}, \ref{sec:disorder}) \\
-$\sdos_0>0$: exponentially many ground states that no local field
-distinguishes &
-residual entropy, entropy sum rule reduced by $\sdos_0$ &
-spin ice (\ref{sec:frustration}) \\
-change of the form of $\sdos$ above the lower edge $\varepsilon_0$ without an interchange of maximising families &
-change of the exponent of $c_\mu$, no order parameter &
-Fermi to non-Fermi liquid (\ref{sec:nfl}) \\
-singularity of $\sdos$ that is not a power, no local order parameter &
-essential singularity of $\sdos$ &
-Kosterlitz--Thouless (\ref{sec:filt_nonpower}) \\
-interchange, at the lower edge, of a quasiparticle family and a family of
-localised spins, same symmetry on both sides &
-$c_\mu/T$ diverging; entropy $\ln2$ per site at $T\sim J$; edge linear in
-$\mu$ &
-Mott transition (\ref{sec:qpcollapse}) \\
-same form $\sigma=\tfrac12$, amplitude set by a small scale $\Delta_{\rm K}$ &
-$c_\mu/T\propto1/\Delta_{\rm K}$, crossover &
-Kondo lattice (\ref{sec:qpcollapse}) \\
-\bottomrule
-\end{tabular}
-\end{table}
+transform, in the energy, of the level count at fixed order parameter. By
+the implicit-function theorem (Appendix~\ref{sec:tools_power})
+$\mathcal L$ is analytic in $\phi$ and $T$ wherever
+$\sdos(\varepsilon\,|\,\phi)$ is analytic and strictly concave in
+$\varepsilon$ at the minimiser: the analyticity of Landau's functional is
+that of the count at fixed label. Let $\hat\phi$ commute with
+$\hat{\mathcal H}$. A conjugate field, $\hat{\mathcal H}-V\hfield\hat\phi$
+(Eq.~\eqref{eq:filt_HF}), then multiplies $Z(T;\phi)$ by
+$e^{V\hfield\phi/T}$, and the full partition function
+$Z=\int d\phi\,Z(T;\phi)\,e^{V\hfield\phi/T}$ gives, by the same method,
+\begin{equation}\label{eq:pt_omega}
+  \omega(T,\hfield)=\min_{\phi}\big[\mathcal L(\phi;T)-\hfield\phi\big] ,
+\end{equation}
+the Legendre transform~\eqref{eq:filt_legendre} of Eq.~\eqref{eq:landau_s}:
+the minimisation over $\phi$ is the choice of the maximising family, and
+the singularities of $\omega$ lie in it, as those of $\sdos$ lie in the
+maximisation of Eq.~\eqref{eq:landau_s}. The ratio of the two partition
+functions is the probability density of the order parameter in the
+unconstrained ensemble,
+\begin{equation}\label{eq:pt_P}
+  P_{T,\hfield}(\phi)=\frac{Z(T;\phi)\,e^{V\hfield\phi/T}}{Z}
+  =\big\langle\hat P_\phi\big\rangle
+  \asymp\exp\Big\{-\frac{V}{T}\big[\mathcal L(\phi;T)-\hfield\phi-\omega(T,\hfield)\big]\Big\} :
+\end{equation}
+Landau's functional is the rate function of the order parameter at the
+temperature $T$, as $\Fen(\varepsilon)$ of Eq.~\eqref{eq:filt_laplace_log}
+is that of the energy, and the distribution of $\phi$ in a large sample
+determines $\mathcal L$, away from its minimiser as well. Its minimiser is
+the equilibrium value of the order parameter; below $T_c$ at $\hfield=0$
+the two minima $\pm\phi_0$ carry equal weight, and the distribution is
+bimodal, the two families of Section~\ref{sec:landau}.
 
 \subsection{A microscopic count at fixed order parameter: the superconductor}
 \label{sec:bcs}
 
-Landau's count at fixed label is postulated. The mean-field theory of
-superconductivity~\cite{BCS1957,deGennes1966} supplies one from an
+Landau's count at fixed label is postulated (Eq.~\eqref{eq:landau_expand}).
+The mean-field theory of superconductivity~\cite{BCS1957,deGennes1966} supplies one from an
 effective Hamiltonian, and it shows what the closing of the gap at $T_c$
 is in terms of the spectrum. The label of a family must be a property of each state,
 as the density $\mdensity$ is. For the superconductor it is the pair
 amplitude $\psi=V^{-1}\sum_{\mathbf k}\langle c_{-\mathbf k\downarrow}c_{\mathbf k\uparrow}\rangle$,
-the order parameter (for an eigenstate of the particle number, the
-amplitude of the off-diagonal long-range order of its two-particle
-density matrix~\cite{Yang1962}); the \emph{gap} is not a label, since it
+the order parameter; the \emph{gap} is not a label, since it
 is a property of a density of states and not of a state. The two are
 related by the count. For electrons with the kinetic energies
 $\xi_{\mathbf k}=E_{\mathbf k}-\mu$ and the attraction $-g/V$ between
@@ -3325,33 +3321,23 @@ operator is replaced by $\psi$,
 whose eigenstates, labelled by the occupation numbers of the Bogoliubov
 quasiparticles $\gamma_{\mathbf k\sigma}$, have the pair amplitude $\psi$
 in the mean. Its spectrum is that of independent fermions with the
-single-particle density of states $\varrho_\Delta(E)=\varrho(\mu)E/\sqrt{E^{2}-\Delta^{2}}$
-for $E>\Delta$ and zero below. Hence $\sdos(\varepsilon\,|\,\psi)$ is a
-free-fermion count (Section~\ref{sec:ex_gases}) above the edge
-$\varepsilon_0(\psi)$, with a gap $g|\psi|$: the gap is the image of the
-label in the count of the family, which is what the mean-field theory
-establishes. Eq.~\eqref{eq:bcs_H} is an effective Hamiltonian, one for
-each value of the label, and not a microscopic description: its
-eigenstates are not those of $\hat{\mathcal H}$, and it serves only to
-count the family. At fixed $\psi$ it contains no temperature. The two dependences on the label compete: a smaller $|\psi|$
-raises the edge, which is lowest at the ground-state value $\psi_0$, and
-lowers the quasiparticle energies, so that more levels lie within a given
-distance of the edge.
+single-particle density of states
+$\varrho_\Delta(E)=2\varrho(\mu)\,E/\sqrt{E^{2}-\Delta^{2}}$ for
+$E>\Delta$ and zero below, from $dE/d\xi=\xi/E$ with
+$\varrho(\xi)\simeq\varrho(\mu)$ and the two signs of $\xi$; the form
+holds in any dimension, provided $\varrho(\xi)$ is smooth on the scale
+$\Delta$ about $\mu$, as the Sommerfeld law~\eqref{eq:filt_sommerfeld} requires. Hence $\sdos(\varepsilon\,|\,\psi)$ is a
+free-fermion count (Section~\ref{sec:ex_gases}) above the lower edge
+$\varepsilon_0(\psi)$, with a gap $g|\psi|$.
 
 The count $\sdos(\varepsilon)=\max_\psi\sdos(\varepsilon\,|\,\psi)$,
 Eq.~\eqref{eq:landau_s} at $\hfield=0$, selects the family with the most
 levels at each energy; by Eq.~\eqref{eq:landau_L} its stationarity
 condition is the BCS gap equation at the temperature at which the thermal
-energy of the family is $\varepsilon$. The families are not sets of
-eigenstates of one Hamiltonian, since the pair operator does not commute
-with $\hat{\mathcal H}$, but for the reduced Hamiltonian, in which every
-pair couples to every other, the mean-field potential is exact for
-$V\to\infty$~\cite{BZT1961,Haag1962}, as the Curie--Weiss count is for the
-infinite-range Ising model (Appendix~\ref{sec:ex_mf}); for a short-ranged
-attraction the levels of modulated $\psi$ (Section~\ref{sec:landau})
-matter only within a window of relative width $(T_c/E_F)^{4}$ about
-$T_c$~\cite{LarkinVarlamov2005}. Near $(\varepsilon_c,\psi=0)$ the count at
-fixed label is analytic in $\varepsilon$ and in $|\psi|^{2}$, so that it
+energy of the family is $\varepsilon$.
+
+Near $(\varepsilon_c,\psi=0)$ the count at fixed label is analytic
+in $\varepsilon$ and in $|\psi|^{2}$, so that it
 has Landau's form~\eqref{eq:landau_expand}, with coefficients computed
 from $\varrho(\mu)$ and $T_c$~\cite{Gorkov1959}: the exponents are
 $(2,\tfrac32)$, the maximising amplitude vanishes as
@@ -3537,53 +3523,22 @@ The levels at the thermal energy are, up to an exponentially small fraction, tho
 there being $1/T$, the order parameter conjugate to $\hfield_k$,
 $T\,\partial\sdos/\partial\hfield_k|_{\varepsilon_*}$
 (Eq.~\eqref{eq:filt_gibbs}), is $\mdensity_k$ if the family $k$ is the
-maximiser and zero if the family $k$ is not the maximiser.
-A transition between two orders is a change of the maximiser at the thermal energy.
+unique maximiser and zero if it is not a maximiser. If several families
+are maximisers at once, $\sdos$ is not differentiable at zero fields: the
+one-sided derivatives are the densities of the families that an
+infinitesimal field selects (the degenerate case below), and for a pair
+$\pm\mdensity_k$ coupled to one field the zero-field mixture has the mean
+density zero, as in Eq.~\eqref{eq:filt_kink}.
+A transition between two orders is a change of the maximiser at the
+thermal energy. The lowest level of the family $k$ lies at $\delta_k\ge0$
+above the ground state, $\delta_1=0$; in a frustrated system the
+$\delta_k$ are small compared with the couplings, and the families are
+either degenerate or quasi-degenerate.
 \begin{itemize}\setlength{\itemsep}{0pt}
-\item \emph{Selection by the level count.} Let the ground states of the $K$
-  orders be degenerate, at zero fields. For $T\to0$ the thermal energy
-  tends to the lower edge, and the maximiser there is the family with the
-  largest number of levels just above the ground state. Its order is
-  selected at every small $T>0$, although no state is preferred at $T=0$
-  (\emph{order by disorder}~\cite{Villain1980}).
-\item \emph{Small temperature scale.} Let the family $1$ contain the
-  ground state and the family $2$ have its lowest level higher by
-  $V\delta_2$, $\delta_2>0$; let each have a power-law count above its
-  lowest level (Assumption~\ref{ass:power}), the order $2$ with the more
-  numerous low-lying excitations, e.g.\ the softer modes
-  (Fig.~\ref{fig:frustration}):
-  \begin{equation}\label{eq:filt_twoforms}
-    \sdos_1(\delta\varepsilon)=\mathcal A_1\,(\delta\varepsilon)^{\sigma} ,
-    \qquad
-    \sdos_2(\delta\varepsilon)=\mathcal A_2\,(\delta\varepsilon-\delta_2)^{\sigma} ,
-    \qquad \mathcal A_2>\mathcal A_1 .
-  \end{equation}
-  At zero fields Eq.~\eqref{eq:filt_compete} gives
-  $\sdos=\max(\sdos_1,\sdos_2)$: $\sdos_1$ just above the ground state and
-  $\sdos_2$ above the energy at which the two counts cross. The maximum of
-  two concave functions that cross is not concave. Between the two points
-  of contact $\varepsilon_-$ and $\varepsilon_+$ of the common tangent the
-  graph of $\sdos$ is therefore non-concave, or linear if the two orders
-  coexist in parts of the sample, and in either case this is the
-  discontinuous transition of Section~\ref{sec:transitions}: at the
-  temperature $T_1$ the tangent of slope $1/T_1$ touches the graph at
-  $\varepsilon_-$ and at $\varepsilon_+$, and the thermal energy jumps from
-  the one to the other. The slope of $\sdos$ is $1/T_1$ at both energies,
-  so that $\varepsilon_-=(\sigma\mathcal A_1T_1)^{1/(1-\sigma)}$,
-  $\varepsilon_+-\delta_2=(\sigma\mathcal A_2T_1)^{1/(1-\sigma)}$,
-  $\sdos(\varepsilon_-)=\varepsilon_-/\sigma T_1$ and
-  $\sdos(\varepsilon_+)=(\varepsilon_+-\delta_2)/\sigma T_1$. Inserted
-  in Eq.~\eqref{eq:filt_equal}, these give
-  \[
-    \delta_2=\frac{1-\sigma}{\sigma}\,(\sigma T_1)^{1/(1-\sigma)}
-    \Big[\mathcal{A}_2^{1/(1-\sigma)}-\mathcal{A}_1^{1/(1-\sigma)}\Big] ,
-    \qquad\text{i.e.}\qquad T_1\propto\delta_2^{\,1-\sigma} .
-  \]
-  The temperature $T_1$ is set by the near-degeneracy $\delta_2$, not by
-  the couplings, and vanishes with it.
-\item \emph{Coexistence at zero field.} Let the families of a set
+\item \emph{Degenerate families.} Let the families of a set
   $\mathcal K$ have equal level counts at zero fields (degenerate orders
-  with equal spectra), larger than those of the other families on a range
+  with equal spectra, the same $\delta_k$ and $\sdos_k$ for all
+  $k\in\mathcal K$), larger than those of the other families on a range
   of energies that contains the thermal energy. On this range they are
   maximisers together, $\sdos_k=\sdos(\,\cdot\,;0)$ for $k\in\mathcal K$, and
   Eq.~\eqref{eq:filt_compete} gives, to first order in the fields and with
@@ -3598,6 +3553,59 @@ A transition between two orders is a change of the maximiser at the thermal ener
   mixture of the families of $\mathcal K$ with equal weights, and no single
   order parameter characterises it (the ordered phase of the
   transverse-field Ising chain, Appendix~\ref{sec:ex_tfim}, with $K=2$).
+\item \emph{Quasi-degenerate families.} Let the family $1$ contain the
+  ground state and the family $2$ have its lowest level higher by
+  $V\delta_2$, $\delta_2>0$, and more levels above its lowest level than
+  the family $1$ has above the ground state, at every excitation energy:
+  with $\tilde\sdos_2(x):=\sdos_2(x+\delta_2)$ the count of the family $2$
+  from its own lowest level, $\tilde\sdos_2(x)>\sdos_1(x)$ for $x>0$
+  (e.g.\ the softer modes), both counts vanishing at $x=0$. Nothing is
+  assumed on the form of the two counts, which may be discontinuous or
+  non-concave (Section~\ref{sec:large_second}). At zero fields
+  $\sdos=\max(\sdos_1,\sdos_2)$, and the thermal energy at $T$ lies in the
+  family with the smaller free energy
+  $F_k(T):=\min_x[x-T\sdos_k(x)]$ (Eq.~\eqref{eq:filt_legendre}, valid for
+  any form of $\sdos_k$), with $F_2(T)=\delta_2+\tilde F_2(T)$,
+  $\tilde F_2(T):=\min_x[x-T\tilde\sdos_2(x)]$. The difference
+  $f(T):=F_1(T)-\tilde F_2(T)$ is continuous, vanishes at $T=0$ and is
+  positive at every $T>0$ at which the thermal energy $x_1$ of the family
+  $1$ lies above the ground state, since
+  $F_1=x_1-T\sdos_1(x_1)>x_1-T\tilde\sdos_2(x_1)\ge\tilde F_2$. The
+  transition between the two orders is at the temperature $T_1$ at which
+  $f(T_1)=\delta_2$, the condition~\eqref{eq:filt_equal} of equal free
+  energies: below $T_1$ the family $1$ is the maximiser at the thermal
+  energy, above it the family $2$, and the thermal energy jumps from the
+  one to the other, a discontinuous transition
+  (Section~\ref{sec:transitions}). By the continuity of $f$, $T_1\to0$ as
+  $\delta_2\to0$: the temperature of the transition is set by the
+  near-degeneracy $\delta_2$, not by the couplings, and the order of the
+  ground state holds only up to $T_1$. For $\delta_2=0$, degenerate lowest
+  levels, the family $2$ is the maximiser at every $T>0$: its order is
+  selected by the levels above the ground state, although no state is
+  preferred at $T=0$ (\emph{order by disorder}~\cite{Villain1980}). For
+  power-law counts (Assumption~\ref{ass:power} for each family),
+  \begin{equation}\label{eq:filt_twoforms}
+    \sdos_1(\delta\varepsilon)=\mathcal A_1\,(\delta\varepsilon)^{\sigma} ,
+    \qquad
+    \sdos_2(\delta\varepsilon)=\mathcal A_2\,(\delta\varepsilon-\delta_2)^{\sigma} ,
+    \qquad \mathcal A_2>\mathcal A_1 ,
+  \end{equation}
+  the graph of $\sdos$ is $\sdos_1$ just above the ground state, $\sdos_2$
+  above the energy at which the two counts cross, and between the two
+  points of contact $\varepsilon_\pm$ of the common tangent of slope
+  $1/T_1$ it is non-concave, or linear if the two orders coexist in parts
+  of the sample (Fig.~\ref{fig:frustration}). The slope of $\sdos$ is
+  $1/T_1$ at both energies, so that
+  $\varepsilon_-=(\sigma\mathcal A_1T_1)^{1/(1-\sigma)}$,
+  $\varepsilon_+-\delta_2=(\sigma\mathcal A_2T_1)^{1/(1-\sigma)}$,
+  $\sdos(\varepsilon_-)=\varepsilon_-/\sigma T_1$ and
+  $\sdos(\varepsilon_+)=(\varepsilon_+-\delta_2)/\sigma T_1$, and
+  Eq.~\eqref{eq:filt_equal} gives
+  \[
+    \delta_2=\frac{1-\sigma}{\sigma}\,(\sigma T_1)^{1/(1-\sigma)}
+    \Big[\mathcal{A}_2^{1/(1-\sigma)}-\mathcal{A}_1^{1/(1-\sigma)}\Big] ,
+    \qquad\text{i.e.}\qquad T_1\propto\delta_2^{\,1-\sigma} .
+  \]
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -3651,20 +3659,16 @@ discontinuous transition between the two orders.}
 In the response, competing orders are several maxima of
 $\chi(\mathbf q)=2T\,\partial^{2}\sdos/\partial\hfield_{\mathbf q}^{2}$,
 Eq.~\eqref{eq:filt_chiq}, as a function of $\mathbf q$, and order sets in at
-the wavevector at which $\chi(\mathbf q)$ first diverges. When the maxima
-are degenerate on a manifold of wavevectors, the fluctuations of the
-gapless modes on the manifold suppress the divergence, and the transition
-is driven to low temperature or becomes
-discontinuous~\cite{Brazovskii1975}. This degeneracy is in the wavevector
-of the order, not in the direction of the order parameter at a given
-wavevector. The latter, the manifold of maximisers related by a continuous
-symmetry (the circle $|\boldsymbol{\mdensity}|=\mdensity_0$ of the complex
-order parameter of a superfluid, the `Mexican hat'), is the case of
-Section~\ref{sec:landau} with $n$ components: its gapless modes are the
-Goldstone modes of the ordered phase, and it does not prevent a continuous
-transition. The degenerate manifold of wavevectors has gapless modes on a
-surface of dimension $d-1$ in the Brillouin zone instead, with the larger
-level count that suppresses the order (see the supplement).
+the wavevector at which $\chi(\mathbf q)$ first diverges. If the maximum
+of $\chi(\mathbf q)$ is attained on a whole surface of wavevectors, the
+sphere $|\mathbf q|=q_0$ of an isotropic system, and not at isolated
+points, the levels in which the density is modulated at a wavevector of
+the surface are more numerous than for a single wavevector by the area
+$\propto q_0^{d-1}$ of the surface. They raise the count of the
+disordered family, which therefore remains the maximiser down to lower
+energies, and when the ordered family takes over it does so with a finite
+modulation: the transition is driven to lower temperature and becomes
+discontinuous~\cite{Brazovskii1975}.
 
 \paragraph{Exponentially many competing states: the glass.} Let the
 number $K$ of the families, the competing states with the levels above
@@ -3674,17 +3678,19 @@ Eq.~\eqref{eq:filt_smax} does not hold for the single families. Let the
 families be grouped by the energy of their lowest level: $e^{V\Sigma(\delta)}$
 families have their lowest level below $\enrg_0+V\delta$, with $\Sigma\ge0$
 the logarithm of the number of families per unit volume (the
-\emph{configurational entropy}~\cite{Monasson1995}), and all but an
-exponentially small fraction of the families whose lowest level lies at
-$\delta$ have the same level count $\sdos_{\rm in}(\delta\varepsilon-\delta)$
-above it.\footnote{The count $\sdos_{\rm in}$ is the count $\sdos_k$ of a
-single family (Section~\ref{sec:large_second}) and may be discontinuous or
-non-concave, as may $\Sigma$; nothing below assumes the continuity, the
-differentiability or the concavity of either. Families at the same
-$\delta$ with a different count form groups
-of their own, with their own $\Sigma$, over which the maximum of
-Eq.~\eqref{eq:filt_complexity} then also runs; one group suffices for the
-argument.} The sum of the counts of the families is then a sum over
+\emph{configurational entropy}~\cite{Monasson1995}). Let the count of a
+family above its lowest level depend only on the distance from that
+level: a family whose lowest level lies at $\delta$ has the count
+$\sdos_{\rm in}(\delta\varepsilon-\delta)$, with one function
+$\sdos_{\rm in}$ for all families.\footnote{The count $\sdos_{\rm in}$ is
+the count $\sdos_k$ of a single family (Section~\ref{sec:large_second})
+and may be discontinuous or non-concave, as may $\Sigma$; nothing below
+assumes the continuity, the differentiability or the concavity of either.
+If the families at a given $\delta$ have several counts, each count
+defines a group of families with a configurational entropy of its own,
+and the maximum of Eq.~\eqref{eq:filt_complexity} runs over the groups as
+well; one group suffices for the argument.}
+The sum of the counts of the families is then a sum over
 $\delta$ of terms $e^{V[\Sigma(\delta)+\sdos_{\rm in}(\delta\varepsilon-\delta)]}$,
 given by its largest term for any form of the two functions, as in
 Eq.~\eqref{eq:filt_laplace_log}:
@@ -3709,9 +3715,7 @@ position of the maximiser.
   carries a non-vanishing weight. As $T$ changes, $\delta_*$ moves and the
   maximising set is replaced by another; the heat capacity contains, with
   the contribution of the levels within a family, that of this
-  redistribution of the weight among the families (Eq.~\eqref{eq:fkm_C} of
-  Appendix~\ref{app:fkm} separates the two at a finite size, without any
-  assumption on the counts).
+  redistribution of the weight among the families.
 \item \emph{Maximiser at the edge.} If the families whose lowest level is
   the lowest of all are not exponentially many, $\Sigma(\delta_{\min})=0$,
   and if $\delta_*=\delta_{\min}$, the levels at the thermal energy are
@@ -3848,89 +3852,57 @@ consequences follow from its form (Fig.~\ref{fig:disorder}).
 
 \begin{figure}[htbp]
 \centering
-% clean spectra: red, dashed; disordered ones: blue, and yellow for the third curve
+% the three distributions of the splittings and the counts they give:
+% theta = 1 blue, theta < 1 yellow, theta = 2 red dashed; the single
+% splitting (Schottky) dotted
 \tikzset{
   ldsgraph/.style={>=Stealth,font=\small,x=1.4cm,y=1.6cm},
   lds/.style={very thick,figblue},
-  edge/.style={line width=1pt,figyellow},
-  guide/.style={thin,dotted,black!60},
-  alt/.style={very thick,figred,dashed},
   third/.style={line width=1pt,figyellow},
+  linear/.style={very thick,figred,dashed},
+  single/.style={thick,dotted,black!60},
   lbl/.style={font=\scriptsize,text=black},
   leader/.style={thin,black!60},
-  clean/.style={very thick,figred,dashed},
 }
 \begin{tikzpicture}[ldsgraph]
-  % panel (a): single-particle density of states at a band edge, clean and with a Lifshitz tail
-  \node[font=\normalsize] at (-1.55,1.55) {(a)};
-  \draw[->] (-1.1,0) -- (2.2,0) node[below left]{$E$};
-  \draw[->] (-1.0,-0.1) -- (-1.0,1.5) node[above]{$\varrho$};
-  \draw[guide] (0,0) -- (0,1.0);
-  \draw[lds,domain=-0.59:0.2,samples=80,smooth] plot (\x,{0.9*0.68*exp(-0.3/((\x+0.6)^1.5))});
-  \draw[lds,domain=0.2:2,samples=50,smooth] plot (\x,{0.9*sqrt(\x+0.0)});
-  \draw[clean,variable=\t,domain=0:1,samples=60,smooth] plot ({2*\t*\t},{0.9*sqrt(2)*\t});
-  \node[lbl,below] at (0,0) {$E_0$};
-  \node[lbl,below] at (-0.6,0) {$E_0'$};
-  \node[lbl,anchor=north west] at (0.75,0.6) {clean: $B|E-E_0|^{r}$};
-  \node[lbl,anchor=south east,align=right] at (-0.12,0.4) {Lifshitz\\ tail};
-\end{tikzpicture}\hfill
-\begin{tikzpicture}[ldsgraph]
-  % panel (b): a gap of the clean spectrum filled by the disorder
-  \node[font=\normalsize] at (-0.55,1.55) {(b)};
-  \draw[->] (-0.1,0) -- (3.2,0) node[below left]{$E$};
-  \draw[->] (0,-0.1) -- (0,1.5) node[above]{$\varrho$};
-  \draw[clean,variable=\t,domain=0:1,samples=50,smooth] plot ({0.8-0.8*\t*\t},{0.9*sqrt(0.8)*\t});
-  \draw[clean,variable=\t,domain=0:1,samples=50,smooth] plot ({1.8+1.2*\t*\t},{0.9*sqrt(1.2)*\t});
-  \draw[lds,domain=0:3.0,samples=120,smooth] plot (\x,{0.9*sqrt(0.5*(0.8-\x+sqrt((0.8-\x)^2+0.03)))*(\x<1.3)+0.9*sqrt(0.5*(\x-1.8+sqrt((\x-1.8)^2+0.03)))*(\x>=1.3)+0.07});
-  \draw[guide] (1.3,0) -- (1.3,0.17);
-  \node[lbl,below] at (1.3,0) {$\mu$};
-  \node[lbl,anchor=south,align=center] at (1.3,0.33) {$\varrho(\mu)>0$:\\ $c_\mu\propto T$};
-  \node[lbl,anchor=north] at (1.3,-0.3) {clean gap: activated};
-\end{tikzpicture}
-
-\vspace{3mm}
-
-\begin{tikzpicture}[ldsgraph]
-  % panel (c): distributions of local splittings
-  \node[font=\normalsize] at (-0.9,1.55) {(c)};
+  % panel (a): distributions of local splittings
+  \node[font=\normalsize] at (-0.9,1.55) {(a)};
   \fill[black!12] (0,0) rectangle (0.6,1.4);
   \draw[->] (-0.1,0) -- (2.6,0) node[below left]{$\Delta$};
   \draw[->] (0,0) -- (0,1.5) node[above]{$P(\Delta)$};
   \node[lbl,anchor=north] at (0.32,0) {$\Delta<T$};
   \draw[lds] (0,0.6) -- (2.4,0.6);
   \draw[third,domain=0.1:2.4,samples=60,smooth] plot (\x,{0.45/sqrt(\x)});
-  \draw[clean] (0,0) -- (2.4,0.5);
+  \draw[linear] (0,0) -- (2.4,0.5);
   \node[lbl,anchor=south west] at (0.65,0.62) {$\theta=1$: structural glass};
   \node[lbl,anchor=west] (thl) at (0.8,1.1) {$\theta<1$: $\chi$ diverges};
   \draw[leader] (thl.west) -- (0.2,1.02);
   \node[lbl,anchor=north west] at (1.45,0.24) {$\theta=2$: spin glass};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[ldsgraph]
-  % panel (d): the resulting logdos above the ground state
-  \node[font=\normalsize] at (-0.55,1.55) {(d)};
+  % panel (b): the resulting logdos above the ground state; the single
+  % splitting gives -x ln x (Section frustration), the power laws
+  % x^(theta/(theta+1)): 1/2, 1/3 (theta = 1/2) and 2/3
+  \node[font=\normalsize] at (-0.55,1.55) {(b)};
   \draw[->] (-0.1,0) -- (2.6,0) node[below left]{$\delta\varepsilon$};
   \draw[->] (0,-0.1) -- (0,1.5) node[above]{$\sdos$};
-  \draw[clean,domain=0.002:2.4,samples=120,smooth] plot (\x,{0.55*(\x/2.4)*(1-ln(\x/2.4))});
+  \draw[single,domain=0.002:2.4,samples=120,smooth] plot (\x,{0.55*(\x/2.4)*(1-ln(\x/2.4))});
+  \draw[linear,variable=\t,domain=0:1,samples=60,smooth] plot ({2.4*pow(\t,1.5)},{0.72*\t});
   \draw[lds,variable=\t,domain=0:1,samples=60,smooth] plot ({2.4*\t*\t},{0.6*sqrt(2.4)*\t});
   \draw[third,variable=\t,domain=0:1,samples=60,smooth] plot ({2.4*\t*\t*\t},{0.85*(2.4)^(1/3)*\t});
-  \node[lbl,anchor=west] at (2.45,0.5) {clean gap: $-x\ln x$};
-  \node[lbl,anchor=west] at (2.45,0.93) {$(\delta\varepsilon)^{1/2}$};
+  \node[lbl,anchor=west] at (2.45,0.5) {single splitting: $-x\ln x$};
+  \node[lbl,anchor=west] at (2.45,0.72) {$(\delta\varepsilon)^{2/3}$, $\theta=2$};
+  \node[lbl,anchor=west] at (2.45,0.93) {$(\delta\varepsilon)^{1/2}$, $\theta=1$};
   \node[lbl,anchor=west] at (2.45,1.2) {$(\delta\varepsilon)^{\theta/(\theta+1)}$, $\theta<1$};
 \end{tikzpicture}
-\caption{Disorder: clean spectra red and dashed, disordered ones solid, in
-blue and yellow.
-(a)~Single-particle density of states at a band edge: the clean power law
-$B|E-E_0|^{r}$ and the Lifshitz tail of the disordered system, which
-vanishes with all its derivatives at the new edge $E_0'$.
-(b)~A gap of the clean spectrum filled by the disorder: a non-zero
-$\varrho(\mu)$ replaces the activated law~\eqref{eq:filt_gap} by the linear
-law~\eqref{eq:filt_sommerfeld}.
-(c)~Distributions $P(\Delta)\propto\Delta^{\theta-1}$ of the splittings of
-local two-level systems; the systems with $\Delta<T$ (grey) are thermally
-excited.
-(d)~The \lnN{} in these cases: $-x\ln x$ for the clean gap,
-$(\delta\varepsilon)^{1/2}$ for a filled gap or a flat $P(\Delta)$, and
-$(\delta\varepsilon)^{\theta/(\theta+1)}$ for a power-law $P(\Delta)$.}
+\caption{Independent two-level systems with disordered splittings.
+(a)~Distributions $P(\Delta)\propto\Delta^{\theta-1}$ of the splittings:
+flat ($\theta=1$, blue), $\theta<1$ (yellow) and linear ($\theta=2$, red
+dashed); the systems with $\Delta<T$ (grey) are thermally excited.
+(b)~The level count~\eqref{eq:filt_tls} for the three distributions,
+$\sdos\propto(\delta\varepsilon)^{\theta/(\theta+1)}$, and (dotted) for a
+single splitting, $\sdos-\sdos_0\propto-x\ln x$
+(Section~\ref{sec:frustration}).}
 \label{fig:disorder}
 \end{figure}
 \begin{itemize}\setlength{\itemsep}{2pt}
@@ -3954,25 +3926,6 @@ $(\delta\varepsilon)^{\theta/(\theta+1)}$ for a power-law $P(\Delta)$.}
   at which $\sdos_{\rm av}$ vanishes, which is the lower edge; in the
   Sherrington--Kirkpatrick model the two separate at an interior energy,
   where the spin glass forms (Appendix~\ref{sec:ex_sk}).
-\item \emph{Band edges and gaps.} At a band edge $E_0$ of the clean system,
-  with $\varrho(E)=B|E-E_0|^{r}$ on the side of the band and zero on the
-  other, the ground-state energy has the singular part
-  $\propto|\mu-E_0|^{r+2}$ on the side of the band, a non-analytic point
-  of the lower edge as a function of $\mu$. In the disordered system the band edge moves to $E_0'$, the
-  lowest energy that any configuration of the disorder allows. A state of
-  energy $E$ just above $E_0'$ must be confined to a region throughout which
-  the random potential is close to its lowest value. The kinetic energy of
-  confinement, $\propto R^{-2}$ for a region of linear size $R$, requires
-  $R\gtrsim(E-E_0')^{-1/2}$, and if each site is favourable independently
-  with probability $p<1$, such a region occurs with probability $p^{R^{d}}$.
-  The density of states near $E_0'$ is therefore exponentially small (a
-  Lifshitz tail~\cite{Lifshitz1964}),
-  $\varrho(E)\propto\exp[-{\rm const}\,(E-E_0')^{-d/2}]$, and the band-edge
-  singularity is replaced by an essential singularity: the transition is
-  rounded. Likewise, if the disorder leaves a non-zero $\varrho(\mu)$ in a
-  gap of the clean system, the activated law~\eqref{eq:filt_gap} is replaced
-  by the linear law~\eqref{eq:filt_sommerfeld}.
-
 \item \emph{Local two-level systems.} Let the low-energy excitations be
   independent local systems with two levels each, such as the two nearly
   degenerate configurations of a small group of atoms in a structural
@@ -3989,7 +3942,7 @@ $(\delta\varepsilon)^{\theta/(\theta+1)}$ for a power-law $P(\Delta)$.}
   such levels is a product of binomial coefficients, with the logarithm per
   unit volume
   $\int_0^{\infty}d\Delta\,P\,[-n\ln n-(1-n)\ln(1-n)]$ (Stirling's formula).
-  The \lnN{} is the maximum of this expression over $n(\Delta)$ at fixed
+  The level count is the maximum of this expression over $n(\Delta)$ at fixed
   $\delta\varepsilon$. With a Lagrange multiplier $\lambda$ for the
   constraint, the maximum is at $\ln[(1-n)/n]=\lambda\Delta$, and
   $\lambda=\partial\sdos/\partial\varepsilon=1/T$ at the thermal energy
@@ -4010,21 +3963,12 @@ $(\delta\varepsilon)^{\theta/(\theta+1)}$ for a power-law $P(\Delta)$.}
     \qquad
     c_\mu=\frac{\pi^{2}}{6}\,P_0\,T :
   \]
-  the \lnN{} of a structural glass has the form of that of a Fermi liquid
+  the level count of a structural glass has the form of that of a Fermi liquid
   ($\sigma=\tfrac12$), in an insulator and in any dimension.
 
-  If the two-level systems are pairs of spins $\tfrac12$ (moment $m_0$ each)
-  with a singlet ground state and a triplet at $\Delta$, the susceptibility
-  of one pair is, by Eq.~\eqref{eq:filt_mb_response},
-  $\Var(\hat M)/T=8m_0^{2}/T\,(e^{\Delta/T}+3)$: a Curie law for
-  $\Delta\ll T$, and exponentially small for $\Delta\gg T$. Hence
-  \[
-    \chi=\int_0^{\infty}d\Delta\,P(\Delta)\,\frac{8m_0^{2}}{T\,(e^{\Delta/T}+3)}
-    \;\propto\;T^{\theta-1} :
-  \]
-  the number of pairs with $\Delta<T$, which respond as free moments, is
-  $\propto T^{\theta}$, and each contributes a Curie term $\propto1/T$. The
-  susceptibility diverges for $\theta<1$. The exponent $\theta$ is not
+  If the systems carry a moment, those with $\Delta<T$ respond as free
+  moments, and $\chi\propto T^{\theta-1}$ diverges for $\theta<1$. The
+  exponent $\theta$ is not
   universal and varies continuously with the parameters of the Hamiltonian
   (random-singlet and Griffiths phases\footnote{Phases of disordered
   magnets in which rare, weakly coupled spins or regions dominate the
@@ -4035,44 +3979,24 @@ $(\delta\varepsilon)^{\theta/(\theta+1)}$ for a power-law $P(\Delta)$.}
   ($\theta=2$), the exponents are those of Eq.~\eqref{eq:filt_tls}, and the
   coefficient of the heat capacity is larger than that of independent
   systems (Appendix~\ref{sec:ex_sk}).
-\item \emph{Stability of a critical point.} Let the disorder shift the local
-  value of $t$ by independent random amounts of variance $w^{2}$. Over the
-  $V_c\sim|t|^{-\nu_V}$ components of Section~\ref{sec:filt_size} the mean
-  shift is of order $w\,V_c^{-1/2}=w\,|t|^{\nu_V/2}$. It is negligible
-  compared with $|t|$ for $t\to0$ if and only if $\nu_V>2$, i.e.\ $\alpha<0$
-  by Eq.~\eqref{eq:filt_hyper}. This is the Harris
-  criterion~\cite{Harris1974} ($\nu\,d>2$ with $\nu_V=\nu\,d$). In terms of
-  the spectrum: weak disorder that couples to the local energy density
-  changes the exponents precisely when the curvature of $\sdos$ vanishes at
-  $\varepsilon_c$ (the case $0<\alpha<1$ of Section~\ref{sec:filt_critical}).
 \end{itemize}
 A limit of the formulation appears here. The density of states does not
 register whether the eigenstates are extended or localised: at an Anderson
 transition of non-interacting electrons $\rho$ is smooth, and the
 thermodynamics with it~\cite{EversMirlin2008}. The distinction lies in the
-eigenvectors and in the correlations of neighbouring levels, neither of
-which enters $\sdos$. Two quantities register it. The \emph{inverse
-participation ratio} of a single-particle eigenstate $\psi$,
-$I:=\sum_i|\psi(i)|^{4}$, is the inverse of the number of sites that the
-state occupies: $I\propto V^{-1}$ for an extended state and independent of
-$V$ for a localised one. The distribution of the spacings of neighbouring
-levels is that of independent levels for localised states and shows the
-repulsion of the levels for extended ones. A description of localisation
-therefore needs, beside $\sdos$, a count of the levels weighted by a
-property of the eigenvectors (Appendix~\ref{app:fkm} uses $I$ in this
-way).
+eigenvectors and in the correlations of neighbouring levels, neither of which enters $\sdos$.
 
 \subsection{Fermi liquids and non-Fermi liquids}
 \label{sec:nfl}
 A Fermi liquid has $c_\mu\propto T$, i.e.\ $\kappa=1$ and $\sigma=\tfrac12$ in
 Eq.~\eqref{eq:filt_powerT}: its low-energy many-body spectrum is that of
 independent quasiparticles, and
-$\sdos=\sqrt{2\,\mathcal C_0\,\delta\varepsilon}$ (Bethe's formula,
-Section~\ref{sec:ex_gases}). This is Eq.~\eqref{eq:filt_qcp} with one
-effective dimension: the excitations disperse linearly ($z=1$) in the
+$\sdos=\sqrt{2\,\mathcal C_0\,\delta\varepsilon}$ (Bethe's formula, Section~\ref{sec:ex_gases}).
+This is Eq.~\eqref{eq:filt_qcp} with a single effective dimension:
+the excitations disperse linearly ($z=1$) in the
 single direction normal to the Fermi surface, and the directions along the
 surface only multiply their number. Hence $\kappa=1$ and
-$\sigma=\tfrac12$ in every dimension, and the \lnN{} of a Fermi liquid
+$\sigma=\tfrac12$ in every dimension, and the level count of a Fermi liquid
 has the form of that of a conformally invariant chain
 (Appendix~\ref{sec:ex_tfim}). In general, with $d_{\rm eff}$ the number of
 directions in which the excitations disperse, the exponent is
@@ -4108,8 +4032,9 @@ Sachdev--Ye--Kitaev model & $T$, with $\sdos_0>0$ & $\tfrac12$ & \ref{sec:nfl} \
 \end{tabular}
 \end{table}
 
-In the present terms, a non-Fermi liquid is a metal whose level count above
-the ground state has another form. Three forms occur.
+In the present terms, a non-Fermi liquid is a gapless phase of
+interacting fermions whose level count above the ground state does not
+have the Fermi-liquid form. Three forms occur.
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \emph{Another exponent.} Two-dimensional fermions coupled to a gapless
   boson (a gauge field, or the order-parameter fluctuations at a quantum
@@ -4149,7 +4074,7 @@ the ground state has another form. Three forms occur.
   $\delta\varepsilon>0$ of the ground state is exponential in the size, as
   for the degenerate ground states of Section~\ref{sec:frustration}, but
   without a gap above them. The heat capacity does not distinguish the two
-  metals; the entropy sum rule, reduced by $\sdos_0$, does.
+  phases; the entropy sum rule, reduced by $\sdos_0$, does.
 \end{itemize}
 In these systems the description by independent quasiparticles fails, and
 the interaction is long-ranged in space and time, or of infinite range.
@@ -4213,30 +4138,45 @@ between the quasiparticle family and the spin family
 (Fig.~\ref{fig:families}a) at which the double occupancy, the density
 conjugate to $U$, jumps as the density does at the liquid--gas transition.
 The line bends to smaller $U$ with increasing $T$ because the spin family
-has the larger count just above its edge, the selection by the level
-count of Section~\ref{sec:frustration}.
+has the larger count just above its edge, the case of quasi-degenerate
+families of Section~\ref{sec:frustration}.
 
-\emph{Kondo lattice.} For local moments of density $n_f$ in a conduction
-band~\cite{Hewson1993}, the count above the edge is
-$n_f\ln2+\sqrt{2\mathcal C_0\delta\varepsilon}$ for $\delta\varepsilon$
-above a scale $n_f\Delta_{\rm K}$, exponentially small in the exchange,
-and a Fermi-liquid count $\sqrt{2\mathcal C_{\rm K}\delta\varepsilon}$
-without a residual term below it. The amplitude follows from the count
-alone: the two forms join at $\delta\varepsilon\sim n_f\Delta_{\rm K}$, so
-that $\mathcal C_{\rm K}\sim n_f(\ln2)^{2}/2\Delta_{\rm K}$ and
-$c_\mu/T\propto1/\Delta_{\rm K}$, the heavy Fermi liquid. The
-quasiparticles have changed their nature, their amplitude being set by
-$\Delta_{\rm K}$ and not by $\varrho(\mu)$, but the form of the count has
-not: the passage is a crossover (Section~\ref{sec:crossover}), and by the
-criteria of Section~\ref{sec:beyond} the heavy and the light Fermi liquid
-are one phase. It becomes a transition where the amplitude diverges or the
-exponent changes at a value of a parameter, as at $U_c$ above and in the
-metals at a quantum critical point.
+\emph{Single-impurity Kondo problem.} One local moment, a spin
+$\tfrac12$ coupled by an antiferromagnetic exchange to a conduction
+band~\cite{Kondo1964,Hewson1993}, changes $\ln\cN_V$ by a term of order
+one, below the resolution of $\sdos$ (Section~\ref{sec:scope}), but the
+term is known exactly: the problem is solved by the Bethe
+ansatz~\cite{AndreiFuruyaLowenstein1983,TsvelickWiegmann1983} and
+numerically by Wilson's renormalisation group~\cite{Wilson1975}, and the
+thermodynamics of the impurity is a universal function of
+$T/\Delta_{\rm K}$, with a Kondo scale $\Delta_{\rm K}$ exponentially
+small in the exchange. Read at the temperature that selects the thermal
+energy: for $T\gg\Delta_{\rm K}$ the levels of the band come in pairs, the
+two orientations of a free moment, and the impurity adds $\ln2$ to
+$\ln\cN_V$, up to corrections logarithmic in $T/\Delta_{\rm K}$; for
+$T\ll\Delta_{\rm K}$ the moment is screened, and the impurity acts on the
+band as a scatterer with the phase shift
+$\delta(E)=\tfrac{\pi}{2}+(E-\mu)/\Delta_{\rm K}$ for each spin
+direction~\cite{Nozieres1974}, which adds to the single-particle density
+of states of the band the Friedel term $\pi^{-1}d\delta/dE$ per spin,
+$V\varrho(\mu)\to V\varrho(\mu)+2/\pi\Delta_{\rm K}$. The count keeps
+Bethe's form (Section~\ref{sec:ex_gases}) with this amplitude, so that
+$C_{\rm imp}=2\pi T/3\Delta_{\rm K}$ (which defines $\Delta_{\rm K}$), and
+the impurity entropy falls from $\ln2$ to zero across $\Delta_{\rm K}$. The
+quasiparticles have changed their nature at the impurity, their amplitude
+being set by $\Delta_{\rm K}$ and not by $\varrho(\mu)$, but the form of
+the count has not: the passage is a crossover
+(Section~\ref{sec:crossover}), and a density $n_f$ of such moments, as
+long as they are screened independently, adds $2n_f/\pi\Delta_{\rm K}$ to
+the amplitude $\varrho(\mu)$ of $c_\mu/T$, the heavy Fermi liquid. It
+becomes a transition where the amplitude diverges or the exponent changes
+at a value of a parameter, as at $U_c$ above and in the metals at a
+quantum critical point.
 
 \section{Conclusion}
 \label{sec:principle}\label{sec:summary}
 
-The thermodynamics of a Hamiltonian is encoded in the \lnN{}
+The thermodynamics of a Hamiltonian is encoded in the logarithmic level count
 $\sdos(\varepsilon;\hfield)$ on the domain $\varepsilon\ge\varepsilon_0(\hfield)$
 and in the lower edge $\varepsilon_0(\hfield)$ of this domain. Both are
 properties of the spectrum and do not depend on $T$. In the limit of large
@@ -4244,7 +4184,7 @@ size a state $(T,\hfield)$ selects the single energy $\varepsilon_*(T,\hfield)$
 at which the slope of $\sdos$ is $1/T$, and every thermodynamic quantity is a
 function of $\sdos$ and of its derivatives at that energy
 (Table~\ref{tab:relations}): the thermodynamic potentials and observables
-are images of the spectrum at the energy that the temperature selects, and
+are ``images'' of the spectrum at the energy that the temperature selects, and
 their measurement is a determination of $\sdos$ at that energy. The thermodynamic potential is non-analytic
 only where $\sdos$ is non-analytic or has zero curvature at $\varepsilon_*$,
 where $\varepsilon_*$ jumps, or where $\varepsilon_0(\hfield)$ is non-analytic
@@ -4254,18 +4194,14 @@ about the energy involved (Table~\ref{tab:dictionary}), without reference
 to a symmetry, an order parameter or a fixed point; a symmetry, where there
 is one, is a reason for the form.
 
-The formulation adds four statements to those of the free energy. The
-decomposition $\sdos=\max_k\sdos_k$ (Eq.~\eqref{eq:filt_smax}) identifies
+The decomposition $\sdos=\max_k\sdos_k$ (Eq.~\eqref{eq:filt_smax}) identifies
 the family of levels that carries the thermodynamics at each $T$; its
 interchange or a singular point of its count is a transition
 (Section~\ref{sec:forms_classes}), and exponentially many maximising families
 are a glass (Eq.~\eqref{eq:filt_complexity}). Landau's theory is the
 special case of families labelled by a local order parameter with a count
-analytic in the label (Section~\ref{sec:landau}), realised by the
-mean-field superconductor (Section~\ref{sec:bcs}). The assumptions concern
-a count defined without temperature and are tested by amplitude-free
-ratios (Eq.~\eqref{eq:filt_powerT}). A
-non-concave $\sdos$ contains more than $\omega$. And the exponent $\sigma$
+analytic in the label (Section~\ref{sec:landau}).
+A non-concave $\sdos$ contains more information than $\omega$. And the exponent $\sigma$
 of the count at the lower edge orders the gapless phases on one axis
 (Table~\ref{tab:sigma}).
 
@@ -4280,7 +4216,7 @@ transition (Section~\ref{sec:qpcollapse}), are described
 in the same terms as the Ising transition. Second, phenomena that the
 free-energy language treats separately (thermal and quantum transitions,
 crossovers, gapless phases, glasses, residual entropy) are classified by
-the forms of one function (Tables~\ref{tab:dictionary},~\ref{tab:beyond}
+the forms of a single function (Tables~\ref{tab:dictionary}
 and~\ref{tab:sigma}). Third, the classification is not limited to the
 known cases: every form of $\sdos$ about an energy that is non-decreasing
 (and concave, for short-range interactions) is a possible transition, and
@@ -4291,9 +4227,9 @@ Hamiltonian that is diagonal in a fixed basis, with energies assigned such
 that $e^{V\sdos(\varepsilon)}$ of them lie below $V\varepsilon$, has the logarithmic level-count $\sdos$, for any non-decreasing $\sdos$ not exceeding the logarithm
 of the dimension of the state space per unit volume; it is in general not
 a sum of local terms. The random-energy model
-(Appendix~\ref{sec:ex_sk}) is of this kind. Such Hamiltonians are models of
-a transition with a prescribed level count.
+(Appendix~\ref{sec:ex_sk}) is of this kind.
 
+%%% CRITIQUE %%%
 \paragraph{Limits.}\label{sec:scope}
 First, at a critical point the formulation is equivalent to the scaling
 hypothesis and adds no relation among the exponents
