@@ -319,59 +319,6 @@ for a finite Fock space), the $\cN(\enrg)$ levels below $\enrg$ contribute at
 least $\cN(\enrg)e^{-\enrg/T'}$ to $\Xi(T')$, so that
 $\cN(\enrg)e^{-\enrg/T}\le\Xi(T')e^{-(1/T-1/T')\enrg}\to0$ for
 $\enrg\to\infty$.}.
-\paragraph{Inversion of the Laplace transform.} Eq.~\eqref{eq:filt_laplace}
-can be inverted. As a function of the complex variable $\beta=1/T$,
-$\Xi(\beta)=\int d\enrg\,\rho(\enrg)e^{-\beta\enrg}$ converges and is
-analytic in a half-plane $\operatorname{Re}\beta>\beta_{\min}$ (the whole
-plane for a Fock space of finite dimension, $\Xi$ being a finite sum of
-exponentials), and the Bromwich integral along a line
-$\operatorname{Re}\beta=c>\max(\beta_{\min},0)$ returns the spectrum,
-\begin{equation}\label{eq:filt_bromwich}
-  \cN(\enrg)=\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}d\beta\;
-  \frac{\Xi(\beta)}{\beta}\,e^{\beta\enrg} ,
-  \qquad
-  \rho(\enrg)=\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}d\beta\;\Xi(\beta)\,e^{\beta\enrg} ,
-\end{equation}
-the first from the second form of Eq.~\eqref{eq:filt_laplace},
-$\int d\enrg\,\cN(\enrg)e^{-\beta\enrg}=\Xi(\beta)/\beta$, at every energy
-at which $\cN$ is continuous (at a level it gives the mean of the two
-adjacent values), the second in the sense of distributions
-(Section~\ref{sec:filt_dist}). The inversion is exact, and the level count it
-returns is the step function~\eqref{eq:filt_gN}: nothing is smoothed as
-long as the whole line is used. On the line, $\beta=c+i\tau$, the weight
-$e^{-\beta\enrg}$ is the Boltzmann factor at the temperature $1/c$ times
-the phase $e^{-i\tau\enrg}$, and
-$\Xi(c+i\tau)=\Tr[e^{-c\hat{\mathcal H}}e^{-i\tau\hat{\mathcal H}}]$ is a
-trace of the time-evolution operator over the time $\tau$: the exact
-inversion requires the partition function at complex temperature, i.e.\
-the dynamics, and not the thermodynamics at real $T$ alone. A continuous
-level count is obtained in two ways. First, by restricting the line to
-$|\tau|\le\Lambda$, which replaces $\cN(\enrg)e^{-c\enrg}$ by its
-convolution with the kernel $\sin(\Lambda\enrg)/\pi\enrg$: the step
-function smoothed over an energy of order $1/\Lambda$, the resolution
-that the available times permit. Second, for a large system, by the
-steepest-descent evaluation of Eq.~\eqref{eq:filt_bromwich}, the method
-of Darwin and Fowler~\cite{DarwinFowler1922,Schroedinger1952}. On the
-real axis the exponent $\beta\enrg+\ln\Xi(\beta)$ is a convex function
-of $\beta$, since $d^{2}\ln\Xi/d\beta^{2}=\Var(\hat{\mathcal H})>0$
-(Eq.~\eqref{eq:filt_mb}), with the unique stationary point
-$\beta_*(\enrg)$ at which $-d\ln\Xi/d\beta=\langle\hat{\mathcal H}\rangle=\enrg$,
-the inverse temperature at which the mean energy is $\enrg$. The line
-through $\beta_*$ parallel to the imaginary axis crosses a saddle of
-the integrand, whose modulus is largest at $\beta_*$, and for
-$\enrg=V\varepsilon$ with $\ln\Xi=O(V)$ the integral is dominated by the
-neighbourhood of the saddle:
-\begin{equation}\label{eq:filt_darwin}
-  \ln\cN(\enrg)=\beta_*\enrg+\ln\Xi(\beta_*)+O(\ln V)
-  =\min_{\beta}\big[\beta\enrg+\ln\Xi(\beta)\big]+O(\ln V) .
-\end{equation}
-The right-hand side is the entropy $S=(U-\mu N-\Omega)/T$ of the
-equilibrium state at the temperature $1/\beta_*$, a smooth function of
-$\enrg$: the smooth level count of Section~\ref{sec:large}, to
-logarithmic accuracy, and Eq.~\eqref{eq:filt_legendre} read in the
-inverse direction, from $\omega$ to $\sdos$. This form of the inversion
-uses $\Xi$ at real temperatures only; it is the smooth count, not the
-steps, that the thermodynamics determines.
 
 The probability density of the energy in equilibrium is
 the density of states weighted by the Boltzmann factor,
