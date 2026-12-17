@@ -92,13 +92,17 @@ the thermodynamic potential as an envelope of straight lines
 Hamiltonians, for which the many-body filters reduce to single-particle
 ones (Section~\ref{app:quadratic}), and the Lifshitz transition, an
 example of a quantum transition without a change of symmetry
-(Section~\ref{app:lifshitz}). Four further sections, on quantum spin
+(Section~\ref{app:lifshitz}). Seven further sections, on quantum spin
 liquids (Section~\ref{sec:spinliquids}), on a residual entropy spread over
 a narrow group of levels (Section~\ref{sec:narrowgroup}), on the sum of delta functions
 that encodes a spectrum and its limit for large size
-(Section~\ref{sec:deltas}), and on the level count of
+(Section~\ref{sec:deltas}), on the level count of
 Goldstone modes and of degenerate manifolds of wave vectors
-(Section~\ref{sec:goldstone}), are not used by the main text. Sections, equations and propositions of
+(Section~\ref{sec:goldstone}), on a dictionary of the forms of the level
+count (Section~\ref{sec:dictionary}), on the BCS superconductor as a
+count at fixed pair amplitude (Section~\ref{sec:bcs}) and on the
+single-impurity Kondo problem (Section~\ref{sec:kondo}), are not used by
+the main text. Sections, equations and propositions of
 the supplement are numbered with the prefix S; numbers without it refer to
 the main text, whose notation is used throughout.
 
@@ -3088,6 +3092,195 @@ it. Conversely, $\rho(\enrg)$ alone does not identify the modes (acoustic
 phonons and antiferromagnetic magnons both give $c\sim T^{3}$); that
 requires the dependence of $\rho$ on the field that couples to them.
 %% ------------- END OF THE SECTION ON GOLDSTONE MODES -------------
+
+%% ---------------------------------------------------------------------------
+%% This section (dictionary of the forms of the level count) was moved here
+%% from Section "The geometry of the level count" of the main text. It is not
+%% referenced from any other part of the supplement or of the main text and
+%% can be deleted as a whole, down to the line "END OF THE SECTION ON THE
+%% DICTIONARY".
+%% ---------------------------------------------------------------------------
+\section{Dictionary of the forms of the level count}
+\label{sec:dictionary}
+
+Table~\ref{tab:dictionary} collects the correspondence between the
+features of the graph of the \lndos{} $\lds(\varepsilon;\hfield)$ and the
+thermodynamic phenomena derived in Sections~\ref{M-sec:forms}
+to~\ref{M-sec:beyond} of the main text.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Features of the graph of the \lndos{} $\lds(\varepsilon;\hfield)$
+and the corresponding thermodynamic phenomena.}
+\label{tab:dictionary}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.42\linewidth}p{0.40\linewidth}l}
+\toprule
+Feature of $\lds$ & Phenomenon & Section \\
+\midrule
+analytic, $\lds_{\varepsilon\varepsilon}<0$ at $\varepsilon_*$ &
+regular point, $c_\mu=-1/T^{2}\lds_{\varepsilon\varepsilon}$ & \ref{M-sec:large_laplace} \\
+analytic change of form between two energies &
+crossover & \ref{M-sec:transitions} \\
+linear (or non-concave) stretch between $\varepsilon_-$ and $\varepsilon_+$ &
+discontinuous transition, latent heat $\varepsilon_+-\varepsilon_-$ & \ref{M-sec:transitions} \\
+kink in $\hfield$ at the thermal energy &
+discontinuous transition in the parameter, jump of $\mdensity$ & \ref{M-sec:transitions} \\
+singular term $|\delta\varepsilon|^{\sigma}$, $\sigma>2$, and zero curvature at $\varepsilon_c$ &
+critical point, $\alpha=(\sigma-2)/(\sigma-1)>0$ & \ref{M-sec:filt_critical} \\
+the same term subleading to a finite curvature &
+critical point with finite $c_\mu$, $\alpha=2-\sigma<0$ & \ref{M-sec:filt_critical} \\
+power law $(\delta\varepsilon)^{\sigma}$, $\sigma<1$, at the lower edge &
+gapless phase, $c_\mu\propto T^{\sigma/(1-\sigma)}$ & \ref{M-sec:filt_power_mb} \\
+homogeneity in $(\delta\varepsilon,\hfield)$ at the lower edge &
+quantum critical point, scaling in $\hfield/T^{\,b/(1-\sigma)}$ & \ref{M-sec:filt_scaling0} \\
+homogeneity in the wavevector at $\varepsilon_c$ &
+$\nu=b_q/(\sigma-1)$, $\eta$, Fisher relation & \ref{M-sec:filt_length} \\
+homogeneity in the size at $\varepsilon_c$ &
+finite-size scaling; hyperscaling if $b_V=\sigma$ & \ref{M-sec:filt_size} \\
+non-analytic lower edge $\varepsilon_0(\hfield)$ &
+quantum transition & \ref{M-sec:transitions} \\
+$-x\ln x$ at the lower edge, $x\propto\delta\varepsilon$ &
+gap, activated $c_\mu$ & \ref{M-sec:frustration} \\
+$\lds_0>0$ at the lower edge &
+residual entropy & \ref{M-sec:frustration} \\
+finite slope $1/T_K$ at the lower edge &
+thermal energy at $\varepsilon_0$ for $T<T_K$ (Kauzmann) & \ref{M-sec:frustration} \\
+\bottomrule
+\end{tabular}
+\end{table}
+%% ------------- END OF THE SECTION ON THE DICTIONARY -------------
+
+%% ---------------------------------------------------------------------------
+%% This section (the BCS superconductor as a count at fixed pair amplitude)
+%% was moved here from Section "Beyond a broken symmetry" of the main text,
+%% where the mean-field Ising model (Appendix "Examples") now plays its part.
+%% It is not referenced from any other part of the supplement or of the main
+%% text and can be deleted as a whole, down to the line "END OF THE SECTION
+%% ON THE SUPERCONDUCTOR", together with the bibliography entry Gorkov1959,
+%% which is cited only here.
+%% ---------------------------------------------------------------------------
+\section{The superconductor as a microscopic count at fixed order parameter}
+\label{sec:bcs}
+
+Landau's count at fixed label is postulated
+(Eq.~\eqref{M-eq:landau_expand} of the main text).
+The mean-field theory of superconductivity~\cite{BCS1957,deGennes1966} supplies one from an
+effective Hamiltonian, and it shows what the closing of the gap at $T_c$
+is in terms of the spectrum. The label of a family must be a property of each state,
+as the density $\mdensity$ is. For the superconductor it is the pair
+amplitude $\psi=V^{-1}\sum_{\mathbf k}\langle c_{-\mathbf k\downarrow}c_{\mathbf k\uparrow}\rangle$,
+the order parameter; the \emph{gap} is not a label, since it
+is a property of a density of states and not of a state. The two are
+related by the count. For electrons with the kinetic energies
+$\xi_{\mathbf k}=E_{\mathbf k}-\mu$ and the attraction $-g/V$ between
+pairs $(\mathbf k\uparrow,-\mathbf k\downarrow)$, the levels of the family
+of pair amplitude $\psi$ are counted by the Hamiltonian in which the pair
+operator is replaced by $\psi$,
+\begin{equation}\label{eq:bcs_H}
+  \hat{\mathcal H}_{\rm MF}(\psi)
+  =V\varepsilon_0(\psi)+\sum_{\mathbf k\sigma}E_{\mathbf k}\,
+  \gamma^{\dagger}_{\mathbf k\sigma}\gamma_{\mathbf k\sigma} ,
+  \qquad
+  E_{\mathbf k}=\sqrt{\xi_{\mathbf k}^{2}+\Delta^{2}} ,
+  \qquad
+  \Delta=g|\psi| ,
+\end{equation}
+whose eigenstates, labelled by the occupation numbers of the Bogoliubov
+quasiparticles $\gamma_{\mathbf k\sigma}$, have the pair amplitude $\psi$
+in the mean. Its spectrum is that of independent fermions with the
+single-particle density of states
+$\varrho_\Delta(E)=2\varrho(\mu)\,E/\sqrt{E^{2}-\Delta^{2}}$ for
+$E>\Delta$ and zero below, from $dE/d\xi=\xi/E$ with
+$\varrho(\xi)\simeq\varrho(\mu)$ and the two signs of $\xi$; the form
+holds in any dimension, provided $\varrho(\xi)$ is smooth on the scale
+$\Delta$ about $\mu$, as the Sommerfeld law~\eqref{M-eq:filt_sommerfeld} requires. Hence $\lds(\varepsilon\,|\,\psi)$ is a
+free-fermion count (Section~\ref{M-sec:ex_gases}) above the lower edge
+$\varepsilon_0(\psi)$, with a gap $g|\psi|$.
+
+The count $\lds(\varepsilon)=\max_\psi\lds(\varepsilon\,|\,\psi)$,
+Eq.~\eqref{M-eq:landau_s} at $\hfield=0$, selects the family with the most
+levels at each energy; by Eq.~\eqref{M-eq:landau_L} its stationarity
+condition is the BCS gap equation at the temperature at which the thermal
+energy of the family is $\varepsilon$.
+
+Near $(\varepsilon_c,\psi=0)$ the count at fixed label is analytic
+in $\varepsilon$ and in $|\psi|^{2}$, so that it
+has Landau's form~\eqref{M-eq:landau_expand}, with coefficients computed
+from $\varrho(\mu)$ and $T_c$~\cite{Gorkov1959}: the exponents are
+$(2,\tfrac32)$, the maximising amplitude vanishes as
+$|\psi|\propto(\varepsilon_c-\varepsilon)^{1/2}$, and the curvature of
+$\lds$ jumps at $\varepsilon_c$, the jump $\Delta c/c_{\rm n}=12/7\zeta(3)\simeq1.43$
+of BCS~\cite{BCS1957}. In these terms the closing of the gap is not a
+change of the spectrum, which does not depend on $T$: it is the relocation
+of the thermal energy through the families. The family selected at the
+energy $\varepsilon$ has the amplitude $\psi(\varepsilon)$ and its count the
+gap $g|\psi(\varepsilon)|$, which decreases from $g\psi_0$ at the lower edge
+to zero at $\varepsilon_c$, where the normal family has the most levels;
+the gap measured at the temperature $T$ is $g|\psi(\varepsilon_*(T))|$.
+The temperature-dependent effective Hamiltonian of the usual presentation,
+Eq.~\eqref{eq:bcs_H} with the self-consistent $\psi(T)$, is thus
+$\hat{\mathcal H}_{\rm MF}(\psi(\varepsilon_*(T)))$, the one that counts the
+family selected at the thermal energy: its dependence on $T$ is the
+selection of the family, not a property of any Hamiltonian.
+Below $\varepsilon_c$ the circle of phases of $\psi$ is the degenerate
+manifold of the footnote in Section~\ref{M-sec:landau}; the field conjugate
+to $\psi$ is a pair field, which no laboratory field provides, and the
+broken symmetry is observed through the gap and the Meissner response.
+%% ------------- END OF THE SECTION ON THE SUPERCONDUCTOR -------------
+
+%% ---------------------------------------------------------------------------
+%% This section (the single-impurity Kondo problem) was moved here from
+%% Section "The collapse of quasiparticles without an order parameter" of
+%% the main text. It is not referenced from any other part of the supplement
+%% or of the main text and can be deleted as a whole, down to the line "END
+%% OF THE SECTION ON THE KONDO PROBLEM", together with the bibliography
+%% entries Kondo1964, Hewson1993, AndreiFuruyaLowenstein1983,
+%% TsvelickWiegmann1983, Wilson1975 and Nozieres1974, which are cited only
+%% here.
+%% ---------------------------------------------------------------------------
+\section{The single-impurity Kondo problem}
+\label{sec:kondo}
+
+Section~\ref{M-sec:qpcollapse} of the main text treats the collapse of the
+quasiparticles at the Mott transition. The single-impurity Kondo problem
+is a second case without a broken symmetry, in which the quasiparticles
+change their nature at an impurity while the form of the count does not
+change.
+
+One local moment, a spin
+$\tfrac12$ coupled by an antiferromagnetic exchange to a conduction
+band~\cite{Kondo1964,Hewson1993}, changes $\ln\cN_V$ by a term of order
+one, below the resolution of $\lds$ (Section~\ref{M-sec:scope}), but the
+term is known exactly: the problem is solved by the Bethe
+ansatz~\cite{AndreiFuruyaLowenstein1983,TsvelickWiegmann1983} and
+numerically by Wilson's renormalisation group~\cite{Wilson1975}, and the
+thermodynamics of the impurity is a universal function of
+$T/\Delta_{\rm K}$, with a Kondo scale $\Delta_{\rm K}$ exponentially
+small in the exchange. Read at the temperature that selects the thermal
+energy: for $T\gg\Delta_{\rm K}$ the levels of the band come in pairs, the
+two orientations of a free moment, and the impurity adds $\ln2$ to
+$\ln\cN_V$, up to corrections logarithmic in $T/\Delta_{\rm K}$; for
+$T\ll\Delta_{\rm K}$ the moment is screened, and the impurity acts on the
+band as a scatterer with the phase shift
+$\delta(E)=\tfrac{\pi}{2}+(E-\mu)/\Delta_{\rm K}$ for each spin
+direction~\cite{Nozieres1974}, which adds to the single-particle density
+of states of the band the Friedel term $\pi^{-1}d\delta/dE$ per spin,
+$V\varrho(\mu)\to V\varrho(\mu)+2/\pi\Delta_{\rm K}$. The count keeps
+Bethe's form (Section~\ref{M-sec:ex_gases}) with this amplitude, so that
+$C_{\rm imp}=2\pi T/3\Delta_{\rm K}$ (which defines $\Delta_{\rm K}$), and
+the impurity entropy falls from $\ln2$ to zero across $\Delta_{\rm K}$. The
+quasiparticles have changed their nature at the impurity, their amplitude
+being set by $\Delta_{\rm K}$ and not by $\varrho(\mu)$, but the form of
+the count has not: the passage is a crossover
+(Section~\ref{M-sec:crossover}), and a density $n_f$ of such moments, as
+long as they are screened independently, adds $2n_f/\pi\Delta_{\rm K}$ to
+the amplitude $\varrho(\mu)$ of $c_\mu/T$, the heavy Fermi liquid. It
+becomes a transition where the amplitude diverges or the exponent changes
+at a value of a parameter, as at $U_c$ of the Mott transition
+(Section~\ref{M-sec:qpcollapse}).
+%% ------------- END OF THE SECTION ON THE KONDO PROBLEM -------------
 
 \bibliographystyle{plain}
 \bibliography{thermo_dos}
